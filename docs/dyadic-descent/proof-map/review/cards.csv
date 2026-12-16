@@ -1,0 +1,127 @@
+Card,Line in baseline/paper.txt,Title,Section,Default position,Plans containing card,Criterion,Observation or change
+st,2,Speyer–Thomas,Reference library,9,672,R2-C7,"Keep the three requirements separate; introduce the reflection product before using Φ, or link cox in the statement."
+is,7,Igusa–Schiffler,Reference library,11,672,R10-C2,Keep the product-direction warning; it determines the list order.
+signroot,10,Real-root signs,Reference library,3,672,R2-B2,"Specify that “one sign” allows zero coordinates, as here. Keep the link to the simple basis."
+brt,12,Buan–Reiten–Thomas,Reference library,55,336,R2-C7,"Label X,Z,Y as terms of a single exceptional sequence. Emphasize which of X,Y is the shorter object."
+nev,15,Neville,Reference library,29,336,R1-D4,"Retain equality in persistent labels, not just an assertion about some cyclic order. Define G₀ as G_E."
+fn,18,Fomin–Neville,Reference library,30,336,R2-C7,Put the arrow/traversal sign convention directly beside this winding rule.
+seven,20,Seven,Reference library,69,336,R2-A3,Keep the mutation-acyclic premise with both sign choices; it would be unsafe to quote this as an arbitrary-input property.
+et,23,Emiris–Tsigaridas,Reference library,77,336,R1-D2,Add the version or date used for the sign and isolation locators.
+tang,26,Tang,Reference library,-,0,R1-A5,"Include as background in reading plans, not as an inference the proof uses."
+base,31,Quivers & mutation,Foundations,1,672,R4-B5,A one-mutation calculation on Q₁ would give a concrete decision target at once.
+split,36,Independent components,Foundations,81,672,R1-C1,"Move the reason for connectedness near the input, then refer back when summing costs."
+forms,40,"Three forms, one order",Foundations,2,672,R10-A1,Preserve I as the identity. Show one forward and one backward entry using the triangle.
+root,46,Reflections & sign changes,Foundations,4,672,R10-B1,Good typed reflection formula; connect the finite sign-change conclusion to tails.
+frame,51,The frame condition,Foundations,5,672,R8-A2,Keep L as the integral transport throughout. Name the known input and the two hidden witnesses on one line.
+exchange,55,Adjacent exchanges,Foundations,6,672,R7-B2,Ask which of the two adjacent slots the fixed vector moves to. Its label has not changed.
+division,59,Compress a double edge,Foundations,7,672,R7-B1,"Let the reader try heights 5,6 and contact 2; distinguish arbitrary signed exchanges from a legal descent jump."
+reverse,67,Reverse the certificate,Foundations,8,672,R8-A3,"Preserve the proof-only expansion, explaining why this is not an algorithm for printing a word."
+cox,71,Coxeter identities,Foundations,12,672,R10-A2,"Use c_V consistently or a distinct operator symbol, so a later contact c is unmistakably scalar."
+exception,75,An exceptional sequence,Foundations,13,672,R2-D4,Separate the assertion about a positive basis from the reflection-factorization assertion. Explain why the short exact sequence gives the required Ext implications when monoe is chosen.
+transfer,83,Transport of a seed,Foundations,10,672,R10-C3,Keep the simultaneous old-entry formula and identify which C is pre-mutation.
+seed,91,Signed frame criterion,Foundations,14,672,R10-B2,"Name CᵀEC the Euler matrix; reserve Gram without a qualifier for CᵀG_EC. U is triangular, not symmetric."
+plane,98,Metric and area,Coxeter geometry,22,672,R10-C2,State that R is also the matrix of the pairing in the input coordinates before transposing it.
+anchor,104,Normalize the two rays,Coxeter geometry,23,672,R2-B1,Separate the coordinate definition from the one-line rank-one calculation. Explain why σ chooses the relative sign.
+kernel,109,Integral spectral rows,Coxeter geometry,24,672,R10-B2,"Explicitly type A,F as length-n rows. Denote them a₊,a₋ if adopting the proposed profile."
+positive,118,Find the crossing,Coxeter geometry,15,672,R2-C5,"Restrict s≥0 in the compactness argument (zero is feasible), and apply the same argument to Hᵀ for the left eigenvector."
+flow,127,Arrow inequality,Coxeter geometry,16,672,R2-D7,Retain the choice of the maximal ratio in either direction. Distinguish that direction from the original arrow before equality propagation.
+simple,139,Simple Perron root,Coxeter geometry,17,672,R2-A1,Restate the connected indefinite model and name the polynomial whose zero is simple.
+clock,144,Move one clock at a time,Coxeter geometry,19,672,R10-B2,"Write the level as (av)/(bv). Introduce the second dual as Dᵢᴿ, or explicitly distinguish Iᵢ from an identity of size i."
+wall,151,Wall theorem,Coxeter geometry,20,672,R4-C9,Use a strip of width one with a filled right endpoint to make the sink boundary visible.
+spacelike,163,Spacelike root lines,Coxeter geometry,43,672,R2-A3,Restrict the equivalence to real roots explicitly. Arbitrary lattice vectors can also have spacelike projection.
+tails,167,Read the eventual signs,Coxeter geometry,21,672,R8-B1,Preserve the lower bound in the generic chamber and explain that only eventual signs are needed.
+completewall,171,Orient the zero roots,Coxeter geometry,47,672,R10-B1,"Bind s>0 and write u=αs with one fixed α>0, independent of the column."
+test,177,Expanding sign test,Ordering,18,672,R1-C2,Move the optional adjugate recipe after kernel or make its later definition explicit. The row criterion can already be stated.
+pass,180,A frame plus signs suffices,Ordering,25,672,R8-A3,State that one common power aligns all signs; no search for that power is required.
+period,184,Signed winding periods,Ordering,27,672,R6-B1,Motivate period invariance by asking what survives changing the proposed order by a cyclic shift.
+published,186,Use total properness,Ordering,31,336,R1-D4,Preserve the labelled-matrix bridge. Winding for a different labelled companion would not prove this claim.
+marked,190,Count backward edges,Ordering,-,336,R2-D4,"Give the cancellation calculation forcing exactly one marked edge on a directed triangle, not just the result."
+tree,197,The Laurent gauge,Ordering,28,672,R6-B2,Follow Q₅ with a star tree; only the remaining arrow is assigned a nonzero exponent.
+inertia,206,What the pencil remembers,Ordering,32,672,R10-C2,"Show that S and the hidden Gram are congruent, not necessarily entrywise equal. Define how the sign switches disappear in the determinant."
+switch,212,Recover the companion,Ordering,34,672,R10-B1,Name λ as the *oriented* row meeting the inequalities before claiming z₀>0; choosing its other sign negates z₀.
+rotate,219,Sink reversals on a seed,Ordering,33,672,R8-B1,"Specify in the statement that the exceptional event is occurrence of −e_k, not an exceptional representation."
+select,229,A passing order exists,Ordering,35,672,R2-D6,"Explain which frame starts the first exception-free round. The notation ΦᵏL should refer to that list, not the initial one."
+opp,233,First column by reversal,Ordering,36,224,R3-D8,"Refer to select by name, and retain the same tree and chord choices under reversal."
+dual,238,First column by dual roots,Ordering,-,224,R10-B3,Declare v as the coefficient column being filled by forward substitution before introducing v_k.
+anycol,243,Allow any nonzero column,Ordering,-,224,R8-A3,Explain why searching columns is harmless for bit time but unnecessary if the support result is used.
+twotest,247,Two tests for the wild case,Ordering,37,672,R4-C4,Offer fail as a counterexample detour immediately after the two-test conclusion.
+cross,253,The local crossing rule,Adjacent descent,38,672,R7-B1,"Use α,β′ or x,y for the two heights rather than borrowing the hidden rows. Preserve both the tie rule and exact zero remainder."
+sweeps,260,Choose a traveller,Adjacent descent,39,672,R7-B2,The distinction between current positions and reference priority is excellent. Add one row of the Q₅ trace before showing the outcome.
+gap,265,Dihedral gap,Adjacent descent,50,672,R2-D3,Keep the invariant and contradiction together. The order consequence is only needed on the guarded route.
+ties,274,Resolve ties on the wall,Adjacent descent,51,672,R2-A3,Start with the real-root frame and nonnegative wall heights; this is not a classification of arbitrary column ties.
+drops,279,Halving and freezing,Adjacent descent,52,672,R10-C3,Define u as the remainder locally; do not carry the wall parameter into this calculation.
+brtbridge,284,Route by Hom–Ext arrows,Adjacent descent,56,336,R2-C7,Retain the ordered triple. Show the two Ext vanishings as a pair of cases.
+monoe,289,Route by image splitting,Adjacent descent,-,336,R10-A1,Use J_f or im(f) for the image. Avoid the bare I already used for identity.
+straight,294,Only a later label changes,Adjacent descent,57,672,R10-B3,Identify x and y as labels before using r_y. Avoid mixing the normalized coordinate x with this local index.
+barrier,300,First-repetition barrier,Adjacent descent,58,672,R3-C1,Say that vectors with priority earlier than j remain fixed. A three-slot picture would distinguish priority from slot order.
+valid,307,Unblocked sweeps,Adjacent descent,59,672,R8-A3,Limit “local tests” to crossing legality. Safety of the selected mass or box guards is proved separately.
+periodbasis,314,"One period, one basis",Projection tests,48,384,R4-C9,Explain the change of open endpoint using the clock strip; otherwise a reader might duplicate a boundary point.
+three,318,No three in one period,Projection tests,49,384,R10-C2,Retain that these are distinct lines in the original lattice. Three projections need not be independent.
+cofactor,323,A pivot keeps its parent,Projection tests,42,384,R6-B2,The spanning tree parent guarantees an original edge. Put that reason in the first sentence of the proof.
+dualnorm,333,Spacelike mass,Projection tests,44,384,R10-C2,Use M_E(r) for this acyclic pencil; record the scaling of η and ξ before applying the mass identity.
+gradient,340,A directional estimate,Projection tests,40,288,R2-D8,"Define the scaled sequences u₀,…,u_{d+1} at the start. At a terminal leaf the remaining sum is zero, contradicting increasing differences."
+iso,351,The division direction,Projection tests,41,288,R2-A7,Restate the two roots as independent; the zero difference does not meet the conclusion. Link the two-tail argument to tails.
+balance,356,Balance inside a gap,Projection tests,45,192,R10-B1,"Name u as the exponential of the log midpoint, not the log itself. State log is natural in this identity."
+single,369,One lower threshold,Projection tests,46,96,R8-B1,A usable interface: insert m*=2^(1−n) and then retain only the root and gap inequalities. Keep this statement.
+oldmass,379,Vertex-sum threshold,Projection tests,-,96,R10-B3,"Use j for a vertex and d for distance, or an explicit numbered list starting at 0. Make the lower bound m*=f′(r)/Z explicit."
+checks,386,Projected crossing tests,Projection tests,53,384,R10-C1,Name the two scalar thresholds λ₊ and λ₋. The later check on the division direction must still precede the quotient search.
+freeze,394,Small columns stop changing,Projection tests,73,384,R6-B1,Place the “which heights need a floor?” question before the projection estimates; reuse this lemma as the payoff.
+epochs,402,Charge the restarts,Projection tests,74,384,R10-B4,"State that an interrupt charges one changed label, even when two heights drop; this is a count, not a stopping limit."
+projsize,406,Bit lengths without a box,Projection tests,76,384,R2-A3,"Bind W to max_i |h(e_i)| or a polynomial-log-size majorant. Write A(v),F(v) when taking scalar absolute values."
+projtime,415,Uncapped bit time,Projection tests,79,384,R1-A3,Maintain the distinction between the proof on arbitrary inputs and the existential YES argument.
+sharp,420,A sharper operation count,Projection tests,-,0,R10-B4,Include the unit-cost convention and the need for caching when citing this optional bound; no bit exponent follows.
+delete,431,Subunit pivot chains,Stronger mass bounds,-,96,R10-B3,Use j increasing away from the root and explicitly connect the telescoping product to the number of chains.
+pathminor,436,A path in a cofactor,Stronger mass bounds,-,96,R10-A4,Rename endpoint l to y or j; it competes with 1 and the small-height ℓ. Define the empty path weight locally.
+corridor,441,Two gradient corridors,Stronger mass bounds,-,96,R2-D4,"Draw the orientations of the two corridors, distinguishing traversal direction from arrow orientation."
+shortedge,446,Very close wall levels,Stronger mass bounds,-,96,R10-B1,Repeat ε=(r−1)/(r+1) at this use. Keep track of one arrow copy before concluding simplicity.
+shortpath,453,A timelike difference,Stronger mass bounds,-,96,R2-C1,Identify h as the successor before using w(h→l); show the duplicated step contributes exactly r to the product.
+uniform,458,Rank-free lower bounds,Stronger mass bounds,-,96,R10-B2,Write u=−(av)/(bv). Supply the signed-dual normalization before shifting from the selected chamber to the common period.
+prefix,469,A common completion,Coordinate box,-,288,R10-C3,Distinguish a frozen label persisting through a macro move from a temporary term in an expanded word.
+decrease,473,Monotonicity in a chart,Coordinate box,-,96,R8-C1,Explicitly retire the coordinatewise claim after deriving the one-norm bound; Lean needs only the latter.
+areas,478,Two supporting areas,Coordinate box,-,96,R10-A4,"Replace l,u by s₋,s₊ at the two endpoints; reserve ℓ for the small-height threshold."
+envelope,485,Uniform kernel envelope,Coordinate box,-,96,R10-B2,Define coefficient sum as sum of absolute values. Distinguish bounds independent of transport from those only for a hidden E.
+hidden,490,Hidden column masses,Coordinate box,-,96,R10-C1,Avoid C for both mixed products and seed block; prefer P_mix or spell out the product. State which embedding each bound uses.
+box,496,Coordinate & quotient box,Coordinate box,-,96,R10-C2,"Annotate W as a column matrix if used here; the J bound is in input coordinates, not simple coordinates."
+guardtime,502,Budget on boxed states,Coordinate box,-,96,R3-D1,Introduce the displayed epoch bound as a maximum number of epochs. Separate attempts from completed sweeps.
+shadow,512,Inverse-Euler shadows,Prefix-only detour,-,192,R3-E1,Split the auxiliary reduction at line 519 into existence of a positive move and strict decrease. Indicate the restricted E is not the initial Euler matrix.
+qualitative,523,Why prefixes halt,Prefix-only detour,-,0,R8-A3,Keep the restriction to qualitative termination; point to fpt for a quantitative claim.
+normal,528,Normalize frozen crossings,Prefix-only detour,-,192,R10-C1,"Use R_step for the product ratio, not r (the spectral root). Specify the log base and height denominator."
+moving,534,A moving small lattice,Prefix-only detour,-,96,R2-D4,"For a one-column minor, show the old-to-new scale ratio multiplying its coefficient. The simultaneous-small case is the key shortcut."
+levels,543,Descend distinct levels,Prefix-only detour,-,96,R3-C5,Replace “It” by the named basis Y after the T reminder. The determinant assertion does not require triangularity.
+fpt,549,Fixed-rank bit time,Prefix-only detour,-,96,R10-A2,Use b_floor instead of B for the exponent in 2^(−B). B is the main input matrix.
+oldfpt,555,Two-threshold induction,Prefix-only detour,-,96,R2-D9,"State the recursive arguments (k−1, new segment, new threshold) for both calls before squaring the estimate."
+reserve,565,Reserve a deletion,Semidefinite branch,62,672,R10-B4,Distinguish the deletion test on S from the one for each moving seed Gram; the latter is used to prove persistence.
+insertion,571,Insert at a sink,Semidefinite branch,63,672,R7-A1,Pause before revealing the changed reservation in pivotex. Ask which row blocks and which vertex must be saved now.
+mixedcycle,576,A mixed cycle is null,Semidefinite branch,64,672,R2-C4,Corank one is what forces identical supports. Retain the extension by zero argument.
+definite,581,The settled subsystem,Semidefinite branch,65,672,R2-A3,Specify acyclicity refers to the current settled restriction. It is not an assumption on the whole input.
+rootcount,585,Count the firings,Semidefinite branch,66,672,R2-D3,Retain the cubic separator p_y(x); explicitly give p_y(y)=6 as the independence check.
+block,595,First block forces a pivot,Semidefinite branch,67,672,R2-D7,Give a one-path diagram whose two arrows enter p. Include the zero interior entries.
+pivotstart,601,Normalize the last row,Semidefinite branch,68,672,R10-B3,"State that B and b_pj are recomputed at the retry, not copied from the original array."
+pivots,605,Keep the convention,Semidefinite branch,70,336,R10-C3,Show old and new row entries with a prime on the latter. Keep Seven’s YES-only qualification.
+pivotd,610,Keep it by switching,Semidefinite branch,-,336,R2-D4,Split the normalized-star comparison and the edge-by-edge sign update into separate named steps.
+gamefree,618,Insertion without a cap,Semidefinite branch,71,336,R8-B1,"Structural guards apply at the retry as well. Keep this exception in the proposition, not merely in the proof."
+gamebox,624,Insertion with a budget,Semidefinite branch,-,336,R10-B4,Retain the explicit n³ limit and distinguish it from gamefree’s derived n³ count.
+polydata,630,Construct the pencil exactly,Assembly,75,672,R2-C1,Add a short bordered-minor formula or refer to the corresponding proof for reduced width during elimination.
+etrule,636,Exact comparison interface,Assembly,78,336,R1-D6,Good separation between the imported cost per query and bounding how many such queries are made.
+signature,641,Trace signatures instead,Assembly,-,336,R10-B1,Define D as an explicit root bound at first use. Use χ_g or Sig(g) if T already means a size ceiling.
+procedure,651,One connected trial,Assembly,54,672,R4-B4,This is the roadmap the default plan needs early. Preview its five decisions before the proof chain.
+yes,661,Acceptance is sound,Assembly,26,672,R8-A3,"Clarify that passing the final test means the sign check and the obtuse endpoint, not spectral acceptance alone."
+must,665,No rejection on YES,Assembly,60,672,R2-C6,Link explicitly to completion for the anchor and to the selected policy for the extra tests. Keep termination separate.
+correct,669,Indefinite recognition,Assembly,61,672,R1-C12,Mark the point where the remaining obligation is termination and cost on both answers.
+runtime,673,Cost on every input,Assembly,80,672,R1-A3,Repeat that the chosen route determines whether the bound is uniform or fixed-rank. Do not imply a tariff theorem by a hyperlink.
+finite,678,Semidefinite recognition,Assembly,72,672,R2-A3,Restate that the trial begins on a connected component before reserving one deletion.
+main,682,Polynomial recognition,Assembly,82,480,R9-C2,Mention why enough height decreases can be counted despite exact zeros; return to the opening triangle and credit tang.
+rankmain,689,Fixed-rank recognition,Assembly,-,96,R10-B4,Good distinction between varying rank and varying binary size. Retain under every export.
+oldmain,693,Earlier fixed-rank result,Assembly,-,96,R6-B3,Name the cause of the square in the older recurrence so a reader sees why the rank factors differ.
+qm,699,Why not print mutations?,Examples & context,-,0,R4-C2,"Make this the opening optional worked case in every plan; it is motivation, not a proof premise."
+qcalc,705,Divide once in Qₘ,Examples & context,-,0,R7-B1,Offer the provisional row and ask for the next slots before revealing the jump. Keep the special case m=1.
+qplane,717,Why the first column works,Examples & context,-,0,R9-B1,Link this explanation back to the provisional row. The rank-three identity is not a general method of selecting a height.
+qfive,722,The selected triangle,Examples & context,-,0,R10-C2,"Label the scale: the displayed pair is (AΔ,FΔ), not (x(Δ),y(Δ)). These differ by q=4r."
+fail,728,Signs do not suffice,Examples & context,-,0,R4-C4,Attach to twotest as an optional counterexample. Give the compatible order before evaluating its expanding row.
+twins,735,Two zeros are possible,Examples & context,-,0,R9-B3,Distinguish full-lattice contact from equal projected lines. Link directly back to fail instead of just the manuscript number.
+perturb,740,Five versus four,Examples & context,-,0,R10-C2,State which coordinates change under the tilt and which chain basis is used for X and Y after relabelling.
+pivotex,747,A necessary retry,Examples & context,-,0,R7-B2,Specify the settled order next to the first row and again at retry; retain the changed row as a checkpoint.
+current,754,Follow a small excess,Lean geometry alternative,-,96,R10-B1,Define c_ij=(N+rNᵀ)_ij η_j/η_i here. It is not the flow g_ij nor the adjacent contact c.
+cleargrid,760,A clear point near any ratio,Lean geometry alternative,-,96,R2-C1,"Reproduce the two-line height identity at a spacelike simple. The grid route never selects balance, where it is now displayed."
+solid,765,Roots and differences together,Lean geometry alternative,-,96,R2-A3,Specify differences of distinct roots before calling every contact-two difference nonzero. Spell out that D₀ is the clear-point bound.
+grid,773,Uniform proof for both signs,Lean geometry alternative,-,96,R8-B1,Give the full root and gap conclusion of single here too. Avoid importing single itself as a premise; it is the alternative proof.

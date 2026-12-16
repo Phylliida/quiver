@@ -1,0 +1,118 @@
+\section{The choice of heights}\label{rounding}
+
+Return to step (3) of Algorithm~\ref{test}. Given an ordered companion $U$ and a frame $L$, it would be easy to find a suitable integer row: one could take the sum of the rows of $L$. Our problem is just the opposite. We want to use the heights to find a frame.
+
+\begin{theorem}\label{roundthm}
+On a mutation-acyclic input in the indefinite case, all requirements of step~\textup{(2)} hold. With $R$ as in~\eqref{sizes}, there is a frame $L_0$ for the selected companion such that
+\[
+                      wL_0^{-1}>0,\qquad w=\lfloor R^2(A+F)+RF\rfloor .
+\]
+The conclusion holds also if any entry of the unrounded row is rounded with error at most one, in either direction. On arbitrary inputs reaching step~\textup{(3)}, the bit length of each entry of $w$ is $O(n^4\log(2n(1+\beta)))$.
+\end{theorem}
+
+In the proof we use the family of rows
+\[
+                               h(s)=A+sF\qquad(s>0).
+\]
+The row in the theorem is obtained by taking $s=1+1/R$, multiplying by $R^2$, and rounding. The choice of the number $1$ is immaterial to the geometry. What matters is that we approach it from a specified side.
+
+\begin{lemma}\label{mixed}
+For a frame $U=L\T E L$ in the connected indefinite case,
+\begin{equation}\label{Ktrans}
+ K(U)=L\T K(E)L,\qquad K(E)=-\alpha\lambda_+\T\lambda_-,\qquad \alpha>0.
+\end{equation}
+In particular every entry of $K(U)$ is nonzero. We have
+\begin{equation}\label{outer}
+ A\T F=|K(U)_{11}|K(U),\qquad
+ h(s)L^{-1}=a\lambda_+-sb\lambda_-
+\end{equation}
+for some $a,b>0$, after replacing $L$ by $-L$ if necessary.
+\end{lemma}
+\begin{proof}
+The first identity follows from~\eqref{pencilidentity} by the transformation law for adjugates and $\det L=\pm1$. At $t=\rho$ the right and left kernels of $E+tE\T$ are spanned by $\eta$ and $\xi\T$, respectively. Hence $\adj(E+\rho E\T)=\alpha\eta\xi\T$. Differentiating the determinant gives
+\[
+               f'(\rho)=\alpha\xi\T E\T\eta=\alpha\lambda_+\xi.
+\]
+Both $f'(\rho)$ and $\lambda_+\xi$ are positive, the former by monicity and simplicity at the largest real zero, the latter by~\eqref{nondeg}. This proves~\eqref{Ktrans}. Apply Corollary~\ref{tail} to the columns of $L$ to get nonvanishing.
+
+For the first identity of~\eqref{outer}, the rank-one matrix $K(U)$ satisfies $K_{i1}K_{1j}=K_{11}K_{ij}$. Thus $AL^{-1}$ and $FL^{-1}$ are scalar multiples of $\lambda_+$ and $\lambda_-$, with product of the two scalars equal to $-\alpha|K_{11}|$. This proves the assertion about their relative sign.
+\end{proof}
+
+By Theorem~\ref{ordertheorem} the chosen order admits a frame and is admissible. Its characteristic polynomial is $f$, and $A$ is a nonzero multiple of $\lambda_+L$. Thus it is the required left eigenvector, up to sign. This proves the assertion about step~(2).
+
+We apply Proposition~\ref{chamber} with $u=sb/a$. The unknown positive factor $b/a$ translates the walls in logarithmic coordinates. It does not change their number in a period: each vertex still contributes at most one point to $1<s<\rho^2$. In Example~\ref{star}, for instance, there are only two distinct walls per period. If we change the simple basis on the acyclic side by a matrix $W$, we must replace $L$ by $W^{-1}L$. The row in the new simple coordinates is $h(s)L^{-1}W$. Thus positivity obtained by moving the basis is exactly the positivity we require. The absolute values of the arrow multiplicities of the acyclic quiver are unaffected.
+
+\begin{lemma}\label{onebasis}
+There exists a chamber in $1<s<\rho^2$ and a frame $L'$ valid there in the following sense. At some point $s$ of the chamber,
+\[
+        \min_i(h(s)(L')^{-1})_i\ge T^{-1},\qquad
+        \|h(s)\|_\infty\le T,\qquad
+        \max_{i,j}|((L')^{-1})_{ij}|\le T^3.
+\]
+Here a chamber meeting this interval is restricted to the interval.
+\end{lemma}
+\begin{proof}
+Divide $[1,\rho^2]$ into $n+1$ equal intervals of length $2\delta$, where $\delta=(\rho^2-1)/(2n+2)$. At least one interval has no wall in its interior. Use its midpoint $s$ and choose $L'$ as above so that $h(t)(L')^{-1}>0$ for $s-\delta<t<s+\delta$. Neither the interval nor the basis need be computed.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(340,51)
+\put(138,22){\color{links!12}\rule{64pt}{12pt}}
+\put(10,28){\rule{320pt}{.5pt}}\multiput(10,23)(64,0){6}{\rule{.5pt}{11pt}}
+\pt{10}{12}{1}\pt{330}{12}{\rho^2}\pt{170}{41}{s}\pt{138}{12}{s-\delta}\pt{202}{12}{s+\delta}
+\pt{38}{28}{\bullet}\pt{120}{28}{\bullet}\pt{218}{28}{\bullet}\pt{291}{28}{\bullet}\pt{170}{28}{\diamond}
+\end{picture}\par
+{\small Four walls, five intervals. The estimate is made at the diamond.}
+\end{center}
+
+Let $E'$ be the Euler matrix in this basis. Put $X=A(L')^{-1}$, $Y=F(L')^{-1}$ and $h_i=X_i+sY_i$. By taking limits at both ends of the interval and applying~\eqref{outer} we obtain
+\begin{equation}\label{local}
+           h_i\ge\delta|Y_i|,\qquad X_iY_i=|K(U)_{11}|K(E')_{ii}.
+\end{equation}
+The two formulas serve different purposes. The first bounds the two summands in $h_i$ in terms of $h_i$ itself. The second will give a lower bound for their product in absolute value without using the size of $L'$.
+
+Here are the estimates, with $D,H,T$ as in~\eqref{sizes}. All conjugates of $\rho$ have modulus at most $D$, since the sum of the absolute coefficients of $f$ is at most $n!(2+\beta)^n\le\sqrt D$. The entries of $E'$ are also bounded by $D$. Indeed, for $E'=I-N'$ expand $(E')^{-1}$ in powers of $N'$. All paths have nonnegative weights, whence
+\[
+       -n+\sum_{i,j}(N'_{ij})^2\le\tr(c_{E'})=-[t^{n-1}]f(t).
+\]
+At each embedding of $\Q(\rho)$ the entries of both $K$ matrices in~\eqref{local} have modulus at most
+\[
+                   n^2D^2(n-1)!(2D^2)^{n-1}\le H
+\]
+by cofactor expansion. These entries belong to $\Z[\rho]$. The norm of a nonzero element of this ring is a nonzero integer. Indeed it is the determinant of the integral matrix representing multiplication on the basis $1,\rho,\ldots,\rho^{d-1}$, where $d=[\Q(\rho):\Q]\le n$. Its eigenvalues are the values under the $d$ embeddings. Thus each nonzero entry has modulus at least $H^{1-n}$. Applying the same argument to $\rho-1$ gives $\rho-1\ge(2D)^{1-n}$ and $\delta\ge H^{-1}$.
+
+By Lemma~\ref{mixed} both factors on the right in~\eqref{local} are nonzero. Using $|Y_i|\le h_i/\delta$ and $|X_i|\le(1+s/\delta)h_i$, we get
+\[
+ H^{2-2n}\le |X_iY_i|\le (1+s/\delta)h_i^2/\delta\le H^4 h_i^2.
+\]
+In particular $h_i\ge H^{-n-1}\ge T^{-1}$. Also $\|h(s)\|_\infty\le(1+D^2)H\le T$.
+
+We can finally estimate the columns of $L'$. Each is a real root, so the scalar product of $(h_i)$ with it has no cancellation. Its absolute value is at most $T$ and each $h_i$ is at least $1/T$. Thus the sum of absolute values in each column is at most $T^2$. Use
+\[
+                  (L')^{-1}=U^{-1}(L')\T E'.
+\]
+The absolute row sums of $U^{-1}$ are at most $(1+\beta)^{n-1}$: a path of length $j$ chooses $j$ later indices and has weight at most $\beta^j$ in absolute value. Since $(1+\beta)^{n-1}D\le T$, we obtain the last assertion.
+\end{proof}
+
+\begin{remark}
+At this point one could try all $n+1$ midpoints, using $\lfloor T^5 h(s)\rfloor$ in place of $w$. For the midpoint of Lemma~\ref{onebasis} the simple heights after rounding are at least $T^4-nT^3>0$. The next argument shows why a single trial suffices.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{roundthm}]
+Starting from the basis in Lemma~\ref{onebasis}, decrease the parameter to a point $s_0$ just above $1$. Put $u_0=s_0b/a$. To reestablish~\eqref{window} one only needs to lower maxima. Each number starts below $sb/a<\rho^2u_0$, so each vertex is reversed at most once. The new basis works for all sufficiently small $s_0-1>0$.
+
+Denote the frame there by $L_0$. At each reversal we multiply the inverse frame on the right by a simple reflection, up to permutation. Its largest entry in absolute value increases by a factor of at most $1+nD$. As $(1+nD)^n\le T$, Lemma~\ref{onebasis} gives
+\begin{equation}\label{invbound}
+                      \max_{i,j}|(L_0^{-1})_{ij}|\le T^4.
+\end{equation}
+Write $x=(A+F)L_0^{-1}$ and $y=FL_0^{-1}$. We know that $x_i+\epsilon y_i>0$ for all sufficiently small $\epsilon>0$. The two possibilities are $x_i>0$, or $x_i=0$ and $y_i>0$.
+
+The entries of $x$ and $y$ are algebraic integers since $L_0$ is unimodular. At every embedding their moduli are at most $2nHT^4\le T^5$ by~\eqref{invbound}. Thus a nonzero entry has modulus at least $T^{-5(n-1)}$. Since $R=T^{6n}$,
+\[
+ R^2 x_i+Ry_i\ \ge\ \begin{cases}
+ R(T^{n+5}-T^5)&x_i>0,\\
+ T^{n+5}&x_i=0.
+ \end{cases}
+\]
+Either lower bound exceeds $nT^4$, the largest possible error from rounding in~\eqref{w} before applying $L_0^{-1}$. This proves positivity. The estimate $|w_i|\le3R^2H+1$ uses only the known matrix $U$ and its checked polynomial. It gives the stated bit bound even when no frame exists.
+\end{proof}

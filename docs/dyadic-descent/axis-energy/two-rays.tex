@@ -1,0 +1,186 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_{\max}}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\title{Two rays suffice: area bounds for quiver descent}
+\author{Quiver mutation project \textperiodcentered\ working note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent
+\textit{Where this fits.} This is an alternative to the precision argument in
+\S7 of the v5.2 draft. It uses the existence of a chamber from \S5 and the
+rank-one identity of \S7.1. It does not count walls, choose a second chamber,
+or estimate a change between chambers. It develops the boundary-ray idea
+in the project's earlier \texttt{shortcuts.tex}. The solver is unchanged.
+
+\lead{Why area?}
+Suppose we want to bound the coordinates of a positive root from its
+height. A height that vanishes on even one simple root may miss an arbitrarily
+large coefficient. Instead, draw each simple root as a point in the plane of
+two height readings. The two extreme rays of these points provide a pair
+of nonnegative measurements, and no point can escape both. Their sum is
+an area, so its arithmetic size can be controlled without knowing the scales
+of the two axes separately.
+
+\begin{lemma}[two rays]\label{lem:two}
+Let $X,Y$ be real rows of length $n$, each taking both signs and having no
+zero entry. Suppose $X+sY>0$ entrywise for $s$ just to the right of $1$.
+Put
+\[
+ C=X\tr Y,\qquad \Omega=C-C\tr,\qquad p_k=(X_k,Y_k).
+\]
+There are indices $i,j$ with $Y_i>0>Y_j$ for which
+\[
+ d=\Omega(e_i-e_j)>0\quad\text{entrywise}.
+\]
+In fact $d_k=\det(p_k,p_i)-\det(p_k,p_j)$ is a sum of two nonnegative
+areas. Moreover $Y_i^2\ge |C_{ii}|$ and $X_j^2\ge |C_{jj}|$.
+\end{lemma}
+\begin{proof}
+The parameters for which $X+sY>0$ form the open interval $(a,b)$, where
+\[
+ a=\max_{Y_k>0}(-X_k/Y_k),\qquad b=\min_{Y_k<0}(-X_k/Y_k).
+\]
+Choose $i$ and $j$ attaining the two extrema, respectively. We have
+$0<a\le1<b$: a negative entry of $X$ forces a positive lower bound.
+The identity
+\[
+ d\tr=Y_i(X+aY)+(-Y_j)(X+bY)
+\]
+proves positivity. Both endpoint rows are nonnegative and no coordinate
+can vanish at two distinct parameters. Finally $|X_i|=aY_i\le Y_i$ and
+$X_j=b|Y_j|>|Y_j|$.
+\end{proof}
+
+\lead{The hidden frame.}
+For the connected indefinite branch let $U$ be the selected triangular
+companion and $\rho>1$ the simple largest real zero of $f(t)=\det(U+tU\tr)$.
+Use the two observable rows of the draft:
+\[
+ K(V)=-V\tr\adj(V+\rho V\tr)V,\qquad
+ A=K(U)_{\bullet1}\tr,\qquad F=\sgn(K(U)_{11})K(U)_{1\bullet}.
+\]
+On a positive input fix the hidden simple basis for $s$ just above $1$.
+Write $E$ for its acyclic Euler matrix, $U=L\tr E L$, $X=AL^{-1}$ and
+$Y=FL^{-1}$. Choose the global sign of $L$ so that $X+sY>0$ there.
+The columns of $L$ are real roots, so each has one weak sign.
+
+The rows $X,Y$ are nonzero left eigenrows of $-E^{-1}E\tr$ for
+$\rho,\rho^{-1}$, respectively. Each annihilates the positive right
+eigenvector for the other eigenvalue, so each takes both signs.
+Nonvanishing on every simple root follows from Corollary 5.4 of the draft.
+By rank one and unimodular congruence,
+\begin{equation}\label{eq:mixed}
+ C=X\tr Y=|K(U)_{11}|K(E).
+\end{equation}
+Thus Lemma~\ref{lem:two} applies. Crucially, the right side of~\eqref{eq:mixed}
+has no $L$ or $L^{-1}$ in it.
+
+\lead{Quantitative result.}
+Take $n\ge3$, let $\beta$ be the largest input multiplicity and set
+\[
+ D=(2n(1+\beta))^{2n},\quad H=D^{5n},\quad T=H^{n+3}.
+\]
+We write $\norm{V}$ for the largest absolute entry. We use only the
+preliminary bounds from \S7.3, which do not require a choice of interval:
+$\norm E\le D$, and the entries of both $K$ matrices are algebraic
+integers in $\Q(\rho)$ bounded by $H$ at every embedding. Indeed, the
+coefficients of $f$ have modulus at most $\sqrt{D}$ by expansion.
+For $E=I-N$ use the path series to get
+$\sum N_{ij}^2\le n-[t^{n-1}]f$. The root bound and cofactor expansion
+then give the stated estimate for $K$.
+
+\begin{proposition}\label{prop:bound}
+In this very chamber each absolute column sum of $L$ is at most $T^3$,
+and $\norm{L^{-1}}\le T^4$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:mixed}, every conjugate of each entry of $C$ has modulus at
+most $H^2$. The product of the conjugates of a nonzero algebraic integer
+has modulus at least one. Since the degree is at most $n$, Lemma~\ref{lem:two}
+gives $Y_i,X_j\ge H^{1-n}$. The entries $C_{ki}=X_kY_i$ and
+$C_{jk}=X_jY_k$ now yield
+\[
+ \norm{X},\norm{Y}\le H^{n+1}.
+\]
+Each $d_k$ is a positive algebraic integer with all conjugates bounded by
+$4H^2$. Thus $d_k\ge(4H^2)^{1-n}$. On the other hand,
+\[
+ d\tr L=(Y_i-Y_j)A-(X_i-X_j)F,\qquad \norm{d\tr L}\le4H^{n+2}.
+\]
+For each column $v$ of $L$ there is no cancellation in $d\tr v$. Therefore
+\[
+ \|v\|_1\le 4H^{n+2}(4H^2)^{n-1}=4^n H^{3n}\le T^3.
+\]
+Finally $L^{-1}=U^{-1}L\tr E$. The absolute row sums of $U^{-1}$ are at
+most $(1+\beta)^{n-1}$ by the triangular path series, and
+$D(1+\beta)^{n-1}\le T$.
+\end{proof}
+
+\lead{The same one-sided rounding.}
+The algorithm never needs $i,j$ or $d$. For $x=X+Y$ and $y=Y$, each pair
+$(x_k,y_k)$ is lexicographically positive. By Proposition~\ref{prop:bound}
+the conjugates of all entries of $x,y$ have modulus at most $2nHT^4\le T^5$.
+Thus nonzero entries have modulus at least $T^{-5(n-1)}$. With $R=T^{6n}$
+we have
+\[
+ R^2x_k+Ry_k\ge
+ \begin{cases}
+ T^{n+5},&x_k=0,\\
+ R(T^{n+5}-T^5),&x_k>0.
+ \end{cases}
+\]
+Both bounds exceed $nT^4$. Rounding each entry of $R^2(A+F)+RF$ down
+before multiplying by $L^{-1}$ therefore preserves strict positivity.
+This proves the same margin with the original bit budget. On rejected
+trials the observable size guards of v5.2 still apply unchanged.
+
+\lead{The running triangle.}
+For the cycle with successive multiplicities $12,2,10$, take $L=P^{-1}$
+using the endpoint $P$ of Example 8.7. With $\rho=3+2\sqrt2$,
+\[
+ X=(14\rho-2,-4\rho,-4\rho),\qquad Y=(-2\rho-2,4\rho,4\rho).
+\]
+The interval is $(1,\rho)$. Taking $i=2$ and $j=1$ gives
+\[
+ \Omega=4\rho(12\rho-4)
+ \begin{pmatrix}0&1&1\\-1&0&0\\-1&0&0\end{pmatrix},\qquad
+ d=4\rho(12\rho-4)(1,1,1)\tr.
+\]
+The limiting height $X+Y$ misses two simple roots. The two areas recover,
+up to scale, the ordinary sum of all three coordinates.
+
+\lead{What is the area form?}
+There is a quiver interpretation even outside the triangle. For $V=U$ or
+$E$, put $c=-V^{-1}V\tr$, $B_V=V\tr-V$. Let $P_+,P_-$ be the spectral
+projections at $\rho,\rho^{-1}$, zero on the other generalized eigenspaces.
+Then
+\begin{equation}\label{eq:area}
+ \boxed{K(V)-K(V)\tr=\frac{\rho f'(\rho)}{1+\rho}\,B_V(P_++P_-).}
+\end{equation}
+Indeed $V+tV\tr=(tI-c)\tr V\tr$, so
+$K(V)=-\adj(\rho I-c)\tr V=-f'(\rho)P_+\tr V$.
+The last equality follows by splitting off the simple eigenline.
+As $c\tr Vc=V$, the adjoint of $c$ for the Euler form is $c^{-1}$;
+thus $P_+\tr V=VP_-$. For instance, moving a polynomial defining the
+projection across the form replaces $c$ by $c^{-1}$. Transposition
+now gives $K(V)\tr=\rho f'(\rho)VP_+$. Finally
+$B_V=-V(I+c)$, proving~\eqref{eq:area}.
+
+In particular the plane area is, up to a scalar, the arrow form on the two
+reciprocal eigenlines together: for $P=P_++P_-$ one has $P\tr B_VP=B_VP$.
+In rank three the remaining eigenvalue is $-1$, so $B_VP=B_V$ itself.
+The projection does not encode the full frame test; in particular it
+discards vectors in the radical of the symmetric form, precisely the
+obstruction in Example 8.3.
+\end{document}

@@ -1,0 +1,107 @@
+\section{The decision procedure}\label{s:decision}
+\begin{alg}\label{a:decision}
+Treat each component separately, accepting the empty quiver and every
+acyclic component. For each remaining component use its own $n,\beta$.
+Require all components to pass. A failed test rejects; use vertex names
+to make choices deterministic.
+\begin{enumerate}
+\item Compute the tree exponents, $M(t)$ and $S=M(1)$ from
+Section~\ref{s:order}. If $S$ is positive semidefinite, use the guarded
+mutation procedure in Appendix~\ref{s:psd} instead of the remaining steps.
+\item Require $f=\det M$ to be an ordinary monic polynomial of degree $n$
+with constant term one. Require a simple largest real zero $\rho>1$.
+Take the first column of $\adj M(\rho)$ and require it to have full
+support. Form \eqref{e:select} and topologically sort the off-diagonal
+support of $U_*$, with a nonzero $ij$ position directed $i\to j$.
+\item In this order build $U$ from $B$ and check that it equals the
+sorted $U_*$ and that $\det(U+tU\T)=f(t)$. Compute \eqref{e:K} and
+\eqref{e:rows}, requiring $q\ne0$ and nonzero entries of $A$.
+Test the signs of $A$ or $-A$ by \eqref{e:test}.
+\item Use the single row $A+F$ for heights. Accept exactly if the initialization,
+exchanges and guarded sweeps of Section~\ref{s:sweep} return an obtuse
+basis.
+\end{enumerate}
+\end{alg}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Mutation cannot join components and by involutivity cannot split them.
+The semidefinite case is Proposition~\ref{p:psd}. In the indefinite
+branch acceptance provides a frame by reversal of the exchanges. The
+row $A$ is an expanding eigenrow by \eqref{e:units}--\eqref{e:rows}, so
+Lemma~\ref{l:accept} proves soundness. Conversely on a positive instance
+\eqref{e:label} and Proposition~\ref{p:flow} give the spectral tests.
+At a simple zero some cofactor is nonzero by differentiation, and the
+adjugate has rank one. Proposition~\ref{p:choose} and the argument
+following it give the required support and a passing order with a frame. Corollary~\ref{c:sign} justifies the chosen anchor.
+The wall theorem gives a nonnegative cut with independent zero simples, and
+Proposition~\ref{p:path} and Lemma~\ref{l:barrier} ensure success.
+
+Section~\ref{s:sweep} counts the steps on arbitrary inputs. It remains
+to justify that all polynomial and sign operations take polynomial bit
+time. In particular we do not charge a unit for comparing algebraic
+numbers.
+
+\head{Matrices.}
+Reduced rational elimination has polynomial bit size: after clearing
+denominators, entries in each Schur complement are ratios of bordered
+minors to a pivot minor, by block elimination. Determinant expansion
+bounds their lengths. Symmetric elimination computes inertia by pivoting
+on a nonzero diagonal or, if necessary, a two-by-two off-diagonal pair
+with one sign of each kind. Compute polynomial determinants and minors
+by evaluation at consecutive integers and interpolation. Multiplying
+$M$ by $t^n$ clears its denominators, shifting the determinant by $n^2$
+powers and its adjugate by $n(n-1)$. Degrees are $O(n^2)$, and the
+values used in interpolation have polynomial bit length. Before even
+finding the order, the sum of absolute coefficients of $\det M$ is at
+most $n!(2+\beta)^n$, by expansion. Thus $D$ from Section~\ref{s:area}
+bounds the moduli of all roots once the polynomial tests pass.
+
+\head{Sign of a polynomial at one root.}
+For a rational polynomial $g$, let $T(g)$ be the signature (positive
+minus negative index) of the trace form
+\[
+   (v,w)\longmapsto\tr(m_{gvw})\quad\text{on }\QQ[t]/(f),
+\]
+where $m$ denotes multiplication. Then $T(g)$ sums $\sgn g$ over the
+\emph{distinct real} zeros of $f$. Indeed multiplication by $t$ has
+characteristic polynomial $f$, so triangularization gives the trace as
+a sum of values with multiplicities. Over the reals, evaluation onto
+the real values and one complex value per nonreal conjugate pair is
+surjective by interpolation. The kernel contributes only zeros. Each
+real point contributes its sign regardless of its positive multiplicity.
+A complex pair contributes zero signature: on its real plane the form is
+zero or a positive multiple of $\operatorname{Re}(zw)$ after a complex
+rescaling. The trace matrix uses polynomially many powers of a companion
+matrix with polynomial bit lengths.
+
+For a rational nonroot $b$, $(T(1)+T(t-b))/2$ counts real roots above
+$b$; if $b$ is a root subtract one from the numerator. Count first at $1$ and reject if no real root exceeds it. Bisect
+$[1,D+1]$ until a rational $b>1$ has exactly one real root above it:
+move the upper end down at count zero and the lower end up at count
+greater than one. No rational above one is a root, by monicity and
+the constant term. The monic squarefree part has integral coefficients
+(they are rational algebraic integers). Its discriminant is a nonzero
+integer, while each distance between distinct roots is at most $2D$.
+Thus each such distance is at least $(2D)^{-n^2}$, so polynomially many
+bisections suffice. For a separating $b$ we obtain
+\[
+                   \sgn g(\rho)=\tfrac12\big(T(g)+T((t-b)g)\big).
+\]
+This tests simplicity with $g=f'$, and handles every later comparison,
+including equality. All expressions used for heights are linear
+combinations of the fixed polynomial rows with polynomial-bit integer
+coefficients. This completes the bit bound.
+\end{proof}
+
+\head{Why not ask for the mutations?}
+The directed triangles with weights $(2,2m,2m+2)$, $m\ge1$, need exactly
+$m$ mutations to become acyclic. The rank-three rule
+\cite[Lemma 2.1]{BBH} replaces the largest weight by $2m-2$, reducing
+$m$ by one or ending the cycle. A detour cannot help. At sorted cyclic
+weights $2\le a\le b<c$, changing a smaller weight produces either
+$bc-a>c$ or $ac-b>c$. The cycle remains and the new unique largest
+edge is the one just changed. Without immediate reversal, the maximum
+must keep growing. A shortest successful path has no such reversal.
+Thus a word can be exponentially long in the binary input. In the
+triangle of Example~\ref{x:tri}, $m=5$; the quotient in Example~\ref{x:jump}
+happens to be five too, but the jump is a single root operation, not
+five mutations.

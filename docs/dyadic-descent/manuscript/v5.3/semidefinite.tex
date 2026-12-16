@@ -1,0 +1,122 @@
+\section{The positive semidefinite case}\label{game}
+
+Assume that $S=M(1)$ is positive semidefinite. In contrast with the indefinite case, here we will actually mutate the input quiver. The basic operation is to extend an acyclic subquiver by one vertex. All subquivers in this section are induced.
+
+\begin{algorithm}[Inserting a vertex]\label{insert}
+Let $H$ be an acyclic subquiver and let $d$ be a vertex outside $H$. Our objective is to make $d$ a sink in $H\cup\{d\}$. Keep track of the row
+\[
+                           z=(b_{di}:i\in H).
+\]
+An ancestor of $i$ is a vertex of $H$ from which a nonempty directed path in $H$ leads to $i$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item If $z\le0$, the insertion is complete. Otherwise look for $i$ with $z_i>0$ and $z_j=0$ for all ancestors $j$ of $i$. If no such $i$ exists, the insertion is \emph{blocked}.
+\item Make $i$ a source of $H$ by repeatedly mutating at an ancestor of $i$ which is a source of $H$. Mutate at $i$ and return to step~\textup{(1)}.
+\end{enumerate}
+All mutations are made in the full quiver. The term ``source'' refers only to $H$.
+\end{algorithm}
+
+A source among the ancestors can be found by following arrows backwards. Reversing it removes it from the set of ancestors and adds none. In fact a mutation at a source $k$ of $H$ with $z_k\ge0$ only reverses the arrows there within $H$, and acts on the row by
+\begin{equation}\label{fire}
+              z'_k=-z_k,\qquad z'_j=z_j+z_k|b_{kj}|\quad (j\ne k).
+\end{equation}
+Thus the preliminary mutations in step (2) have no effect on $z$. Count one round each time we mutate at a positive entry.
+
+\begin{algorithm}[Semidefinite case]\label{psd}
+Choose a vertex $v$ for which the principal minor $\det S_{\hat v}$ obtained by deleting $v$ is positive. Starting with the empty subquiver, insert the vertices in any fixed order ending in $v$. A blocked insertion is allowed once, and only in inserting $v$. In that event choose $p$ with $z_p>0$. Start a new insertion with $d=p$ and $H$ the complement of $p$ in the current quiver.
+
+Require an eligible $v$, an acyclic $H$ at each insertion, and all multiplicities at most two throughout. Allow at most $(|H|+1)^3$ rounds for each insertion. Reject if a requirement fails or a forbidden block occurs. Accept only on obtaining an acyclic quiver on the entire vertex set.
+\end{algorithm}
+
+\begin{example}\label{blockex}
+Consider the quiver at the left in \gref{fig:pivot}. Use the tree with edges $13,14,23$. We obtain
+\[
+             S=\m{2&0&-1&-1\\0&2&-1&1\\-1&-1&2&-1\\-1&1&-1&2}.
+\]
+The leading principal minors are $2,4,4,0$, so we can reserve vertex $4$ for last.
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(326,86)
+\put(0,0){\includegraphics[width=326pt]{pivot.pdf}}
+\pt{12}{74}{1}\pt{84}{74}{2}\pt{48}{10}{3}\pt{48}{50}{4}
+\pt{230}{74}{1}\pt{302}{74}{2}\pt{266}{10}{3}\pt{266}{50}{4}
+\pt{157}{42}{\xleftrightarrow{\hspace{12pt}\mu_2\hspace{12pt}}}
+\end{picture}
+\caption{Two quivers related by mutation at $2$. Each edge has multiplicity one.}\label{fig:pivot}
+\end{figure}
+
+Insert $1,2,3,4$ in this order. Inserting $3$ calls for mutation at $2$, giving the quiver on the right. Inserting $4$ now begins with $z=(-1,1,0)$. We mutate at $2$ again and find ourselves back on the left! The new row is $(-1,-1,1)$. The arrow $1\to3$ blocks the insertion.
+
+Now reserve $3$ instead. The row on $1,2,4$ is $(-1,1,-1)$. Mutation at $2$ makes it $(-1,-1,0)$, and we are done. The quiver on the right was already acyclic on the first visit. The example illustrates why we allow a change of the last vertex even if we do not check for acyclicity along the way.
+\end{example}
+
+\begin{theorem}\label{psdthm}
+Algorithm~\ref{psd} decides mutation-acyclicity in the positive semidefinite case in polynomial time.
+\end{theorem}
+
+It is enough to prove that on a mutation-acyclic input all the instructions can be carried out within the stated bounds. For the remainder of this section assume we have such an input. Choose an acyclic representative. At each stage we have, up to switches, the symmetric matrix $G$ of a seed as in Lemma~\ref{wind}. It is positive semidefinite; hence $|b_{ij}|=|G_{ij}|\le2$ for distinct $i,j$. We use two properties of its nullspace.
+
+\begin{lemma}\label{rad}
+The nullity of $G$ is at most one. We can choose $v$ as in Algorithm~\ref{psd}, and as long as we do not mutate at $v$, every principal submatrix avoiding $v$ is positive definite. Every mixed chordless cycle is the support of a nullvector of $G$.
+\end{lemma}
+\begin{proof}
+Compute the nullity in the original acyclic basis, where the off-diagonal entries are nonpositive. Replacing the entries of a nullvector by their absolute values cannot increase the quadratic form, hence gives another nullvector. A zero coordinate forces zeros at all neighboring vertices. Thus every nonzero nullvector has full support in this basis, proving the nullity bound by linearity.
+
+In the definite case we can take any $v$. Otherwise, in the current coordinates choose $v$ with nonzero coordinate in a generator of the nullspace. The restriction omitting $v$ is definite: extending a vector of norm zero by a zero at $v$ would give a nullvector of the full matrix. Under~\eqref{columnmut} only the coordinate at the mutated vertex changes in the expansion of a fixed vector in the seed basis. Switches do not change supports. This proves persistence.
+
+On a mixed chordless cycle, Corollary~\ref{inertia} allows us to switch all its edge entries to negative ones. The indicator vector of the cycle has quadratic form at most zero, hence is in the nullspace. Undo the switches.
+\end{proof}
+
+\begin{lemma}\label{roundcount}
+If the restriction to $H$ is positive definite, Algorithm~\ref{insert} completes the insertion or reports a block within $(|H|+1)^3$ rounds.
+\end{lemma}
+\begin{proof}
+All chordless cycles in $H$ are mixed since $H$ is acyclic. By parity we can therefore switch the restriction to the matrix $C$ with diagonal $2$ and entries $-|b_{ij}|$ off the diagonal. This matrix does not change as we reverse sources of $H$.
+
+Let $\Sigma$ consist of the nonnegative integral columns $x$ with $x\T Cx=2$. Every integral column of this norm has one sign. Otherwise its positive and negative parts would each have even norm at least two and their mutual pairing would be nonpositive, giving norm at least four for their difference. Reflection at $k$ thus permutes $\Sigma\setminus\{e_k\}$ and negates $e_k$. Since~\eqref{fire} is precisely $z'=zs_k$ for this reflection, each round decreases
+\[
+                         |\{x\in\Sigma:zx>0\}|
+\]
+by one.
+
+Finally, distinct $x,y\in\Sigma$ satisfy $x\T Cy\in\{-1,0,1\}$ by strict Cauchy--Schwarz and integrality. The polynomials
+\[
+                    x\longmapsto (x\T Cy)^3-x\T Cy\qquad(y\in\Sigma)
+\]
+are linearly independent: on $\Sigma$ each vanishes except at its own $y$. Counting monomials of degree at most three gives $|\Sigma|\le(|H|+1)^3$.
+\end{proof}
+
+\begin{lemma}\label{block}
+In the prescribed sequence of insertions ending at $v$, only the insertion of $v$ can be blocked. At such a block there is a unique $p$ with $z_p>0$. Its complement is acyclic and has positive definite restriction.
+\end{lemma}
+\begin{proof}
+For any $p$ with $z_p>0$, take a shortest directed path ending at $p$ that starts at an ancestor with nonzero entry. Such an ancestor exists by the block condition. A forward chord would shorten the path; a backward chord would make a directed cycle. No interior entry is nonzero, again by minimality. Closing the path via $d$ gives a mixed chordless cycle, since the last arrow and $d\to p$ both point into $p$.
+
+Before the final insertion this contradicts Lemma~\ref{rad}. For $d=v$ choose a positive $p$ with no positive ancestor. The first vertex of its path has negative entry, so $p$ is the only positive vertex on this cycle. All the cycles just constructed must have the same support by Lemma~\ref{rad}. Consequently there is no other positive vertex. Removing $p$ leaves $v$ a sink in an acyclic quiver. The nullvector is nonzero at $p$, giving the definite restriction.
+\end{proof}
+
+We need to show that the extra insertion cannot be blocked. This is the one place where we need the signs on edges joining the distinguished vertex to its complement.
+
+\begin{lemma}\label{changeG}
+Suppose we have switched $G$ so that all outgoing edges at $k$ have negative entries. For the mutation at $k$, a symmetric matrix of the new seed up to switches is $D\T GD$, where
+\[
+                 De_k=-e_k,\qquad De_j=e_j+[b_{kj}]_+e_k\quad(j\ne k).
+\]
+\end{lemma}
+\begin{proof}
+Normalize all incident edges to be negative. On the proposed side this requires switching only incoming neighbors and commutes with $D$. On the seed side use~\eqref{columnmut}: the neighbors receiving multiples of the $k$th column already have negative edge entries, by the sign rule for backward arrows. Switch the other neighbors only; again this commutes with the column operation. The two normalized matrices agree up to switches away from $k$ and its neighbors, after a possible simultaneous reversal of all vertex signs.
+
+It remains to compare using the incoming or the outgoing neighbors in the column operation when all incident entries are negative. In either case, away from $k$ subtract $|b_{ik}b_{kj}|$ between an incoming and an outgoing neighbor, leaving all other entries unaltered. The two answers have opposite signs on the incident edges, so differ by a switch at $k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{psdthm}]
+By Lemmas~\ref{rad}--\ref{block} we need consider only the extra insertion of $p$. At its beginning we can arrange the signs as follows:
+\begin{equation}\label{pin}
+       G_{pj}=b_{pj}\quad(j\ne p),\qquad G_{ij}=-|b_{ij}|\quad(i,j\ne p,\ i\ne j).
+\end{equation}
+Indeed every directed chordless cycle uses $p$ and has one positive entry under this rule. Every mixed chordless cycle has the same support as the blocking cycle. Hence it is that cycle, with $p$ a sink, and has no positive entry. Use the parity characterization after Corollary~\ref{inertia}.
+
+Each mutation in inserting $p$ is at a source $k$ of its complement with $b_{pk}\ge0$. All outgoing edges at $k$ therefore have negative entries in~\eqref{pin}. Lemma~\ref{changeG} preserves this prescription: the restriction off $p$ stays fixed and row $p$ changes by~\eqref{fire}.
+
+If a block occurred, the construction in Lemma~\ref{block} would give a directed path in the complement from $i$ to $j$ with $b_{pi}<0<b_{pj}$ and zero internal entries. Together with $p$ this would be a mixed chordless cycle with exactly one positive edge entry, contrary to Corollary~\ref{inertia}. By Lemma~\ref{roundcount} the last insertion now succeeds within the bound. There are at most $n+1$ insertions, and at most $n$ mutations per round. The same limits on arbitrary inputs give polynomial time, since the multiplicity check is made after each mutation. Every acceptance is witnessed by actual mutations.
+\end{proof}

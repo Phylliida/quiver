@@ -1,0 +1,81 @@
+\section{The recognition algorithm}\label{decision}
+
+We can deal with the connected components independently. Indeed mutations cannot join components, and by involutivity cannot separate them. The empty quiver is acyclic. Henceforth the input is connected and contains a directed cycle.
+
+Form $M$ by Algorithm~\ref{tree}. If $S=M(1)$ is positive semidefinite, we use an algorithm involving only quiver mutations, given in \secf{game} (see Example~\ref{blockex}). For instance, for a directed triangle with all multiplicities equal to $b$, a switch at the center of the tree makes every off-diagonal entry of $S$ equal to $b$. For $b=1$ and $b=2$ this gives a positive semidefinite form in both cases. The answers, however, are different. One mutation suffices for $b=1$; for $b=2$ every mutation just reverses the triangle.
+
+Suppose now that $S$ is indefinite. For instance, this holds for $Q_m$ since $4-(2m+2)^2<0$. Consider what we know about $M$ in the presence of a compatible order. At $t=1$, apart from switches, $S$ would be $U+U\T$. To recover $U$ we could simply subtract $B$ and divide by two, if we could undo the switches. The signs of a nullvector, taken at a \emph{different} value of $t$, tell us which switches to undo.
+
+We give the value of the rounding parameter $R$ in~\eqref{sizes} below. Any failed requirement means rejection. Ties in choices can always be broken by vertex labels.
+
+\clearpage
+\begin{algorithm}[Indefinite case]\label{test}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Choose an order.} Require $f=\det M$ to be a monic polynomial of degree $n$ with constant term $1$, whose largest real zero $\rho$ is simple and greater than $1$. Take the first column $z$ of $\adj M(\rho)$ and require all its entries to be nonzero. Put
+\begin{equation}\label{select}
+ J=\diag(\sgn z_i),\qquad U_* = \tfrac12(JSJ-B).
+\end{equation}
+Order the vertices so that $U_*$ becomes upper triangular. This amounts to topologically sorting the directed graph with arrows $i\to j$ for $i\ne j$ and $(U_*)_{ij}\ne0$. Reject if this is impossible.
+\item \emph{Check the signs.} In the resulting order form the companion $U$ of $B$. Require $\det(U+tU\T)=f(t)$. Form a rank-one matrix from the two null lines by setting
+\begin{equation}\label{Kdef}
+ K=K(U)=-U\T\adj(U+\rho U\T)U,\qquad
+ A_i=K_{i1},\qquad F_i=\sgn(K_{11})K_{1i}.
+\end{equation}
+Here $A,F$ are rows. Require $K_{11}\ne0$, $A c_U=\rho A$, and every $A_i\ne0$. The signs of $A$ or those of $-A$ must satisfy~\eqref{signs}.
+\item \emph{Find a frame.} Take the integer row
+\begin{equation}\label{w}
+                w=\left\lfloor R^2(A+F)+RF\right\rfloor
+\end{equation}
+with entrywise floors. Apply Algorithm~\ref{sweep} to $U,w$. Accept if and only if it terminates at an obtuse matrix.
+\end{enumerate}
+\end{algorithm}
+
+\begin{remark}
+Two different sign calculations occur here. The signs of $z$ choose an order of the vertices. The signs of $A$ concern the roots which we propose to put in that order. The row $w$ measures sizes in the reduction. Why use both a column and a row of $K$? Each supplies one of two reciprocal eigendirections. Taking them at the same index determines how to combine them; see Lemma~\ref{mixed}.
+
+The signs prescribed by $A$ need not be those of the frame returned by the reduction; see Example~\ref{ex:hand}. Conversely the sign condition by itself cannot establish the existence of a frame; see Example~\ref{no}.
+\end{remark}
+
+\begin{example}\label{ex:order}
+In Example~\ref{ex:M} take $m=5$. Then $\rho=3+2\sqrt2$, and the first column of the adjugate at $\rho$ is
+\[
+ z=\big((1-\rho)^2,\ 12\rho^2-8\rho,\ 10-14\rho\big)\T.
+\]
+Its signs are $+,+,-$. Switching the third row and column of $S$ in~\eqref{select} gives $U_*=U_5$. Thus we recover the order used in Example~\ref{ex:hand}. Calculation of~\eqref{Kdef} gives
+\begin{align*}
+ A&=(-4\rho,\ 12-16\rho,\ 14\rho-10),\\
+ F&=( 4\rho,\ 12-56\rho,\ 46\rho-10).
+\end{align*}
+Here $-A$ has the signs of the columns of $L_5$. On the other hand,
+\begin{equation}\label{ell}
+                A+F=\ell(0,-6,5),\qquad \ell=12\rho-4.
+\end{equation}
+If we omitted the last summand $RF$ in~\eqref{w}, the very first column would have height zero for every choice of $R$.
+\end{example}
+
+\begin{example}\label{ex:row}
+We continue with~\eqref{ell}. Divide~\eqref{w} by $R^2$ and put $\epsilon=1/R$. Ignoring for a moment the errors of at most $\epsilon^2$ per entry, the row is $(A+F)+\epsilon F$. Its first entry is $4\rho\epsilon$. Negate $e_2$ and perform the first two interchanges of Example~\ref{ex:hand}. The heights of $x$ and $y$ become, respectively,
+\[
+ a=5\ell+(6\rho-10)\epsilon,\qquad b=6\ell+(8\rho-12)\epsilon.
+\]
+Does the division still give $4$? At $\epsilon=0$ we would have $a=5(b-a)$. But
+\[
+  5(b-a)-a=4\rho\epsilon>0,\qquad a-4(b-a)>\ell/2
+\]
+for $R>10^3$. The rounding errors in $a,b$ are at most $13\epsilon^2$, so in either comparison they contribute at most $143\epsilon^2<4\rho\epsilon$. Thus we do indeed obtain~\eqref{P}. The hand calculation used a smaller row, $(1,1,1)P^{-1}=(1,-23,19)$, positive on the very same basis. Of course, using this formula to find $P$ would be circular.
+\end{example}
+
+For definiteness let $\beta=\max|b_{ij}|$ and put
+\begin{equation}\label{sizes}
+ D=(2n(1+\beta))^{2n},\qquad H=D^{5n},\qquad T=H^{n+3},\qquad R=T^{6n}.
+\end{equation}
+The size of $R$ is of little importance here, provided its bit length is polynomial. In Appendix~\ref{lazy} we dispense with computing it altogether.
+
+The proof of the algorithm rests on the following three assertions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The reduction produces a frame whenever it succeeds. It succeeds whenever there exists a frame $L$ such that $wL^{-1}$ has all entries positive (Theorem~\ref{redtheorem}).
+\item On a mutation-acyclic input, the chosen order passes the sign test and admits a frame. Conversely, a frame and a successful sign test suffice, even if the signs tested are not those of the given frame (Theorem~\ref{ordertheorem}).
+\item If the input is mutation-acyclic, some frame for this order satisfies the positivity requirement in (a) for the row~\eqref{w} (Theorem~\ref{roundthm}).
+\end{enumerate}
+Neither the choice of order nor the calculation of $w$ requires the acyclic quiver $Q$ of Proposition~\ref{certprop}. This quiver will occur repeatedly in the proofs.

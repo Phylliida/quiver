@@ -1,0 +1,188 @@
+\section{What the algorithm needs to know}\label{sec:checked}
+
+In the triangle with upper entries $(12,-10,2)$, a column of height zero
+reflects two other columns. Their heights, after a common rescaling, are
+$5$ and $6$. The algorithm divides $5$ by $6-5$ and obtains a second
+column of height zero. Should we have stopped when the first zero
+appeared? No: that column has work to do. What we can prove is that
+\emph{it will not itself be changed}. This distinction allows us to
+prove a running time without putting a time limit in the algorithm.
+
+Here we describe the formal result for the projection tests. These
+replace the coordinate box, the upper search endpoint for division,
+and the sweep limit of draft 6.1. The positive semidefinite branch
+also runs without a round limit. Write $s$ for the binary length of the
+largest absolute entry of $B$, taking the length of zero to be zero.
+
+\begin{theorem}[\texttt{Free.projected\_in\_P}]\label{thm:checked}
+For any skew-symmetric integer matrix $B$ of size $n$, the executable
+Lean function \textup{\texttt{projectedC}} returns a Boolean $b$ and a charge $c$
+with
+\[
+ b=\mathrm{true}\quad\Longleftrightarrow\quad B\text{ is mutation-acyclic},
+ \qquad c\le (n+s+3)^{423}.
+\]
+The charge counts bit-weighted operations in the model below.
+\end{theorem}
+
+Both conclusions concern the same computation. Changing the weights
+cannot influence the verdict: the first conclusion is proved for
+\emph{every} choice of weights. The exponent is a deliberately coarse
+upper bound. It is not a prediction of elapsed time, a count of machine
+instructions, or a verification of a Python implementation.
+
+\paragraph{Which real number is used?}
+The reduction must be meaningful even on a negative input. We cannot
+start its termination proof by assuming that the polynomial is the
+Coxeter polynomial of an acyclic system. The Lean implementation tests a
+rational bracket in $[1,\infty)$ with opposite strict endpoint signs. Each
+query starts from the same bracket and branches on the same polynomial
+signs, so the nested intervals determine one root $r$. An algebraic
+integer estimate gives an exact sign, including zero, for each query at
+$r$. On a transported frame, isolation identifies $r$ with the desired
+Perron root. In the soundness proof we make that identification only
+\emph{after} a successful reduction has supplied a real-root certificate.
+
+\paragraph{The role of the two projections.}
+For the two rows $A,F$ and positive anchor magnitude $q$, let
+\[
+ h=A+F,\qquad \kappa(v)=A(v)F(v)/q,\qquad
+ \tau=(r-1)/(1+r)^{2n+2}.
+\]
+The column checks are $|\kappa(v)|\ge\tau^2$ and
+$\kappa(v)\ge-(1+r)^{n-1}$. Before searching for a quotient we test
+$\kappa(w-v)\ge\tau^2$. For $\kappa(v)<0$ use the half-open central
+interval $1/r\le -A(v)/F(v)<r$. In a strict crossing with both inputs
+central, no changed output may be central. The half-open convention
+chooses just one translate at a boundary. The selected real-root lines
+belong to one Euler-dual basis. This rules out three distinct such lines
+in the span of the two inputs in the original lattice. The assertion
+would be false for arbitrary nonroot combinations; the formal proof
+uses the fact that the output is again a real root.
+
+\clearpage
+\section{From geometry to an all-input bound}
+
+\paragraph{Why the division test is safe.}
+Here is a useful variant of the geometric argument in the projection
+supplement. For two distinct real roots of pairing two, put $D=w-v$.
+The vectors $v-jD$ are real roots for every nonnegative integer $j$.
+In any Weyl frame, opposite signs in two coordinates of $D$ would give
+opposite signs in those coordinates of $v-jD$ for sufficiently large $j$.
+This contradicts the sign property of real roots. Thus $D$, though not
+itself a real root, satisfies the same one-sign condition in every frame.
+
+The separated-chamber estimate in Lean is applied to any nonzero
+integral vector satisfying this condition. In a chamber with positive
+simple heights, its absolute height is at least one simple height.
+Choosing a separated chamber near that vector's balance parameter
+gives $|\kappa|\ge\tau^2$; this part does not determine the sign.
+For $D$ the sign now follows without any further choice of chamber:
+\[
+              \kappa(v-jD)\ge -(1+r)^{n-1}\qquad(j=0,1,\ldots).
+\]
+The left side is a quadratic in $j$ with leading coefficient $\kappa(D)$.
+A negative coefficient is impossible. Together with the absolute bound
+this proves precisely the inequality needed \emph{before} division.
+
+\paragraph{What pays for a restart?}
+Set $\mu=\tau\sqrt q$ and $\delta=(1-1/r)\mu$. From this point on
+we do not suppose that an acyclic realization exists. A passing column
+with $0\le h<\delta$ is central, by the product bound. An ordinary
+change to such a column would involve an equally short or shorter pivot
+and would produce another small column. The local central test forbids
+this. In a division the positive gap has height at least $2\mu$, and is
+no larger than the shorter input height. Hence neither input can be
+that small. A restart must therefore charge a label of reference height
+at least $\delta$ that lost at least half that height.
+
+Choose $k\ge0$ such that $H=2^k\delta$ dominates all initial heights
+and $\sqrt{q(1+r)^{n-1}}$. The proof first needs only existence of $k$.
+The cost proof later supplies a polynomial choice by bounding the
+initial projections and the reciprocals of $q$ and $r-1$ using the
+integer characteristic polynomial. Neither $k$ nor $\delta$ is a
+stopping parameter. Counting reference levels gives at most $n(k+1)$
+restarts. The barrier argument bounds the completed sweeps in an epoch
+by $\binom n2$, even on a negative input: a blocked attempted exchange
+rejects. To avoid storing a history, the proof considers the longest
+barrier history compatible with the current state. A completed sweep
+extends even that history. The remaining number of pairs, combined
+with the number of reference levels left, decreases strictly.
+
+\paragraph{A failed proposal costs time too.}
+For every passing column, both absolute projections are at most $2H$:
+their sum has absolute value at most $H$ and their product is at least
+$-H^2$. At least one absolute projection is at least $\mu\ge\delta$.
+Applying this coordinate to an accepted exchange $w'=\pm(w-cv)$ gives
+$|c|\delta\le4H$, including when $h(v)=0$. A division quotient is at
+most $2^k$ by the gap test. The exponential search doubles up to the
+first unsuccessful probe, then bisects. Its probes have polynomial
+width even when the resulting exchange will fail.
+
+An accepted crossing increases the maximum column width by at most
+$k+4$ bits. If an ordinary exchange is only \emph{proposed}, the
+accepted multiplier bound need not hold. Instead its multiplier is a
+bilinear pairing of two already stored columns. For stored width $w$
+dominating $n$ and $s$, the proof permits $6w+4$ bits in the proposed
+columns and charges their checks before discarding them. The invariant
+reserves $n(k+4)$ bits for each remaining sweep, including a possible
+final rejection. No width comparison occurs in the algorithm.
+
+\clearpage
+\section{The cost model and its scope}
+
+The instrumented computation adds charges along the executed branches.
+Integer and polynomial data use bounds on coefficient bits and list
+lengths. Dense table operations, selection, and crossing arithmetic are
+charged in blocks. The exact sign routine charges the actual number of
+bisections with a rational-arithmetic weight depending on degree,
+coefficient width and depth. The model allows schoolbook arithmetic;
+comparison at an algebraic number is not a unit operation. A separate
+charge covers component splitting. On the positive semidefinite branch
+we check that the settled subsystem is acyclic and positive definite
+before insertion. This makes the finite root count available on every
+surviving input, so there is no timeout on the source game.
+
+The cost proof combines these estimates as a polynomial with
+nonnegative coefficients. For a single component the degree is at most
+$210$. Evaluating that polynomial at $(1,1)$ gives its coefficient sum.
+Allowing for successive components gives the sharper formal bound
+$C(n+s+3)^{211}$, with $C\le3^{212}$. Absorbing $C$ gives the statement
+of Theorem~\ref{thm:checked}. This proof does not establish a sharper
+operation count for an implementation that incrementally updates
+projection rows. The choice of block charges is part of the model;
+Lean checks the bound on the charge, not a simulation of a processor.
+
+\paragraph{Where to check the proof.}
+All names below are relative to \texttt{QuiverMutation.Plane}. To follow
+the argument backwards, start at \texttt{Free.Polynomial} and separate
+the two conclusions.
+\begin{itemize}
+\item \texttt{Free.Correct} supplies the geometric hypotheses of
+\texttt{Free.Conditional}. The half-open period is handled in
+\texttt{Free.Periods}. The projection bounds use Schur elimination,
+directional estimates on section frames, and a grid of separated
+chambers. In \texttt{Free.Solid} the same height argument works for a
+root and for a difference at pairing two.
+\item \texttt{Free.Progress} defines a decreasing weight on the two
+bases actually carried by the loop. \texttt{Free.Reduce} gives totality
+and the certificate returned on success. The separate semidefinite
+argument ends in \texttt{FreeGame.Main}.
+\item \texttt{Free.Multiplier} bounds accepted multipliers.
+\texttt{Free.Growth} also handles failed proposals, and
+\texttt{Free.ReductionCost} combines width with the decreasing weight.
+\texttt{Free.TrialCost} fixes the charges for the exact trial;
+\texttt{Free.FullCost} handles splitting into components.
+\end{itemize}
+
+\paragraph{Reproduction.}
+In the repository's \texttt{lean} directory, run
+\begin{center}
+\texttt{lake build QuiverMutation.Plane.Free.Audit}
+\end{center}
+The target tests small inputs, including the opening triangle and a
+disconnected negative example, with the same charges as the theorem.
+These tests illustrate the program, not the universal quantifier in the
+theorem. For that, the target checks the dependencies of the two proofs
+and of the combined result. The only axioms reported are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.

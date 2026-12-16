@@ -1,0 +1,190 @@
+\section{The dyadic descent}\label{sec:descent}
+
+The descent takes an upper unitriangular $U=U(B,\sigma)$ and an integer row $w$ of approximate heights, and tries to transform the standard basis of $\Z^n$ into a basis whose Euler Gram matrix is obtuse. When it succeeds, the result is a frame (Theorem~\ref{thm:dsound}); on the inputs that matter, it always succeeds (Section~\ref{sec:complete}).
+
+\subsection{The idea}\label{sec:idea}
+Think of the standard basis $e_1,\dots,e_n$, listed in slot order, as the classes of an exceptional sequence: its Euler Gram matrix $U$ is upper unitriangular. If the input is mutation-acyclic, then (Section~\ref{sec:heights}) there is a linear functional $\psi$ that is positive on the simple roots $g_1,\dots,g_n$ of a hidden acyclic quiver $Q$ in which every $e_k$ is a real root. Exactly one of $e_k,-e_k$ is a nonnegative integer combination of the $g_i$, and $\psi(\pm e_k)$ measures how far it is from them. The descent is a multidimensional subtractive Euclidean algorithm. If two adjacent basis vectors $u,v$ with $\psi(u)<\psi(v)$ have \emph{contact} $c=\ip uv_U>0$, then $v$ is replaced by $\pm(v-cu)$, the image of $v$ under the reflection in $u$ up to sign. The pair stays triangular after the two vectors exchange positions, and the larger height strictly decreases. When no positive contact remains, the basis is obtuse, and a positivity argument shows that it is the simple system $(g_i)$ itself, up to order.
+
+If $H$ is the maximum initial integer height, let $Z$ denote its binary
+length (at least one). Three features make the procedure polynomial in
+$n$ and $Z$.
+\begin{itemize}
+\item \emph{Division.} At contact $2$ with $b<2a$ the subtraction can repeat exponentially often; it is replaced by one Euclidean division.
+\item \emph{Dyadic priorities.} Labels are ranked by the binary length of their heights. Between two \emph{bit losses} (a height dropping below a power of two) the ranking is frozen, and a pair of labels can complete at most one sweep (Lemma~\ref{lem:twosweep}). There are at most $nZ$ bit losses.
+\item \emph{Sweeps.} A positive pair need not be adjacent. The shorter endpoint travels to the other one through the intervening slots, and the route lemma (Lemma~\ref{lem:route}) guarantees that it never meets a negative contact.
+\end{itemize}
+The heights are integers $w\cdot v$, rounded approximations of $\psi$. With an error bound the descent can work with a low-precision $w$, and it reports \emph{more precision} when a comparison is ambiguous.
+
+\subsection{The algorithm}\label{sec:alg-descent}
+For an integer $m$ let $\bl(m)$ be the number of binary digits of $|m|$ (so $\bl(m)=\lfloor\log_2|m|\rfloor+1$ for $m\neq0$ and we take $\bl(0)=1$).
+The descent is used for $n\ge1$ only. The state consists of
+\begin{itemize}
+\item an \emph{order}: a bijection between the \emph{labels} $1,\dots,n$, which are permanent, and the \emph{slots} $1,\dots,n$; $\mathrm{pos}(\ell)$ is the slot of label $\ell$;
+\item integer \emph{heights} $h_\ell$ and integer \emph{error bounds} $e_\ell\ge0$;
+\item a symmetric integer matrix $G=(G_{ij})$ indexed by labels, the \emph{contacts}.
+\end{itemize}
+The \emph{priority} of a label is $\pi(\ell)=(\bl(h_\ell),\ell)$, compared lexicographically; it is a total order on labels. A run ends in one of three outcomes: a matrix $V$, $\mathsf{more}$ (more precision needed) or $\mathsf{obstruct}$ (a certified failure).
+
+\begin{algorithm}[\textsc{DyadicDescent}$(U,w,\mathrm{err})$]\label{alg:descent}
+Input: an upper unitriangular $U\in\Z^{n\times n}$, a row $w\in\Z^n$, and $\mathrm{err}\in\N$.
+\begin{enumerate}[label=\textbf{D\arabic*.},leftmargin=3em]
+\item \emph{Initialize.} Order $=$ identity, $h_\ell=|w_\ell|$, $e_\ell=\mathrm{err}$. If $\min_\ell h_\ell\le\mathrm{err}$, stop with $\mathsf{more}$. Put $\sigma_\ell=\sgn w_\ell$ and $G_{ij}=\sigma_i\sigma_j(U+U^T)_{ij}$.
+\item \emph{Shorter endpoint} of a pair $i\neq j$. Let $x,y$ be $i,j$ sorted by height ($x$ first on a tie), $a=h_x$, $b=h_y$, $e=e_x$, $f=e_y$, $c=G_{xy}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $b-a\le e+f$: stop with $\mathsf{obstruct}$ if $e\neq0$ and the rows $G_{x\cdot}$, $G_{y\cdot}$ are equal; otherwise stop with $\mathsf{more}$.
+\item If $a^2+b^2\le c\,ab$: stop with $\mathsf{obstruct}$ if $(a+e)^2+(b+f)^2\le c(a-e)(b-f)$; otherwise stop with $\mathsf{more}$.
+\item Otherwise $x$ is the \emph{shorter} and $y$ the \emph{taller} label.
+\end{enumerate}
+\item \emph{Crossing} of a pair with $G_{ij}>0$. Run D2 on this pair. Use its local names $x,y,a,b,c,e,f$.
+\begin{itemize}
+\item \emph{Division} if $c=2$ and $b<2a$: $k=\lfloor a/(b-a)\rfloor$ and $(p,q,r,s,\gamma)=(k+1,-k,-k-2,k+1,-2)$.
+\item \emph{Ordinary} otherwise: $\eta=+1$ if $b>ca$, else $\eta=-1$, and $(p,q,r,s,\gamma)=(1,0,-\eta c,\eta,-\eta c)$.
+\end{itemize}
+Update, using old values on the right: $e_x\leftarrow|p|e+|q|f$, $e_y\leftarrow|r|e+|s|f$, $h_x\leftarrow pa+qb$, $h_y\leftarrow ra+sb$; stop with $\mathsf{more}$ if $h_x\le e_x$ or $h_y\le e_y$. For every label $z\notin\{x,y\}$ put $G_{xz}=G_{zx}\leftarrow pG_{xz}+qG_{yz}$ and $G_{yz}=G_{zy}\leftarrow rG_{xz}+sG_{yz}$. Put $G_{xy}=G_{yx}\leftarrow\gamma$. The crossing \emph{loses a bit} if $\bl(h_x)$ or $\bl(h_y)$ decreased.
+\item \emph{Sweep} of a pair $(x,y)$. Let $t$ be the shorter and $g$ the
+taller label of the pair (D2). The label $t$ is the \emph{traveller}.
+Record the current slot of $g$ as the destination. Until $t$ reaches it:
+\begin{enumerate}[label=(\roman*)]
+\item Let $z$ be the label in the next slot towards the destination.
+If $G_{tz}<0$, stop with $\mathsf{obstruct}$.
+\item Exchange the slots of $t$ and $z$. If $G_{tz}>0$, also perform D3
+on these two labels. End the sweep immediately on a bit loss, even at
+the destination; this is an \emph{interrupted} sweep.
+\end{enumerate}
+A sweep that reaches the destination without a bit loss is \emph{completed}.
+\item \emph{Next pair.} Scan the labels in increasing priority. At the first label $y$ that has a \emph{partner}, a label $x$ of lower priority with $G_{xy}>0$, return $(x,y)$, where $x$ is the partner nearest to $y$ in slot order (ties: lower priority). If no label has a partner, return none.
+\item \emph{Main loop.} Let $\mathcal C=\emptyset$. While D5 returns a pair $(x,y)$: sweep it; if the sweep was interrupted, put $\mathcal C=\emptyset$; if it was completed and $(x,y)\in\mathcal C$, stop with $\mathsf{obstruct}$; otherwise add $(x,y)$ to $\mathcal C$.
+\item \emph{Output.} Return $V$ with $V_{ab}=G_{\ell_a\ell_b}$ for $a<b$, $V_{aa}=1$ and $V_{ab}=0$ for $a>b$, where $\ell_a$ is the label in slot $a$.
+\end{enumerate}
+\end{algorithm}
+
+A \emph{state} means the data after successful initialization or after
+a whole successful step. The exchange and crossing at a positive contact
+are one step: D3 calls D2 on the adjacent labels before using the
+coefficients. A stop partway through a step discards its temporary data.
+For the set $\mathcal C$ we inspect states only at loop boundaries.
+
+D5 returns none exactly when $G_{ij}\le0$ for all $i\ne j$, so the output $V$ is \emph{obtuse}: $V_{ab}\le0$ for $a<b$.
+
+\begin{remark}
+The tests in D2 with nonzero error bounds and the stops with $\mathsf{obstruct}$ in D4 and D6 are \emph{guards}. On the inputs for which the descent is meant (valid frames, Definition~\ref{def:valid}), none of them fires with $\mathsf{obstruct}$ (Theorem~\ref{thm:dcomplete}); on all other inputs they keep the running time polynomial (Theorem~\ref{thm:dfuel}). The entry $\mathrm{err}=0$ means that $w$ is exact; the algorithm of Section~\ref{sec:decide} uses $\mathrm{err}\in\{0,1\}$.
+\end{remark}
+
+\begin{example}\label{ex:triangle}
+Let $B$ be the oriented triangle $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$ at the order $(1,2,3)$, so
+\[
+U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix},
+\]
+and take $w=(1,13,-11)$, $\mathrm{err}=0$. Then $h=(1,13,11)$ and $G_{12}=-12$, $G_{13}=-10$, $G_{23}=2$. The priorities are $(1,1)<(4,2)<(4,3)$, so D5 returns $(x,y)=(2,3)$. In D2, label $3$ is shorter ($a=11$, $b=13$, $c=2$, gap $121+169-286=4>0$). The traveller $3$ moves one slot left past label $2$ and they cross with a division: $k=\lfloor 11/2\rfloor=5$, so $(p,q,r,s)=(6,-5,-7,6)$. The new heights are $6\cdot11-5\cdot13=1$ and $-7\cdot11+6\cdot13=1$; both lose bits. The contacts with label $1$ become $G_{31}=6(-10)-5(-12)=0$ and $G_{21}=-7(-10)+6(-12)=-2$, and $G_{23}=-2$. Now no contact is positive, and in slot order $(1,3,2)$ the output is
+\[
+V=\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&1\end{pmatrix},
+\]
+whose quiver has two double arrows from the sources (slots $1$ and $2$) to the sink (slot $3$). For each $k\ge1$, the weights $(2k+2,2,2k)$ and heights $(1,2k+3,-2k-1)$ give the same computation with $k$ in place of $5$: one division replaces $k+1$ reflections, although $k$ can be exponential
+in the input size. To see the count, set $\delta=v-u$ and $r_j=u-j\delta$.
+Starting at $r_{-1}=v$, $r_0=u$, each raw step reflects the taller in
+the shorter and chooses the positive sign. The unnormalized next root is
+$r_{j-1}-2r_j=-r_{j+1}$. The heights of $r_j$ are $2k+1-2j$, so the
+process uses $r_1,\ldots,r_k,-r_{k+1}$ and ends with both heights one.
+\end{example}
+
+\subsection{Integer facts on every input}\label{sec:intfacts}
+Every crossing is reached only after D2 succeeded. So in D3 we have $0\le e<a$ and $0\le f<b$ (heights exceed their error bounds by D1 and D3), $a<b$ (from $b-a>e+f\ge0$), $c\ge1$, and the \emph{integer gap}
+\begin{equation}\label{eq:intgap}
+a^2+b^2>c\,ab .
+\end{equation}
+
+\begin{lemma}[crossing table]\label{lem:crosstable}
+Suppose a crossing in D3 does not stop, and let $a',b'$ be the new heights of $x,y$.
+\begin{enumerate}[label=(\alph*)]
+\item Division: $a'=a\bmod(b-a)<a$ and $b'=(b-a)-a'<b/2$. A division always loses a bit.
+\item Ordinary with $\eta=-1$: $c\ge3$, $b>2a$, $a'=a$ and $b'=ca-b<a/2<b/4$. It loses a bit.
+\item Ordinary with $\eta=+1$: $a'=a$ and $b'=b-ca<b$. If it loses no bit, then $\bl(a)<\bl(b)$.
+\item Hence heights never increase, and a crossing that loses no bit is an ordinary step with $\eta=+1$ and $\bl(h_x)<\bl(h_y)$, which changes only the label $y$ and no bit length.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) From $b<2a$, $b-a<a$, so $k\ge1$ and $a'=a-k(b-a)=a\bmod(b-a)<b-a<a$. Also $b'=ra+sb=(k+1)b-(k+2)a=(b-a)-a'\le b-a<b/2$, and a positive number below $b/2$ has fewer binary digits than $b$.
+
+(b) In the ordinary case $\eta=-1$ means $b\le ca$. If $c=1$ this contradicts $a<b$. If $c=2$, the step is not a division, so $b\ge2a$, hence $b=2a$ and $b'=0\le f$, and D3 stopped. So $c\ge3$. If $b\le2a$, then $a^2+b^2-cab\le(b-a)^2-ab\le a^2-ab<0$, contradicting~\eqref{eq:intgap}; so $b>2a$. By~\eqref{eq:intgap}, $b'b=cab-b^2<a^2$, so $b'<a^2/b<a/2<b/4$.
+
+(c) $0<b'=b-ca<b$. Let $2^j\le b<2^{j+1}$. If no bit is lost, $b'\ge2^j$, so $ca=b-b'<2^j$ and $\bl(a)\le j<\bl(b)$.
+
+(d) collects (a)--(c). In case (c) without bit loss, $(p,q)=(1,0)$, so $h_x$, $e_x$ and the contacts of $x$ with labels other than $y$ do not change.
+\end{proof}
+
+\begin{lemma}\label{lem:completedsweep}
+A completed sweep changes no bit length and hence no priority. An interrupted sweep strictly decreases $\sum_\ell\bl(h_\ell)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:crosstable}(d) each crossing of a completed sweep keeps all bit lengths, and slot exchanges do not touch heights. A bit-losing crossing lowers at least one bit length and raises none.
+\end{proof}
+
+\subsection{Soundness on every input}\label{sec:dsound}
+Fix an upper unitriangular $U$, write $\chi=\chi_U$ and $S=U+U^T$, and attach to each label $\ell$ a \emph{ghost vector} $T_\ell\in\Z^n$: initially $T_\ell=\sigma_\ell e_\ell$, and a crossing replaces $(T_x,T_y)$ by $(pT_x+qT_y,\ rT_x+sT_y)$ with the coefficients of D3. The ghost vectors are not computed by the algorithm. Let $P$ be the matrix whose $a$-th column is the ghost vector of the label in slot $a$.
+
+\begin{lemma}[ghost invariant]\label{lem:ghost}
+In every state reached by Algorithm~\ref{alg:descent}:
+\begin{enumerate}[label=(I\arabic*)]
+\item $G_{ij}=T_i^TST_j$ for all labels $i,j$;
+\item $h_\ell=w\cdot T_\ell$ for all $\ell$;
+\item $P^TUP$ is upper unitriangular;
+\item $\det P=\pm1$;
+\item for every $k$, the vector $P^{-1}e_k$ is a real root of $P^TUP$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Initially $P=D=\diag(\sigma)$, $D^TUD$ is upper unitriangular, $G=DSD$, $h_\ell=|w_\ell|=w\cdot\sigma_\ell e_\ell$, and $D^{-1}e_k=\sigma_ke_k$ is a real root (real roots are closed under negation).
+
+A step acts on two adjacent slots $a,a+1$. Let $\alpha,\beta$ be the ghost vectors in these slots before the step. By (I3), $\chi(\beta,\alpha)=0$ and $\chi(\alpha,\alpha)=\chi(\beta,\beta)=1$, so the contact is $\ip\alpha\beta_U=\chi(\alpha,\beta)$.
+
+\emph{Exchange at contact $0$.} Then $\chi(\alpha,\beta)=0$ too, so exchanging the two columns of $P$ exchanges two rows and columns of $P^TUP$, which stays upper unitriangular. The vector $P^{-1}e_k$ has two coordinates exchanged, and the exchange of two coordinates is an isometry from the old to the new form mapping simple vectors to simple vectors; it transports real roots by Lemma~\ref{lem:transport}.
+
+\emph{Crossing at contact $c>0$.} Write $u=T_x$, $v=T_y$ for the ghost vectors of the shorter and the taller label; $\{u,v\}=\{\alpha,\beta\}$. After the exchange, the slot that held $\beta$ holds the label that held $\alpha$, and conversely.
+
+Ordinary step: $u'=u$, $v'=\eta(v-cu)$. If $u=\alpha$, the new pair in slot order is $(v',u)$, and
+\[
+\begin{aligned}
+ \chi(u,v')&=\eta(\chi(u,v)-c)=0, &\chi(v',u)&=\eta(\chi(v,u)-c)=-\eta c,\\
+ \chi(v',v')&=1-c\,\chi(u,v)-c\,\chi(v,u)+c^2=1 .
+\end{aligned}
+\]
+If $u=\beta$, the new pair is $(u,v')$ with $\chi(v',u)=\eta(\chi(v,u)-c)=0$ (now $\chi(v,u)=\chi(\alpha,\beta)=c$) and $\chi(u,v')=\eta(\chi(u,v)-c)=-\eta c$. Division: $u'=(k+1)u-kv$, $v'=(k+1)v-(k+2)u$; the quadratic form of $Au+Bv$ is $(A+B)^2$, so both new vectors have
+Euler square one and their contact is $2(1)(-1)=-2$. The determinant in
+label order is $1$; the exchange reverses orientation in the two slots.
+Thus the forward Euler entry minus the reverse entry changes from $2$
+to $-2$. Since their sum is $-2$, the reverse entry is zero. In all cases the new $2\times2$ block is upper unitriangular. For a third slot $b<a$, every new vector $x'$ is a combination of $\alpha,\beta$, so $\chi(x',P e_b)=0$; for $b>a+1$, $\chi(Pe_b,x')=0$. So (I3) holds. (I1) is the bilinearity of the update in D3, together with $T^TST=2\chi(T,T)=2$ on the diagonal and $\ip{u'}{v'}_U=\gamma$ for the new pair. (I2) holds because heights are updated by the same coefficients. (I4): the change of basis has determinant $ps-qr$, which is $\eta$ for an ordinary step and $(k+1)^2-k(k+2)=1$ for a division, times the sign of a transposition.
+
+(I5): let $M$ be the matrix with $P_{\mathrm{new}}=P_{\mathrm{old}}M$; it differs from the identity only in the block of slots $a,a+1$. The new coordinates of $e_k$ are $M^{-1}(P_{\mathrm{old}}^{-1}e_k)$, and $M^{-1}$ is an isometry from the old symmetric form to the new one. By Lemma~\ref{lem:transport} it suffices that $M^{-1}$ maps each simple vector of the old form, that is, each old slot vector expressed in the new slot basis, to a real root of the new form. For slots other than $a,a+1$ this vector is simple. For the ordinary step, $u=u'$ is simple, and $v=\eta(v'+\eta c\,u')=\eta\,s_{u'}(v')$ because $\ip{u'}{v'}_U=-\eta c$. For the division, $\ip{u'}{v'}_U=-2$; the vectors $x_m=(m+1)u'+mv'$ and $y_m=mu'+(m+1)v'$ satisfy $x_0=u'$, $y_0=v'$, $x_{m+1}=s_{u'}(y_m)$ and $y_{m+1}=s_{v'}(x_m)$ (since $\ip{u'}{y_m}_U=2m-2(m+1)=-2$), so they are real roots; and $u=x_k$, $v=x_{k+1}$ by solving the definitions of $u',v'$.
+\end{proof}
+
+\begin{theorem}[soundness of the descent]\label{thm:dsound}
+Let $U$ be upper unitriangular, and suppose Algorithm~\ref{alg:descent} returns $V$. Then $V$ is upper unitriangular and obtuse, and $L=P^{-1}$ satisfies $L\in GL_n(\Z)$, $L^TVL=U$, and $Le_k\in\Dl_V$ for every $k$. Equivalently, with $Q=V^T-V$ (an upper labelled acyclic quiver with $E_Q=V$), $L$ is a frame of $(U,Q)$.
+\end{theorem}
+
+\begin{proof}
+At the end $G_{ij}\le0$ for $i\neq j$. By (I1) and (I3), $P^TUP$ is upper unitriangular and its symmetrization is $P^TSP$, whose entries in slot order are the contacts; so the strict upper triangle of $P^TUP$ is that of the contact matrix in slot order, that is, $P^TUP=V$. Then $L^TVL=U$, and (I4), (I5) give the rest.
+\end{proof}
+
+\subsection{Termination on every input}\label{sec:dfuel}
+Let $H=\max_\ell|w_\ell|$, $Z=\bl(H)$ and $K=\binom n2$.
+
+\begin{lemma}\label{lem:completedset}
+At each loop boundary, $h_\ell>e_\ell\ge0$ and $h_\ell\le|w_\ell|$ for all $\ell$, and $\mathcal C$ is a set of pairs $(x,y)$ with $\pi(x)<\pi(y)$ for the current priorities. In particular $|\mathcal C|\le K$.
+\end{lemma}
+
+\begin{proof}
+The inequalities follow from D1, D3 and Lemma~\ref{lem:crosstable}(d). A pair enters $\mathcal C$ only after a completed sweep, for which $\pi(x)<\pi(y)$ held when D5 chose it; by Lemma~\ref{lem:completedsweep} the sweep changed no priority, and priorities change only at bit losses, after which $\mathcal C$ is emptied. Since $\pi$ is injective, at most $K$ ordered pairs have $\pi(x)<\pi(y)$.
+\end{proof}
+
+\begin{theorem}[termination]\label{thm:dfuel}
+On every input, Algorithm~\ref{alg:descent} performs at most $(1+n(Z-1))(K+1)$ sweeps, each with at most $n-1$ slot exchanges. It uses $O(n^5Z)$ arithmetic operations on integers.
+\end{theorem}
+
+\begin{proof}
+Consider $\Psi=(\sum_\ell\bl(h_\ell)-n)(K+1)+(K-|\mathcal C|)$, which is $\ge0$ by Lemma~\ref{lem:completedset}. An interrupted sweep lowers $\sum_\ell\bl(h_\ell)$ by at least one and empties $\mathcal C$, so $\Psi$ drops by at least $(K+1)-K=1$. A completed sweep either stops the run or adds a new pair to $\mathcal C$, so $\Psi$ drops by $1$. Initially $\Psi\le(nZ-n)(K+1)+K$, so there are at most $\Psi_0+1\le(1+n(Z-1))(K+1)$ sweeps. A sweep moves the traveller at most $n-1$ slots. D5 costs $O(n^2)$ comparisons, and a crossing costs $O(n)$ arithmetic operations.
+\end{proof}
+
+Section~\ref{sec:complexity} bounds the sizes of the integers involved.

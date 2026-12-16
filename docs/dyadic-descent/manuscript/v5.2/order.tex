@@ -1,0 +1,165 @@
+\section{The order from a nullvector}\label{sec:order}
+Here $S$ is indefinite. The two parts of the certificate in
+Section~\ref{sec:frame} play different roles. We can test signs without
+a hidden basis. But a successful sign test does not give us such a
+basis (Example~\ref{ex:fail}).
+
+Call an ordered companion $U$ \emph{passing}
+if a left $\rho$-eigenrow of $c_U$ has no zero entries and, up to an
+overall sign, its signs satisfy~\eqref{eq:test}. We will check both
+that $\rho$ is the largest real eigenvalue of $c_U$ and that it is simple.
+
+\begin{lemma}[acceptance criterion]\label{lem:cert}
+Suppose $U$ is passing for its largest real eigenvalue $\rho>1$ and
+has a frame in a connected acyclic system. Then $B$ is mutation-acyclic.
+\end{lemma}
+\begin{proof}
+The hidden $\Phi$ is conjugate to $c_U$. If the hidden symmetric form
+were semidefinite, then all reflections would fix its radical pointwise and
+act orthogonally on the quotient, excluding $\rho>1$. Thus the analysis
+of Section~\ref{sec:geometry} applies. Up to scale, the tested row is
+$e^+ L$ by simplicity. By Corollary~\ref{cor:tail}, a common large power
+of $\Phi$ gives all the frame columns the corresponding signs, up to a
+global change. Now use Section~\ref{sec:root}.
+\end{proof}
+
+\subsection{Existence of a passing order with a frame}
+\begin{lemma}[existence]\label{lem:exists}
+For a connected mutation-acyclic input with indefinite $S$, some
+compatible order passes and has a frame in a connected acyclic system.
+\end{lemma}
+\begin{proof}
+Fix an acyclic representative $Q$. Start with a seed order of the
+input relative to $Q$, compatible by Lemma~\ref{lem:wind}. We rotate
+sinks until the signs of the columns agree with their eventual signs.
+A negative simple root at the sink prevents the ordinary rotation.
+The key is that each label can make this exception only once.
+Keep a list of labelled real roots in a positives-first
+order, with the input companion as Euler matrix and nonpositive entries
+within either sign block. We change $Q$, not $B$. At a sink $k$ let
+$R=s_k$ and reverse that sink. With $k$ listed last the old and new Euler
+matrices and the reflection are
+\[
+ E=\begin{pmatrix}F&-r\\0&1\end{pmatrix},\quad
+ E'=\begin{pmatrix}F&0\\-r\T&1\end{pmatrix},\quad
+ R=\begin{pmatrix}I&0\\r\T&-1\end{pmatrix},\qquad R\T E' R=E.
+\]
+In particular $\chi(e_k,w)=w_k$. There are two rules for the list.
+
+\lead{Ordinary.} Unless $-e_k$ occurs, apply $R$ to all columns. When $e_k$ occurs, first commute it to the end of the positive block: every later
+positive column $w$ has $0\ge\chi(e_k,w)=w_k\ge0$. In that case only $e_k$ changes
+sign, and the old forward entries against all later negatives were
+$w_k\le0$. These are precisely the additional inequalities needed.
+
+\lead{Exceptional.} If $-e_k$ occurs, then every other column $w$ has $w_k=0$.
+For earlier columns use triangularity; for later ones, which are negative,
+use $0\ge\chi(-e_k,w)=-w_k\ge0$. Hence $-e_k$ commutes to the end.
+Put $e_k$ first instead, leaving all other vectors unchanged. They are
+still real roots since the symmetric form did not change. In the new
+form $\chi'(w,e_k)=0$ and
+$\chi'(e_k,w)=-r\T w_{\hat k}=-\chi(w,-e_k)$.
+The last expression is exactly the upper entry for the same input with that label
+moved to the front; it is nonpositive for positive $w$.
+
+These rules preserve compatibility. Commutations involve nonedges,
+and moving the last label to the front changes exponents by a vertex
+potential.
+
+\lead{Counting exceptions.}
+Carry the positive eigenvector $\eta$ for $\rho^{-1}$ to $R\eta$ in
+both rules. The new eigenline has a positive generator by
+Proposition~\ref{prop:spectral}. Since the other coordinates do not
+change, $R\eta$ is that generator up to a positive factor.
+
+Track the coefficients of $\eta$ in the labelled list. Ordinary steps
+apply the same invertible map to the vector and the list. At an
+exception the columns other than $-e_k$ form a basis on the remaining
+coordinates, so their coefficients are unchanged too. Only the exceptional
+label changes coefficient: from $-\eta_k<0$ to $(R\eta)_k>0$.
+Once positive, that coefficient cannot trigger another exception. There
+are therefore at most $n$ exceptions in total.
+
+Repeat full sink rounds in reverse topological order. Each round restores
+$Q$. After the last exception each full round acts by $\Phi$ on every column:
+the first sink reflection acts first and therefore appears on the right in
+$s_1\cdots s_n$. Let $L$ be the list at a round boundary after all exceptions. Compare
+columns by label. After $m$ further rounds the labelled columns are those
+of $\Phi^mL$, possibly reordered. By Corollary~\ref{cor:tail} their signs
+eventually agree with the corresponding entries of $e^+L$ and therefore
+of $e^+\Phi^mL=\rho^m e^+L$. In the current order this eigenrow passes:
+the positive columns still come first and the within-block inequalities
+still hold. These rounds are used only
+for existence, never run by the algorithm.
+
+\end{proof}
+\subsection{Direct selection}
+We now recover the companion of an order from Lemma~\ref{lem:exists}
+without performing the rotations. The right kernel reveals the sign
+switches, and those same switches remove the gauge from $S$.
+
+Compute a nonzero right nullvector $z$ of $M(\rho)$. With $J=\diag(\sgn z_i)$,
+in vertex labels put
+\begin{equation}\label{eq:choose}
+                         \boxed{U_*=(JSJ-B)/2.}
+\end{equation}
+\begin{proposition}\label{prop:choice}
+For a connected mutation-acyclic input with indefinite $S$, every
+nonzero $z\in\ker M(\rho)$ has all entries nonzero. The directed support of
+$U_*$ off the diagonal is acyclic, and any topological ordering gives a
+passing companion with a frame.
+\end{proposition}
+\begin{proof}
+Use the exponents of the compatible passing order just obtained, and
+work in its slots. Take the passing eigenrow $\la$ with its test sign.
+Then $z_0=U^{-T}\la\T$ satisfies
+\[
+                 U\T z_0=\la\T,\qquad Uz_0=-\rho\la\T .
+\]
+Thus it spans the kernel. Commute the positive entries first using
+\eqref{eq:test}. The two diagonal blocks of $U$ are obtuse with
+nonnegative inverses (finite geometric series). Use the first equation
+on the positive block and the second on the negative block: both give
+strictly positive coordinates of $z_0$. Hence $J=\pm I$ in this gauge, and
+\eqref{eq:choose} returns $U$ since $S=U+U\T$ and $B=U\T-U$.
+
+Under a potential change the nullvector becomes $D_h(\rho)z$ up to scale,
+so $J$ becomes $\pm D_h(1)J$ and $S$ becomes $D_h(1)SD_h(1)$. The changes
+cancel. Thus $U_*$ in vertex labels is independent of the representative.
+This recovery of $U$ used only compatibility and passing at a simple
+largest zero $\rho>1$, not the frame. On a positive instance the frame
+exists by Lemma~\ref{lem:exists}.
+Any other topological order changes comparisons only between nonadjacent
+vertices, preserving the sign test and transporting the frame by
+permutation.
+\end{proof}
+
+\begin{example}[selecting the triangle order]\label{ex:order}
+For Example~\ref{ex:tri} the first column of $\adj M(\rho)$ is
+\[
+  z=\big((1-\rho)^2,\ 12\rho^2-8\rho,\ 10-14\rho\big)\T .
+\]
+Its signs are $+,+,-$. Switching at 3 in $S$ and subtracting $B$ gives
+\[
+  U_* = \tfrac12(JSJ-B)=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+Thus the order is $1,2,3$. Its support is triangular even though the
+original quiver is cyclic. We still have to test the signs and find
+a frame.
+\end{example}
+
+\lead{Only one adjugate column is needed.}
+At a simple determinant zero the adjugate is nonzero, by differentiation,
+and has rank one. In seed coordinates a left kernel row for $U+\rho U\T$
+is $\xi\T L^{-T}$ by the factorization~\eqref{eq:real} in the order's
+own gauge. Put $d_j=LU^{-T}e_j$. The $j$th entry of the row equals
+\[
+  e_j\T L^{-1}\xi=\chi(d_j,\xi)=-\rho^{-1}e^- d_j.
+\]
+Corollary~\ref{cor:tail} makes this entry nonzero once we know that
+$d_j$ is a real root.
+Indeed, start at column $j$ of $L$ and reflect in columns $j+1,\ldots,n$
+in order. At step $i$ the new coefficient at $i$ is
+$x_i=-\sum_{k<i}U_{ki}x_k$ by triangularity,
+precisely forward substitution in $U\T x=e_j$. Hence the left kernel has no zero coordinates,
+even after a gauge change. Every adjugate column is therefore nonzero
+on a positive instance.

@@ -1,0 +1,251 @@
+\section{Reduction by adjacent exchanges}\label{sec:reduction}
+Fix an order, and suppose we have computed $U$ and the row $A+F$ of
+\eqref{eq:rows}. Heights in this section are measured by this row.
+The objective is to obtain an obtuse matrix by the operations of
+Section~\ref{sec:exchanges}. We do not know that a frame exists.
+
+It is convenient to attach a label to each basis vector. The initial
+label of $e_i$ is $i$. The label follows the vector when it is moved,
+negated or replaced by a reflection. Thus the \emph{position} of a label
+can change. Start by negating all vectors of negative height. A vector
+of height zero, whether present initially or obtained later, is
+\emph{frozen}: it can change position and reflect other vectors, but
+will never itself be changed.
+
+\subsection{Crossing two neighbors}
+At pairing zero interchange the two vectors. At pairing $c>0$ let $v,w$
+have heights $a\le b$, regardless of their positions. In case of equality
+require $a=b>0$ and $c=1$; choose the smaller label for $v$. Use the
+following rules, interchanging the positions of the two labels.
+\begin{enumerate}
+\item If $c=2$ and $b<2a$, divide $a$ by $b-a$, obtaining
+\begin{equation}\label{eq:floor}
+               k=\left\lfloor\frac{a}{b-a}\right\rfloor.
+\end{equation}
+Replace $v,w$ by $v',w'$ as in \eqref{eq:division}, respectively.
+\item Otherwise leave $v$ unchanged and replace $w$ by $w-cv$,
+negating the latter vector only if its height is negative.
+\end{enumerate}
+A negative pairing blocks the crossing. A violation of any requirement
+in this procedure results in rejection. In particular reject if a frozen
+vector changes or any height increases. Further size checks are given
+in Section~\ref{sec:bounds}.
+
+\begin{example}\label{ex:stationary}
+If $a=0<b$, rule 2 replaces $w$ by $w-cv$ without changing $b$. If
+$a=b>0$ and $c=1$, the same rule produces a new frozen vector $w-v$.
+For instance take $v=e_i$, $w=e_i+e_j$, where $i\to j$ is a single
+arrow and $j$ is a sink of height zero in a simple basis. Reversing
+the tie convention would produce $-e_j$ instead of $e_j$.
+\end{example}
+
+\subsection{Choosing the crossings}
+The two cases in Example~\ref{ex:stationary} have quite different
+effects on the calculation. In the second case a height drops to zero;
+in the first case the entire list of heights is unchanged. We must
+therefore keep track of more than the heights.
+
+\begin{algorithm}[sweeps]\label{alg:sweep}
+Begin an \emph{epoch} by recording the present heights. Give the labels
+priority in order of increasing recorded height, breaking ties by label.
+Keep these priorities fixed until the end of the epoch.
+\begin{enumerate}
+\item Find the first label $j$ in priority having positive pairing with
+some earlier label. If there is no such $j$, return the current basis.
+Among the eligible earlier labels choose $i$ closest to $j$ in position,
+breaking ties by label.
+\item Of $i,j$ choose the one with the smaller \emph{current} height
+as in the crossing rule. Move this label, one crossing at a time,
+toward and past the other one. Compare the heights afresh at each
+crossing. Reject if a crossing is blocked.
+\item Immediately after any crossing in step 2, if a height with
+\emph{positive} recorded value has fallen to at most half that value,
+end the epoch. Retain the last crossing, abandon the rest of the
+sweep, and start a new epoch. Otherwise finish the sweep and return to
+step 1 without changing the priorities.
+\end{enumerate}
+Allow at most $\binom n2$ sweeps completed without a restart per
+epoch. Reject any excess.
+\end{algorithm}
+
+\begin{example}\label{ex:sweep}
+In Example~\ref{ex:start} the priorities are $1,3,2$, whereas the
+positions are $1,2,3$. The first sweep sends 1 past 2 and 3. It causes
+no restart. For $m=5$ the next sweep divides 5 by $6-5$ and freezes
+label 3. The new order is $3,2,1$, with heights $0,1,0$ in the units
+of \eqref{eq:heights}. The epoch ends. Step 1 now finds no positive
+pairing.
+\end{example}
+
+\begin{theorem}\label{thm:sweep}
+Suppose $U$ admits a frame in a connected indefinite acyclic system.
+Then no crossing required by Algorithm~\ref{alg:sweep} is blocked,
+and no test in this section can cause rejection. In an epoch the pairs
+$(i,j)$ selected for sweeps completed without a restart are distinct.
+\end{theorem}
+The proof occupies the rest of this section. We will also need a size
+bound to show that there are only polynomially many epochs; this is the
+subject of Section~\ref{sec:bounds}.
+
+\subsection{What a single crossing does}
+In proving Theorem~\ref{thm:sweep}, identify each vector with its image
+under the frame $L$. All vectors occurring in the calculation are real
+roots. The following observation is the reason we can allow zeros in
+\eqref{eq:heights}.
+
+\begin{lemma}\label{lem:prefix}
+After initialization consider any finite sequence of the prescribed crossings during which
+heights stay nonnegative and frozen vectors do not change. There is one
+completion in which \emph{every} vector occurring in the sequence is a
+positive root. Here a division counts as a single operation; the
+intermediate vectors in the proof of Lemma~\ref{lem:division} are not
+included.
+\end{lemma}
+\begin{proof}
+Every zero-height vector ever encountered is still present in the last
+basis. They are therefore independent. Make them all positive by
+Corollary~\ref{cor:completion}. All the other vectors had positive
+height, hence are positive roots in this same basis.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Let $v,w$ be independent positive real roots with $c=(v,w)>0$. For
+any linear functional strictly positive on the simple roots, the values
+$a,b$ on $v,w$ are unequal and
+\begin{equation}\label{eq:gap}
+                     a^2+b^2>cab .
+\end{equation}
+Whichever root is taller dominates the other coordinate by coordinate.
+\end{lemma}
+\begin{proof}
+For $c=1$ the difference $v-w$ is itself a root, and the inequality is
+automatic. For $c\ge2$ define $v_0=w$, $v_1=v$ and
+$v_{j+1}=cv_j-v_{j-1}$ for $j\in\Z$. These are real roots since each
+step is a negated reflection and consecutive pairings remain $c$. Their
+heights satisfy
+\[
+                 h_j^2-h_{j-1}h_{j+1}=a^2+b^2-cab .
+\]
+If the right hand side were nonpositive, all heights would be positive,
+by induction in both directions. But $s_w v_j=-v_{-j}$, and the
+coefficients of $v$ in the expressions for $v_j$ in terms of $v,w$
+increase strictly for $j\ge0$. This contradicts the fact that a product
+of finitely many simple reflections can make only finitely many positive
+roots negative. This proves \eqref{eq:gap} and excludes equality of
+heights. Finally the cone of strictly positive functionals is connected,
+so the taller root cannot depend on the choice of functional. Take
+limits to the coordinate functionals.
+\end{proof}
+
+\begin{corollary}\label{cor:tie}
+At a positive pairing the only possible tie is $a=b>0$, $c=1$. In this
+case either root can be made the shorter one by a strictly positive
+functional in a suitable completion in which the current list is positive.
+\end{corollary}
+\begin{proof}
+Two frozen vectors are orthogonal by Corollary~\ref{cor:zeros}. For a
+tie of positive height use Lemmas~\ref{lem:prefix} and~\ref{lem:gap}.
+Up to sign, $w-v$ is a nonzero nonnegative vector of height zero. It
+is supported on pairwise orthogonal simples, so its squared length
+$4-2c$ is positive. Thus $c=1$ and $w-v$ is a signed simple root. It is
+independent of all the present frozen vectors, since $v,w$ are two
+other members of the basis. Prescribe its sign by
+Corollary~\ref{cor:completion}.
+\end{proof}
+
+\begin{lemma}\label{lem:decrease}
+No crossing at a nonnegative pairing increases a height or changes a
+frozen vector. A division or a negation in rule 2 reduces the taller
+height to less than half its previous value. In the completion of
+Lemma~\ref{lem:prefix}, each coordinate of each label is nonincreasing.
+\end{lemma}
+\begin{proof}
+A division gives the heights $a-k(b-a)$ and $(b-a)-(a-k(b-a))$.
+Both are at most $b-a<b/2$. For rule 2 we need only check a negation,
+which requires $c\ge3$. By continuity \eqref{eq:gap} holds weakly for
+the actual heights. Hence $b>2a$, since for $1\le b/a\le2$ we would
+have $a/b+b/a\le5/2$. Thus $ca-b\le a^2/b<b/4$. When $a=0$ the
+shorter vector is unchanged and no negation occurs.
+
+Fix a finite part of the calculation starting at initialization. We have
+just checked that Lemma~\ref{lem:prefix} applies. In its completion,
+ordinary subtraction decreases coordinates weakly. In case of a
+negation $w'=cv-w$ has pairing $c^2-2>0$ with $w$ and is strictly
+shorter. Apply Lemma~\ref{lem:gap} to a strictly positive functional
+close to the height. In case of division use the inverse formulas
+\[
+         \Delta=v'+w',\qquad v=v'+k\Delta,\qquad w=v'+(k+1)\Delta.
+\]
+All vectors on the right are nonnegative in the same completion.
+\end{proof}
+
+\subsection{Getting to the other endpoint}
+\begin{lemma}\label{lem:route}
+Of two vectors with positive pairing the shorter has nonnegative
+pairing with every vector between them. At equal heights either one
+has this property.
+\end{lemma}
+\begin{proof}
+Choose a completion as in Lemma~\ref{lem:prefix} and make the comparison
+using a strictly positive functional close to the height. For equal
+heights use Corollary~\ref{cor:tie}. The Euler matrix of the list is
+upper unitriangular, so the ordered reflection product is $\Phi$ by
+\eqref{eq:cox}. By Appendix~\ref{app:roots} the list consists of the
+dimension vectors of an exceptional sequence.
+
+Denote the two representations in their order by $X,Y$. The forward
+Euler entry is positive, so there is a nonzero map $X\to Y$. Such
+a map is injective or surjective. To see this, write $I$ for its image
+and suppose $X\to I$ has a nonzero kernel. Then $\Hom(I,X)=0$: the
+composite of $X\to I$ with any map $I\to X$ is a scalar endomorphism
+with a nonzero kernel. Since $\Ext^1(Y,X)=0$, the inclusion $I\subset Y$
+gives $\Ext^1(Y/I,X)=0$, whence $\Ext^1(Y/I,I)=0$ by the surjection
+$X\to I$. Thus $I$ splits off $Y$, so $I=Y$.
+
+A strictly positive functional compares dimensions strictly under a
+proper inclusion or a proper quotient. Thus for an intermediate term
+$Z$, if $X$ is shorter the map is injective
+and $\Ext^1(X,Z)$ is a quotient of $\Ext^1(Y,Z)=0$. If $Y$ is shorter
+it is surjective and $\Ext^1(Z,Y)$ is a quotient of $\Ext^1(Z,X)=0$.
+In either case the relevant forward Euler entry is nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sweep}]
+Consider a crossing of positive pairing which does not end the epoch.
+By Lemma~\ref{lem:decrease} it is an ordinary subtraction. The new
+value $b-ca$ exceeds half the recorded value at that label, hence
+exceeds $b/2$. The recorded height of the shorter vector is at most
+$2a\le2ca<b$, including when $a=0$. Thus only the vector of later
+priority changes.
+
+In a sweep with endpoints $i,j$, all labels earlier than $j$ in priority
+are mutually obtuse. By Lemma~\ref{lem:route} the moving vector has
+nonnegative pairing with every intervening vector. In fact the pairing
+with any intervening label earlier than $j$ is zero: by obtuseness if
+$i$ moves, and by the nearest choice of $i$ if $j$ moves. Every other
+intervening label has later priority than the moving one. Thus until
+a restart the moving vector stays unchanged, and the lemma continues
+to apply to the rest of the route. In a completed sweep $i$ must be the
+moving label, since the last crossing changes the later vector $j$.
+Their pairing becomes strictly negative. No label earlier than $j$ has
+changed its vector, so the next target cannot be earlier than $j$.
+
+Suppose now that a pair $i,j$ is the first to repeat among completed
+sweeps of the epoch. The target was $j$ throughout the intervening
+sweeps. Erase all labels later than $j$. In the remaining list only
+$j$ can change its vector. Its only changes of position in this list
+are crossings with the selected earlier endpoints. After the first meeting, $i$ is adjacent to
+$j$. A label $k$ nonorthogonal to $i$ cannot cross $i$ and so cannot
+reach $j$ from the side of $i$. If it reaches $j$ from the opposite
+side, we get, up to reversal, the following picture:
+\[
+      k\ i\ j\quad\xrightarrow{\ i\ }\quad k\ j\ i
+         \quad\xrightarrow{\ k\ }\quad j\ \boxed{k}\ i .
+\]
+Here we have also erased the other labels. The boxed $k$ cannot pass
+$i$ and cannot cross $j$ back without repeating a pair before $i,j$
+repeat. This would prevent the second meeting of $i,j$. All intervening
+subtractions from $j$ must therefore be by vectors orthogonal to $i$.
+But then the negative pairing with $i$ has not changed. This again
+precludes the second meeting.
+\end{proof}

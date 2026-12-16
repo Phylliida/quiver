@@ -1,0 +1,139 @@
+# Publication proof map. Plan: inventory named claims, curated routes, direct references; standalone app with proof DAG, decisions + export. Preserve manuscript. Check data and browser.
+- Expanded scope: extract all Lean dependencies for recognition roots recursively from environment. Include expandable complete local code and proofs; external statements only. Inspect current build and all routes.
+- Plan extract with Lean environment, include transitive module sources for all Plane entry points; new Free modules changing in parallel so preserve data snapshot. Check Lean API and size.
+- Implement snapshot pipeline: enumerate all compiled input modules incl. ProjectionBudget, FreeGame & current Free. Extract raw declarations (proof + signature edges), exact types and ranges, frontier statements and copies of project source files.
+- Run first environment capture with declaration type pretty printer; detect missing leaves/coverage at packaging.
+- Verify commands and coverage, identify graph and size. KaTeX + fonts bundle offline.
+- Correct one fallback type conversion; re-run extraction.
+- UI scope: graph, route choices, bibliography, reading order/export, Lean source and actual edges across all project modules, index and dependency controls.
+- Curate publication DAG and alternative edges, no duplicated proofs for external inputs. Gather anchors for Lean navigation and progress.
+- Check extractor throughput. Plan immutable full code + type display. Detect possible gaps due to environment modules without constants.
+- Draft typed node catalog with per-lemma substitution choices. Plan 5 endings including FPT, proof adapters in original prose, closed reference leaves. Include all v6.1 claims, named lemmas of supplements, program proof map.
+- Author the foundation, seed, wall and spectral nodes; each source citation separate from project bridge. References use normalized statement summaries only.
+- Add compatible proof choices for order, two-test, adjacency, and finite case. Shared prerequisites are graph nodes, not duplicated.
+- Quantitative alternatives: single bound, gradient/vertex, rank-free and guarded. Preserve weaker FPT branch. Separate domain of safety vs cost.
+- Add guarded route, FPT and termination-only Lemmata, semidefinite subgraph, all route assembly and examples. Check variant signatures in Lean later.
+- Capture complete. Analyze compiler-generated declarations, missing fields, direct edges, stored sizes, proof entry count, name collisions.
+- Verify duplicate names: check exact copies vs distinct declarations; need include missing source text for empty imports. Compare current Free tree to capture.
+- Consolidate environment lookup, one MetaM session, deduplicate generated equation theorems from several imports; capture all project modules, including declaration-free files.
+- Complete formal and paper landing points, alternative proof routes, hand examples. Keep closure labels distinct from formalization status.
+- Additional layer: structured human-readable index of formal proof stages. Inspect navigation paths and external leaf names for source labels.
+- New snapshot includes Free.Trial, Driver and Allow. Verify exact status. Align Lean links with interfaces and prepared panels, preserve raw closure, mark external boundary.
+- Check evolving Free.Admissible exact lines for proof gap and bindings in new snapshot.
+- Design catalog and exact snapshot builder. Targets at time of first successful capture; incremental refresh if Free changes prior to delivery. Prefer reference-first bridges with choices.
+- Validate graph IDs, root connectors to formal layer, exact calculus, optional paths. Check source membership and references.
+- Detect excess characters or malformed paragraphs in human text. Package compact Lean adjacency with proof & statement reference arrays, internal helpers under source; toolchain import manifest.
+- Check duplicates, casing, length and proof labels. Source links to lean modules. Decide placement for mathlib frontier.
+- Package script with all modules (incl. imports), ranges and pointers, interactive math font bundling, no network runtime. Build the online-free small search index with gzip snapshots.
+- Layout: navigable goal → support DAG, reader sidebar, route controls and lean explorer, route reading list and topological export. Offline typefaces from Rust distribution.
+- Add small-screen mode, route drawer, search, outline and source reader. Wire offline controls.
+- Implement route state, graph core, formal index, exact external leaves and proof browser. Use local gzip and preserve generated edges + full module source.
+- Layout graph as longest-path layers with edge lanes; default 9 nodes with 2 open branches and a step to projection lemmas. Provide full-route fit, summaries of closure and filtered expansion.
+- Wire search, proofs and source annotations, exports, path highlighting, outline actions. Need check package against all routes, final Free snapshot. Add incremental extractor.
+- Add automated browser QA: topo closure of every combo, math validation, navigation, source reader and export, diagram visual audit. Determine update needed for most recent declarations.
+- First browser pass no errors: 576 variants topo checks, all KaTeX renders, export verified; inspect screenshots in workspace. Prepare partial update from targeted extraction.
+- Refresh with cached type strings in namespace; import compiled changes. Include kernel environment counts, no missing source. Fix visibly slanted headings, formal graph option, mobile. Check text IDs.
+- Implement refresh helper with existing serialized declarations retained for unchanged modules; update Free snapshot and verify name closure and source hashes. Add new files only if compiled.
+- Inspect refresh, revise exact sample calculations and TeX proof summaries. Focus on citations and formal status.
+- Check refresh condition; inspect signed combinatorial proof for direct alternative completeness. Compare supplement theorem labels.
+- Inspect object for Free.Schur; if ahead of sources rebuild in temporary module folder only. Include latest stable build and full formal paths.
+- Recheck Schur with temporary Lean build path rather than using a stale object. Capture separate snapshot.
+- Check most recent snapshot and create lean tour: entry point goals, status. Use inline translated statements for key Lean results instead of renaming proof terms.
+- Fix import-root precedence in Lean via overlay of local olean symlinks; never edit live directory.
+- Improve readability, correct small-screen layout and default Lean filter. Add closure pathway and annotated formal landmarks.
+- Observe update. Separate direct references from humanized theorem-level default, inspectable type/proof source at all levels.
+- Confirm new constants complete then annotate each formal entry with plain-language scope. Make snapshots independently exportable and references exact and clickable.
+- Snapshot refreshed 18:07: conditional driver, central theorem, cofactor and spacelike results. Theme: proof links, author choice, guarded & uncapped formal status. Check all compiled theorem data incl pending.
+- Fix split limit on landmarks with absolute value bars. Formal summary visibility; make default theorem graph more readable. Add math and formal edit controls.
+- Confirm triangle projected pair and correct alternate route path conventions. Implement Lean reading guide, direct-path diagram filtering, complete references and responsive controls.
+- Formal graph start on theorem edges to avoid hiding key names under compiler details. User can always see all direct and transitive references from reader and export. File mode on long lists.
+- Consistency audit: project closure sizes, non-auxiliary declarations with missing ranges; check full graph costs, cards. Editor import notes, path hashes. Cross-check critical identities.
+- Final reviewer pass: verify 576 combinations, all formal closures, proof source anchors and UX, add explicit safeguard nodes and file/index documentation. Do not modify other sessions.
+- Revisit route-specific proof/algorithm details (especially equivalence of charge and guarded alternatives), cited sources, review snapshot completeness. Prepare optional proof-length comparisons.
+- Confirm upper bounds, helper filter and exact paper matching for alternate projections. Edit references and ensure no cutoff routes silently mis-specified.
+- Verify labels and exact formulas for all alternatives; prevent build regressions. Check HTML notes/media docs and counts.
+- New Free.Correct in collaborator tree! Need check compilability ahead of stable snapshot and update status to correct yes/no vs aggregate cost. Do not rely on file alone.
+- New unconditional iff_… vs components_iff. Extract latest compiled dependencies and run independent axiom audits on each endpoint.
+- Concurrent Lake update; wait for built artifacts before freezing snapshot, verify iff independently.
+- Joint build complete. Freeze all 116 Plane modules here, including Free.Correct, verify axioms, integrate alternate grid and solid proof.
+- Audit success on `Free.components_iff`, `Free.realGeometry`, direct_in_P, staged_iff, FreeGame.game_iff and game_cost. Add matching grid option and expose unconditional vs parameterized theorems.
+- Author seventh (Lean grid) route and update proof status links, formal-map entry point. Pin captured environment at 18:17. No unsupported claim on bit tariffs.
+- Final UI polish, link keys stable, grammar. Add proof-safety for prefix and optional references; browser audit for all elements, source hashes, route closures. Add reproducibility notes.
+- Regression on every card, Lean tour, round-trip storage, adjacent source, hyperlinks and closure. Add integrated formal route orientation; enable imported snapshot source inspection via current browser.
+- Chrome advanced tests passed; Firefox regression, reference polish, and reproducible build guide.
+- Firefox test timed out, inspect report. Chromium both passes; finish docs and rerun clean local QA.
+- Validate all source tables and browser QA in copied single-file delivery. Clean up QA previews; confirm package docs and outputs.
+- End-to-end standalone delivery check. Run fresh Chromium browser load outside repo. Record that separate Playwright Firefox launch timed out. No external connections in tested atlas.
+- Delivered standalone index.html: 126 paper entries, 672 route combinations, 116 Plane modules + dependencies = 591 Lean source files, 25,607 project constants + 6,106 external statements. Frozen 18:17 snapshot through Free.Correct. Browser QA on the file alone: both check.cjs and test-extra.cjs passed in Chromium (math, all variants, proof retrieval/closure, guide, search, note import/export, no network requests). Secondary Firefox automated launch timed out before returning a result. Axiom reports on six top-level checks in Audit.lean: standard only. No repository files changed outside proof-map. Future rebuild instructions in README.md.
+
+## Self-contained and proof layout revision
+- Request: include missing definitions and notation in place; lay out all proofs as deliberate steps with displayed mathematics. Preserve existing Lean snapshot, route choices and citations; verify sidebar, full reader, route reader and Markdown.
+- Inventory every proof, overloaded notation and external-only assumptions. Plan inline expandable local notation and accessible searchable glossary, plus authored paragraph blocks in paper.txt. Use existing capture.
+- Verify conventions in walls, proofs and triangle. Organize in-context glossary with our definitions, not paper lookups. Structured plain-text paragraphs will feed both screen and export.
+- Work through less standard terms: total properness with representative per vertex, adjugates and coordinates, frozen labels and mixed cycles. Review alternate path notation.
+- Check oriented ordering convention for definitions; separate explicit convention for Laurent variable vs acyclic pencil. Plan local reading panel.
+- Author self-contained definitions: input, representations, compatible cyclic orders, Coxeter plane, time/height conventions. Distinguish terms that share symbols.
+- Add local definitions for moves, three-line check, operation guards, branch and bit-model conventions; per-entry context assignments.
+- Map every paper node to the local reading vocabulary (term lookup stays independent of proof dependencies). Validate all 126 mappings and make paragraph boundaries explicit in the source format.
+- Prepare authored paragraphs for all arguments and multi-step algorithms. Add assumptions, definitions of overloaded symbols, local coordinates and worked motivating equations, with clear claim vs proof.
+- Rewrite setup, wall and selection passages with explicit computations and cases. Format remaining proofs using authored breakpoints at the reasoning transitions, not sentence splitting.
+- Verify source mismatch around Perron formula and formatter; continue layout for sweep and local tests.
+- Format on-wall operations and estimates as case proofs. Correct space in source match for Perron formula.
+- Review formatting of remaining arguments; ensure fixed-rank routes are self-contained, with prefix checks explicit, no references to unpublished definitions.
+- Complete all remaining paths: explicit meanings and role of every bound, prefix algorithm, insertion row checks, recognition procedure, and triangle examples. Keep source entry IDs stable for links.
+- Finalize readable source with normalized displays and broken-up mathematics. Verify no long wall of text or missing proof except definitions and statements from references.
+- Add a nested definition lookup dialog with search, term links, local notation and accessible controls. Global lookup usable in Lean as well. Keep reader scroll and focus on return.
+- Set book-style rhythm for statements, displayed equations, proof paragraphs and large reader, split mobile/desktop glossary. Run original UI suites.
+- Test all local definitions, nested reader navigation, screen and Markdown paragraphs, responsive overflow and preservation of original Lean bundle.
+- Fix inline math in emphasized phrases and measure narrow-card layout for every entry. Verify standalone portrait views and note round trip.
+- Visual audit good. Eight long displays had narrow sidebar scrolling at width 1120; split aligned displays. Audit terminology for context, reader title, symbol lookup and a few ambiguous pointers.
+- Narrow math layout: split eight long expressions, add missing local symbol assignments. Clarify tests on invalid inputs and the algorithm in guarded mode.
+- Review resulting propagation of updated word spacing, displays, notation titles, and glossary aliases. Keep mathlib snapshot byte-identical; validate packed file offline.
+- Add direct symbol lookup (TeX or literal names), local notation as first search result for overloaded symbols, reusable offline Markdown. Document and rerun browser suite.
+- Add embed-only regression and instructions for text authoring. Rerun all three suites from temporary folder with index.html only; check no data loss.
+- Delivered same standalone index. All 126 entries have curated term lists; 48 glossary topics, 108 proof/argument blocks with 373 prose paragraphs. All 3 suites passed from isolated HTML in Chromium, 672 routes, no missing Lean refs, no math errors or narrow-display overflow at tested widths. Captured Lean data identical. No changes to formal sources.
+
+## Atlas review and R10
+- Scope: the 126 human entries, contextual glossary and Lean reading aids, including alternate proofs. Use R1–R4, assess applicability of R5, R6–R9 reader tests, and a separately rated variable-use rubric, not a numerical grading of raw formal source. Plan criterion evidence, gates, per-entry pass and reproducible route statistics. No changes to atlas or formalization.
+- Reader/scope fixed before scoring: quiver mathematician with standard linear algebra writing a paper. Primary navigation = default route in proof order, not opened alternate examples. Contrast all optional branches, Q5 and obstruction side trip, all glossary and formal landmarks. R6 before tree / before checks; R7 stop at Q5 just before applying the exchanges using rules, transfer m=3; R8 cover single, balance and barrier at checks/epochs; R9 return to Q5, rank-four pair and final theorem. Prior exposure; reconstructions only. No R5 delivery.
+- Collect higher-risk statements to check against definitions. Mechanical review will use card IDs, line refs and word counts; check sign, spectral, normalization and seed rules especially.
+- Check proof-chain correctness hotspots: two-line projections, exact root multiplicities, R2 exceptions and positivity on selected proof paths.
+- Investigate example and recurrence quality before gate decisions. Compare missing-variable and use-before-definition cases to adjacent cards, including alternatives.
+- Look for nontrivial gate triggers and qualify conclusions. Read criteria for gates, not just names. Check algebra by exact arithmetic.
+- Inspect exact tests and alternative-only claims; measure mechanical flags and reachability directly from page. Avoid treating omitted qualifiers as counterexamples unless scope is clear.
+- Detected that worked examples and Tang credit are never selected by any route. Check symbol roles specifically at joins in all 672 linearizations. A displayed example can be computable yet unavailable in export.
+- Measure actual R3 candidates and route ordering/coverage; preserve baseline. Source counts on original math and glossary sources; bank inspection confirms glossary heavy default, credit/exercises separate. Check nontrivial flagged evidence before scoring.
+- Prepare scored review with shared denominators and full per-card notes. Cross-check measured counts. Check arcs on default path plus optional threshold and pivot branches.
+- Write criterion-by-criterion score ledger. Explicit locations, gates, no imported prose; R1 atlas as research guide, not a journal submission; R2 F N/A, R5 N/A; mark reader attempt reconstructions and retention tests.
+- Complete R4–R10 evidence, including the Q5 first-choice, variation, counterexample and scope tests. R5 N/A as no timed delivery, not included as zero. Gate decisions separate.
+- Assemble index of individual reviews tied to criterion IDs. R3-C4 flag as house style only. Preserve calibrated grades, not point counts multiplied by 672.
+- Create 126 individual card notes with targeted criterion IDs. Identify missing crosslinks as reader aids, not proof requirements. Separate from document-level scoring.
+- Collect metadata from shipped HTML with a JS reader (actual usePlan); score with 0–3/NA, gates and section subtotals. Generate offline evidence report with filters, atlas jumps, table CSV and IDs for later comparison.
+- New user feedback: isolate PSD route, defer dyadic scheduling to runtime, consider spth.tex. Preserve scores for pre-change atlas, distinguish from new structure. Check references and valid/unconditional run obligations.
+- Check which spth results apply directly to a seed order, which require a categorical lift, and how companion signs and transposes compare. Inspect current adjacency graph.
+- Explore shorter spth bridge: require signed braid realization rather than lifting every real-root frame; cyclic shift and wiggle transfers, proper path, and categorical agreement needed only here. Check exact ST and spth directions and conventions. For the schedule handle pivot change by ending sweep at that crossing; use nearest-pair for existence; proof of totality on arbitrary data remains part of runtime.
+- Investigate a cleaner PSD separation: given a symmetric companion with cycle parity and support for YES, prove insertion independent of spectral preorder. Check if proof uses compatible order positivity. For spth prefer short path using its signed list identities and public ST; ensure true sign order.
+- Compare ST 1.4 orientation with spth. Local signed exchanges / cyclic rotation formula and proper order bridge may avoid non-public claims. Check independent ordering split for both local solver and PSD.
+- Key insight: under projected tests after finite last halving event and floor stabilization every strict crossing is stationary. Any frozen/positive pair cannot re-cross (even orthogonally) after a strict meeting, by the first-repetition barrier. This gives a separate all-input termination proof for arbitrary fixed-traveller episodes. Keep the local flip halving guard distinct from dyadic priorities.
+- Simpler stationary tail: if residual operation acts by arbitrary stationary exchanges with nonorthogonal frozen columns, an orthogonal return after a zero encounter need not be blocked. Use explicit local check that *all* frozen columns are pairwise orthogonal (necessary on genuine frames), or stick to nearest-pair dyadic implementation and prove totality for unrestricted local policy via additional check only as a distinct variant. Inspect actual behavior.
+- Resolved stationary proof: use a shortest interval between any two meetings of the same pivot and target with at least ONE strict endpoint, allowing the first one to be a swap. Noncommuting fixed pivot inside must enter and leave via target, giving shorter interval. Share with runtime. PSD as conditional positive-seed interface + discharge independent of descent. Decide what to expose as root.
+- Freeze baseline text + assess scores before applying new feedback. Plan: local sweeps independent of scheduling, qualitative halting via shortest repeat, dyadic schedule as refinement; PSD has a parity-only entrance using Seven or a shared seed lemma. Use fixed-pivot braid formula from spth.tex for exceptional sink and order commutation. No external dependency added.
+- Strong PSD split with Seven: parity of tree pencil by splitting fundamental cycles mod 2; signed companion mutation by reflecting exactly outgoing neighbors with pivot negated gives congruence, so no order/selector/roots needed in PSD module. Keep seed/switch alternative. Use independent local obligation for each schedule.
+- Implementation plan: split PSD off by deriving the sign class and transport directly via Seven; no dependence on selected spectral order. Define abstract excursion and shortest-repeat lemma once. New hypotheses explicit. Cards and exports retain verified snapshot and conditional route scope.
+- Author schedule-free local sweeps, no-repeat proof, unconditional projected termination, separate parity/PSD proof. Mathematical updates not attributed to Lean; keep formal links as comparisons. Refine reader notation and spectral orientation.
+- Apply edits to baseline using inspected grid statement. Check distinct notation, orientation and source labels; no raw source imported from spth.
+- Create switchable independent reading lists (correctness, halting, runtime, PSD) and full reading order. Preserve strict DAG and embedded snapshot; optional example interludes and prior work in long reader and markdown, not as theorem premises.
+- Implement part picker, each part its own topological proof with all shared interfaces; no separate dependency for optional interludes. Move sweep scheduler metadata out of correctness, isolate runtime and append PSD. Baseline preserved in review/.
+- Regression tests for chapter views and snapshots: run original suites. Capture route and part statistics, including all 672 scope invariants.
+- All original interactions pass except one line width in new slide. Split the display, separate PSD matrix costs and unpack nonhalving test for projected trial. Validate all 4 reading modes for every plan.
+- Remove extraneous spectral arithmetic from standalone PSD. Support paper-only example as goal-free interludes. Add offline regression for 672 × 4 reading orders, no scheduler in projected correctness and no spectral machinery on the direct PSD route.
+- Investigate failed order check on alternate prefix endings and remaining polydata dependency in PSD.
+- Fix order in both fixed-rank endings and remove last extraneous polydata edge at finite; headings verify actual dependency expansion.
+- Check chapter exports versus whole, build singular names and substitution evidence. Prepare reproducible tests of no-return combinatorics and PSD congruence. Publish user-facing review and proof-change note.
+- Verify shortest-interval proof (including zero-before-positive case) by exhaustive small-rank interleavings; compare signed basis update against companion mutation and sink slide. Reader tasks retested separately, no fresh-reader score claimed.
+- Tighten separate readers: type conventions, adjacent motivation, simple derivation of the PSD entrance, scheduler proof and scale use. Clean temporary files and document reviewed/current baselines.
+- Finish notation, fix cross-route glosses and correct role summary; add report and user-facing comparison. Document strength/limits of new proof, leave published solver and Lean untouched.
+- Final QA pass: standalone page, proof routes, exact sample checks, closure and navigation; compare baseline data, new fields and md names.
+- Write compact report, describe actual grade scope, variable ledger and retest, and split proof note. Keep exact links to baseline for reproducibility and unchanged saved data.
+- Close review: scoring baseline, module split and proof linked. Validate captured Lean bytes, old links/IDs, R10 export, standalone checks and clean generated test artifacts.
+- Completed delivery: 133 cards, 49 topics. Four offline browser suites passed incl 2,688 structural route/part checks. 13,500 stationary initializations, 1,728 congruence and 2,000 sink checks, in addition to supplied examples. Source archive byte-for-byte identical to previous embed. Scores refer to the frozen 126-card original.

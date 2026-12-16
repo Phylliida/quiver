@@ -1,0 +1,15 @@
+Plane entry modules 125 project constants 25836 frontier 6118
+Plane.V3.passing 1962 local declarations across 60 modules
+Plane.V3.order_complete 2687 local declarations across 112 modules
+Plane.Laurent.order_complete 3718 local declarations across 133 modules
+Plane.Free.projected_in_P 6958 local declarations across 298 modules
+local declarations unique to old vs new selection proof: 1073 42
+old projected solver includes new theorem? False
+signstable_plus_cls old True new False
+select_exists_lambda_cls old True new False
+select_exists_cls old False new False
+eventual_sign_cls old True new False
+stable_C_plus' old True new False
+perron_limit_plus old True new False
+select_pass_cls old True new False
+Plane.Laurent.order_complete old True new False

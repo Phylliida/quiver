@@ -1,0 +1,254 @@
+\section{Preliminaries}\label{sec:prelim}
+
+We work with column vectors, compose transformations from right to left,
+and include zero in $\N$. Inequalities between vectors are coordinatewise.
+For a nonzero vector whose coordinates are all nonnegative or all
+nonpositive, its sign is respectively $+1$ or $-1$. We use $[P]$ for the
+indicator of a condition $P$. Our goal in this section is the shifted
+certificate, Lemma~\ref{lem:shift}.
+
+\subsection{Quivers and mutation}\label{sec:quivers}
+A \emph{quiver} on the vertex set $[n]=\{1,\dots,n\}$ is a skew-symmetric matrix $B=(b_{ij})\in\Z^{n\times n}$; it has $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. We write $\beta(B)=\max_{i,j}|b_{ij}|$. \emph{Mutation} at $k$ is
+\[
+\mu_k(B)_{ij}=\begin{cases}-b_{ij}& k\in\{i,j\},\\ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+ & \text{otherwise,}\end{cases}
+\]
+where $[x]_+=\max(x,0)$. It is an involution, and it commutes with relabelling: $\mu_k(B^\pi)=\mu_{\pi(k)}(B)^\pi$ for $B^\pi_{ij}=b_{\pi(i)\pi(j)}$.
+
+A quiver is \emph{upper labelled} if $b_{ij}\ge0$ for all $i<j$, \emph{acyclic} if some relabelling is upper labelled (equivalently, it has no oriented cycle), and \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. The \emph{underlying graph} of $B$ joins $i$ and $j$ when $b_{ij}\ne0$; $B$ is \emph{connected} if this graph is.
+
+\begin{lemma}\label{lem:components}
+Mutation preserves the connected components of the underlying graph, and $B$ is mutation-acyclic if and only if each of its components is.
+\end{lemma}
+
+\begin{proof}
+If $i$ and $j$ lie in different components of $B$, then $b_{ij}=0$, and $b_{ik}b_{kj}=0$ for every $k$, so $\mu_k(B)_{ij}=0$. Hence every edge of $\mu_k(B)$ joins two vertices of one component of $B$: the components of $\mu_k(B)$ refine those of $B$. Applying this to $\mu_k(B)$ and using $\mu_k\mu_k(B)=B$ gives the reverse refinement. Mutations at vertices of different components commute and change disjoint blocks of the matrix, and a quiver is acyclic if and only if each component is.
+\end{proof}
+
+\subsection{Companions, Euler forms and Coxeter matrices}\label{sec:companions}
+A \emph{linear order} of the vertices is a bijection $\sigma:[n]\to[n]$; position $a$ holds the vertex $\sigma(a)$. The \emph{companion} of $B$ at $\sigma$ is the upper unitriangular matrix
+\[
+U=U(B,\sigma),\qquad U_{aa}=1,\quad U_{ab}=-b_{\sigma(a)\sigma(b)}\ (a<b),\quad U_{ab}=0\ (a>b).
+\]
+Thus $U^T-U$ is $B$ with rows and columns listed in the order $\sigma$. For any upper unitriangular integer matrix $U$ we write
+\[
+\begin{gathered}
+ \chi_U(x,y)=x^TUy,\qquad S_U=U+U^T,\qquad c_U=-U^{-1}U^T,\\
+ \ip xy_U=\chi_U(x,y)+\chi_U(y,x)=x^TS_Uy,
+\end{gathered}
+\]
+and, for a vector $v$ with $\chi_U(v,v)=1$, the reflection $s_v(x)=x-\ip vx_U\,v$. We call $\chi_U$ the \emph{Euler form}, $\ip{\,}{}_U$ the \emph{symmetric form} and $c_U$ the \emph{Coxeter matrix} of $U$. Both forms are defined over $\Z$, and $\det U=1$.
+
+If $Q$ is an upper labelled acyclic quiver, $E_Q:=U(Q,\mathrm{id})$ has nonpositive entries above the diagonal. It is the Euler matrix of the path algebra of $Q$ in the basis of simple modules (Section~\ref{sec:routefacts}), $C_Q=E_Q+E_Q^T$ is the symmetric (generalized) Cartan matrix, and $\Phi_Q=c_{E_Q}$ is the Coxeter transformation.
+
+\begin{lemma}[Coxeter matrices]\label{lem:coxeter}
+Let $U$ be upper unitriangular.
+\begin{enumerate}[label=(\alph*)]
+\item $c_U$ is the unique linear map with $\chi_U(x,y)=-\chi_U(y,c_Ux)$ for all $x,y$. It preserves $\chi_U$ and $\ip{\,}{}_U$.
+\item Let $w_1,\dots,w_n$ be a basis of $\R^n$ whose Gram matrix $V=(\chi_U(w_a,w_b))_{a,b}$ is upper unitriangular. Then $s_{w_1}s_{w_2}\cdots s_{w_n}=c_U$, and the matrix of $c_U$ in the basis $(w_a)$ is $c_V$. In particular $c_U=s_{e_1}\cdots s_{e_n}$.
+\item If $L\in GL_n(\Z)$ and $L^TVL=U$ with $V$ upper unitriangular, then $Lc_U=c_VL$.
+\item The characteristic polynomial of $c_U$ is $\det(tU+U^T)$. It is monic and reciprocal, with constant term $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_U(y,c_Ux)=-y^TUU^{-1}U^Tx=-x^TUy$. Uniqueness holds because $\chi_U$ is nondegenerate. Then $\chi_U(c_Ux,c_Uy)=-\chi_U(y,c_Ux)=\chi_U(x,y)$, and $c_U$ preserves the symmetrization.
+
+(b) Work in the coordinates of the basis $(w_a)$, in which the Gram matrix is $V$. Given $x$, put $x^{(n)}=x$, $x^{(k-1)}=s_{w_k}x^{(k)}$ and $y=x^{(0)}=s_{w_1}\cdots s_{w_n}x$. The reflection $s_{w_k}$ changes only coordinate $k$: it replaces $z_k$ by $-z_k-\sum_{j\neq k}(V_{kj}+V_{jk})z_j$. When it is applied, the coordinates $j>k$ already have their final values $y_j$, and the coordinates $j<k$ still have their initial values $x_j$. Since $V_{kj}=0$ for $j<k$ and $V_{jk}=0$ for $j>k$, this reads
+\[
+y_k+\textstyle\sum_{j>k}V_{kj}y_j=-x_k-\sum_{j<k}V_{jk}x_j,\qquad\text{that is,}\qquad Vy=-V^Tx .
+\]
+So $s_{w_1}\cdots s_{w_n}$ has matrix $c_V$ in these coordinates. This matrix satisfies the identity of (a) for the Gram matrix $V$, so the map is $c_U$ by uniqueness.
+
+(c) $c_U=-U^{-1}U^T=-L^{-1}V^{-1}L^{-T}L^TV^TL=L^{-1}c_VL$.
+
+(d) $\det(tI-c_U)=\det(U^{-1})\det(tU+U^T)=\det(tU+U^T)$. The leading coefficient is $\det U=1$ and the constant term is $\det U^T=1$. Finally $t^n\det(t^{-1}U+U^T)=\det(U+tU^T)=\det(U^T+tU)$, so the polynomial is reciprocal.
+\end{proof}
+
+\subsection{Real roots}\label{sec:roots}
+Let $U$ be upper unitriangular. Its \emph{Weyl group} $W_U$ is the group generated by the simple reflections $s_{e_1},\dots,s_{e_n}$, and its \emph{real roots} are $\Dl_U=W_U\cdot\{e_1,\dots,e_n\}$. Every $v\in\Dl_U$ has $\chi_U(v,v)=1$, $s_v\in W_U$ (if $v=we_j$ then $s_v=ws_{e_j}w^{-1}$), and $-v=s_vv\in\Dl_U$. Real roots depend on $U$ only through $S_U$; for an acyclic quiver $Q$ we write $\Dl_Q=\Dl_{E_Q}$, $W_Q=W_{E_Q}$ and $s_i=s_{e_i}$.
+
+\begin{lemma}[transport]\label{lem:transport}
+Let $U,U'$ be upper unitriangular and let $N\in GL_n(\Z)$ satisfy $N^TS_{U'}N=S_U$. If $Ne_i\in\Dl_{U'}$ for every $i$, then $N(\Dl_U)\subseteq\Dl_{U'}$ and $NW_UN^{-1}\subseteq W_{U'}$.
+\end{lemma}
+
+\begin{proof}
+For every $v$ with $\chi_U(v,v)=1$, $Ns_vN^{-1}=s_{Nv}$, because $N$ is an isometry of the symmetric forms. So $Ns_{e_i}N^{-1}=s_{Ne_i}\in W_{U'}$, hence $NW_UN^{-1}\subseteq W_{U'}$, and $N(we_i)=(NwN^{-1})Ne_i\in W_{U'}\Dl_{U'}=\Dl_{U'}$.
+\end{proof}
+
+For an acyclic upper labelled quiver $Q$ put $\Dl_Q^+=\Dl_Q\cap\N^n$, the \emph{positive} real roots.
+
+\begin{theorem}[Kac~{\cite[\S\S1.3, 5.1]{Kac}}]\label{thm:kac}
+For an acyclic quiver $Q$, $\Dl_Q=\Dl^+_Q\sqcup(-\Dl^+_Q)$: every real root has all coordinates $\ge0$ or all coordinates $\le0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:simplerefl}
+Let $Q$ be acyclic and upper labelled. For each $i$, $s_i$ permutes $\Dl_Q^+\setminus\{e_i\}$. Consequently, if $w=s_{i_1}\cdots s_{i_r}$ and $\beta\in\Dl^+_Q$ has $w\beta\notin\Dl_Q^+$, then $\beta=s_{i_r}s_{i_{r-1}}\cdots s_{i_{j+1}}e_{i_j}$ for some $j$; in particular $w$ maps at most $r$ positive real roots to negative ones.
+\end{lemma}
+
+\begin{proof}
+Let $\beta\in\Dl^+_Q\setminus\{e_i\}$. A real root has $\ip\beta\beta=2$, so the only real roots on the line $\R e_i$ are $\pm e_i$. Hence $\beta$ has a positive coordinate $j\neq i$. The vector $s_i\beta$ differs from $\beta$ only in coordinate $i$, so its coordinate $j$ is positive, and $s_i\beta\in\Dl_Q^+$ by Theorem~\ref{thm:kac}. As $s_i$ is an involution, it permutes $\Dl_Q^+\setminus\{e_i\}$. For the second claim, let $j$ be the largest index such that $\beta'=s_{i_{j+1}}\cdots s_{i_r}\beta$ is positive and $s_{i_j}\beta'$ is not (it exists because $\beta$ is positive and $w\beta$ is not). By the first claim $\beta'=e_{i_j}$.
+\end{proof}
+
+The \emph{projective classes} and \emph{injective classes} of $Q$ are
+\[
+P_i=E_Q^{-T}e_i,\qquad I_i=E_Q^{-1}e_i\qquad(i\in[n]).
+\]
+Since $E_Q=1-N$ with $N\ge0$ strictly upper triangular, $E_Q^{-1}=\sum_{r\ge0}N^r\ge0$, so $P_i,I_i\in\N^n$; and $\chi_{E_Q}(P_i,x)=x_i=\chi_{E_Q}(x,I_i)$. (They are the dimension vectors of the indecomposable projective and injective representations, but we do not need this.)
+
+\begin{lemma}[inversion sets of $\Phi^{\pm1}$]\label{lem:inv}
+Let $Q$ be acyclic and upper labelled, $\Phi=\Phi_Q$. Then $\Phi P_i=-I_i$, and $P_i,I_i\in\Dl^+_Q$. For $\beta\in\Dl_Q^+$: $\Phi\beta\notin\Dl^+_Q$ if and only if $\beta=P_i$ for some $i$, and $\Phi^{-1}\beta\notin\Dl^+_Q$ if and only if $\beta=I_i$ for some $i$.
+\end{lemma}
+
+\begin{proof}
+$\Phi P_i=-E_Q^{-1}E_Q^TE_Q^{-T}e_i=-I_i$. By Lemma~\ref{lem:coxeter}(b), $\Phi^{-1}=s_n\cdots s_1$. If $\beta\in\Dl^+_Q$ and $\Phi^{-1}\beta\notin\Dl^+_Q$, Lemma~\ref{lem:simplerefl} gives $\beta=s_1\cdots s_{m-1}e_m$ for some $m$. We show that this vector is $I_m$. Let $v=I_m$; it satisfies $E_Qv=e_m$, so $v_m=1$, $v_j=0$ for $j>m$, and $v_k=\sum_{l>k}N_{kl}v_l$ for $k<m$. Let $v^{(k)}$ keep the coordinates $\ge k$ of $v$ and set the others to $0$, so $v^{(m)}=e_m$ and $v^{(1)}=v$. For $k<m$, $s_k$ changes only coordinate $k$ of $v^{(k+1)}$, which is $0$, to $-\ip{v^{(k+1)}}{e_k}=\sum_{l>k}N_{kl}v_l=v_k$. Hence $s_kv^{(k+1)}=v^{(k)}$ and $I_m=s_1\cdots s_{m-1}e_m\in\Dl_Q^+$. Conversely $\Phi^{-1}I_m=-P_m\notin\Dl^+_Q$, and $P_m=-\Phi^{-1}I_m\in\Dl_Q$ is nonnegative and nonzero, so $P_m\in\Dl^+_Q$. For the statement about $\Phi$: if $\beta\in\Dl_Q^+$ and $\Phi\beta=-\beta'$ with $\beta'\in\Dl^+_Q$, then $\Phi^{-1}\beta'=-\beta\notin\Dl^+_Q$, so $\beta'=I_m$ and $\beta=-\Phi^{-1}I_m=P_m$; and $\Phi P_m=-I_m$.
+\end{proof}
+
+\subsection{A dictionary for exceptional sequences}\label{sec:routefacts}
+We use representations to pass from reflection factorizations to
+triangular Euler matrices and to prove the route lemma. Here is the
+needed dictionary. Work over an algebraically closed field $k$. A
+representation assigns a finite-dimensional vector space $X_i$ to each
+vertex and a linear map $X_a:X_i\to X_j$ to each arrow $a:i\to j$.
+A map of representations is a family of linear maps commuting with the
+arrow maps. Kernels and cokernels are computed vertexwise.
+
+\begin{enumerate}[label=(R\arabic*)]
+\item Let $Q_0$ be acyclic in topological order. For representations
+$X,Y$, write $\dim X=(\dim_k X_i)_i$ and $\chi_0=\chi_{E_{Q_0}}$.
+Then
+\[
+ \chi_0(\dim X,\dim Y)=\dim\Hom(X,Y)-\dim\Ext^1(X,Y).
+\]
+Indeed, take the kernel and cokernel of
+\[
+ \bigoplus_i\Hom_k(X_i,Y_i)\longrightarrow
+ \bigoplus_{a:i\to j}\Hom_k(X_i,Y_j),\qquad
+ (f_i)\mapsto(Y_a f_i-f_j X_a)_a.
+\]
+The kernel is $\Hom(X,Y)$. The cokernel parametrizes extensions
+$0\to Y\to Z\to X\to0$: choose vector-space splittings at the vertices;
+the off-diagonal arrow blocks are arbitrary, and changing splittings adds
+an image of this map. This also explains the hereditary property: applying
+the two-term complex to a short exact sequence in either argument gives
+a short exact sequence of complexes, hence the Hom--Ext exact sequence
+ending at $\Ext^1$.
+
+\item A representation $X$ is exceptional if $\operatorname{End}(X)=k$
+and $\Ext^1(X,X)=0$. An exceptional sequence $(X_1,\ldots,X_n)$ consists
+of exceptional representations with $\Hom(X_j,X_i)=\Ext^1(X_j,X_i)=0$
+for $j>i$. For positive real roots $\gamma_i$ of $Q_0$, the equality
+\[
+ s_{\gamma_1}\cdots s_{\gamma_n}=\Phi_{Q_0}
+\]
+implies that such a sequence exists with $\dim X_i=\gamma_i$
+(Igusa--Schiffler~\cite[Thm.~4.1]{IS}). Their numbering starts at sinks,
+so their $C^{-1}$, the reflection product of the simple exceptional
+sequence, is our source-first product. By a positive real root here we mean the positive representative of
+the pair of roots giving the same reflection. For multiple arrows we use the
+identification of positive real roots by their reflections as explained
+in~\cite[\S4.1]{IS}. For disconnected quivers apply the assertion in
+each component: a basis of roots has exactly the component ranks there,
+and different components are orthogonal. We only use this result for bases.
+
+\item If $X,Y$ are exceptional and $\Ext^1(Y,X)=0$, a nonzero map
+$X\to Y$ is injective or surjective (Happel--Ringel~\cite[Lemma~4.1]{HR}).
+To see the special case needed here, factor the map as $X\twoheadrightarrow I
+\hookrightarrow Y$. Suppose it is not injective. Then every map $I\to X$
+vanishes: composed with $X\to I$ it is a scalar endomorphism killing a
+nonzero kernel. The exact sequence for $0\to I\to Y\to Y/I\to0$ now
+gives $\Ext^1(Y/I,X)=0$. By (R4) below $\Ext^1(Y/I,I)=0$, so this short
+exact sequence splits. Since $Y$ is indecomposable and $I\ne0$, $I=Y$.
+
+\item An injection $X\hookrightarrow Y$ induces a surjection
+$\Ext^1(Y,Z)\twoheadrightarrow\Ext^1(X,Z)$; a surjection
+$X\twoheadrightarrow Y$ induces a surjection
+$\Ext^1(Z,X)\twoheadrightarrow\Ext^1(Z,Y)$. Both are the last map in
+the exact sequence in (R1).
+\end{enumerate}
+
+\subsection{Seeds, \texorpdfstring{$c$}{c}-vectors and the Speyer--Thomas theorem}\label{sec:ST}
+Fix an acyclic upper labelled quiver $Q_0$ with matrix $B^0$, and write $E_0=E_{Q_0}$, $\chi_0=\chi_{E_0}$ and $\Phi=\Phi_{Q_0}$. Use $\ip{\,}{}_0$ for the
+symmetric pairing and suppress $Q_0$ on $W$, $\Dl$ and $\Dl^+$.
+Use the $n$-regular tree with edges labelled so that each label in
+$[n]$ occurs once at each vertex. At its root $t_0$ put the extended
+matrix $\binom{B^0}{I}$. Along an edge labelled $k$, apply $\mu_k$ to
+the full $2n\times n$ matrix by the same entry formula, with the extra
+rows never used as mutation indices. This is the principal-coefficient
+pattern~\cite[\S3]{FZ4}. We call its vertices seeds; different vertices
+may carry the same data. The top half of the matrix at $t$ is the exchange matrix $B^t$, and the columns $c^t_1,\dots,c^t_n$ of the bottom half are the \emph{$c$-vectors} of $t$; $\mathsf C_t$ is the matrix they form. A vertex $t$ is reached from $t_0$ by a word $k_1\cdots k_r$, and every quiver mutation equivalent to $B^0$ is a relabelling of some $B^t$.
+
+\begin{theorem}[Speyer--Thomas~{\cite[Thm.~1.4]{ST}}]\label{thm:ST}
+Vectors $v_1,\dots,v_n\in\Z^n$ are the $c$-vectors of some seed (in some labelling) if and only if
+\begin{enumerate}[label=(\arabic*)]
+\item each $v_i$ lies in $\Dl$;
+\item if $i\ne j$ and $v_i,v_j$ are both positive or both negative, then $\ip{v_i}{v_j}_0\le0$;
+\item the $v_i$ can be ordered so that the positive ones precede the negative ones and the product of the corresponding reflections, in this order, is $s_1s_2\cdots s_n=\Phi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[conventions]
+In~\cite[\S2.1]{ST} the hereditary category has simples $S_i$ with $\dim\Ext^1(S_i,S_j)=b^0_{ij}$ for $i<j$ and no extensions for $i\ge j$, so this convention gives $E_0$ as the Euler matrix. The symmetric form of~\cite[\S1.2]{ST} is $\ip{\,}{}_0$, the Coxeter element is $\Phi$, and the mutation rule is the one above. Theorem numbers refer to arXiv:1203.0277.
+\end{remark}
+
+\begin{theorem}[seed Gram matrix]\label{thm:STrep}
+Let $t$ be a seed. There is an ordering $\ell(1),\dots,\ell(n)$ of the labels such that $w_a=c^t_{\ell(a)}$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item $\chi_0(w_a,w_a)=1$ for all $a$, and $\chi_0(w_b,w_a)=0$ for $a<b$;
+\item $b^t_{\ell(a)\ell(b)}=\chi_0(w_b,w_a)-\chi_0(w_a,w_b)$ for all $a,b$; equivalently $B^t=\mathsf C_t^TB^0\mathsf C_t$;
+\item if $a<b$ and $w_a,w_b$ have the same sign, then $\chi_0(w_a,w_b)\le0$; if $w_a$ is negative and $w_b$ positive, then $\chi_0(w_a,w_b)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Here is a derivation avoiding derived categories. By Theorem~\ref{thm:ST}
+the columns at every seed are sign-coherent. Thus mutation at $k$ has
+\begin{equation}\label{eq:cchange}
+ c'_k=-c_k,\qquad c'_j=c_j+[\epsilon b^t_{kj}]_+ c_k\quad(j\ne k),
+ \qquad \epsilon=\sgn(c_k).
+\end{equation}
+Write $\mathsf C'=\mathsf C_t M$ for this column operation; $\det M=-1$, so the columns
+always form an integral basis. The exchange rule gives
+$B'=M^T B^t M$: away from $k$ the new entry differs by
+$[\epsilon b^t_{ki}]_+ b^t_{kj}+b^t_{ik}[\epsilon b^t_{kj}]_+$,
+which equals the specified mutation increment for either sign.
+Starting with the identity basis proves (b), in any order.
+
+Order the columns by condition (3) of Theorem~\ref{thm:ST}. Negating
+the negative columns does not change their reflections. Apply (R2) to
+the resulting positive roots: (R1) and exceptionality give diagonal $1$
+and zero below it. Restoring signs preserves those entries, giving (a).
+The same-sign assertion in (c) now follows from condition (2) since
+the reverse Euler entry is zero. The other assertion is vacuous in this
+positives-first order, but useful after commuting orthogonal neighbours.
+\end{proof}
+
+\begin{definition}[seed orders]\label{def:seedorder}
+An order $\sigma$ of the labels of $t$ is a \emph{seed order} if $w_a=c^t_{\sigma(a)}$ satisfies (a)--(c) of Theorem~\ref{thm:STrep}. The \emph{transport map} of $\sigma$ is the matrix $L$ with columns $w_1,\dots,w_n$.
+\end{definition}
+
+\begin{corollary}\label{cor:seedorder}
+Let $\sigma$ be a seed order of $t$ with transport map $L$, and $U=U(B^t,\sigma)$. Then $L^TE_0L=U$, $L\in GL_n(\Z)$, $\Phi L=Lc_U$, and $L(\Dl_U)\subseteq\Dl$. Exchanging two adjacent labels $\sigma(a),\sigma(a+1)$ that are not joined by an arrow of $B^t$ gives another seed order.
+\end{corollary}
+
+\begin{proof}
+By (a) and (b), the Gram matrix $L^TE_0L$ is upper unitriangular with $(a,b)$ entry $\chi_0(w_a,w_b)=-b^t_{\sigma(a)\sigma(b)}$ for $a<b$, which is $U$. Taking determinants, $\det(L)^2=1$. Lemma~\ref{lem:coxeter}(c) gives $\Phi L=Lc_U$. The $c$-vectors are real roots (Theorem~\ref{thm:ST}(1)), so Lemma~\ref{lem:transport} with $N=L$ gives $L(\Dl_U)\subseteq\Dl$. For the exchange: $\chi_0(w_a,w_{a+1})=-b^t_{\sigma(a)\sigma(a+1)}=0=\chi_0(w_{a+1},w_a)$, so the Gram matrix in the new order is the old one with two rows and columns exchanged, again upper unitriangular, and (b), (c) are unaffected.
+\end{proof}
+
+\subsection{Certificates}\label{sec:cert}
+For an upper unitriangular $U$ and signs $\eps\in\{\pm1\}^n$ write $\StOk(U,\eps)$ if for all $a<b$:
+\[
+U_{ab}\le0\ \text{ when }\eps_a=\eps_b,\qquad U_{ab}=0\ \text{ when }(\eps_a,\eps_b)=(-1,+1).
+\]
+Theorem~\ref{thm:STrep}(c) says that a seed order satisfies $\StOk(U(B^t,\sigma),\eps)$ where $\eps_a$ is the sign of $w_a$.
+
+\begin{lemma}[shifted certificates]\label{lem:shift}
+Let $B$ be a quiver, $\sigma$ an order, $U=U(B,\sigma)$, and let $Q$ be an upper labelled acyclic quiver with $L^TE_QL=U$ for some $L\in GL_n(\Z)$. Let $m\in\Z$, $g=\pm1$ and $r_a=g\,\Phi_Q^mLe_a$. If every $r_a\in\Dl_Q$ and $\StOk(U,\eps)$ holds for the signs $\eps_a$ of the $r_a$, then $B$ is mutation equivalent to $Q$. In particular $B$ is mutation-acyclic.
+\end{lemma}
+
+\begin{proof}
+Write $\Phi=\Phi_Q$, $\chi=\chi_{E_Q}$, $c=c_U$. By Lemma~\ref{lem:coxeter}(c), $L c=\Phi L$, and $c$ preserves $\chi_U$, so $\chi(r_a,r_b)=\chi_U(c^me_a,c^me_b)=U_{ab}$. We check the conditions of Theorem~\ref{thm:ST} for $Q_0=Q$. (1) holds by hypothesis. (2): for same-sign $a<b$, $\ip{r_a}{r_b}=U_{ab}+U_{ba}=U_{ab}\le0$. (3): transporting reflections along $\Phi^mL$, $s_{r_1}\cdots s_{r_n}=\Phi^mL(s_{e_1}\cdots s_{e_n})L^{-1}\Phi^{-m}=\Phi^mLcL^{-1}\Phi^{-m}=\Phi$, where $s_{e_a}$ are the reflections of $U$ and Lemma~\ref{lem:coxeter}(b) was used. Moving each positive $r_b$ in front of the negative $r_a$ with $a<b$ only swaps commuting reflections, since $\ip{r_a}{r_b}=U_{ab}=0$ by $\StOk$. So the $r_a$ are the $c$-vectors of a seed $t$ of the $Q$-pattern, say $r_a=c^t_{\ell(a)}$. By Theorem~\ref{thm:STrep}(b), $b^t_{\ell(a)\ell(b)}=\chi(r_b,r_a)-\chi(r_a,r_b)=U_{ba}-U_{ab}=b_{\sigma(a)\sigma(b)}$. So $B^t$ is a relabelling of $B$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:shift} is the only place where the ``if'' direction of Theorem~\ref{thm:ST} is used. It turns a sign pattern into a mutation sequence; the sequence itself is not constructed.
+\end{remark}

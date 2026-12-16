@@ -1,0 +1,22 @@
+\contentsline {section}{\tocsection {}{1}{Which side of the diagonal?}}{1}{section.1}%
+\contentsline {section}{\tocsection {}{2}{One exponent per arrow}}{2}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Computing the exponents}}{3}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{The matrix and its gauge}}{3}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Why the periods are consistent on positive inputs}}{4}{subsection.2.3}%
+\contentsline {section}{\tocsection {}{3}{Reading a companion from the matrix}}{5}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{At one: choose the branch, and sometimes a vertex}}{5}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{At a real root: correct all signs at once}}{5}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Existence, not an order search}}{7}{subsection.3.3}%
+\contentsline {section}{\tocsection {}{4}{A local mutation rule}}{8}{section.4}%
+\contentsline {section}{\tocsection {}{5}{Deletion and the circle of walls}}{9}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{What survives when one label changes?}}{10}{subsection.5.1}%
+\contentsline {section}{\tocsection {}{6}{A decision procedure using the Laurent matrix}}{11}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Extending through one specified last vertex}}{11}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Recovering a frame at one specified order}}{12}{subsection.6.2}%
+\contentsline {subsection}{\tocsubsection {}{6.3}{Putting the two branches together}}{13}{subsection.6.3}%
+\contentsline {section}{\tocsection {}{7}{One exact evaluation instead of symbolic determinants}}{13}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Encoding the coefficients}}{13}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{The determinant and a column in one solve}}{14}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{Bit cost on arbitrary inputs}}{14}{subsection.7.3}%
+\contentsline {subsection}{\tocsubsection {}{7.4}{Reproducibility and scope}}{15}{subsection.7.4}%
+\contentsline {section}{\tocsection {}{}{References}}{15}{section*.2}%

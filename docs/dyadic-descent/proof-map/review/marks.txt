@@ -1,0 +1,263 @@
+# Scores: 0–3 or - (not applicable). Locations are paper IDs, optionally :line; g: and l: denote glossary and landmarks. An ID applies to statement and proof together. No copied manuscript text is required to apply the review.
+[R1]
+A1 3 main:682–688 — the binary input, recognition task and uniform polynomial target are explicit.
+A2 2 README opening and exception:76–82 — matrix readers get definitions; the step from extensions to the hereditary sequence expects more experience.
+A3 3 main, sharp:423, rankmain and l:2,9 — distinguishes bit time, scalar time, a rank parameter and a formal charge.
+A4 2 app.js sNotes and grid:776 — landing warnings help; a reader opening oldfpt directly gets no specific proof-status note.
+A5 1 tang:26–28 vs main — prior decidability in greater generality is present but never enters an exported route. No accompanying comparison of scope there.
+A6 2 yes, must, projsize:407–414 — both answer directions and failed proposals are covered. A skeptic needs to supply the intended restriction on W.
+A7 2 fpt, oldmain — fixed-rank dependence is identified; ask explicitly whether the unstrengthened test suffices uniformly.
+B1 2 main and app.js planText — the top card summarizes the work; the linear version begins with menu choices rather than a result summary.
+B2 2 shell.html title and main — useful topic and format, but the defining distinction (polynomial recognition) is not in the page title.
+B3 - A map rather than a submitted article; no abstract. A missing opening for the reading order is charged under B1 and B8.
+B4 2 main is first in the map but last (#82) in default Proof order; repeat the claim above the list.
+B5 1 qm:699–704 and main — the exponential output obstruction motivates the question superbly if found. It is off every logical path.
+B6 2 main:687 — branch split and sign-plus-frame recognition previewed, but not why uncapped descent stops.
+B7 3 main → correct, finite, runtime, split gives actionable subgoals in one click.
+B8 1 app.js routePrelude and planText — reading conventions and a glossary precede the problem in linear reading. Start with one prediction.
+B9 2 main:688 — the witness distinction helps, but does not explicitly close the loop with qm.
+C1 2 Map versus default order #18–24 and #53–73: excellent for choosing proofs, less so for learning in one pass.
+C2 2 test:179 mentions A at #18; its construction comes at kernel #24. Optional lookup via g:rows rescues a correct main chain.
+C3 1 tree, current:755 and balance:360 — it takes work to infer what information the normalizations or grids must recover.
+C4 3 freeze, barrier and single isolate consequential intermediate results rather than describing topics.
+C5 2 rotate:220 and grid:774–776 — the exceptional operation and full geometric interface need sharper statement boundaries.
+C6 2 main and Outline — dependencies are visible; entries do not distinguish essential new ideas such as freeze from supporting arithmetic.
+C7 3 README checking section, l:2,9,16 and runtime — two graphs and their hypotheses are plainly distinguishable in the interface.
+C8 2 Default order reserve → gamefree → finite → freeze — no transition saying that the argument now returns to indefinite inputs.
+C9 2 g:walls and g:ab recover the symbols, but cleargrid:763 needs an identity located only on a different path.
+C10 3 Default 82-card plan selects one argument at each branch. Prefix and guarded costs are not presented as necessary to the single threshold.
+C11 3 Topological traversal visits shared prerequisites once. The alternative proofs marked/published and pivots/pivotd are elective, not repetitions.
+C12 2 freeze:401 says what need not be retained; balance:368 ends without identifying the one usable output.
+D1 3 All nine citation cards have locators, including et:23 and signroot:10. Section-level root-sign locator is adequate for discovery.
+D2 2 et:23 — lone undated, unversioned arXiv URL. Pin the version actually checked, or identify a date.
+D3 3 st, is, brt, fn, nev, seven, et and signroot state the needed public interfaces. No private note substitutes for a cited result on the default route.
+D4 2 published:188–189 and tang — individual attributions good, comparison with prior work unavailable in a route export.
+D5 3 tang is explicitly context; etrule:640 clearly distinguishes the literature subroutine from this application's additional work.
+D6 3 Citation cards identify the needed content rather than grouping unrelated references into a range.
+D7 - Internal versions are alternative arguments of this working guide, not a claimed standalone reuse of an earlier publication.
+D8 2 st and signroot cite the same work by two useful interfaces; consolidate the bibliographic identity for a paper. et lacks a pinned version.
+D9 - No authorship, funding or submission block in a planning tool. Add disclosure and acknowledgements to any paper, not inferred here.
+E1 3 As an interactive proof guide: theorem, proof, dependencies, references and search have consistent distinct roles.
+E2 3 Route-local numbering is contiguous and source locators are retained separately.
+E3 2 guardtime:504 has a syntactically awkward count introduction; qfive:727 does not specify the scale of the pair it quotes. Minor local repairs.
+E4 2 Graph has text and list alternatives. A picture of the slot obstruction at barrier:304–305 would prevent backtracking.
+E5 3 qcalc, qfive, fail and pivotex are reproducible by explicit integer calculations. Companion exact checks rerun separately.
+E6 3 Measured main statement, no polemics or unsupported priority claim.
+E7 3 Contextual definitions, cross-links, topic search and alternate endings make a large reference navigable.
+[R2]
+A1 2 spacelike:164 needs the domain “among real roots”; simple:140 relies on positive for the ambient system. Easy via links but not stand-alone.
+A2 3 Lemma statements are compact. The longer procedure and sweeps are numbered instructions, not inflated hypotheses.
+A3 2 solid:766 must retain distinctness of the two contact-two roots. projsize:407–409 should bind W to the actual maximum (convention at epochs:403), not an arbitrary upper bound.
+A4 2 grid:774–776 summarizes how the proof works more than what a caller may conclude; state the three bounds as in single.
+A5 2 Named cards supply the introduction in map view. In Proof order tree and gradient need a question-based transition from their predecessors.
+A6 3 Distinguishes algorithms (cross), intermediate lemmas (barrier), external statements and examples explicitly.
+A7 2 completewall:172 specifies the sign/scale relation without binding s>0 locally; clock:145–147 gives the needed parameter convention elsewhere.
+B1 2 anchor:105–108 both fixes the coordinates and asserts the factorization and evolution laws without separate derivation. Give the rank-one substitution in a proof line.
+B2 3 forms:41–45 and g:euler specify the sign and order conventions and separate the forms.
+B3 2 rotate:220–228 — exceptional here refers to Case 2, not to the adjacent representation-theoretic predicate. Name that case in the statement.
+B4 3 Glossary keys for both meanings of contact and mass describe actual recurring distinctions; little private terminology is gratuitous.
+B5 3 barrier, freeze and moving are memorizable names for the actual argument or invariant.
+B6 2 frame, reserve:566 and g:frame — the shortcut “valid” shifts between input, frame and partial run. Explicitly distinguish YES from passing all tests so far.
+B7 2 anchor gives the chosen scale but not the computational reason to take the signed sum. qplane offers it only on the example detour.
+B8 1 period, central in periodbasis and g:central — no adjacent test instance. The worked examples are separately indexed rather than attached to definitions.
+C1 1 cleargrid:763 on the grid route uses a hyperbolic-sine estimate printed in balance:363, which that route omits. The identity can be derived directly; supply it at point of use. Also see shortpath:455–457.
+C2 2 test:179 anticipates the adjugate row. Call it a forward reference, not a step the reader is already expected to perform.
+C3 3 No appeal to obviousness as a sole reason. “Clear” in cleargrid is a defined geometric condition.
+C4 2 gradient:344–349 uses positivity and connectedness, but the statement assumes the spectral setup by context. Reiterate the indefinite connected hypothesis.
+C5 2 rotate:223–228 labels both cases and bounds the exceptional changes. positive:123 should explicitly repeat the eigenvector construction for the transpose.
+C6 3 For each of 672 graph choices the selected prerequisites admit a topological order. The alternate formal conditional premise has a separate discharge (l:9–16). This is structural evidence, not a validity certificate.
+C7 3 et → etrule, brt → brtbridge and nev/fn → published give usable statements and the relevant application.
+C8 3 Read in their inherited contexts (not with equal columns in a basis, or arbitrary W), the checks below found no false assertion. Precision risks are listed at A3; no independent proof certification implied.
+C9 2 shortedge:448–451 and oldfpt:559–563 compress key algebra/induction calls disproportionately. Mark detour sketches and add intermediate inequalities.
+D1 2 Good headings in rotate, flow and freeze. shortpath and moving would benefit from a one-line plan before the estimates.
+D2 - No individual proof card exceeds a page of ordinary prose. Multi-card organization assessed under C6 and D5.
+D3 3 freeze:396–401 explicitly isolates why the analysis can ignore arbitrarily small fixed heights.
+D4 2 barrier:302–306 needs an explicit projected order of three labels. The argument can be reconstructed but is very terse.
+D5 3 Analysis separates cases, geometry, legality, the number of crossings and rejected-trial widths into different reusable facts.
+D6 2 cleargrid and single — exponents and constants are announced before the inequalities they pay for; add one sentence stating the desired common scale.
+D7 3 flow and wall separate equations from explanatory sentences. The cases of the jump are aligned, not hidden in prose.
+D8 2 gradient:345–350 — the terminal degree-one case is asserted; say explicitly that a zero remaining sum contradicts the positive difference.
+D9 2 oldfpt:558–563 — identify the two shorter segments, varying size parameter and second recursive input explicitly.
+D10 3 flow propagates an equality to contradict indefiniteness; gap uses sign reversal finiteness. The contradictions identify real obstructions.
+D11 3 drops handles the straightforward division before the overshoot argument; gap starts with contact one.
+E1 3 qcalc checks the endpoint, fail checks the radical, and pivotex tests the retry rather than just the typical branch.
+E2 3 fail vs twins and fpt vs main expose two invalid generalizations; l:9 differentiates correctness from a charged bound.
+E3 3 Reverse certificates, conditional geometry and scheduling can be separately inspected and used.
+F1 - Not a submission to a fixed exercise or contest.
+F2 - Not a contest solution. Forward/reverse directions evaluated in C and E.
+F3 - Not a contest solution; D3 covers the crux.
+F4 - Not a contest solution; D4 covers detail.
+F5 - Not a contest solution; delegation by citation is explicitly wanted here.
+F6 - Not a solution to an assigned problem.
+F7 - Not a contest solution; layout is assessed separately.
+[R3]
+A1 2 g:frame vs checks:387, and test:179 vs kernel:112 — the shared L is locally disclaimed, but A is used ahead of its binding. Count unresolved role changes, not every fresh dummy.
+A2 2 forms and root follow standard matrix roles. kernel:112 and sweeps:261 use uppercase rows and a single uppercase column; give a type cue.
+A3 3 B and b_ij, U and U_*, Q_m and W_m: consistent recognizable families.
+A4 2 areas:483–484 places bare l near 1 and u. Use ℓ and a matched endpoint, or s₋,s₊ since ℓ already denotes the height threshold.
+A5 3 The main expressions recurring across lemmas have names (q, κ, Φ); short local aliases avoid expanding the same pencil repeatedly.
+A6 3 No difficult stacked index system; standard reflection subscripts and a matrix column selector are purposeful exceptions.
+A7 2 projsize:407 grants an upper bound W but its logarithm needs a size hypothesis; epochs:403 supplies a particular one.
+A8 3 No private symbol system; spectral and quiver conventions are stated in g:cox and g:quiver.
+A9 2 g:linear is useful, but test and st precede the corresponding row and Coxeter definitions in all linearizations checked.
+A10 2 clock:145 identifies both duals well; at wall:155 and qfive:727 the reader has to recover the basis or scale.
+A11 2 projsize:410 writes absolute values of A,F in a scalar estimate; include the argument v. sharp:427 uses h also for a scalar.
+A12 3 Forward-arrow convention, order of products and the reversed convention in is:9 are made explicit.
+A13 2 clock:145,148 and uniform:462 — replace av/bv by (av)/(bv), or a(v)/b(v).
+B1 3 Checks on the display endings distinguish continuation (positive:125) from full stops (single:373). No systematic break.
+B2 2 inertia:209 starts a sentence with D(1). Headword-style glossary definitions serve a different purpose and are not counted as running prose.
+B3 2 Clear definition lists exempted. At 72,119,443,499 and 739 use a connective or a noun after a formula-ending introductory phrase.
+B4 3 Formal implications are confined to symbolic rules like seed:93, not blackboard prose.
+B5 2 oldmass:382 incorporates both inequalities in a clause; a short verbal bound would read more naturally.
+B6 2 test:179 forward reference; balance:360–361 names the midpoint only implicitly. The local definitions rescue both.
+B7 2 positive:120 — name the scalar domain or include s≥0 in the compactness step; balance:361 needs a direct binding for u.
+B8 3 Ranges and restrictions usually sit in clauses or displays, not stray conditions.
+B9 2 Read clock:145 and uniform:462 aloud: the slash and juxtaposed products need grouping.
+B10 3 In flow and gap the text names the purpose of the equations (balance, ratio bound, recurrence).
+B11 3 No possessives or ordinary plural suffixes attached to formulas.
+B12 3 oldmass uses a finite geometric sum; triples, powers and sorted entries have discernible ranges.
+C1 2 barrier:303 can be read as saying later rather than earlier labels are unchanged. Replace “lower-priority” with “earlier than j”.
+C2 2 solid:766 and spacelike:164 need local ranges; they are recoverable in their basis/real-root contexts.
+C3 3 Uses of “any” in completewall, prefix and anycol carry the intended universal sense.
+C4 0 Under R3’s strict if–then convention, many initial conditionals omit “then” even after exempting instructions. See 42,70,102,213,230,270,272,292,352,355,396,399,432,445,527,529,756. Editorial, not a logical error.
+C5 2 switch:213, barrier:302 and cofactor:327 depend on pronouns/ellipses with multiple nearby candidates. Most demonstratives point unambiguously to a single formula.
+C6 2 simple:143 uses causal “As”; use “Since” to separate cause from time. Other uses of “per” are counting units.
+C7 3 No clear restriction displaced in tests examined (division, three, projsize).
+C8 2 guardtime:504 and barrier:302 require a left-to-right reread. Put the subject first and name the labels.
+C9 2 floor terminology in epochs:404 can suggest all heights have a positive floor; specify a floor on pre-change heights.
+C10 2 root, positive and procedure use root for vectors and polynomial zeros. Say “spectral zero” in the second context.
+D1 2 guardtime:504 has awkward count phrasing; barrier:302 opens with an inverted comparison.
+D2 3 No material ambiguity between restrictive and nonrestrictive clauses in the tested proofs.
+D3 2 clock:145 and rotation at rotate:225 pack dependent clauses and conditions into single sentences.
+D4 2 prefix:471 joins full clauses with comma and hence; other occurrences such as 309 and 365 introduce fragments rather than independent clauses.
+D5 3 No confirmed spelling or principal/principle error in prose scan.
+D6 3 No non-empty/non-zero style exceptions found in card text.
+D7 3 Repeated compounds like positive-first and two-threshold are readable; en dashes mark joint names.
+D8 2 opp:235 uses a positional selection reference instead of a stable result name; use select or link it directly.
+D9 3 No conversational fillers or contractions in the mathematical arguments.
+D10 2 correct:671 uses “the fact that” where a direct clause will do.
+D11 3 Article use in the definitions and main claim is conventional.
+D12 3 Numerals in formulas and small counts in prose are internally consistent.
+D13 2 labelled (188,228) and traveller (263) coexist with neighbor (255). Choose one style across the two families.
+E1 2 shadow:519 — one 40-word sentence when formulas count once. Split at the use of the route lemma.
+E2 2 dual and polydata use clusters such as coefficient-list / polynomial / row. Subject and action otherwise usually come first.
+E3 2 Good short interruptions in freeze. Several fragmentary transitions in shortpath and oldfpt.
+E4 3 The balanced cases in rotate and the two insertion remedies support comparison.
+E5 3 Each of the 108 arguments is broken into discrete steps; paragraphs regularly track a mathematical operation.
+E6 3 Imperatives for actions and declaratives for results consistently distinguish recipe from proof.
+E7 3 Mathematical present throughout; forward references and hypotheticals are appropriate.
+E8 3 No disdain for the reader or hidden appeals to expertise.
+E9 2 single, checks and freeze repeat the scale product usefully but the rank-free track changes names without enough reminders.
+E10 2 l:25,28–29 and g:game — “bill”, “tariff”, “preflight” and “driver” read like implementation vocabulary in a mathematical guide.
+F1 3 Long chains in plane, wall and flow are displayed and ordinary computations inline. Locator rather than mandatory display numbering is appropriate here.
+F2 - No paginated output: the atlas is a scrolling reader. Responsive widths are checked separately.
+F3 3 Display and proof blocks are separated. Offline browser test checks narrow reader widths.
+F4 3 Claim, source and proof are separated visually, with consistent headers.
+F5 3 Color, type and dotted terms have distinct jobs; the graph is not required to read a proof.
+F6 3 Multi-letter operations are rendered as operators and displayed chains use alignment. No confirmed code-as-math token in the reading text.
+[R4]
+A1 1 README names a linear-algebra background; the actual offline opening at main and routePrelude does not tell a reader which quiver/representation theory is assumed.
+A2 2 g:rep and g:ext help with exception, but monoe:292 assumes comfort using the hereditary long exact sequence. Optional, not a fault throughout.
+A3 3 main → correct and runtime gives an explicit decision question and answer. Prefix-only modes display the weaker answer.
+A4 3 v6.1 numbers are secondary to local definitions, links and problem-specific decisions; no author-centered detours.
+B1 1 Default order #1–14 reaches the frame test before the reader meets an example of why a witness word might cost too much (qm is outside the route).
+B2 2 Main DAG tells a coherent proof story. Default topological sorting sends the reader from insertion back to height control without a narrative bridge.
+B3 2 freeze states why tiny columns are harmless. tree asks for a compatible order before explaining which information is lost without one.
+B4 2 procedure and flow have purpose-labelled steps; the jump from #39 sweeps to #40 gradient needs one sentence on why the charge needs a floor.
+B5 2 main is immediately useful for reference, less so as a first encounter; the Q_m hook is in Examples only.
+B6 2 main returns to printing versus deciding. Add the NO-input reason and explicit non-goal of bounding the unstrengthened method.
+C1 2 qm, qfive, fail, twins, perturb and pivotex cover real failure modes. None are encountered by following just the outline of a selected proof.
+C2 1 Three-form definition and crossing rule have a natural small instance but no nearby worked substitution in the default traversal.
+C3 2 qm → qcalc → qplane → qfive → twins → perturb reuses one family very well if visited, but it is not carried by the route.
+C4 3 fail:729–734 and twins:736–739 disprove both overreliance on signs and overreliance on projection coincidences.
+C5 2 single and grid supply two soundly distinguished approaches; not obvious which idea to borrow (a chosen gap vs a nearby clear point) without reading both.
+C6 3 The limitations of prefix growth, formal charges and the unit-cost count in sharp are stated. Readable formulations do not replace the library theorem statements.
+C7 1 The area interpretation of qplane is available as a special case, but one can finish the entire abstract construction without seeing it.
+C8 - No sustained metaphor offered as mathematical reasoning; terms such as barrier have separate operational proofs.
+C9 1 The prerequisite diagram is useful navigation, but does not illustrate the mathematical order trap at barrier:304–305 or the wall window at clock.
+D1 3 Each proof planner choice swaps relevant arguments rather than stacking them. The library and optional examples remain accessible.
+D2 2 gradient, grid and balance — local variable scopes and resulting guarantees are less explicit than single.
+D3 2 published gives a careful attribution chain, but tang does not reach the reading order or Markdown.
+D4 3 The nine external interfaces have usable locators and links rather than undirected bibliography entries.
+D5 3 No demonstrated false assertion in context in this review. Exact triangle and exceptional examples were cross-checked; this is not refereeing.
+D6 2 Working-status caveat in help and notes. Flag particularly short optional sketches such as oldfpt at their point of use.
+E1 2 Contextual keys work well but several overlapping scalar/matrix names survive (R10), notably L and W.
+E2 2 Short paragraphs and few long sentences; stacked terminology in shadow:519 and oldfpt:559 needs unpacking.
+E3 3 The reader can make choices and inspect original formal statements without a prescriptive tone.
+E4 3 Named proof paragraphs in flow, cofactor and rotate and step labels in procedure make scanning practical.
+E5 2 freeze repeats the right local constants; cleargrid and shortedge need the analogous local reminder.
+E6 3 Term lookup, the Lean guide, filters, proof order, examples index, search and offline exports serve different tasks.
+F1 - Worked examples, but no exercises are assigned.
+[R5]
+A1 - Reference application, no timed talk or script. Main takeaway reviewed under R4-A3.
+A2 - No staged listener levels; reader prerequisites under R4-A1/A2.
+A3 - No live audience or prepared lecture outcomes.
+A4 - No audience interaction to score.
+A5 - No announced talk or talk abstract.
+B1 - Written mathematical reference by design, not a failed presentation.
+B2 - No oral demonstration; written examples tested under R7.
+B3 - No performed argument to watch.
+B4 - No speaker; claims labelled in R1.
+B5 - No talk narrative; reading order assessed in R4.
+B6 - No talk process or outlook section.
+B7 - No slides or spoken credit; written attributions assessed under R1-D.
+B8 - No presentation humor.
+C1 - No scheduled opening or closing.
+C2 - No allotted duration.
+C3 - No spoken transitions. Textual cues under R4-B4.
+C4 - No rehearsal evidence and no intended talk.
+D1 - The proof reader is not a slide deck.
+D2 - User controls pacing; there is no delivery speed.
+D3 - No chalkboard.
+D4 - No presentation media; on-screen figures assessed under R1-E4 and R4-C9.
+D5 - No live-memory constraints to assess. Written symbols under R10.
+D6 - No speaker or room.
+[R6]
+A1 3 base and main — I can ask whether some finite word reaches an acyclic quiver and whether I can decide that without paying for every mutation.
+A2 1 Before tree I can guess that trying all orders costs n!, but period does not try that approach. Before checks I know weights can change, not why a lower bound on every height is the wrong goal.
+A3 1 The default initial base definition has no instance where I can remove a difficulty. Taking m large in the optional qm would supply exactly that test.
+B1 2 After yes and period I can request an order-independent way to compute cycles. At drops I can ask for a halving count, but the point of testing three central lines emerges only at freeze.
+B2 3 After tree I can eliminate vertex offsets on a spanning tree; after freeze I can rule out changing a tiny target. Each specific mechanism addresses the earlier obstacle.
+B3 2 pass → period leaves order search naturally open. sweeps → gradient asks me to reconstruct a missing question about small nonzero heights.
+C1 1 In the default order I meet spectral simplicity and dual clocks before seeing even one numerical crossing. A given row and two vectors would already suffice at division.
+C2 1 The local test is at #53, its nonchange payoff at #73 after the insertion branch. I can complete that whole branch without needing to know the test yet.
+[R7]
+A1 3 qcalc:706–710 at m=5 — contact 2 and current heights 5,6 force a genuine jump; the height-zero pivot first creates stationary moves. Both choices matter.
+A2 3 With qcalc inputs and g:triangle, I recover upper entries (12,−10,2), signs (+,−,+) for initial orientation using the fixed zero, and slots [1,2,3]. I need no eigenvectors to try the move.
+A3 1 The example is doable as soon as I have cross and the row; in the default outline neither the provisional triangle nor its height is offered. I had to detour to Examples.
+B1 3 With qcalc proof and qfive hidden, apply cross and sweeps to (0,−6,5). I choose label 1 to cross 2 on its way to 3; then c=2 and 6<2·5 give k=5. See reader log.
+B2 3 My state after the stationary sweep is [2,3,1] in slots, with heights [6,5,0]. After division slots [3,2,1] have heights [0,1,0]. This matches qfive:726.
+B3 3 Trying 4 gives remainder 1 for gap 1, violating the strict upper bound. Comparing the columns with qcalc:712–715 independently recovers the chain.
+C1 3 Changed input m=3 gives k=3. At m=1 equality b=2a prevents the jump. The optional perturb card additionally changes the quotient by changing the functional, not the quiver.
+C2 2 I can now ask how to find the gifted height row without a hidden basis (qplane). The jump from the calculation to controlling NO inputs is left to the reader.
+[R8]
+A1 3 single gives one safe mass floor; barrier bounds uninterrupted sweeps. I can state those two jobs without cofactor elimination or a blocker diagram.
+A2 2 At balance I can insert m*=2^(1−n) using dualnorm. At projsize I must recover the intended W from epochs; a free oversized bound would not give the announced logarithmic estimate.
+A3 3 At yes I drop the selector and still get the implication from successful replay; at must I need a selected frame. At epochs the local tests, not a genuine frame, are required.
+B1 3 With proofs covered I substituted the single bound in checks (including the difference), then the barrier count at epochs, retaining the extra interrupted attempt. No case from either proof was needed.
+B2 2 The unknown frame in single is proof-only; kernel makes the rows observable. At grid the final absolute and positive conclusions are less cleanly packaged than at single.
+B3 2 From freeze I rejoined at epochs; from checks I had to search for the deferred runtime payoff. The graph makes that jump much easier than the export.
+C1 2 At single I can discard the midpoint, section, normalization proof and ratio estimate. At checks I still need the L reset and the central period’s endpoint convention.
+C2 2 I can translate v to Lv and the mass via kernel:117, but comparing qfive with qplane requires deciding whether the coordinates are (x,y) or q(x,y) from kernel:112.
+[R9]
+A1 2 I tracked the contrast between printing a word and deciding that one exists from main to qm. It remains recoverable but the linear outline never takes me to qm.
+A2 2 I can identify Q₅ by (12,−10,2) in g:triangle and qcalc; qfive:727 leaves the normalization implicit on returning to the same difference.
+B1 3 qm gives distance m; qcalc replaces repeated exchanges with a quotient; qplane derives the row; perturb explains a one-unit discrepancy at the wall. Each return changes what I can calculate.
+B2 3 I reused the stationary columns to get Δ=(−2,−1,−1), then compared the projected coordinates in qfive. The perturbation calculation depends on the earlier integer ratio.
+B3 2 I can specialize freeze to the stationary zero and verify it still reflects its neighbors. I had to find qfive separately; explicitly distinguish rank-three coincidence from general rank.
+C1 3 Removing summary prose, yes + must + runtime + finite still answer the opening recognition problem on both types of components and on both outcomes.
+C2 2 Long words looked necessary. The Q₅ calculation shows compressed recovery of a frame, while reverse and pass explain why this suffices. The final theorem leaves that explanatory connection implicit.
+C3 3 I cannot infer a short mutation word (qm), infer a frame from signs alone (fail vs twins), or promote prefix-only growth to uniform P (fpt).
+[R10]
+A1 2 forms:42 uses I correctly; monoe:291 reuses bare I for an image, while clock:145 already uses I_i for a dual. The image is locally bound, not an irresolvable collision.
+A2 2 U,E,B,G,K are recognizable matrices. kernel:112 uses A,F as rows; sweeps:261 uses X_i for a single column. The formulas recover each type, but the capital alone does not.
+A3 3 B with b_ij, e_i with s_{e_i}, and the relation of U to U_* are intelligible parallel families. The dot in K_{•j} identifies the varying index.
+A4 2 I vs I_i is distinct on screen, but the interval endpoint l in areas:483 next to 1 is easy to miscopy. Use s₋,s₊, keeping ℓ for the height floor.
+B1 2 At test:179 I recognize the sign criterion without A. To type the adjugate construction I need g:rows or the later kernel node. At rotate:220 the exceptional case is named only in the proof.
+B2 2 K_{•j}ᵀ and K_{j•} both type as rows. I get a scalar from (av)/(bv), but clock:145,148 and uniform:462 write av/bv. Parenthesize and use A(v), F(v) in projsize.
+B3 3 At sweeps:261–264 I can track label 3 from position three to position one; permuting slots does not change the label used to break ties.
+B4 2 W must be the actual maximum or a polynomial-log-size bound at projsize. With arbitrary larger W the final assertion of that card would not follow. The common convention at epochs fixes it.
+C1 2 At checks:387 L is explicitly reset to a scalar; at shadow J is a scalar, not the sign matrix J_z. These are resolvable but force context recovery. Use a dedicated pair of scalar bounds.
+C2 2 U=LᵀEL gives equality of pairings and kernel gives K(U)=LᵀK(E)L. At qfive:727 the projected pair sums to 12r−4 and hence uses A,F, not normalized x,y.
+C3 3 transfer uses CT with the old entries. With v,w as in qcalc at m=5 the simultaneous jump gives v′=(0,5,6), w′=(−2,−6,−7), matching columns one and two after the swap.
+C4 2 At the projection proof boundary I can forget u, θ, ξ, η and the chosen chamber. At g:floor I must infer what scalar L denotes again. Glossary topic order helps, but not on every entry.

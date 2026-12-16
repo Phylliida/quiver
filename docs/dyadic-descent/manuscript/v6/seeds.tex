@@ -1,0 +1,81 @@
+\section{Roots, representations and seeds}\label{s:roots}
+We give the details connecting the frame test to mutation. Here $E$ is
+acyclic in the sense of Section~\ref{s:intro}. All statements about
+signs of nonzero columns allow zero coordinates. We use the real-root
+facts recalled in \cite[\S5]{ST}: a real root is either nonnegative or
+nonpositive. The simple reflection at $i$ changes only coordinate $i$,
+so it can reverse the sign of a positive root only for $e_i$ (use squared
+length two). A product of $k$ such reflections has at most $k$ positive
+roots that become negative. Reflection in any real root belongs to the
+group, by conjugating a simple reflection.
+
+\head{Why an exceptional sequence appears.}
+Work with finite-dimensional complex representations of the quiver:
+a space $X_i$ at each vertex and a linear map $X_\alpha$ along each
+arrow. Write $\dim X$ for the vector of dimensions. For two representations
+the two-term complex with differential
+\[
+ \bigoplus_i\Hom_{\mathbb C}(X_i,Y_i)\longrightarrow
+ \bigoplus_{\alpha:i\to j}\Hom_{\mathbb C}(X_i,Y_j),\qquad
+ (g_i)\longmapsto(Y_\alpha g_i-g_jX_\alpha)
+\]
+computes $\Hom(X,Y)$ as kernel and $\Ext^1(X,Y)$ as cokernel. Indeed
+an extension of $X$ by $Y$ splits on each vertex space; the off-diagonal
+arrow blocks specify the extension, and changes of splitting add images
+of the differential. Thus $\chi_E(\dim X,\dim Y)=\dim\Hom-\dim\Ext^1$.
+Exact sequences in either argument give short exact sequences of
+complexes and the resulting long exact sequences stop at $\Ext^1$.
+
+An exceptional sequence here consists of representations with scalar
+endomorphisms, no self-extensions, and both $\Hom$ and $\Ext^1$ zero
+from every later member to every earlier one. In particular the members
+are indecomposable. We use Igusa--Schiffler
+\cite[\S\S4.1--4.2, Theorem 4.1]{IS}: an ordered basis of positive
+real roots with reflection product $\Phi$ is the list of dimensions of
+such a sequence. To match conventions, the simples in source-first
+order give our product, the inverse of their $C$. Equivalently their
+Theorem 1.4 connects the two reflection lists by braid moves. Their
+\S2.2, Theorem 2.3 and Corollary 2.4 lift those moves to exceptional
+sequences. Each reflection specifies the positive root: the image of
+one minus the reflection is its line and its squared length is two.
+This uses the reflection identification for parallel arrows in their
+\S4.1, not an identification of symmetric forms at different weights.
+For a disconnected basis apply this on each component; roots are
+supported in single components and the basis fixes the counts.
+
+\head{How to recognize a seed.}
+Starting at the stacked matrix $\binom{B_E}{I}$, mutate its original
+vertices, using the same mutation formula also on the bottom rows.
+We call each such extended matrix a seed for our purposes, and its
+bottom columns $c$-vectors. Speyer--Thomas
+\cite[Theorem 1.4]{ST} characterize their collections up to permutation.
+The columns must be real roots, distinct columns of equal sign must have
+nonpositive contact, and there must be a positives-first order with
+reflection product $\Phi$. Conversely these conditions suffice. Our
+arrow convention is that one arrow $i\to j$ contributes $-1$ to
+$\chi_E(e_i,e_j)$, as in \cite[\S2.1]{ST}.
+
+At any stage denote the top by $B$ and the bottom by $L$ with columns
+$v_i$. Since $v_k$ has one sign $\epsilon$, mutation at $k$ acts by
+\begin{equation}\label{e:seed}
+ v'_k=-v_k,\qquad v'_j=v_j+[\epsilon b_{kj}]_+ v_k\quad(j\ne k).
+\end{equation}
+With $T$ the matrix of these column operations, $L'=LT$ and
+$B'=T\T BT$. In fact the increment off row and column $k$ is
+$[\epsilon b_{ki}]_+ b_{kj}+b_{ik}[\epsilon b_{kj}]_+$, the required
+expression for either sign. Consequently $L$ is unimodular and
+$B=L\T B_E L$ throughout.
+
+Take a positives-first order from the criterion and remove the signs
+for a moment. The reflection product is unchanged. The exceptional
+sequence just described gives vanishing entries below the diagonal of
+the Euler matrix. Restoring signs leaves them zero. Its diagonal is
+one, and its skew part determines all its other entries, so
+$L\T E L=U$. This is the \emph{seed order} used in the main proof.
+
+Conversely if a frame has signs satisfying \eqref{e:test}, bubble each
+negative-positive inversion past its neighbour. Each such pair is
+orthogonal and its reflections commute. The resulting order qualifies
+in the Speyer--Thomas criterion. The identity for the top block then
+recovers $B$, up to the same permutation. This is sufficient because
+relabeling commutes with mutation at the corresponding labels.

@@ -1,0 +1,130 @@
+\section{Worked examples of the decision procedure}\label{app:example}
+
+Return to Example~\ref{ex:triangle}. The quiver with multiplicities
+$12,2,10$ is cyclic and too large for the extension search. Here is how
+the algorithm finds the order and height row that the example supplied
+by hand. Number vertices as in the example, and use a breadth-first tree
+rooted at $1$. The non-tree edge $2\to3$ has normalized value $1$.
+The values $(Y_1,Y_2,Y_3)=(-1,0,-2)$ satisfy the winding constraints
+with $N=4$, giving the residue order $(2,3,1)$. We obtain
+\[
+ U_o=\begin{pmatrix}1&-2&12\\0&1&-10\\0&0&1\end{pmatrix},\quad
+ f(X)=(X+1)(X^2-6X+1),\qquad \rho=3+2\sqrt2 .
+\]
+In vertex coordinates, using the first adjugate row as in step S2,
+$z=(36\rho-8,-92\rho,-106\rho-2)^T$.
+These entries can be checked by multiplying the transposed inverse of
+$U_o$ by the transposed row and using $\rho^2=6\rho-1$.
+The two edges incident with $1$ therefore reverse in the order orientation.
+The new order is $(1,2,3)$ and
+\[
+ c_U=\begin{pmatrix}3&16&-14\\-8&3&-2\\-10&2&-1\end{pmatrix}.
+\]
+The signs of $\lambda_+$ are $(+,+,-)$; the only same-sign pair has
+$U_{12}=-12$. Thus the sign test passes without changing all signs.
+
+\subsection*{The difference one bit makes}
+Example~\ref{ex:zero} plots the heights before rounding. Here we can
+check the error guard by hand. To display small integers, call the
+height routine with 10 and 11 bits, each with initial error allowance
+one. Neither is the program's default first trial.
+\begin{center}
+\begin{tabular}{@{}rlrrl@{}}\toprule
+Bits & Signed row & Quotient & Proposed $h'_3$ & D3 \\\midrule
+10 & $(11,1024,-855)$ & 5 & 10 & $\mathsf{more}$ \\
+11 & $(22,2048,-1710)$ & 5 & 20 & continue \\\bottomrule
+\end{tabular}
+\end{center}
+The new vector at label $3$ is $6(-e_3)-5e_2$. In the first row the
+calculated height is $6\cdot855-5\cdot1024=10$, while the possible
+error is $6+5=11$. The computed height is positive, but that is not
+enough. In the next row the height doubles and the error bound stays
+at $11$. Label $2$ now has height $318$ and error bound $13$, so both
+comparisons succeed. In both calls the quotient was right. The reason
+for asking for more precision was the sign of the proposed output.
+
+\subsection*{The supplied first trial}
+The program starts at 64 bits. On this input it gave the following integer heights, not the small illustrative row
+of Example~\ref{ex:triangle}:
+\[
+\begin{array}{crr}
+ \toprule
+ \text{label}&w_i&\text{height after the division}\\\midrule
+ 1&197972471728153641&197972471728153641\\
+ 2&18446744073709551616&2843489461935412687\\
+ 3&-15405282140045985287&197972471728153642\\\bottomrule
+\end{array}
+\]
+The positive pair is again $2,3$. The two larger absolute heights still
+give quotient $5$, so the basis change and the obtuse matrix $V$ are
+unchanged. One can check the frame without these large numbers: its
+columns in the output basis (slot order $1,3,2$) are
+\[
+               e_1,\qquad 7e_2+6e_3,\qquad -6e_2-5e_3.
+\]
+The double edge on the last two coordinates gives the roots by the
+reversed exchanges of Lemma~\ref{lem:expand}. The graph of $V$ is connected.
+
+For the triangle of multiplicities $2,2,2$, each mutation again leaves
+a directed triangle of double arrows. Thus no extension trial can end
+acyclically. At the same winding order the characteristic polynomial is
+$(X-1)^2(X+1)$, so the spectral test fails at S1. Both calculations can
+be reproduced from the supplied source directory with
+\begin{verbatim}
+python3 mutation_acyclic_dyadic.py --upper 12,-10,2
+python3 mutation_acyclic_dyadic.py --upper 2,-2,2
+\end{verbatim}
+The commands print the verdicts, respectively \YES{} and \NO. To inspect
+the first trial programmatically, use the following additional calls.
+\begin{verbatim}
+import mutation_acyclic_dyadic as d
+B = d.ma.from_upper([12, -10, 2])
+o = d._select(B)
+w = d._heights(o, 64)
+print(w, d.dyadic_descent(o.U, w))
+\end{verbatim}
+The public descent routine in the last line uses zero error; the decision
+routine uses error allowance one on this trial. Both give the same $V$ here.
+
+\subsection*{A sign pass followed by rejection}
+The following computed trace from the supplied regression suite illustrates
+why the sign test and the descent have separate roles. Use the input
+\[
+ B=\begin{pmatrix}0&1&2&-2\\-1&0&0&-2\\-2&0&0&2\\2&2&-2&0\end{pmatrix}.
+\]
+The extension search failed. The selected order was $(4,1,2,3)$ and the
+signs of the first eigenrow in that order were $(+,+,-,-)$. The two
+same-sign upper entries are $-2$ and $0$, so the sign test passes.
+Numbering labels by their initial slots, the first trial gave
+\[
+ \begin{array}{c|r}
+ i&w_i\\\hline
+ 1&769144178464347785\\
+ 2&18446744073709551616\\
+ 3&5251579816361444789\\
+ 4&-12041447989651585149
+ \end{array}
+ \qquad
+ G=\begin{pmatrix}
+ 2&-2&-2&-2\\-2&2&-1&2\\-2&-1&2&0\\-2&2&0&2
+ \end{pmatrix}.
+\]
+The traveller $4$ swaps past $3$ at zero contact and meets $2$ at
+contact two. The quotient is one. In particular the new height of label
+$2$ is $2h_2-3h_4=h_1$. In label order the new matrix is
+\[
+ \begin{pmatrix}2&2&-2&-2\\2&2&-2&-2\\-2&-2&2&1\\-2&-2&1&2\end{pmatrix}.
+\]
+The next comparison involves labels $1,2$. Their contact rows agree
+and the allowance is nonzero. A linear form vanishing on the radical
+would assign the same height to these two roots, which the strict gap
+forbids. Guard D2(i) therefore gives $\mathsf{obstruct}$, not a request
+for more precision. The verdict is \NO. To reproduce the trace, substitute
+\code{[1,2,-2,0,-2,2]} in the code above and inspect the state after
+one sweep:
+\begin{verbatim}
+frame = d._Frame(o.U, w, 1)
+frame.sweep(*frame.next_pair())
+print(frame.h, frame.G)
+print(d.decide(B))
+\end{verbatim}

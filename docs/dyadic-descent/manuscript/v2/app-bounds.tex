@@ -1,0 +1,139 @@
+\section{Checking the precision cutoff}\label{app:bounds}
+Here we finish the proof of Theorem~\ref{thm:cap}. The strategy and the
+choice of the positive row $h$ are in Section~\ref{sec:capproof}.
+Recall $D=n(1+\beta)\ge 2n$ and $n\ge3$. We write $[x]=\log_D x$ for
+positive $x$ in this appendix only. In particular the goal is
+$[G\bar R]\le \mathrm e(n)$.
+
+\paragraph{Why products over embeddings appear.}
+Suppose $u$ is a nonzero algebraic integer in a field $K$ of degree $m$
+over $\Q$. For each embedding $\sigma:K\hookrightarrow\mathbb C$ we know
+an upper bound $|\sigma(u)|\le B_\sigma$. Write $B$ for the bound in
+the chosen embedding and $P$ for the product of all $m$ bounds. Since
+the norm of $u$ is a nonzero integer,
+\[
+             1\le\prod_\sigma|\sigma(u)|\le |u|P/B,
+             \qquad\text{so}\qquad |u|\ge B/P .
+\]
+For two nonzero entries satisfying the same bounds, either ratio of
+absolute values is therefore at most $P$. We could replace all the
+$B_\sigma$ by the largest of them, but this would obscure the saving in
+the precision estimate. We will use this calculation first in $\Q(\rho)$
+and only at the last step in the larger field $\Q(\rho,t)$.
+
+\subsection{One bound for all embeddings together}
+Let $K=\Q(\rho)$. For embeddings $\sigma:K\hookrightarrow\mathbb C$
+let $R_\sigma=\max(1,|\sigma\rho|)$. Then
+\begin{equation}\label{mahler}
+ \prod_\sigma R_\sigma\le D^n .
+\end{equation}
+Indeed these conjugates are among the roots of the monic
+$f(X)=\det(XU+U^T)$. The product of $\max(1,|z|)$ over its roots is at
+most $\max_{|w|=1}|f(w)|$, by the elementary Mahler measure inequality.
+For clarity, average $\log|f(w)|$ on circles $|w|=r>1$ avoiding the roots.
+Each factor $w-z$ contributes $\log\max(r,|z|)$ by expanding the logarithm
+of $1-z/w$ or $1-w/z$ in powers of the smaller ratio and taking real parts.
+Bound the average by the log of the maximum and let $r\downarrow1$.
+For $|w|=1$ every entry of $wU+U^T$ has modulus at most $1+\beta$, so
+the determinant expansion suffices. In particular $\rho\le D^n$.
+
+To see the entry bounds explicitly, write $U=I+T$. The finite series
+$I-T+T^2-\cdots$ shows that $|(U^{-1})_{ij}|$ for $i<j$ is at most
+$\beta(1+\beta)^{j-i-1}$: include each intermediate index or omit it
+in an increasing path. This gives absolute row sums at most
+$(1+\beta)^{n-1}$. Thus $\tr(-U^{-1}U^T)\le n(1+\beta)^n$. The same trace for $-E^{-1}E^T$ is at least
+$-n+\sum_{i<j}E_{ij}^2$, by the nonnegative path expansion for $E^{-1}$.
+Hence $\max|E_{ij}|\le D^{n/2}$, since $n+n(1+\beta)^n\le D^n$.
+
+\subsection{Sizes of the two sets of eigenrows}
+Choose $y^+$ and $y^-$ as nonzero columns of the adjugates of
+$\rho E+E^T$ and its transpose respectively, adjusting signs to be
+positive. These columns exist by simplicity. They and $\ell^\pm$ are
+algebraic integers entrywise. For all embeddings the bounds are
+\begin{align*}
+ |\sigma\lambda_{\pm,i}|&\le X_\sigma:=D^n R_\sigma^{n-1},\\
+ |\sigma y_i^\pm|,\ |\sigma\ell^\pm_i|&\le H_\sigma:=D^{n+n^2/2} R_\sigma^{n-1} .
+\end{align*}
+Indeed, writing $c=-U^{-1}U^T$ as before, we have
+\begin{align*}
+ \adj(\rho I-c)&=\adj(\rho U+U^T)U,\\
+ \rho^{n-1}\adj(\rho^{-1} I-c)&=\adj(U+\rho U^T)U.
+\end{align*}
+These identities follow by factoring out $U^{-1}$ and using $\det U=1$.
+The rows used in the algorithm are rows of these products, up to sign.
+For a base matrix with entries bounded by $B_*\ge1$, entries of either
+pencil at $\sigma$ are bounded by $2B_*R_\sigma$. Each cofactor is
+bounded by $(n-1)!(2B_*R_\sigma)^{n-1}$. Multiplication by the base
+matrix costs at most another factor $nB_*$. Use $B_*=1+\beta$ for $U$
+and $B_*=D^{n/2}$ for $E$, and note $2^{n-1}n!\le n^n$ by induction
+since $(1+1/n)^n\ge2$.
+
+Write $X,H$ for the identity-embedding bounds, $W=\prod X_\sigma$,
+$Y=\prod H_\sigma$. From \eqref{mahler} and $[K:\Q]\le n$,
+\begin{equation}\label{sizes}
+ [X]\le n^2,\qquad [W]\le 2n^2-n,\qquad
+ [Y]\le n^3/2+2n^2-n .
+\end{equation}
+\subsection{Use the positive row to estimate the unknown columns}
+By the opening norm calculation, the absolute ratio of any two nonzero
+entries of the input eigenrows is at most
+$W$ and the corresponding ratio for hidden eigenvector entries is at most
+$Y$. By~\eqref{ratio}, $\delta/\alpha$ and its reciprocal are at most
+$\rho^2Y$. Combining this with $1<t<2$ and the bound on $|b'/a'|$ and
+its reciprocal shows that $|a/b|$ and $|b/a|$ are at most $2\rho^2YW$.
+In \eqref{product} we have $J\le nH^2$, while the denominator is a nonzero
+algebraic integer bounded by $D^{n+1}X_\sigma^2$ at $\sigma$, using the
+bound on $U^{-1}$. Hence
+\[
+ |ab|\le nH^2D^{(n+1)(n-1)}(W/X)^2\le D^{n^2}H^2(W/X)^2.
+\]
+Multiplying the product bound by the ratio bound gives
+\[
+ X\max(|a|,|b|)\le\sqrt 2\rho D^{n^2/2}H W^{3/2}Y^{1/2}.
+\]
+The two boundary generators defining $h$ are coordinate vectors or signed
+pairs of hidden row entries. Both auxiliary coefficients $r_0,s_0$ are bounded by $2H_\sigma$ at each embedding.
+Thus $|hMe_j|\le 4HX\max(|a|,|b|)$ and $|\sigma h_i|\le 4H_\sigma^2$,
+so $1/\min h_i\le4^{n-1}(Y/H)^2$. Combining, we obtain
+\[
+ \max_j\|Me_j\|_1\le 4^n\sqrt 2\rho D^{n^2/2} W^{3/2} Y^{5/2}.
+\]
+Use $M^{-1}=U^{-1}M^TE$ and bound a row sum of $U^{-1}$, a column sum
+of $M$ and an entry of $E$, respectively. Thus $|(M^{-1})_{ij}|\le (1+\beta)^{n-1}D^{n/2}\max_k\|Me_k\|_1$.
+With $G_0=\max_{ij}|(M^{-1})_{ij}|$
+we get, by \eqref{sizes},
+\begin{align*}
+ [G_0]&\le n-1+n/2+n+1/2+n+n^2/2+\tfrac32[W]+\tfrac52[Y]\\
+ &\le \tfrac54 n^3+\tfrac{17}2 n^2 .
+\end{align*}
+Here we bounded $4^n$ by $D^n$, $\sqrt2$ by $D^{1/2}$, and $\rho$ by
+$D^n$. Take $G=D^{5n^3/4+17n^2/2}$, which is independent of the frame.
+
+\subsection{Return to the actual height row}
+Now use the field $K(t)$, of degree at most $d=n(n+1)$. For $n=3$ we
+may use $d=8$: a reciprocal cubic has the factor $X+1$. Every conjugate of
+$v(g_i)$ is bounded by $3nG D^{2n^2}$, since each $X_\sigma\le D^{n^2}$
+by \eqref{mahler}. The quantities $v(g_i)$ are positive algebraic integers: $g_i$ is integral,
+$t$ is integral over $\Z$, and the absolute values in $v$ amount to fixed
+choices of sign on algebraic integers.
+Indeed every conjugate of $t$ has modulus less than two, and the
+two products of row entries in each $v_j$ have conjugates of modulus at
+most $D^{2n^2}$ each. We can therefore use the uniform estimates
+\[
+ \max_j |v_j|\le 3D^{2n^2},\qquad
+ \min_i v(g_i)\ge(3nG D^{2n^2})^{1-d}.
+\]
+The second estimate applies the opening norm calculation to the
+nonzero $v(g_i)$ with the same bound at every embedding. Take
+$\bar R=3D^{2n^2}(3nGD^{2n^2})^{d-1}$. As $3n\le D^2$ and $n\ge3$,
+\[
+ [G\bar R]\le d(2+[G]+2n^2)\le d\left(\tfrac54n^3+11n^2\right).
+\]
+Compare this with the exponent $\mathrm e(n)$ in Section~\ref{sec:heights}.
+For $n\ge4$, subtract our bound from the unrounded exponent and divide
+by $n^3$. The result is
+$n^3/2+n^2/4-19n/4-29/4$, positive at four and increasing thereafter.
+For $n=3$ the new bound is $1062$, below $1437.75$.
+Hence $[G\bar R]\le\mathrm e(n)$ with both $G$ and $\bar R$ depending
+only on $n$ and $\beta$. This completes the proof of
+Theorem~\ref{thm:cap}.\qed

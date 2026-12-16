@@ -1,0 +1,120 @@
+\section{Lazy precision: refine a comparison, not the descent}\label{app:lazy}
+For a practical variant, do not form the large integer row of
+Theorem~\ref{thm:single}. The direction immediately to the right of $1$
+can be used exactly. For any column $v$ in input coordinates store
+\[
+       \mathcal H(v)=\big((A+F)v,Fv\big)\in\Q(\rho)^2
+\]
+with lexicographic order. A comparison first tests the constant term,
+using the second coordinate only on an \emph{exact} tie. Equivalently
+it tests $(A+F)v+\epsilon Fv$ for all sufficiently small positive
+$\epsilon$. The value of $\epsilon$ need not be chosen. In
+Example~\ref{ex:wall}, the actual first comparison to zero at label 1
+is the sign of $(0,4\rho)$; at the division $5(b-a)-a$ has that same
+pair. Both are strictly positive.
+
+\begin{proposition}\label{prop:lazy}
+Algorithm~\ref{alg:decide} remains correct and polynomial in bit
+complexity if its final step is replaced by the following ordered-pair
+sweep. Refinement of numerical intervals never requires undoing a move.
+\end{proposition}
+
+\lead{Rule.}
+Use Algorithm~\ref{alg:sweep} with heights $\mathcal H$, including when
+sorting priorities and testing for halving. Replace the quadratic gap
+test by linear guards: on a positive contact reject equal heights or a
+zero $b-ca$; require positive outputs and, if $b-ca<0$, require the
+new taller-label height to be strictly below $b/2$. Here $a<b$ denote
+the input heights of this crossing. In the division case, with
+$d=b-a$, find a positive integer $k$ satisfying
+\[
+                    0<a-kd<d
+\]
+by doubling and then binary search. Fail if a remainder is zero, if the
+search goes out of range, or if $d$ has first coordinate zero but $a$
+has positive first coordinate (no finite $k$ then works). Allow no
+repeated completed priority pair in an epoch. Use the caps
+\[
+ C=16n\cdot 10n^2(n+3)\operatorname{bitlength}(2n(1+\beta)),\qquad
+ c,k<2^C,\qquad \#\text{epoch restarts}\le n(4C+1),
+\]
+where $c$ denotes a positive contact actually used for a crossing.
+
+\begin{proof}
+Soundness only uses reversibility and the checked signs as in
+Section~\ref{sec:end}; it is independent of the heights. For completeness
+use the frame $L_0$ of Theorem~\ref{thm:single}. Each of its simple
+heights is positive in lexicographic order. The integer row $w$ of that
+theorem is positive in the \emph{same} basis. We use $w$ only in the proof.
+
+\lead{Two orders, one set of allowed crossings.}
+Every real root has the same sign for both functionals, by its coordinates
+in this basis. For a positive contact, even the order of the two endpoint
+heights agrees. Indeed Lemma~\ref{lem:gap} applies to \emph{every} strictly
+positive real functional in the hidden basis (its proof uses no integrality
+of the heights). The difference cannot vanish there and the cone of such
+functionals is convex. Apply this to $w$ and to $A+(1+\epsilon)F$ for
+sufficiently small $\epsilon>0$.
+
+The sign of $b-ca$ is the sign on a reflected root. In a division,
+for every fixed integer $j$, $a-jd$ is the height of the real root $r_j$
+from Section~\ref{sec:sweep}. Thus the two strict inequalities certifying
+the integer-row quotient also certify the same finite quotient for
+the ordered pairs. In particular the unbounded case cannot occur.
+The halving inequalities for a sign change or division follow for the
+pairs by applying the same real inequalities at all sufficiently small
+$\epsilon>0$. So every finite prefix is made of legal crossings, and
+integer heights along it never increase, even though the \emph{schedule}
+need not be the integer schedule. The route and first-repetition arguments
+use only the order, addition, and integer multiples of heights once these
+local facts hold. Thus Lemma~\ref{lem:schedule} applies unchanged.
+
+\lead{Why the caps suffice.}
+Put $W=\max(2,\|w\|_\infty)\le T^{12n+2}$ by Section~\ref{sec:height}.
+The integer comparison gives $c\le1+W$ and $k\le W$ as in
+Section~\ref{sec:sweep}. Also each current positive real root has
+coordinate sum at most $W$ in the hidden basis, since its simple integer
+heights are at least one. Write its pair as $(u,v)$. The proof of
+Theorem~\ref{thm:single} bounds every coordinate of the two hidden simple
+rows by $T^5$ in magnitude and every nonzero coordinate away from zero
+by $T^{-5(n-1)}$. Consequently
+\[
+  2^{-C}\le
+  \begin{cases} u & \text{if }u>0,\\ v & \text{if }u=0 \end{cases}
+  \le WT^5\le 2^C.
+\]
+For the lower bound there is no cancellation: all simple first entries
+are nonnegative, and if $u=0$ only simples with zero first entry and
+positive second entry can occur. Each label can cause at most $2C$
+halvings while its first entry stays positive, then one transition to zero,
+then at most $2C$ halvings of the second entry. This proves the restart
+bound. A bound on just the first entries would not have sufficed.
+
+\lead{No promise on the input.}
+The caps bound both the number of operations and the bit length of each
+multiplier. Thus the basis and the polynomial representatives of its
+heights have polynomial bit length: each update is a sum of at most two
+integer multiples and there are polynomially many updates. One can
+reduce the initial polynomials modulo the monic $f$; subsequent linear
+updates do not increase degree. The signature method of
+Section~\ref{sec:end} decides each sign, including equality, in polynomial
+bit time. This proves the proposition.
+\end{proof}
+
+\lead{Computing only the requested signs.}
+The factorization $U+tU\T=(tI-c_U)\T U\T$ gives
+$K(U)=-\adj(\rho I-c_U)\T U$. In particular $A$ is the negative first
+row of $\adj(\rho I-c_U)$, so $A c_U=\rho A$ follows directly from
+this construction once the determinant is checked. Represent each pair
+by two integer polynomials. Keep one isolating
+interval for $\rho$. If a polynomial interval excludes zero, its sign is
+settled. Otherwise test equality exactly, e.g. by Section~\ref{sec:end}
+or by testing whether the gcd with the squarefree part has a zero in
+the isolating interval. If nonzero, narrow the interval until it gives
+the sign, then continue at the pending comparison. Polynomially many
+bits suffice: a nonzero integral polynomial value is bounded below by
+the inverse product of its other conjugate bounds as in
+Lemma~\ref{lem:margin}, while the sum of the widths of its individual
+monomials is at most the interval width times a polynomial-bit bound
+on the sum of their absolute derivatives. None of these steps changes
+any stored polynomial, priority, slot, or basis column.

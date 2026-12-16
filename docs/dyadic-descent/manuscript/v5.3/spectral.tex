@@ -1,0 +1,142 @@
+\section{Linear forms on the root lattice}\label{geometry}
+
+Fix a connected acyclic quiver $Q$ for which $E+E\T$ is indefinite. We shall construct two linear forms $\lambda_+$ and $\lambda_-$ with the following properties:
+\begin{itemize}
+\item The sign of a real root $x$ after sufficiently many applications of $\Phi$ is the sign of $\lambda_+x$.
+\item For almost every $u>0$ the form $\lambda_+-u\lambda_-$ is positive on a suitable system of simple roots.
+\end{itemize}
+We need the first assertion to interpret the sign test, the second to justify the choice of heights. Both depend on the strict inequalities~\eqref{edge} below.
+
+\begin{proposition}\label{spec}
+The largest real eigenvalue $\rho$ of $\Phi$ is greater than $1$ and simple. There exist strictly positive columns $\xi,\eta$ such that
+\begin{equation}\label{xi}
+              \Phi\xi=\rho\xi,\qquad \Phi\eta=\rho^{-1}\eta.
+\end{equation}
+For $\theta_i=\eta_i/\xi_i$ we have, on each arrow $i\to j$,
+\begin{equation}\label{edge}
+                       \theta_i<\theta_j<\rho^2\theta_i.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Recall that $E=I-N$. For $x\ge1$ consider the nonnegative matrix
+\[
+                    H_x=\frac{xN+N\T}{1+x}.
+\]
+Its largest eigenvalue in modulus is a positive eigenvalue $r(x)$ with positive right and left eigenvectors, unique up to scaling. Here is a quick verification. Maximize $r$ subject to $H_xv\ge rv$ on the nonnegative simplex $\sum v_i=1$. A maximum exists since the column sums bound $r$ from above. Apply the strictly positive matrix $(I+H_x)^{n-1}$ to both sides and renormalize. We get $v>0$, and any strict inequality would now be strict everywhere, contradicting maximality. Comparing an eigenvector to $v$ at a coordinate of largest absolute ratio gives the modulus bound. For the eigenvalue $r$ equality propagates along edges, giving a one-dimensional eigenspace. Apply the same argument to the transpose.
+
+The minimum and maximum ratios $(H_yv)_i/v_i$ bound $r(y)$, as is seen by pairing with a positive left eigenvector of $H_y$. Thus $r(x)$ is continuous. We have $r(1)>1$ since $2(I-H_1)$ is indefinite, and $r(x)\to0$ since $H_x$ tends to the nilpotent matrix $N$. Take $\rho$ to be the last solution of $r(x)=1$. From
+\[
+                xE+E\T=(1+x)(I-H_x)
+\]
+we see that $\rho$ is the largest real eigenvalue of $\Phi$; for larger $x$ the spectral radius of $H_x$ is less than $1$. Positive right and left eigenvectors $\xi$ and $\eta\T$ of $H_\rho$ at $1$ satisfy~\eqref{xi}.
+
+We prove~\eqref{edge} by putting a flow on the graph. For each edge, in \emph{both} directions, set
+\[
+   g_{ij}=\eta_i(\rho N+N\T)_{ij}\xi_j,\qquad
+   g_i=\sum_j g_{ij}=\sum_j g_{ji}=(1+\rho)\xi_i\eta_i.
+\]
+The two equalities for the sums follow from the two eigenvector equations. On an arrow $i\xrightarrow{b} j$,
+\begin{equation}\label{flow}
+ \frac{g_{ji}}{g_{ij}}=\frac{\theta_j}{\rho\theta_i},\qquad
+ g_{ij}g_{ji}=\frac{\rho b^2}{(1+\rho)^2}\,g_i g_j.
+\end{equation}
+Thus it suffices to show that the maximum $q$ of the ratios $g_{ji}/g_{ij}$ over \emph{ordered} pairs of neighbors is less than $\rho$.
+
+Suppose $q\ge\rho$ and choose $i,j$ attaining it, regardless of the arrow direction. At $i$ the flow coming in from $j$ is $qg_{ij}$. The flow coming in from all other vertices is at least $(g_i-g_{ij})/q$. Consequently
+\[
+ g_i\ge qg_{ij}+(g_i-g_{ij})/q,\qquad g_i\ge(1+q)g_{ij}.
+\]
+Interchanging incoming and outgoing at $j$ gives $g_j\ge(1+q)g_{ij}$. Multiplication and~\eqref{flow} give
+\[
+               b^2\frac{(1+q)^2}{q}\le\frac{(1+\rho)^2}{\rho}.
+\]
+The function on the left for $b=1$ is strictly increasing for $q>1$. Since $b$ is a positive integer, $b=1$, $q=\rho$, and all the estimates are equalities.
+
+In particular $g_i=g_j$, and on every other edge incident with either vertex the maximal ratio is attained in the opposite direction. Repeating the argument shows that all edge weights are $1$ and all $\xi_i\eta_i$ have the same value $G$. The two flows on each edge are then $G,\rho G$. Adding the incoming and outgoing flows at a vertex shows that its degree is two. But $E+E\T$ would then be a graph Laplacian, a contradiction.
+
+Finally set
+\begin{equation}\label{rows}
+                  \lambda_+=\eta\T E,\qquad \lambda_-=\xi\T E.
+\end{equation}
+Since $\Phi$ preserves $E$, these are left eigenvectors for $\rho$ and $\rho^{-1}$, respectively. The equation for $\xi$ gives
+\begin{equation}\label{nondeg}
+ \lambda_+\xi=\frac{\xi\T N\eta-\eta\T N\xi}{1+\rho}
+ =\frac{1}{1+\rho}\sum_{i,j}N_{ij}\xi_i\xi_j(\theta_j-\theta_i)>0.
+\end{equation}
+The eigenspace at $\rho$ is one-dimensional. A nontrivial Jordan block would put $\xi$ in the image of $\Phi-\rho I$, which~\eqref{nondeg} excludes.
+\end{proof}
+
+\begin{definition}
+A \emph{change at a sink} $k$ applies the simple reflection $s_k$ to all members of the current simple basis. In the new basis the Euler matrix is obtained by reversing the arrows at $k$. Indeed the basis vectors are $-e_k$ at $k$ and $e_j+N_{jk}e_k$ at $j\ne k$, in the old coordinates. The inverse change is a \emph{change at a source}. We keep the vertex labels, regardless of their topological order.
+\end{definition}
+
+The advantage of using the Euler form, rather than the symmetric form, is that it has dual bases even if the latter is singular. Write
+\begin{equation}\label{dual}
+ \begin{array}{lll}
+ P_i=E\iT e_i,& \ang{P_i}{x}=x_i,\\
+ I_i=E^{-1}e_i,&\ang{x}{I_i}=x_i.
+ \end{array}
+ \qquad I_i=-\Phi P_i.
+\end{equation}
+After a basis change the new duals, like the new simple roots, are vectors in the original lattice. We continue to use $\Phi$ for the same linear operator in that lattice.
+
+\begin{lemma}\label{dualchange}
+A change at a sink $k$ replaces $P_k$ by $\Phi^{-1}P_k$ and fixes all other $P_i$. A change at a source $k$ replaces $P_k$ by $\Phi P_k$.
+\end{lemma}
+\begin{proof}
+Use the current basis as the coordinate basis. At a sink we have $P_k=e_k$. By Lemma~\ref{product}, $\ang{\Phi^{-1}P_k}{x}=-\ang{x}{e_k}$. This takes value one on $-e_k$ and zero on every $e_j+N_{jk}e_k$, $j\ne k$. The other coordinate functionals are unchanged. Invert this calculation at a source.
+\end{proof}
+
+Let $h_u=\lambda_+-u\lambda_-$ for $u>0$. On each of the vectors $P_i$ and its translates by $\Phi$, both $p(x)=-\lambda_+ x$ and $q(x)=-\lambda_- x$ are positive. Indeed
+\[
+ p(P_i)=\rho^{-1}\eta_i,\qquad q(P_i)=\rho\xi_i,\qquad
+ p(\Phi x)=\rho p(x),\quad q(\Phi x)=\rho^{-1}q(x)
+\]
+for the original duals, by Lemma~\ref{product} and~\eqref{dual}. Thus $h_u(x)=0$ at the single value $u=r(x)=p(x)/q(x)$ for such an $x$.
+
+\begin{definition}\label{walls}
+The numbers $\rho^{2m}r(P_i)$ for $m\in\Z$, $1\le i\le n$, are called \emph{walls}. An open interval between consecutive distinct walls is a \emph{chamber}.
+\end{definition}
+
+\begin{proposition}\label{chamber}
+For each chamber there is a basis obtained by changes at sources and sinks on which $h_u$ is strictly positive for all $u$ in that chamber.
+\end{proposition}
+\begin{proof}
+Write $r_i$ for the value of $r$ on the current $P_i$. Initially $r_i=\rho^{-2}\theta_i$. By~\eqref{edge}, $r_i<r_j<\rho^2r_i$ for each arrow $i\to j$. By Lemma~\ref{dualchange} the same rule continues to hold: reversing a sink divides its number by $\rho^2$, and reversing a source multiplies its number by $\rho^2$.
+
+Fix $u$ in the chamber. We want
+\begin{equation}\label{window}
+                           r_i<u<\rho^2r_i\quad(1\le i\le n).
+\end{equation}
+If the largest number is greater than $u$, its vertex is a sink. Divide this number by $\rho^2$ by reversing that sink. Repeat as necessary. Next, while the smallest number is less than $u/\rho^2$, reverse the corresponding source. For each vertex there is exactly one number in its progression from Definition~\ref{walls} satisfying~\eqref{window}. Each operation moves one number one step closer to that value. The choices work for the entire chamber.
+
+It remains to pass from the duals to the new simple roots $x_i$. Writing $N$ for the new arrow matrix, invert~\eqref{dual}:
+\[
+ x_i=P_i-\sum_jN_{ij}P_j=I_i-\sum_jN_{ji}I_j.
+\]
+Apply $h_u$ to the first expression at $u=r_i$ and to the second at $u=\rho^2r_i$. We get
+\begin{align*}
+ h_{r_i}(x_i)&=\sum_jN_{ij}q(P_j)(r_j-r_i),\\
+ h_{\rho^2r_i}(x_i)&=\rho^2\sum_j N_{ji}q(\Phi P_j)(r_i-r_j).
+\end{align*}
+Both expressions are nonnegative and at least one is positive, since $i$ has a neighbor. As $h_u(x_i)$ is affine in $u$, it is positive throughout~\eqref{window}.
+\end{proof}
+
+\begin{example}\label{star}
+For the matrix $E$ in~\eqref{qm}, put $a=2/(1+\rho)$, where $\rho=3+2\sqrt2$. We can take
+\[
+ \xi=(1,a,a)\T,\qquad \eta=(1,\rho a,\rho a)\T.
+\]
+The numbers at vertices $1,2,3$ are $\rho^{-2},\rho^{-1},\rho^{-1}$. Thus~\eqref{window} holds in the original basis for $\rho^{-1}<u<1$. For $1<u<\rho$ we must raise the number at $1$. This is allowed since $1$ is a source. The two walls contributed by $2$ and $3$ coincide.
+\end{example}
+
+\begin{corollary}\label{tail}
+Neither $\lambda_+$ nor $\lambda_-$ vanishes on a real root $x$. For all sufficiently large $m$, the sign of $\Phi^m x$ is $\sgn(\lambda_+ x)$.
+\end{corollary}
+\begin{proof}
+Choose any one chamber and a parameter $u$ in it. In the basis of Proposition~\ref{chamber} every real root has one sign, so its absolute height is at least the smallest height of a basis vector. In particular
+\[
+          |h_u(\Phi^m x)|=|\rho^m\lambda_+x-u\rho^{-m}\lambda_-x|
+\]
+is bounded away from zero for all integers $m$. Letting $m$ tend to $+\infty$ and $-\infty$ proves the two nonvanishing assertions. For large positive $m$ the first term determines the sign and the absolute height tends to infinity. The two bases disagree on the signs of only finitely many roots, so the sign in the original basis is the same for large $m$.
+\end{proof}

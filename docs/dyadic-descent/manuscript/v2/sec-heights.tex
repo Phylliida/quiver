@@ -1,0 +1,265 @@
+\section{Choosing and rounding the heights}\label{sec:heights}
+An order has now been selected. At this order we have to compute an
+integer row $w$ using only $U=U(B,\sigma)$. Recall what the descent
+needs. In an early trial, the row may have a small error on each
+\emph{input} vector. In the last trial it must itself be positive on
+every \emph{hidden simple} vector. The distinction matters even in two
+dimensions: errors of size one on $e_1,e_2$ can give an error of size
+$2m+1$ on $(m+1)e_1-me_2$.
+
+In this section assume a frame $L$ for a connected wild acyclic quiver
+$Q_0$ in topological order. The computation of the row terminates even
+without this assumption (Section~\ref{sec:complexity}). We use the frame
+only to prove that the resulting heights are suitable.
+
+\subsection{Constructing a row from the input matrix}\label{sec:heightrow}
+We want a row that becomes a positive multiple of $\vphi_u=\ell^+-u\ell^-$
+in the hidden coordinates, possibly up to a common sign, with $u$ generic.
+There are three choices to make: two representatives of eigenlines, their
+relative sign, and their relative scale.
+
+\paragraph{Representatives.}
+Let $\rho>1$ be the largest real eigenvalue of $c=c_U$. By
+Lemma~\ref{lem:frame} and Theorem~\ref{thm:ringel}, $\rho$ and $\rho^{-1}$
+are simple. Choose the first nonzero rows of the following matrices:
+\[
+ \lambda_+\colon\ \adj(\rho I-c),\qquad
+ \lambda_-\colon\ \rho^{n-1}\adj(\rho^{-1} I-c).
+\]
+The adjugate is the transpose of the cofactor matrix. At a simple
+eigenvalue it is nonzero; $\adj(A)A=\det(A)I$ makes the chosen rows
+left eigenvectors. The factor $\rho^{n-1}$ clears negative powers,
+so both rows have entries in $\Z[\rho]$.
+
+\paragraph{Relative sign.}
+Replace $\lambda_-$ by its negative if necessary to ensure
+\begin{equation}\label{eq:signrule}
+(\lambda_++\lambda_-)\,U^{-1}(\lambda_++\lambda_-)^T>0.
+\end{equation}
+This scalar cannot vanish by Lemma~\ref{lem:ab}. With this choice
+the two row scales in that lemma have opposite signs, as required by
+the minus sign in $\vphi_u$.
+
+\paragraph{Relative scale.}
+Let $a',b'$ be the first nonzero entries of $\lambda_+,\lambda_-$,
+respectively. We use
+\[
+ t=2^{1/(n+1)},\qquad v=t|b'|\lambda_+ + |a'|\lambda_- .
+\]
+Apart from a common positive factor, the multipliers normalize the first
+nonzero entries to absolute values $t$ and $1$. Normalizing prevents an
+arbitrary choice of eigenrow from dominating the other. The factor $t$ has higher degree than $\rho$. The key is that it
+prevents cancellation on every projective and every Coxeter translate
+of one, even though we have no list of these vectors.
+
+\begin{lemma}[transport of heights]\label{lem:beacon}
+There are $\eps\in\{\pm1\}$, $\xi>0$ and a generic $u>0$ (in the sense of Theorem~\ref{thm:slice}) with $v\circ L^{-1}=\eps\,\xi\,\vphi_u$. Moreover $v$ vanishes on $L^{-1}(\ker C_{Q_0})$.
+\end{lemma}
+
+\begin{proof}
+Write $\ell^\pm L=a_\pm\lambda_\pm$ as in Lemma~\ref{lem:ab}.
+By~\eqref{eq:signrule}, $a_+a_-<0$. With $\eps=\sgn a_+$, put
+\[
+ \xi=\frac{t|b'|}{|a_+|},\qquad
+ u=\frac{|a'|}{\xi |a_-|} .
+\]
+Then
+\[
+ vL^{-1}=\frac{t|b'|}{a_+}\ell^++\frac{|a'|}{a_-}\ell^-
+       =\eps\xi(\ell^+-u\ell^-).
+\]
+If $u$ were not generic, it would equal the slope $\tau(x)$ of some
+$x=\Phi^jP_i$. This would give $\vphi_u(x)=0$. Writing $y=L^{-1}x$,
+we would therefore have
+\[
+                   t|b'|\lambda_+(y)+|a'|\lambda_-(y)=0 .
+\]
+The two coefficients of this equation in $t$ belong to $\Q(\rho)$,
+since $y$ is integral. The first coefficient is nonzero: indeed,
+$a_+\lambda_+(y)=\ell^+(x)=-\rho^{j-1}y_i^-\ne0$ by
+Lemma~\ref{lem:perron}(b). Thus $t$ would belong to $\Q(\rho)$. This is
+impossible: $X^{n+1}-2$ is irreducible by Eisenstein at $2$, whereas
+$[\Q(\rho):\Q]\le n$ by the characteristic polynomial.
+
+Finally, for $x\in\ker C_{Q_0}$ each simple reflection fixes $x$, so
+$\Phi x=x$. Applying the eigenrows gives
+$\ell^\pm(x)=\rho^{\pm1}\ell^\pm(x)$, forcing both evaluations to vanish.
+\end{proof}
+
+\subsection{The integer heights}
+At precision $b=\mathrm{bits}$ the algorithm obtains rational intervals
+$[lo_i,hi_i]$ containing $v_i$. We use the same denominator for every
+coordinate, so rounding will compare heights on a common scale. Set
+\[
+ \mathrm{size}=\max_i\max(-lo_i,hi_i),\qquad
+ \psi=\frac{2^b}{\mathrm{size}}v .
+\]
+The denominator is positive since $v\ne0$. Refine the intervals,
+recomputing $\mathrm{size}$ each time, until
+$4\cdot2^b(hi_i-lo_i)\le\mathrm{size}$ for all $i$. Then put
+\[
+ w_i=\operatorname{round}(2^b lo_i/\mathrm{size}).
+\]
+Approximating by the lower endpoint costs at most $1/4$ after scaling;
+rounding costs at most $1/2$. Thus
+\begin{equation}\label{eq:round}
+ |w_i-\psi(e_i)|\le\tfrac34,\qquad
+ \tfrac34\,\mathrm{size}\le\max_i|v_i|\le\mathrm{size} .
+\end{equation}
+The lower bound follows from $\mathrm{size}\le\max_i|v_i|+\max_i(hi_i-lo_i)$.
+
+There is no need to guess the overall sign $\eps$ in Lemma~\ref{lem:beacon}.
+Absorb it into the target frame: multiplying all columns by $-1$ preserves both the Euler Gram matrix and membership in the root system.
+
+\begin{proposition}[valid at every precision]\label{prop:valid}
+Take the basis $\Gamma$ of Theorem~\ref{thm:slice} at the parameter $u$
+of Lemma~\ref{lem:beacon}. Write $Q_1$ for its acyclic type in topological
+order and $L_1=\eps\,\theta_\Gamma L$. Then for every precision, the input $(U,w,1)$ is valid for $(L_1,\psi\circ L_1^{-1})$.
+\end{proposition}
+
+\begin{proof}
+We check the four conditions of Definition~\ref{def:valid}.
+
+\emph{The frame (V1).} $L_1^TE_{Q_1}L_1=L^T\theta_\Gamma^TE_{Q_1}\theta_\Gamma L=L^TE_0L=U$, because $\Gamma$ is exceptional of type $Q_1$; and $L_1e_k=\eps\theta_\Gamma(Le_k)\in\theta_\Gamma(\Dl)=\Dl_{Q_1}$.
+
+\emph{Heights (V2) and (V3).} The simple heights in the new coordinates are
+\[
+ (\psi\circ L_1^{-1})(e_a)=\eps\psi(L^{-1}\gamma_a)
+                 =\frac{2^b\xi}{\mathrm{size}}\vphi_u(\gamma_a)>0.
+\]
+For an input column $L_1e_i$, the same functional has value $\psi(e_i)$,
+which differs from $w_i$ by less than one by~\eqref{eq:round}.
+
+\emph{The radical (V4).} We have
+$\ker C_{Q_1}=\theta_\Gamma(\ker C_{Q_0})$ by congruence. The vanishing
+in Lemma~\ref{lem:beacon} therefore gives (V4).
+\end{proof}
+
+\subsection{The final precision}
+An early trial may ask for more precision; the last one is not allowed
+to do so on a positive instance. Our error estimate on each input vector
+does not yet imply this. We must control the same rounding error on every
+vector of a simple basis, whose input coordinates are unknown.
+Assume $n\ge3$ throughout the precision bound; the decision procedure accepts smaller components as acyclic. Let $\beta=\beta(B)$, $A=1+\beta$, and
+\[
+\mathrm{e}(n)=\Big\lfloor\frac{2n^6+6n^5+30n^4+15n^3+3}{4}\Big\rfloor,\qquad \mathrm{limit}=\bl(2n)+\mathrm{e}(n)\cdot\bl(nA).
+\]
+Then $2^{\mathrm{limit}}>2n\,(nA)^{\mathrm e(n)}$. For $a\in[n]$ put $g_a=\eps L^{-1}\gamma_a$. These are precisely
+the integer vectors that $L_1$ maps to the simple roots of $Q_1$.
+
+\begin{theorem}[precision bound]\label{thm:cap}
+There are $G,\bar R\ge1$, depending only on $n$ and $\beta$, with $G\bar R\le(nA)^{\mathrm e(n)}$, such that $\|g_a\|_\infty\le G$ for all $a$, and
+\[
+\max_k|v(e_k)|\le\bar R\,\min_a v(g_a).
+\]
+\end{theorem}
+
+Before proving the estimate, let us see why it suffices.
+\begin{corollary}\label{cor:exact}
+At $\mathrm{bits}=\mathrm{limit}$, the input $(U,w,0)$ is valid for $(L_1,w\circ L_1^{-1})$.
+\end{corollary}
+
+\begin{proof}
+We retain (V1), use the row $w$ itself in (V3), and no longer need (V4). Only (V2)
+needs proof: $w(g_a)>0$ for every $a$. By~\eqref{eq:round} and Theorem~\ref{thm:cap},
+\[
+w(g_a)\ge\psi(g_a)-\tfrac34\|g_a\|_1\ge\frac{2^{\mathrm{limit}}}{\mathrm{size}}\,\frac{\max_k|v_k|}{\bar R}-\tfrac34nG\ge\tfrac34\Big(\frac{2^{\mathrm{limit}}}{\bar R}-nG\Big)>0,
+\]
+since $2^{\mathrm{limit}}>2n(nA)^{\mathrm e(n)}\ge 2nG\bar R$.
+\end{proof}
+
+\subsection{How to bound a basis that we do not know}\label{sec:capproof}
+The difficulty in Theorem~\ref{thm:cap} is an apparent circularity. A
+lower bound on the smallest simple height would bound root coordinates:
+the height of a positive root is a sum of simple heights with nonnegative
+integer coefficients. But to estimate the simple height $v(g_i)$ by
+algebraic separation we seem to need the unknown coordinates $g_i$ first.
+
+The way out is to change the \emph{functional}, not the basis. We will
+choose a second functional positive on exactly the same simple roots.
+This auxiliary row may depend on the hidden quiver. It is never computed.
+Its purpose is to estimate coordinates without using $v(g_i)$.
+
+\paragraph{Fix the coordinates.}
+Work in the final simple basis. Set $M=L_1$, $E=E_{Q_1}$ and
+$D=n(1+\beta)$. Thus
+\[
+ M^TEM=U,\qquad g_i=M^{-1}e_i,\qquad vM^{-1}>0.
+\]
+In the rest of this proof $y^\pm$ and $\ell^\pm$ refer to $Q_1$, not
+$Q_0$. We can choose the two positive eigenvectors to be algebraic over
+$\Q$ by taking nonzero columns of the adjugates of $\rho E+E^T$ and
+its transpose, correcting their signs. We fix these choices. Why might
+this help if $E$ itself is unknown? Its entries can be bounded from $U$:
+\[
+ -n+\sum_{i<j} E_{ij}^2\le\tr(-E^{-1}E^T)=\tr(c_U).
+\]
+Indeed $(E^{-1})_{ij}$ counts directed paths and includes all direct
+arrows. Expanding the trace gives the inequality. Thus the eigenvectors
+we have just chosen depend on a matrix of controlled size.
+
+\paragraph{Control the scales of both rows.}
+Here $a,b$ denote scale factors, not indices or bit lengths. With
+$a,b$ defined by $\ell^+M=a\lambda_+$ and $\ell^-M=b\lambda_-$,
+put $J=\ell^+(y^+)>0$. Then
+\begin{equation}\label{product}
+ ab=J/(\lambda_-U^{-1}\lambda_+^T).
+\end{equation}
+This is Lemma~\ref{lem:ab}. To control the
+\emph{ratio}, write $vM^{-1}=\alpha\ell^+-\delta\ell^-$, where
+$\alpha=t|b'|/a$ and $\delta=-|a'|/b$. Evaluating on $E^{-T}e_i$ and
+$E^{-1}e_i$, both nonzero and nonnegative, gives
+\[
+ -\alpha\rho^{-1}y_i^-+\delta\rho y_i^+>0,
+ \qquad \alpha y_i^--\delta y_i^+>0.
+\]
+The two inequalities say that $\alpha y_i^-$ is strictly between
+$\delta y_i^+$ and $\rho^2\delta y_i^+$. Since $\rho>1$ this forces
+$\delta>0$, hence also $\alpha>0$. Dividing gives
+\begin{equation}\label{ratio}
+ \rho^{-2}\frac{y_i^-}{y_i^+}<\frac{\delta}{\alpha}<\frac{y_i^-}{y_i^+},
+ \qquad |a/b|=t|b'/a'|\,\delta/\alpha.
+\end{equation}
+Thus no entry of the unknown $M$ is needed on the right of either bound.
+
+
+\paragraph{Choose a second positive row.}
+We need simple heights that are easy to bound from below. Think of
+sliding along the line segment between two functionals until a coordinate
+becomes zero. The endpoints are easier to describe than the point the
+algorithm chose. More precisely, consider the cone in the $(r,s)$-plane
+\[
+ r,s\ge0,\qquad r\ell^+-s\ell^-\ge0 \quad\text{coordinatewise}.
+\]
+It has interior by the strict inequalities at $(\alpha,\delta)$. Its intersection with $r+s=1$ is a closed line segment of positive
+length. At each endpoint one inequality becomes equality. Consequently each
+of the two boundary rays can be generated by a coordinate vector or by
+$\pm(\ell^-_i,\ell^+_i)$ for an active nontrivial inequality. Add these
+two generators to get $(r_0,s_0)$. Then
+\[
+ h=r_0\ell^+-s_0\ell^->0,\qquad
+ \|Me_j\|_1\ \le\ \frac{|hMe_j|}{\min_i h_i}.
+\]
+For the inequality, all the entries of $Me_j$ have one weak sign,
+so there is no cancellation:
+$|hMe_j|=\sum_i h_i |M_{ij}|\ge(\min_i h_i)\|Me_j\|_1$. The
+numerator is controlled by \eqref{product}--\eqref{ratio}, since
+$hM=r_0a\lambda_+-s_0b\lambda_-$. The denominator is controlled by a
+field norm in $\Q(\rho)$: $h$ is formed entirely from the hidden Euler
+matrix and bounded algebraic eigenvectors. This breaks the apparent
+circularity. In particular the irrational perturbation $t$ need not be
+adjoined at this stage.
+
+
+\paragraph{Return to $v$.}
+The bound on $M$ gives one on $M^{-1}=U^{-1}M^TE$, so we can now apply
+algebraic separation to $v(g_i)$. This time we use the larger field
+$\Q(\rho,t)$. In both applications, separation uses the same elementary
+fact: the product of all conjugates of a nonzero algebraic integer, with
+multiplicities, is a nonzero integer. Upper bounds on all but one of the
+factors bound the last one away from zero.
+
+Appendix~\ref{app:bounds} supplies the numerical estimates and completes
+the proof of Theorem~\ref{thm:cap}. In fact it gives a sufficient bit
+budget of order $n^5\log D$. We retain the more conservative cutoff in
+the decision procedure to match the supplied implementation.

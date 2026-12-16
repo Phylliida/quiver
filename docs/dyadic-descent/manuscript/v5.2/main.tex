@@ -1,0 +1,168 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor}
+\definecolor{ink}{RGB}{4,76,100}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=.2em,topsep=.45em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{T}}
+\newcommand{\pa}[2]{(#1,#2)}
+\newcommand{\la}{\lambda}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{ink}{\textbf{#1}}\quad}
+\title[Mutation-acyclicity in polynomial time]{Mutation-acyclicity in polynomial time\\via a Laurent matrix and integer descent}
+\author{Quiver mutation project \textperiodcentered\ short proof draft (v5.2)}
+\thanks{AI-assisted research draft. Not refereed. The argument and the new algorithm have not been formally verified.}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give a deterministic polynomial-time test for whether a quiver can
+be made acyclic by mutation. We count bit operations, with arrow
+multiplicities given in binary. A Laurent matrix constructed from cycle
+sums separates two cases. In the positive semidefinite case we look for a short
+mutation sequence. In the indefinite case we instead look for a basis of real
+roots. A nullvector selects the order of the basis; a row and a column
+of an adjugate determine how to reduce it by adjacent reflections.
+We prove that one integer rounding suffices, even when the preferred
+direction gives zero height to a root. An alternative implements the
+same one-sided choice by refining individual comparisons.
+\end{abstract}
+\maketitle
+\section{The problem and the algorithm}\label{sec:intro}
+A single mutation opens a directed triangle with one arrow on each
+side into a path. Double all three arrows and the answer changes:
+every mutation merely reverses the doubled triangle. In a larger
+quiver we can still search for a sequence that removes all directed
+cycles. What tells us when to stop searching and answer no?
+
+For a skew-symmetric integer matrix $B=(b_{ij})$, draw $b_{ij}$ arrows
+$i\to j$ when $b_{ij}>0$. Mutation at $k$ negates its row and column and
+changes every other entry by
+\[
+                [b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+,
+                 \qquad [x]_+=\max(x,0).
+\]
+We ask whether finitely many mutations can remove all directed cycles.
+Call such inputs \emph{mutation-acyclic}, or positive instances.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic algorithm that decides mutation-acyclicity
+for every skew-symmetric integer matrix $B$ of size $n$. Its bit cost is
+polynomial in $n$ and $\log(2+\beta)$, where
+$\beta=\max(\{0\}\cup\{|b_{ij}|:1\le i,j\le n\})$.
+\end{theorem}
+
+Tang~\cite[Theorem 1.1]{Ta} proved decidability for skew-symmetrizable
+matrices. We restrict the input to skew-symmetric matrices and give a
+polynomial bit bound, including for rejection. The distinction between
+deciding and exhibiting mutations matters even for three vertices:
+the directed triangle with multiplicities $2,2m,2m+2$ requires exactly
+$m$ mutations for each integer $m\ge1$ (Section~\ref{sec:end}).
+
+\lead{What replaces the search?}
+Take the upper triangular part of $-B$ in some order and put ones on
+the diagonal. Call the result $U$. A topological order would make
+all its off-diagonal entries nonpositive. A cyclic input has no such
+order. Instead we try to reach such a matrix by changing the basis:
+\[
+                  P\T U P=V,\qquad V_{ij}\le 0\quad(i<j).
+\]
+We require $V$ to be upper unitriangular. Apart from initial sign
+choices, each change exchanges two adjacent columns and reflects one
+in the other, with sign corrections. Reading those moves backwards proves that
+the original basis consists of real roots for the acyclic system defined
+by $V$. A separate sign test on $U$ turns this information into a
+certificate of mutation-acyclicity. Arbitrary integral congruence is
+not our test.
+
+\lead{How to choose the order.}
+Fomin and Neville~\cite[Definitions 4.2 and 8.1]{FN} associate a
+unipotent companion and an Alexander polynomial to an ordered quiver.
+Neville~\cite[Theorem 1.1]{Ne} proves total properness for
+mutation-acyclic quivers. We need a particular order, not just an
+invariant polynomial. We build a labelled Laurent matrix $M(t)$
+\emph{before} choosing any order. Its entries keep the signs we need.
+
+\begin{itemize}
+\item At $t=-1$ we recover $-B$. At $t=1$ we get a symmetric matrix.
+When it is positive semidefinite we can try actual mutations with a
+polynomial stopping rule. The two opening triangles illustrate this branch.
+\item Otherwise we use the largest real determinant zero $\rho$, which
+must be simple and greater than one on a positive instance. The signs
+of a right nullvector of $M(\rho)$ determine a candidate $U$. An eigenrow
+of the corresponding reflection product gives the sign test.
+\item We still need to find the basis change. We attach heights to the
+columns and reflect to decrease them. The challenge is to compute usable
+heights \emph{before} we know the acyclic basis in which they must be
+positive.
+\end{itemize}
+
+\lead{Why one row?}
+Our running example is the cycle with successive multiplicities
+$12,2,10$. Its most natural height row gives the first column height
+\emph{zero}. We must know which side of zero to take and how much
+precision will preserve that choice. Modulo the action of the reflection product, the directions we use
+form a circle with at most $n$ marked points. We can bound a hidden basis on a
+long arc by using an adjugate. We can then carry the bound to the arc
+immediately to the right of our chosen point. Only the proof uses the existence of a long arc. The algorithm rounds once; alternatively it can use
+exact comparisons in the right-hand limit.
+
+\lead{Reading guide.}
+We assume familiarity with quiver mutation and linear algebra, but not
+with the descent procedure. Section~\ref{sec:root} states the two
+representation-theoretic inputs and explains the Euler form convention.
+Sections~\ref{sec:laurent} and~\ref{sec:game} construct the matrix and
+settle the semidefinite case. For the other branch, the two questions
+are which order to test (Sections~\ref{sec:geometry}--\ref{sec:order}) and
+how to certify it (Sections~\ref{sec:height}--\ref{sec:sweep}). The complete
+test is Algorithm~\ref{alg:decide}. For the shorter route through the
+example, see Examples~\ref{ex:tri}, \ref{ex:order} and~\ref{ex:wall},
+then Proposition~\ref{prop:lazy} for the comparison-based alternative.
+Example~\ref{ex:pivot} illustrates the other branch.
+
+\clearpage
+\input{roots}
+\input{laurent}
+\input{game}
+\input{plane}
+\input{order}
+\input{height}
+\input{sweep}
+\clearpage
+\input{end}
+\appendix
+\input{lazy}
+\lead{Acknowledgement.}
+The question that led to Appendix~\ref{app:lazy} came from the project
+collaborator who suggested refining precision without repeating descent.
+
+\begin{thebibliography}{BBH}
+\bibitem[BBH]{BBH} A.~Beineke, T.~Br\"ustle and L.~Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, with an appendix by O.~Kerner, \href{https://arxiv.org/abs/math/0612213v2}{arXiv:math/0612213v2}.
+\bibitem[FN]{FN} S.~Fomin and S.~Neville, \emph{Cyclically ordered quivers}, \href{https://arxiv.org/abs/2406.03604v3}{arXiv:2406.03604v3}.
+\bibitem[IS]{IS} K.~Igusa and R.~Schiffler, \emph{Exceptional sequences and clusters}, \href{https://arxiv.org/abs/0901.2590v3}{arXiv:0901.2590v3}.
+\bibitem[Ne]{Ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, \href{https://arxiv.org/abs/2409.17832v2}{arXiv:2409.17832v2}.
+\bibitem[Se]{Se} A.~Seven, \emph{Cluster algebras and symmetric matrices}, \href{https://arxiv.org/abs/1201.4270v5}{arXiv:1201.4270v5}.
+\bibitem[ST]{ST} D.~E.~Speyer and H.~Thomas, \emph{Acyclic cluster algebras revisited}, \href{https://arxiv.org/abs/1203.0277v1}{arXiv:1203.0277v1}.
+\bibitem[Ta]{Ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, \href{https://hexagonmath.org/2611.00163v1}{Hexagon:2611.00163v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,257 @@
+\section{Heights}\label{sec:heights}
+
+Let $\sigma$ be an order with a frame $L$ of $(U,Q_0)$, $U=U(B,\sigma)$, where $Q_0$ is connected, wild and upper labelled. This section shows that the integer heights produced by the algorithm form valid inputs for the descent (Definition~\ref{def:valid}) at every precision, with error bound $1$, and with error bound $0$ at the final precision.
+
+\subsection{The height row}\label{sec:heightrow}
+Let $\rho>1$ be the largest real eigenvalue of $c=c_U$, and assume it is simple (this holds at orders with a frame, Lemma~\ref{lem:frame}(c) and Theorem~\ref{thm:ringel}). Let $\lambda_+$ be the first nonzero row of $\adj(\rho I-c)$ and $\lambda_-$ the first nonzero row of $\rho^{n-1}\adj(\rho^{-1}I-c)$; their entries lie in $\Z[\rho]$, and since $\adj(M)M=\det(M)I$, they are left eigenvectors of $c$ for $\rho^{\pm1}$. Replace $\lambda_-$ by $-\lambda_-$ if necessary so that
+\begin{equation}\label{eq:signrule}
+(\lambda_++\lambda_-)\,U^{-1}(\lambda_++\lambda_-)^T>0
+\end{equation}
+(it is nonzero by Lemma~\ref{lem:ab}). Let $a'$, $b'$ be the first nonzero entries of $\lambda_+$, $\lambda_-$, put $t=2^{1/(n+1)}$, and define the \emph{height row}
+\[
+v=t\,|b'|\,\lambda_++|a'|\,\lambda_-\in\R^n .
+\]
+
+\begin{lemma}[transport of heights]\label{lem:beacon}
+There are $\eps\in\{\pm1\}$, $\xi>0$ and a generic $u>0$ (in the sense of Theorem~\ref{thm:slice}) with $v\circ L^{-1}=\eps\,\xi\,\vphi_u$. Moreover $v$ vanishes on $L^{-1}(\ker C_{Q_0})$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ab}, $\ell^\pm\circ L=a_\pm\lambda_\pm$, and~\eqref{eq:signrule} says $a_+a_-<0$. Let $\eps=\sgn a_+$, so $\sgn a_-=-\eps$. Then
+\[
+v\circ L^{-1}=\frac{t|b'|}{a_+}\ell^++\frac{|a'|}{a_-}\ell^-=\eps\Big(\frac{|a'|}{|a_-|}\,q-\frac{t|b'|}{|a_+|}\,p\Big)=\eps\,\xi\,\vphi_u,\qquad \xi=\frac{t|b'|}{|a_+|},\ u=\frac{|a'||a_+|}{t|b'||a_-|}.
+\]
+Suppose $u=t(x)$ for a transjective class $x$. Then $\vphi_u(x)=0$, so $v(y)=0$ for the integer vector $y=L^{-1}x$, that is, $t\cdot\alpha+\beta=0$ with $\alpha=|b'|\lambda_+(y)$ and $\beta=|a'|\lambda_-(y)$ in $\Q(\rho)$. This is the reason for the otherwise arbitrary factor $t$ in the
+algorithm. The polynomial $X^{n+1}-2$ is irreducible (Eisenstein), so $t$ has degree $n+1>[\Q(\rho):\Q]$ and $t\notin\Q(\rho)$. Hence $\alpha=0$, so $\ell^+(x)=a_+\lambda_+(y)=0$. But $x$ is a real root, contradicting Corollary~\ref{cor:pervanish}. Finally, each simple reflection fixes $\ker C_{Q_0}$ pointwise, hence so does $\Phi$, and $\ell^\pm(x)=\rho^{\pm1}\ell^\pm(x)$ forces $\ell^\pm(x)=0$ there.
+\end{proof}
+
+\subsection{The integer heights}
+At precision $\mathrm{bits}\in\N$, the algorithm computes rational intervals $[lo_k,hi_k]\ni v_k=v(e_k)$, refining until $4\cdot2^{\mathrm{bits}}(hi_k-lo_k)\le\mathrm{size}$ for all $k$, where $\mathrm{size}=\max_k\max(-lo_k,hi_k)>0$, and returns $w_k=\mathrm{round}(2^{\mathrm{bits}}lo_k/\mathrm{size})$. Put $\psi=(2^{\mathrm{bits}}/\mathrm{size})\,v$, a positive multiple of $v$. Then
+\begin{equation}\label{eq:round}
+|w_k-\psi(e_k)|\le\tfrac12+2^{\mathrm{bits}}\frac{hi_k-lo_k}{\mathrm{size}}\le\tfrac34,\qquad \tfrac34\,\mathrm{size}\le\max_k|v_k|\le\mathrm{size}.
+\end{equation}
+(The second inequality: $\mathrm{size}\le\max_k|v_k|+\max_k(hi_k-lo_k)\le\max_k|v_k|+\mathrm{size}/4$.)
+
+There is no need to guess the overall sign $\eps$ in Lemma~\ref{lem:beacon}.
+Absorb it into the target frame: multiplying all columns by $-1$ preserves both the Euler Gram matrix and membership in the root system.
+
+\begin{proposition}[valid at every precision]\label{prop:valid}
+Let $\Gamma$ be the slice chamber of Theorem~\ref{thm:slice} for the parameter $u$ of Lemma~\ref{lem:beacon}, of type $Q_1:=Q_\kappa$ (upper labelled after renumbering), and $L_1=\eps\,\theta_\Gamma\circ L$. Then for every precision, the input $(U,w,1)$ is valid for $(L_1,\psi\circ L_1^{-1})$.
+\end{proposition}
+
+\begin{proof}
+(V1): $L_1^TE_{Q_1}L_1=L^T\theta_\Gamma^TE_{Q_1}\theta_\Gamma L=L^TE_0L=U$, because $\Gamma$ is exceptional of type $Q_1$; and $L_1e_k=\eps\theta_\Gamma(Le_k)\in\theta_\Gamma(\Dl)=\Dl_{Q_1}$. (V2): $\psi\circ L_1^{-1}(e_a)=\eps\psi(L^{-1}\gamma_a)$ is a positive multiple of $\vphi_u(\gamma_a)>0$. (V3) is~\eqref{eq:round}. (V4): $\ker C_{Q_1}=\theta_\Gamma(\ker C_{Q_0})$, and Lemma~\ref{lem:beacon}.
+\end{proof}
+
+\subsection{The final precision}
+An early trial may ask for more precision; the last one is not allowed
+to do so on a positive instance. Our error estimate on each input vector
+does not yet imply this. We must control the same rounding error on every
+vector of a simple basis, whose input coordinates are unknown.
+Assume $n\ge3$ throughout the precision bound; the decision procedure accepts smaller components as acyclic. Let $\beta=\beta(B)$, $A=1+\beta$, and
+\[
+\mathrm{e}(n)=\Big\lfloor\frac{2n^6+6n^5+30n^4+15n^3+3}{4}\Big\rfloor,\qquad \mathrm{limit}=\bl(2n)+\mathrm{e}(n)\cdot\bl(nA).
+\]
+Then $2^{\mathrm{limit}}>2n\,(nA)^{\mathrm e(n)}$. Let $g_a=\eps L^{-1}\gamma_a$ ($a\in[n]$), the integer vectors that the frame $L_1$ maps to the simple roots of $Q_1$.
+
+\begin{theorem}[precision bound]\label{thm:cap}
+There are $G,\bar R\ge1$, depending only on $n$ and $\beta$, with $G\bar R\le(nA)^{\mathrm e(n)}$, such that $\|g_a\|_\infty\le G$ for all $a$, and
+\[
+\max_k|v(e_k)|\le\bar R\,\min_a v(g_a).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+At $\mathrm{bits}=\mathrm{limit}$, the input $(U,w,0)$ is valid for $(L_1,w\circ L_1^{-1})$.
+\end{corollary}
+
+\begin{proof}
+Only (V2) needs proof: $w(g_a)>0$ for every $a$. By~\eqref{eq:round} and Theorem~\ref{thm:cap},
+\[
+w(g_a)\ge\psi(g_a)-\tfrac34\|g_a\|_1\ge\frac{2^{\mathrm{limit}}}{\mathrm{size}}\,\frac{\max_k|v_k|}{\bar R}-\tfrac34nG\ge\tfrac34\Big(\frac{2^{\mathrm{limit}}}{\bar R}-nG\Big)>0,
+\]
+since $2^{\mathrm{limit}}>2n(nA)^{\mathrm e(n)}\ge 2nG\bar R$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cap}}\label{sec:capproof}
+Why not simply apply an algebraic separation bound to $v(g_a)$? Its
+conjugates involve the unknown coordinates of $g_a$. Conversely, bounding
+coordinates by dividing heights by the smallest simple height requires
+just the separation bound we are looking for. We first estimate coordinates
+in a \emph{nearby} chamber. There we can keep away from every wall at once.
+At most $n$ changes of basis then bring us back to the chamber we want.
+
+\paragraph{1. Sizes and multiplicities.}
+Set
+\[
+ D=nA,\qquad \Theta=nA^n,\qquad b_0=\lfloor\sqrt{n+\Theta}\rfloor,
+ \qquad X=(2n\Theta)^{n-1}.
+\]
+For $i<j$ the absolute value of $(U^{-1})_{ij}$ is at most
+$\beta A^{j-i-1}$. Indeed the geometric series for $U^{-1}$ sums over
+increasing paths from $i$ to $j$; each intermediate index is omitted or
+included, at extra cost at most $\beta$. Thus each absolute row or column
+sum is at most $A^{n-1}$. Both $c=-U^{-1}U^T$ and its inverse have entries
+bounded by $A^n$ and eigenvalues bounded in modulus by $\Theta$.
+In particular $\rho$ and $\rho^{-1}$ are algebraic integers, and all
+conjugates of either have modulus at most $\Theta$. For each such conjugate
+$\mu$, a determinant expansion bounds each entry of $\adj(\mu I-c)$ by
+$(n-1)!(2\Theta)^{n-1}\le X$.
+
+For the estimates only, divide $\lambda_-$ by $\rho^{n-1}$, using $b'$ for
+its correspondingly rescaled entry. This rescales $v$ by a positive factor
+and leaves its ratios and $u$ unchanged. Thus the entries of both rows
+are algebraic integers of $\Q(\rho)$ bounded by $X$ at \emph{all} embeddings.
+We repeatedly use the following norm estimate: a nonzero algebraic integer
+in a field of degree at most $d$, bounded by $M\ge1$ at every embedding,
+has modulus at least $M^{1-d}$, since the product over the embeddings is
+a nonzero rational integer. Here $[\Q(\rho):\Q]\le n$. Consequently
+\begin{equation}\label{eq:rowratio}
+ \left|\lambda_+(e_j)/a'\right|,\quad
+ \left|\lambda_-(e_j)/b'\right|\ \le X^n .
+\end{equation}
+
+For any upper labelled acyclic quiver $Q$ of arrow multiplicities $b_{ij}$
+we have
+\[
+ \tr\Phi_Q=-n+\sum_{i<j}(E_Q^{-1})_{ij}b_{ij}
+ \ge -n+\sum_{i<j}b_{ij}^2 ,
+\]
+since the path sum for $E_Q^{-1}$ contains the direct arrows and has no
+negative terms. Applying this to $Q_0$ and using
+$\tr\Phi=\tr c\le n A^n$ bounds its multiplicities by $b_0$. All section
+quivers have these same multiplicities.
+
+\paragraph{2. Choosing an auxiliary parameter.}
+We need $\delta$ bounded away from zero using only $n$ and the input
+multiplicities. The norm estimate applied to $\rho-1$ gives $\rho-1\ge(\Theta+1)^{1-n}$.
+Since $\log(1+x)\ge x/2$ on $[0,1]$, we may put
+\[
+ \delta=\frac{(\Theta+1)^{1-n}}{4(2n+1)}
+ \le\frac{\log\rho}{2(2n+1)} .
+\]
+On the circle of circumference $2\log\rho$, the walls $\log t_{j,i}$ have
+at most $n$ residues. Of the $2n+1$ equally spaced points
+$\log u-2j\log\rho/(2n+1)$, $0\le j\le 2n$, each residue excludes at most
+one at distance less than $\delta$. Choose a remaining point $\log u'$.
+Then $u\rho^{-2}<u'\le u$, and every wall is at distance at least $\delta$
+from $\log u'$.
+
+For every real root $x$,
+\begin{equation}\label{eq:goodheight}
+ |\vphi_{u'}(x)|\ge \delta\sqrt{u'|p(x)q(x)|} .
+\end{equation}
+Indeed, for $x=\pm\Phi^j P_i$, division by the square root on the right
+gives $2|\sinh(\tfrac12\log(u'/t_{j,i}))|\ge\delta$. Otherwise
+Lemma~\ref{lem:inv} shows that all $\Phi^m x$, $m\in\Z$, have the same
+sign: the first sign change in either direction would put $x$ in one of
+the excluded orbits up to sign. By Corollary~\ref{cor:pervanish} and the
+two eventual signs of Lemma~\ref{lem:perron}, $-p(x)$ and $q(x)$ have this sign.
+Thus $|\vphi_{u'}(x)|=u'|q(x)|+|p(x)|\ge2\sqrt{u'|p(x)q(x)|}$.
+
+\paragraph{3. A ratio independent of eigenvector scales.}
+Put $J=\ell^+(y^+)>0$. For a basis matrix $T$ with $T^TE_0T=F$ upper
+unitriangular, and $f$ the characteristic polynomial of $c$, we have
+\begin{equation}\label{eq:projector}
+ \frac{\ell^+(Te_i)\ell^-(Te_j)}{J}
+ =\frac{(F^T\adj(\rho I-c_F))_{ji}}{f'(\rho)}.
+\end{equation}
+Indeed, $T^{-1}y^+$ and $\ell^+ T$ span the right and left eigenspaces.
+The adjugate has columns and rows on these lines. Its trace is $f'(\rho)$
+by differentiation of the determinant, so it is
+$f'(\rho)(T^{-1}y^+)(\ell^+T)/J$. Now
+$(T^{-1}y^+)^T F=\ell^- T$, proving the formula.
+
+For $T=L$, numerator and denominator on the right have conjugates bounded
+by $nAX$ and $nX$, respectively. Apply the norm estimate to the denominator:
+\[
+ |\ell^+(Le_i)\ell^-(Le_j)|/J\le K:=(nAX)^n .
+\]
+Next use the columns of the section basis $\Gamma'$ at $u'$, of quiver
+$Q'$, for $T$. Put $A_0=1+b_0$, $Y=(2n^2 A_0^n)^{n-1}$. Part 1 applied to
+$F=E_{Q'}$ bounds the adjugate entries at every embedding by $Y$. The
+diagonal numerators in~\eqref{eq:projector} are nonzero by
+Corollary~\ref{cor:pervanish}. Their conjugates are bounded by $n A_0 Y$,
+and $|f'(\rho)|\le nY$. This time apply the norm estimate to the numerator:
+\[
+ |p(\gamma'_i)q(\gamma'_i)|/J\ge \nu:=(n A_0 Y)^{-n} .
+\]
+In particular~\eqref{eq:goodheight} bounds every simple height at $u'$
+from below by $\delta\sqrt{u'\nu J}$.
+
+\paragraph{4. Returning to the desired basis.}
+Write $P_j^*=|\ell^+(Le_j)|$, $Q_j^*=|\ell^-(Le_j)|$. If the first nonzero
+entries $a',b'$ occur in positions $r,s$, Lemma~\ref{lem:beacon} gives
+$u=P_r^*/(tQ_s^*)$. The crucial cancellation is
+\[
+ \frac{u(Q_j^*)^2}{J}=\frac{P_r^* Q_j^*}{tJ}\frac{Q_j^*}{Q_s^*}
+ \le K X^n,\qquad
+ \frac{(P_j^*)^2}{uJ}=\frac{tP_j^* Q_s^*}{J}\frac{P_j^*}{P_r^*}
+ \le 2K X^n,
+\]
+by~\eqref{eq:rowratio}. By the slice theorem the coordinates of $Le_j$
+in $\Gamma'$ all have one weak sign. Dividing its absolute height by the
+least simple height, we obtain
+\[
+ \|\theta_{\Gamma'}Le_j\|_1
+ \le \frac{\sqrt{u'} Q_j^*+P_j^*/\sqrt{u'}}{\delta\sqrt{\nu J}}
+ \le H_*:=\frac{(1+2\Theta)\sqrt{K X^n}}{\delta\sqrt\nu} .
+\]
+
+As the parameter rises from $u'$ to $u$, each progression contributes at
+most one wall. At a wall $t_{j,i}$ the section index at $i$ increases
+from $j$ to $j+1$. Just before the wall, $i$ is a source: for $i\to l$
+in $Q_0$ we have $t_{j-1,l}<t_{j,i}<t_{j,l}$, and for $k\to i$ we
+have $t_{j,k}<t_{j,i}<t_{j+1,k}$. Thus the neighbouring indices are $j$
+and $j+1$, respectively. These strict inequalities also show that vertices
+at coincident walls are not adjacent, so we can process them separately.
+By Lemma~\ref{lem:rotation} each change reflects the basis in the current
+simple root at $i$. This gives the required next basis since its prescribed
+projective classes uniquely determine their dual basis. Only coordinate
+$i$ changes, to $-x_i-\sum_{j\ne i}\ip{\gamma_i}{\gamma_j}_0 x_j$;
+the $1$-norm increases by at most a factor $A_0$.
+
+It follows that $M=L_1$ has absolute column sums at most $A_0^n H_*$.
+As $M^TE_{Q_1}M=U$, the inverse is $U^{-1}M^TE_{Q_1}$. Bounding a row sum
+of $U^{-1}$, a column sum of $M$ and an entry of $E_{Q_1}$ in that order gives
+\[
+ \|g_a\|_\infty=\|M^{-1}e_a\|_\infty\le G:=A^{n-1} A_0^n H_* b_0 .
+\]
+
+\paragraph{5. Separation at the actual parameter.}
+With the common rescaling in part 1, $v(g_a)$ is a nonzero algebraic integer
+of $\Q(\rho,t)$, a field of degree at most $d=n(n+1)$. The absolute values
+$|a'|,|b'|$ in the formula for $v$ are each a fixed sign times the entry.
+Every conjugate of $t$ has modulus $t<2$, so the conjugates of $v(g_a)$
+are bounded by $3nGX^2$. Since $|v(e_j)|\le3X^2$, the norm estimate gives
+\[
+ \frac{\max_j |v(e_j)|}{\min_a v(g_a)}\le
+ \bar R:=3 X^2(3nGX^2)^{d-1} .
+\]
+This quotient is independent of the common rescaling. Notice the
+order of the estimates. We needed the field extension by $t$ only for
+this last separation step. Using it to estimate the size of the basis
+before moving the parameter would needlessly worsen the degree bound.
+
+\paragraph{6. Checking the exponent.}
+Write $[x]=\log_D x$ in this paragraph only. We have $2\Theta+1\le D^n$
+and $A_0\le D^{n/2}$: indeed $A_0\le2\sqrt{2\Theta}$ and
+$8\Theta\le D^n$ since $n^{n-1}\ge9$. Also $4(2n+1)\le D^2$.
+Consequently
+\begin{align*}
+ [X]&\le n^2-1,& [K]&\le n^3,& [1/\delta]&\le n(n-1)+2,\\
+ [Y]&\le(n-1)(2+n^2/2),&&&
+ [1/\nu]&\le n(1+n/2+[Y]).
+\end{align*}
+Here $2n^2\le D^2$. Using $[1+2\Theta]\le n+1$ gives
+\begin{align*}
+ [G]&\le n-1+n^2/2+n/2+n+1+\tfrac12([K]+n[X]+[1/\nu])+[1/\delta]\\
+ &\le n^4/4+3n^3/4+11n^2/4+n/2+2,\\
+ [G\bar R]&\le n(n+1)(2+[G]+2[X])\\
+ &\le n^6/4+n^5+11n^4/2+21n^3/4+5n^2/2+2n .
+\end{align*}
+We used $3n\le D^2$. Subtracting the last expression from the unrounded
+exponent $n^6/2+3n^5/2+15n^4/2+15n^3/4$ leaves
+$n^6/4+n^5/2+2n^4-3n^3/2-5n^2/2-2n>0$ for $n\ge3$
+(already $2n^4$ dominates the three negative terms). This proves the theorem.
+\qed

@@ -1,0 +1,146 @@
+\section{The positive semidefinite case}\label{app:finite}
+Here we can dispense with the Coxeter plane and actually carry out
+mutations. Semidefiniteness of $S$ alone is not sufficient. For instance,
+on a directed triangle with all three weights $b$, sign changes give
+$S$ with off-diagonal entries $b$. For $b=1$ one mutation opens the
+cycle, whereas for $b=2$ every mutation reverses it.
+
+\begin{algorithm}[insertion]\label{alg:insert}
+Suppose the full quiver is connected and $S$ positive semidefinite.
+Reserve a vertex $v$ such that deleting its row and column from $S$
+gives positive determinant. Insert the remaining vertices in order,
+starting with the empty set, and insert $v$ last. The set $H$ of
+vertices already inserted must induce an acyclic quiver.
+
+To insert $d$, put $z_i=b_{di}$ on $H$. If $z\le0$, add $d$ to $H$
+as a sink. Otherwise choose $i$ with $z_i>0$ such that $z_j=0$ for
+every strict ancestor $j$ of $i$ in $H$, i.e., for every $j$ admitting
+a nonempty directed path to $i$. If there is no such choice, the
+insertion is \emph{blocked}.
+
+One round consists in mutating at sources of $H$ among these ancestors
+until none remain, then mutating at $i$. Mutations act on the entire
+quiver. Recompute $z$ and repeat. A source $k$ used in the round has
+$z_k\ge0$ and acts by
+\begin{equation}\label{eq:game}
+         z'_k=-z_k,\qquad z'_j=z_j+z_k|b_{kj}|\quad(j\ne k).
+\end{equation}
+In particular, clearing ancestors does not alter $z$. Each source
+becomes a sink without creating new ancestors, so a round uses at most
+$|H|$ mutations.
+
+If the insertion of $v$ is blocked, choose $p$ with $z_p>0$, replace
+$H$ by the complement of $p$, and try inserting $p$ instead. This change
+of reserved vertex is allowed only once. Reject any other block, a
+missing choice, a cyclic $H$, a weight exceeding two at any time, or
+a need for more than $n^3$ rounds per insertion. Accept only a final
+acyclic quiver.
+\end{algorithm}
+
+\begin{example}\label{ex:pivot}
+Take the arrows $1\to3$, $1\to4$, $3\to2$, $2\to4$, $4\to3$, each
+of weight one. For the first three as tree the leading minors of $S$
+are $2,4,4,0$. Reserve 4. Inserting 3 requires mutation at 2. To insert
+4 we start with $z=(-1,1,0)$ and mutate at 2, returning to the original
+quiver. Now $z=(-1,-1,1)$ is blocked by $1\to3$. Reserve 3 instead.
+Its row on $1,2,4$ is $(-1,1,-1)$. Mutating at 2 changes this to
+$(-1,-1,0)$, completing the insertion.
+\end{example}
+
+\begin{proposition}\label{prop:psd}
+Algorithm~\ref{alg:insert} decides mutation-acyclicity when $S$ is
+positive semidefinite. It makes at most $(n+1)n^4$ mutations.
+\end{proposition}
+\begin{proof}
+The cost and soundness follow from the rules, since the searches in
+$H$ take polynomial time. Assume henceforth that the input is
+mutation-acyclic. By Appendix~\ref{app:roots} its seed Gram matrix
+$G$ is positive semidefinite at every stage: it is always congruent to
+the same $G_E$ and initially sign-equivalent to $S$. Its principal
+minors of order two give the weight bound.
+
+\emph{Definite deletions.} The radical has dimension at most one.
+Indeed the off-diagonal entries of $G_E$ are nonpositive, so taking
+absolute values of a nullvector again gives a nullvector. A zero entry
+would force all adjacent entries to vanish, hence the entire vector
+by connectivity. In corank one a deletion is positive definite if and
+only if the corresponding coordinate of a radical generator is nonzero:
+a nullvector of a restriction extends by zero to a nullvector of the
+whole positive semidefinite form. In full rank any deletion works. A
+reserved vertex therefore exists. The coordinates of a fixed radical
+vector in the moving basis change only at the mutated label by
+\eqref{eq:seed}. Thus the deletion at a reserved vertex remains definite
+until the reservation changes.
+
+Every mixed chordless cycle supports a nullvector with precisely that
+support. By Corollary~\ref{cor:parity} we can make all its edge entries
+negative by sign changes. The characteristic vector of its vertex set
+then has squared length at most zero and hence belongs to the radical.
+Undo the sign changes. Consequently at a given stage all such cycles
+have the same support, and each must contain any vertex with definite
+deletion.
+
+\emph{Counting rounds.} While the restriction to $H$ is positive definite,
+so is the symmetric matrix $C$ on $H$ with diagonal two and off-diagonal
+entries $-|b_{ij}|$. Indeed all chordless cycles in $H$ are mixed; apply
+Corollary~\ref{cor:parity}. The matrix $C$ is fixed during the insertion.
+Let $\Sigma$ be the nonnegative integral vectors of squared length two
+for $C$. Every integral vector of this length has one sign: otherwise
+its positive and negative parts each have squared length at least two,
+by evenness, and have nonpositive mutual pairing. Hence $s_{e_k}$
+permutes $\Sigma\setminus\{e_k\}$ and sends $e_k$ to $-e_k$.
+Equation~\eqref{eq:game} says $z'=zs_{e_k}$. Thus each complete round
+decreases the number of $x\in\Sigma$ with $zx>0$ by one.
+
+Distinct members of $\Sigma$ have pairing $-1,0$ or 1 by strict
+Cauchy--Schwarz. The polynomials $(x,y)^3-(x,y)$ indexed by $y\in\Sigma$
+are therefore linearly independent, by evaluation at $x\in\Sigma$.
+Counting monomials gives $|\Sigma|\le(|H|+1)^3\le n^3$.
+
+\emph{The first block.} For each positive endpoint $p$ take a shortest
+path to $p$ from any ancestor with nonzero entry. In the acyclic $H$
+it has no chord and its internal entries are zero. Closing it via $d$
+gives a mixed chordless cycle, since both edges at $p$ point into it.
+Thus $d=v$, for otherwise the cycle would miss the reserved vertex.
+Choose a positive endpoint with no positive ancestor. The starting
+entry of the path is then negative. This cycle contains just one positive
+endpoint. Every other positive endpoint would belong to a mixed cycle
+of the same support, so $p$ is unique. Removing it makes $v$ a sink.
+The complement of $p$ is acyclic and definite, since the cycle nullvector
+has nonzero coordinate at $p$.
+
+\emph{Excluding a second block.} At this change of reserved vertex choose
+signs so that the entries on edges off $p$ are negative and
+$G_{pj}=b_{pj}$ for $j\ne p$. This choice has the required parities:
+every directed chordless cycle contains $p$ and has one positive edge;
+every mixed one has the blocking support, with $p$ a sink and no
+positive edge. Here an induced chordless cycle on a fixed support has
+its edges determined by that support.
+
+We check that this convention persists. At a vertex $k$ with all
+outgoing entries negative, set
+\[
+        T e_k=-e_k,\qquad T e_j=e_j+[b_{kj}]_+e_k\quad (j\ne k).
+\]
+Then $T\T GT$ is sign-equivalent to the next seed matrix. To verify
+this, first switch the incoming neighbors as necessary to make all
+entries at $k$ negative; these switches commute with $T$. For the
+actual seed update \eqref{eq:seed}, the neighbors getting additions
+already have negative entries at $k$ by the seed order. Normalize the
+other neighbors there too, again commuting with the update. The two
+normalized matrices differ by switches constant on $k$ and its neighbors,
+since they agree on the star. Up to simultaneous negation this leaves
+only switches outside the star. Finally, with all incident entries
+negative, adding at incoming rather than outgoing neighbors changes the
+result only by switching $k$: off $k$ both updates subtract
+$|b_{ik}b_{kj}|$ between neighbors of opposite types and leave the other
+entries alone, while the incident entries have opposite signs.
+
+In the last insertion every mutated $k$ is a source off $p$ and
+$b_{pk}\ge0$. Therefore the displayed update applies. It negates
+$G_{pk}$ and adds $b_{pk}|b_{kj}|$ to $G_{pj}$ for $j\ne p,k$,
+maintaining our convention. At another block, choose a positive endpoint
+with no positive ancestor as before. The nearest nonzero ancestor has
+negative entry. Closing the path via $p$ gives a mixed chordless cycle
+with exactly one positive edge, contrary to Corollary~\ref{cor:parity}.
+\end{proof}

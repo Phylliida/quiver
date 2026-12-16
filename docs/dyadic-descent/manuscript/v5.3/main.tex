@@ -1,0 +1,66 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx}
+\usepackage[letterpaper,margin=1.18in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,booktabs,microtype,xcolor}
+\definecolor{links}{RGB}{19,68,101}
+\usepackage[colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links,bookmarksnumbered=true]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{leftmargin=*,itemsep=.25em,topsep=.4em}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathrm T}}\newcommand{\iT}{^{-\mathrm T}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\pair}[2]{(#1,#2)}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\sm}[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand{\ep}{\varepsilon}\newcommand{\ph}{\Phi}
+\newcommand{\gref}[1]{Figure~\ref{#1}}
+\DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\End}{End}
+\newcommand{\pt}[3]{\put(#1,#2){\makebox(0,0){$#3$}}}
+\newcommand{\secf}[1]{Section~\ref{#1}}
+\raggedbottom
+\linespread{1.07}\setlength{\emergencystretch}{1.5em}
+\title[Recognizing mutation-acyclic quivers]{Recognizing mutation-acyclic quivers}
+\author{Quiver mutation project}
+\date{Working draft 5.3, December 2026}
+\thanks{AI-assisted research draft, version 5.3. Not refereed. The algorithm and proofs in this paper have not been formally verified.}
+\begin{document}
+\begin{abstract}
+We give a polynomial-time algorithm for deciding whether a quiver is mutation equivalent to an acyclic one. The multiplicities of the arrows are written in binary. Already for three vertices, the shortest sequence of mutations accomplishing the task can have exponential length. We replace such a sequence by a change of basis. Two ingredients of the algorithm are a matrix of Laurent polynomials associated with a quiver, and a reduction procedure for an ordered basis of real roots.
+\end{abstract}
+\maketitle
+\input{triangles}
+\input{certificate}
+\input{pencil}
+\input{recognition}
+\input{reduction}
+\input{spectral}
+\input{selection}
+\input{rounding}
+\input{semidefinite}
+\input{cost}
+\appendix
+\input{comparisons}
+\smallskip
+\noindent\textit{Acknowledgment.} The question of retaining the work already done when increasing the precision of a comparison was suggested by a project collaborator.
+\begin{thebibliography}{BBH}
+\bibitem[BBH]{bbh} A.~Beineke, T.~Br\"ustle, and L.~Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, appendix by O.~Kerner, \href{https://arxiv.org/abs/math/0612213v2}{arXiv:math/0612213v2}.
+\bibitem[FN]{fn} S.~Fomin and S.~Neville, \emph{Cyclically ordered quivers}, \href{https://arxiv.org/abs/2406.03604v3}{arXiv:2406.03604v3}.
+\bibitem[IS]{is} K.~Igusa and R.~Schiffler, \emph{Exceptional sequences and clusters}, \href{https://arxiv.org/abs/0901.2590v3}{arXiv:0901.2590v3}.
+\bibitem[N]{ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, \href{https://arxiv.org/abs/2409.17832v2}{arXiv:2409.17832v2}.
+\bibitem[S]{se} A.~Seven, \emph{Cluster algebras and symmetric matrices}, \href{https://arxiv.org/abs/1201.4270v5}{arXiv:1201.4270v5}.
+\bibitem[ST]{st} D.~E.~Speyer and H.~Thomas, \emph{Acyclic cluster algebras revisited}, \href{https://arxiv.org/abs/1203.0277v1}{arXiv:1203.0277v1}.
+\bibitem[T]{ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, \href{https://hexagonmath.org/2611.00163v1}{Hexagon:2611.00163v1}.
+\end{thebibliography}
+\end{document}

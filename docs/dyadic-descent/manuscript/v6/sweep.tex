@@ -1,0 +1,305 @@
+\section{Descent in the plane, certification in the lattice}\label{s:sweep}
+The cut is exact. We use the single height $qh=A+F$ from
+\eqref{e:rows}, without a perturbation. A zero is information: in
+hidden coordinates we have already found a simple root, up to sign.
+
+Start with the coordinate vectors in the input lattice of $U$. Negate
+negative-height columns. Each column has a permanent label but its slot
+in the list can change. \emph{Freeze} each column of height zero, now
+or when one first occurs. This means never changing its vector; it may
+still move through the list and reflect other columns. In particular the
+algorithm has not deleted its row from the contact matrix. Contacts are
+always taken with the full $G_U$.
+
+The elementary move exchanges two neighbours and reflects one in the
+other, allowing sign changes. If $v$ precedes $w$, then
+$\chi_U(w,v)=0$ and $\chi_U(v,w)=(v,w)_U$. The new entry below the
+diagonal is zero for either choice of reflection, and triangularity
+against the rest of the list is preserved. These operations are
+reversible. If a hidden frame exists, the columns continue to represent
+real roots there. Every positive-height column is a positive real root
+in every completion of the cut: a negative root cannot have positive
+height since all simple heights are nonnegative. There is a
+stronger observation that will let us treat a whole history at once.
+
+\begin{lem}[one completion for a prefix]\label{l:prefix}
+Suppose a hidden frame exists. Consider any finite prefix of signed
+exchanges in which heights stay nonnegative and zero columns are frozen.
+One completion makes all columns at all recorded stages positive roots.
+\end{lem}
+\begin{proof}
+All zero columns that ever appeared still occur in the last basis of the
+prefix. In particular they are independent. Apply
+Corollary~\ref{c:completion} to them together. Nothing needs to be
+prescribed for any other column.
+\end{proof}
+
+Here a jump, defined below, is one recorded exchange of two columns;
+its expansion into elementary moves proves the real-root property but
+its intermediate columns are not recorded. The completion is an analysis
+tool, not a choice the algorithm makes.
+
+\subsection{An order that does not depend on the measuring stick}
+\begin{lem}[gap]\label{l:gap}
+Let $v,w$ be independent positive real roots in an acyclic system with
+contact $c>0$. For any ordinary real functional positive on the simples,
+the two heights $a,b$ are unequal and $a^2+b^2>cab$. The taller root
+is the same for every such functional, and dominates the other
+coordinate by coordinate.
+\end{lem}
+\begin{proof}
+For $c=1$, $v-w$ is a root. Its height cannot vanish and the quadratic
+inequality is automatic. Otherwise let $v_0=w,v_1=v$ and iterate
+$v_{j+1}=cv_j-v_{j-1}$ in both directions. Each step is a negated
+reflection and consecutive roots have contact $c$. Their heights satisfy
+\[
+ h_j^2-h_{j-1}h_{j+1}=a^2+b^2-cab.
+\]
+A nonpositive right side would force positive heights for all $j$.
+Yet $s_wv_j=-v_{-j}$ by the recurrence, and the coefficients of $v$ in
+$v_j$ grow strictly for $j\ge0$. A fixed product of simple reflections
+cannot change the signs of infinitely many positive roots
+(Appendix~\ref{s:roots}). This proves the inequality and excludes a tie.
+The cone of strictly positive functionals is connected, so the order
+is constant on it. Take limits to the coordinate functionals.
+\end{proof}
+
+\head{Ties on the cut.}
+At positive contact, two heights cannot both be zero by
+Theorem~\ref{t:wall}. If both equal $a>0$, apply Lemma~\ref{l:gap} with
+a strictly positive functional in a completion from Lemma~\ref{l:prefix}.
+The difference, in the resulting order, is nonnegative and supported
+on zero-height simples. Its squared length is therefore positive, since
+they are pairwise orthogonal. But the squared length is $4-2c$. Hence
+$c=1$ and the difference is a signed wall simple. It is independent of
+the existing zero columns, since it is the difference of two other basis
+columns. By Corollary~\ref{c:completion} we can orient this simple either
+way without losing positivity of the current list. Thus we can treat
+\emph{either} endpoint as shorter for a tied positive contact.
+
+For example, suppose $j$ is a zero-height sink and $i\to j$ is a
+single arrow with $h(e_i)>0$. The pair $e_i+e_j,e_i$ has contact one
+and equal heights. Subtracting one from the other produces $e_j$ or
+$-e_j$. Either can be made a positive simple root, by keeping the
+basis or reflecting at $j$.
+
+\begin{lem}[route]\label{l:route}
+Suppose a hidden frame exists. The shorter endpoint of a positive
+contact has nonnegative contact with every intervening column. At a tie
+this holds for either endpoint.
+\end{lem}
+\begin{proof}
+Choose a completion in which the list is positive. A strict height
+comparison persists for a nearby strictly positive functional in this
+basis, obtained for instance by adding a small multiple of coordinate
+sum. For a tie use the preceding orientation argument.
+The columns in hidden coordinates form a positive real-root basis with
+ordered product $\Phi$, by triangularity. Use the exceptional sequence
+in Appendix~\ref{s:roots}. A positive contact between $X$ before $Y$
+means positive forward Euler entry, so some nonzero map $X\to Y$ exists.
+
+Such a map is injective or surjective. Indeed, write $I$ for its image.
+If $X\to I$ has nonzero kernel, every map $I\to X$ is zero, since
+precomposition gives a scalar endomorphism of $X$ with nonzero kernel.
+Apply $\Hom(-,X)$ to $I\subset Y$. As $\Ext^1(Y,X)=0$, we obtain
+$\Ext^1(Y/I,X)=0$. The surjection $X\to I$ gives $\Ext^1(Y/I,I)=0$.
+Now $I\subset Y$ splits, so $I=Y$ by indecomposability.
+
+If $X$ is shorter, the map must be injective by positivity of the
+simple heights. For an intermediate $Z$, $\Ext^1(X,Z)$ is a quotient
+of $\Ext^1(Y,Z)=0$. If $Y$ is shorter, use the surjection and the
+quotient of $\Ext^1(Z,X)=0$ onto $\Ext^1(Z,Y)$. Either way the
+relevant forward Euler entry is nonnegative.
+\end{proof}
+
+\subsection{Crossing and division}\label{s:division}
+At zero contact just swap. At positive contact $c$ let $v,w$ be the
+shorter and taller columns, with $0\le a\le b$ their heights, ignoring
+slot order. For equality require $a>0$ and $c=1$, then break the tie
+by label, using the same rule throughout. Exchange slots in both cases
+below; labels travel with their updated columns.
+\begin{enumerate}
+\item Ordinarily keep $v$ and replace $w$ by $w-cv$. Negate the result
+only if its height is negative.
+\item If $c=2$ and $b<2a$, put $\Delta=w-v$ and $d=b-a>0$. Require
+$1\le k\le 2J$ with $0\le a-kd<d$ and use
+\begin{equation}\label{e:jump}
+              v'=v-k\Delta,\qquad w'=\Delta-v'.
+\end{equation}
+Use binary search. An exact multiple is allowed: it freezes $v'$.
+\end{enumerate}
+Freeze all newly zero columns. Reject a failed requirement, a changed
+frozen column, any increase of a label's height, or a column with an
+absolute entry exceeding $J$ from Section~\ref{s:area}.
+
+To see why \eqref{e:jump} is reversible, put $r_j=v-j\Delta$. At contact
+two the recurrence $r_{j+1}=2r_j-r_{j-1}=-s_{r_j}r_{j-1}$ starts with
+$r_0=v,r_{-1}=w$. In the original shorter and taller positions the
+successive pairs are $(r_j,r_{j-1})$. After $k+1$ signed adjacent
+exchanges and a sign correction the result is $(-r_{k+1},r_k)$, that is,
+$(w',v')$. This algebra needs no hidden frame.
+
+\begin{prop}[a uniform bound along the path]\label{p:path}
+With a hidden frame these rules never reject at a nonnegative contact.
+A sign reversal and a division both more than halve the taller height.
+No step increases a label's height, though a subtraction by a frozen
+column may leave it unchanged.
+\end{prop}
+\begin{proof}
+For this argument ignore the size guards first. The tie analysis
+justifies the rules on equal heights. When $a=0<b$ the only update is
+$w-cv$ of unchanged height $b$. For $a>0$ the limiting form of
+Lemma~\ref{l:gap} gives $a^2+b^2\ge cab$ by continuity in a completion.
+For $c\ge3$ this forces $b>2a$, since $1\le b/a\le2$ implies
+$b/a+a/b\le5/2$. A sign reversal thus gives
+$0<ca-b\le a^2/b<b/4$; the cases $c=1,2$ do not use this reversal.
+For a division take $k=\lfloor a/d\rfloor$. The two new heights are
+$a-kd$ and $d-(a-kd)$; both are at most $d<a$ and $d<b/2$.
+These rules leave any already frozen vector alone. They produce a
+unimodular list of real roots with nonnegative heights, so the prefix
+lemma continues to apply.
+
+\head{What decreases even at a stationary height?}
+Fix a finite prefix of this unguarded run. In the completion given by
+Lemma~\ref{l:prefix}, \emph{each label decreases weakly in every simple
+coordinate}. For ordinary subtraction this follows from $w'=w-cv$ and
+$v\ge0$. For a sign reversal, $w'=cv-w$ has contact $c^2-2>0$ with $w$,
+which is strictly taller. Compare with a nearby strictly positive
+functional and use Lemma~\ref{l:gap}. For a jump just read the inverse
+identities
+\[
+ \Delta=v'+w',\qquad v=v'+k\Delta,\qquad w=v'+(k+1)\Delta.
+\]
+All three comparisons use the same completion, including for roots
+that have since disappeared.
+
+By Proposition~\ref{p:box} the initial hidden columns have absolute sums
+at most $M_1$ in this completion, so the same is true at every stage.
+In input coordinates every entry is at most $J$ in modulus. Finally
+$k\Delta=v-v'$ and $\Delta$ has a nonzero integral entry in input
+coordinates, proving $k\le2J$. Since the prefix was arbitrary, no size
+guard ever interrupts a valid run.
+\end{proof}
+
+\subsection{How to choose the next pair}
+An epoch begins by recording each label's height. The increasing order
+of these reference heights, with ties broken by name, is the fixed
+\emph{priority} for the epoch. Restart immediately when a label with a
+\emph{positive} reference height reaches at most half that value. Never
+restart on a zero reference. Slots, heights and priorities are
+therefore three different things.
+
+\begin{alg}[sweep]\label{a:sweep}
+Find the earliest label $y$ in priority with a positive contact to an
+earlier label. If there is none, return the current basis. Among the
+earlier partners choose $x$ nearest to $y$ in slot distance, breaking
+ties by name. Use the currently shorter endpoint as traveller, applying
+the tie rule of Section~\ref{s:division}. Cross this label one neighbour at a time toward and through
+the other endpoint, comparing heights afresh at each positive crossing.
+A negative contact on the way rejects. Stop the sweep at once on a
+restart, keeping the exchange that caused it. Otherwise repeat the search in this epoch, allowing at most
+$\binom n2$ completed sweeps in it; reject any excess.
+\end{alg}
+
+\begin{lem}\label{l:barrier}
+In the presence of a frame the sweep schedule cannot reject.
+\end{lem}
+\begin{proof}
+In a positive crossing without restart there is no division or sign
+reversal, by Proposition~\ref{p:path}. The new taller-label height
+$b-ca$ exceeds half its reference, hence exceeds $b/2$. The shorter
+reference is at most $2a\le 2ca<b$, including when it is zero. The
+taller reference is at least $b$. Thus only the column of later priority
+changes, by subtraction.
+
+The columns earlier in priority than the goal $y$ are mutually obtuse. Lemma~\ref{l:route} gives nonnegative contacts
+along the route. An intermediate label earlier than $y$ has contact
+zero with the traveller: by obtuseness if $x$ travels and by the nearest
+choice if $y$ travels. All other intermediate labels have later priority
+than the traveller. Thus the traveller stays fixed up to a restart,
+justifying use of the original route one step at a time. At the final
+crossing without restart $x$ must be the traveller. It changes $y$ and
+leaves their contact strictly negative. No earlier column changed,
+so the next goal cannot be earlier than $y$.
+
+\head{Why a pair cannot repeat.}
+Consider only sweeps completed without restart. Suppose that a pair
+of endpoints repeats for the first time in this epoch. Between the
+two meetings the goal must be the same $y$. Ignore labels later than $y$;
+all remaining columns except $y$ are fixed vectors. After the first
+meeting $x$ is adjacent to $y$. A traveller $z$ nonorthogonal to $x$
+cannot reach $y$ from the $x$ side, since it cannot pass $x$. From the
+other side it gets trapped, as in the second exchange below:
+\[
+ z\ x\ y\ \xrightarrow{\ x\text{ travels}\ }\ z\ y\ x
+ \ \xrightarrow{\ z\text{ travels}\ }\ y\ \boxed z\ x .
+\]
+The trapped $z$ cannot cross $y$ back before $x$ repeats, since that
+would be an earlier repetition. But
+then $x$ cannot make the proposed return, since every intervening earlier
+label had to be orthogonal to the traveller. Hence all intervening
+subtractions from $y$ are orthogonal to $x$. They leave its negative
+contact with $y$ unchanged, again impossible. This proves the cap.
+\end{proof}
+
+\subsection{Two conclusions without a promise}
+\head{An output certifies a frame.}
+For a returned basis $W$ in slot order, $V=W\T U W$ is obtuse and upper
+unitriangular. Start with the simples of $V$ and undo every signed
+exchange, expanding jumps conceptually by \eqref{e:jump}. Reflections in
+real roots preserve the real root system, so $W^{-1}$ has real-root
+columns in this system and is a frame for $U$. If the input is connected,
+so is the output: an orthogonal partition at the end survives every
+reverse move. This proves soundness of the frame construction even on a
+trial not known in advance to be valid.
+
+\head{A failed trial is also short.}
+At scale $q$ every stored height is a value of the row $A+F$. Each entry
+of $A,F$ is an algebraic integer bounded in all embeddings by $H$, by
+the estimate for $U$ alone. The columns are kept in the box, so every
+height has modulus at most $W_0=2nJH$ in every embedding. Any nonzero
+height therefore has absolute value at least $W_0^{1-n}$. Each label
+can pay for at most $n\log_2 W_0$ positive-to-positive halvings and one
+transition to zero. These bounds count all restarts, since we never
+restart on a zero reference. Each epoch has at most one interrupted
+sweep besides the capped completed sweeps of Algorithm~\ref{a:sweep}.
+Thus the number of sweeps is at most
+\[
+ \left(1+n(1+n\log_2 W_0)\right)\left(1+\binom n2\right),
+\]
+counting even a last sweep stopped by a guard. Each takes at most
+$n-1$ crossings. All candidate updates have
+polynomial bit size before testing: contacts use two bounded columns
+and $G_U$, and division probes use integers at most $2J$. No hidden
+quiver is assumed here.
+
+\begin{ex}[divide exactly on the wall]\label{x:jump}
+In Example~\ref{x:tri} write $m=12\rho-4$. Our height row is
+$A+F=(0,-6m,5m)$. Freeze column 1 and negate column 2.
+The frozen column travels through 2 and 3 at contacts 12 and 10. The
+slots are now $2,3,1$. Neither subtraction changed a height. The
+remaining positive pair has contact two; its shorter and taller vectors
+are
+\[
+ v=(-10,0,1)\T,\qquad w=(-12,-1,0)\T,\qquad (a,b)=(5m,6m).
+\]
+The quotient is \emph{five}. The remainder is zero and the new column
+$v'$ freezes. In slot order $3,2,1$ the result is
+\[
+ W=\begin{pmatrix}0&-2&1\\5&-6&0\\6&-7&0\end{pmatrix},\qquad
+ W\T U W=\begin{pmatrix}1&-2&0\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+The zero columns are the two ends of this chain. Reflect the basis at
+its first vertex, a source, and exchange the first two slots. The new
+basis is
+\[
+ W_{+}=\begin{pmatrix}-2&0&1\\4&-5&0\\5&-6&0\end{pmatrix}.
+\]
+Now the quiver has two leaves. Multiplying $A,F$ by $W_+$ gives exactly
+Example~\ref{x:leaves}. In fact, for the nearby row $A+(1+\epsilon)F$
+with $\epsilon>0$ small, the quotient is \emph{four}: after the first two
+crossings we have $a=5m+(6\rho-10)\epsilon$ and $b=6m+(8\rho-12)\epsilon$.
+Hence $5(b-a)-a=4\rho\epsilon>0$, while $a-4(b-a)$ stays
+positive. This explains both answers. The exact wall and a nearby
+chamber give different simple bases, related by one source reflection.
+\end{ex}

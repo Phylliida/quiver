@@ -1,0 +1,159 @@
+\section{Finite and affine type}\label{sec:finite}
+
+If $Q_0$ is connected and $C_{Q_0}$ is positive semidefinite (finite or affine type), the Coxeter matrix has no eigenvalue of modulus $>1$ (Lemma~\ref{lem:psdcox}) and the Perron machinery is unavailable. This section gives a separate polynomial-time algorithm, based on the one-vertex extension argument from the project notes (Appendix~\ref{app:lean}). It uses no classification of Dynkin or Euclidean diagrams. It answers \YES{} only with an explicit mutation sequence to an acyclic quiver, so soundness is immediate; the content is completeness.
+
+\subsection{Companions}
+Let $B$ be a quiver. A symmetric integer matrix $S$ is an \emph{admissible companion} of $B$ if $S_{ii}=2$, $|S_{ij}|=|b_{ij}|$ for $i\ne j$, and on every chordless cycle of $B$ the number of edges with $S_{ij}>0$ is odd if and only if the cycle is oriented. Seven introduced these objects~\cite{Se}.
+
+\begin{lemma}\label{lem:companion}
+Let $Q_0$ be acyclic and $t$ a seed of its pattern. The matrix $S^t=(\ip{c^t_a}{c^t_b}_0)_{a,b}$ is an admissible companion of $B^t$. If $C_{Q_0}$ is positive semidefinite, so is $S^t$, and every entry of $B^t$ has modulus at most $2$.
+\end{lemma}
+
+\begin{proof}
+In a seed order, $S^t_{ab}=-b^t_{ab}$ when $a$ precedes $b$ (Theorem~\ref{thm:STrep}), so $S^t_{ab}>0$ exactly when the arrow between $a$ and $b$ points backwards in the order. The winding number of a chordless cycle has the parity of the number of its backward arrows, and by Theorem~\ref{thm:P} it is $\pm1$ for oriented and $0$ for non-oriented chordless cycles. The matrix $S^t=\mathsf C_t^TC_{Q_0}\mathsf C_t$ is positive semidefinite when $C_{Q_0}$ is, and its $2\times2$ principal minors give $4-b_{ab}^2\ge0$.
+\end{proof}
+
+\begin{lemma}[uniqueness]\label{lem:compunique}
+Two admissible companions $S,S'$ of $B$ satisfy $S'=\eps S\eps$ for a diagonal sign matrix $\eps$.
+\end{lemma}
+
+\begin{proof}
+On each edge put $r_{ij}=1$ if $S_{ij}$ and $S'_{ij}$ have different signs, $0$ otherwise. By admissibility $r$ has even sum along every chordless cycle, hence along every closed walk of the underlying graph (split a closed walk at repeated vertices and a cycle at a chord). So $r$ is a coboundary modulo $2$: $r_{ij}\equiv\phi_i+\phi_j$. Put $\eps_i=(-1)^{\phi_i}$.
+\end{proof}
+
+\begin{lemma}[blocking cycles]\label{lem:blockcycle}
+Let $S$ be a positive semidefinite admissible companion of $B$ and $w$ a non-oriented chordless cycle. Then there are signs $s_i$ such that $x=\sum_is_ie_{w_i}$ satisfies $x^TSx=0$; so $x\in\ker S$.
+\end{lemma}
+
+\begin{proof}
+Choose $s_{i+1}=-\sgn(S_{w_iw_{i+1}})\,s_i$ along the cycle; this closes up because the number of positive entries on the cycle is even. Then each cycle edge contributes $-2|S_{w_iw_{i+1}}|=-2|b|\le-2$ and $x^TSx\le2\ell-2\ell=0$ for a cycle of length $\ell$ (there are no chords). A vector with $x^TSx\le0$ for a positive semidefinite $S$ lies in its kernel.
+\end{proof}
+
+We say that $S$ satisfies $\mathrm{Rad}(v)$ if every nonzero $x$ with $x^TSx=0$ has $x_v\neq0$. For positive semidefinite $S$ this implies: $S$ is positive definite on vectors with $x_v=0$, and $\ker S$ has dimension at most one.
+
+\begin{lemma}\label{lem:radmut}
+Let $Q_0$ be connected with $C_{Q_0}$ positive semidefinite. (a) Every seed $t$ has a vertex $v$ with $\mathrm{Rad}(v)$ for $S^t$. (b) If $S^t$ satisfies $\mathrm{Rad}(v)$ and $t'=\mu_k(t)$ with $k\ne v$, then $S^{t'}$ satisfies $\mathrm{Rad}(v)$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:cchange}, $c'_k=-c_k$ and $c'_j=c_j+[\pm b_{kj}]_+c_k$; so $\sum_ix_ic'_i=\sum_iy_ic_i$ where $y$ differs from $x$ only at $k$. This gives (b), and (by induction) that the $c$-vectors are linearly independent. The isotropic vectors of $S^t$ are thus the coordinate vectors of the isotropic vectors of $C_{Q_0}$, which form a space of dimension at most one. Indeed, for a connected positive semidefinite $C_{Q_0}$ a nonzero isotropic vector $y$ has full support ($|y|$ is isotropic too, so $C_{Q_0}|y|=0$, and the zero set of a nonnegative kernel vector is closed under adjacency). Two independent kernel vectors would have a nonzero linear combination with a zero coordinate. Thus we may pick $v$ in the support of a generator in seed coordinates, or take any $v$ if the kernel is trivial.
+\end{proof}
+
+\subsection{The source game}
+Suppose that we have already made a set of vertices acyclic. We would
+like to add one more vertex as a sink. Mutating a source of the old part
+keeps that part acyclic. The question is whether such mutations can reverse
+the new vertex's outgoing arrows without creating still more of them.
+Our accounting device is the set of integral vectors of squared norm two
+for the symmetric form of the old part.
+
+Let $H$ be a set of vertices on which $B$ is acyclic, and $d\notin H$ a distinguished vertex; put $z_i=b_{di}$. A \emph{round} of the source game picks a vertex $i\in H$ with $z_i>0$ all of whose strict ancestors in $H$ (vertices with a directed path in $H$ to $i$) have $z=0$; it mutates these ancestors one at a time, always at a source of the induced subquiver on $H$. Recompute the ancestor set after each preparatory mutation. Once that set is empty, mutate at $i$. We call the mutation at $i$ a \emph{firing}. If no $i\in H$ has $z_i>0$, the game is \emph{done}: $d$ is a sink with respect to $H$. If there are positive vertices but none qualifies, the game is \emph{blocked}.
+
+\begin{lemma}\label{lem:sourcegame}
+Mutating at a source $k$ of $H$ with $z_k\ge0$ keeps $B$ acyclic on $H$ (it reverses the arrows at $k$ in $H$), changes $z$ by $z_k\mapsto-z_k$, $z_j\mapsto z_j+z_k|b_{kj}|$ for $j\in H\setminus\{k\}$, and keeps the symmetric form of $H$. If that form is positive definite, a game has at most $(|H|+1)^3$ firing rounds, followed by one test for done or blocked.
+\end{lemma}
+
+\begin{proof}
+The formulas are the mutation rule with $b_{dk}\ge0$ and $b_{jk}\le0$ for $j\in H$. With $z_k=0$ nothing changes in $z$; with $z_k>0$ this is a firing of the numbers game for the symmetric form $C_H$ of $H$. Explicitly the row after firing is $z\circ s_k$, since the symmetric form on $H$ has off-diagonal entries $-|b_{ij}|$. Outside vertices do not affect this calculation: restriction to $H\cup\{d\}$ commutes with mutations in that set.
+
+Write $s=|H|$ and assume the form on $H$ is positive definite.
+Let $\Sigma$ consist of the nonnegative integral vectors of squared norm two.
+Every integral vector of that norm belongs to $\Sigma$ or $-\Sigma$:
+its positive and negative parts have nonpositive mutual pairing, and any
+nonzero part has even squared norm at least two. Therefore $s_k$ permutes
+$\Sigma\setminus\{e_k\}$, as it leaves every other coordinate untouched.
+It takes $e_k$ to $-e_k$. Each positive firing thus decreases
+$\#\{x\in\Sigma:z(x)>0\}$ by exactly one.
+
+For distinct $x,y\in\Sigma$, strict Cauchy--Schwarz and integrality give
+$\ip xy\in\{-1,0,1\}$. The polynomials
+\[
+ F_x(Y)=\ip{x}{Y}(\ip{x}{Y}-1)(\ip{x}{Y}+1)
+\]
+satisfy $F_x(y)=6[ x=y ]$ on $\Sigma$. Thus they are linearly independent
+in the space of polynomials of degree at most three in $s$ variables, so
+$|\Sigma|\le\binom{s+3}3\le(s+1)^3$.
+
+To implement a firing, the strict ancestors of $i$ form a predecessor-closed
+set. If nonempty it contains a source of $H$. Reversing that source to a
+sink can only remove ancestors: no new path to $i$ can use the new sink.
+The remaining ancestors still have row entry zero. Hence at most $s-1$
+preparatory mutations suffice and $i$ is then a source.
+\end{proof}
+
+\begin{lemma}[blocked games]\label{lem:blocked}
+If the game with $H$, $d$ is blocked, there is a vertex $p\in H$ with $z_p>0$ that lies on a non-oriented chordless cycle of $B$ through $d$, on which $p$ is a sink and $p$ is the only vertex with $z>0$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be a positive vertex none of whose strict ancestors is positive (it exists, as $B$ is acyclic on $H$); since the game is blocked, some strict ancestor has $z<0$. Take a shortest directed path $q=f_0\to\dots\to f_k=p$ in $H$ from the set $\{q:z_q<0\}$, minimizing over the starting vertex as well. Its interior has $z=0$, it has no chords (a forward chord would shorten it, a backward one would close a directed cycle in $H$), and $q\to\dots\to p$, $p\leftarrow d$, $d\leftarrow q$ close it into a chordless cycle that is not oriented.
+
+More generally \emph{each} positive vertex $p'$ in a blocked game belongs
+to a non-oriented chordless cycle in $H\cup\{d\}$. Choose a shortest path
+to $p'$ from a strict ancestor with \emph{nonzero} row entry, which exists
+by blocking. Again all interior entries vanish and there are no chords.
+Whatever the sign at its start, the closing cycle is not oriented: the last
+edge of the path and $d\to p'$ both point into $p'$.
+\end{proof}
+
+\subsection{The algorithm}
+\begin{algorithm}[one-vertex extension]\label{alg:unit}
+Input: a connected quiver $B$ on $V=[n]$. If some $|b_{ij}|>2$, report failure. Otherwise, for each $v\in V$:
+\begin{enumerate}[label=(\arabic*)]
+\item List the vertices other than $v$ in increasing order. For each
+vertex $u$ in this list, play the source game with $d=u$ and with $H$
+the set of vertices earlier in the list.
+\item Play the game with $H=V\setminus\{v\}$ and $d=v$; if it is blocked, let $p$ be the first positive vertex and play the game with $H=V\setminus\{p\}$ and $d=p$;
+\item If the last game played is done, and the final quiver is acyclic, answer \YES.
+\end{enumerate}
+Abandon the current $v$ if any mutation produces an entry of modulus $>2$, an ancestor step has no source, or a game uses all $n^3+1$ iterations without reporting done or blocked. Abandon it also if a game in (1) or the pivot game blocks, or if the acyclicity check fails. Each choice starts again with the input matrix. If every $v$ is abandoned, report failure, not a negative decision.
+\end{algorithm}
+
+\begin{theorem}\label{thm:unit}
+Algorithm~\ref{alg:unit} runs in $O(n^8)$ elementary operations after the initial check, with quiver entries of modulus at most $6$ and indices of $O(\log(n+1))$ bits, and answers \YES{} only with a mutation sequence to an acyclic quiver. If $B$ is mutation equivalent to a connected acyclic quiver of finite or affine type, it answers \YES.
+\end{theorem}
+
+\begin{proof}
+Charge $O(n^3)$ per iteration: at most $n$ ancestor searches by graph traversal and at most $n$ source scans, recomputations and matrix mutations, each quadratic. Even on an arbitrary trial, a chosen source becomes a sink and disappears from the ancestor set; if none is available the trial fails. A guarded mutation can create entries of modulus at most $2+2^2$. There are $n$ choices, at most $n+1$ games per choice and $n^3+1$ iterations per game. This gives $O(n^8)$ operations with adjacency matrices. Soundness is the final check.
+
+For completeness, let $t$ be a seed of a connected positive semidefinite $Q_0$ with $B^t=B$; the matrices along the algorithm are $B^{t'}$ for seeds $t'$ reached by the mutations made, so Lemma~\ref{lem:companion} applies throughout (no entry exceeds $2$), and every $S^{t'}$ is a positive semidefinite admissible companion. Choose $v$ with $\mathrm{Rad}(v)$ for $S^t$ (Lemma~\ref{lem:radmut}(a)); all mutations in (1) and in the first game of (2) avoid $v$, so $\mathrm{Rad}(v)$ persists.
+
+\emph{Games in (1) and the first game in (2).} $H\cup\{d\}$ avoids $v$ in (1). A blocked game would give a non-oriented chordless cycle avoiding $v$ (Lemma~\ref{lem:blocked}), hence an isotropic vector of $S$ vanishing at $v$ (Lemma~\ref{lem:blockcycle}), contradicting $\mathrm{Rad}(v)$. For every game of (1) and the first game of (2), the set $H$ avoids
+$v$. Its symmetric form is positive definite: both the restriction of $S$ to $H$ and $C_H$ are admissible companions of $B|_H$ ($B$ is acyclic on $H$, so there are no oriented cycles there and $C_H$ has nonpositive off-diagonal entries), so they are conjugate by signs (Lemma~\ref{lem:compunique}), and $S$ is positive definite off $v$. So Lemma~\ref{lem:sourcegame} applies, and a done game in (1) extends acyclicity to $H\cup\{u\}$ with $u$ a sink. After (1), $B$ is acyclic on $V\setminus\{v\}$. If the first game in (2) is done, then $B$ is acyclic.
+
+\emph{The pivot.} Suppose the first game in (2) is blocked. Lemma~\ref{lem:blocked} gives the cycle $w$ through $v$ and $p$ on which $p$ is the only positive vertex; by Lemma~\ref{lem:blockcycle} it carries an isotropic vector $x_0$ with $(x_0)_p\ne0$, so $\mathrm{Rad}(p)$ holds (two isotropic vectors are proportional), and every nonzero isotropic vector has the support of $w$. In particular every positive vertex lies on $w$ (a positive vertex with a nonzero ancestor gives such a cycle too), so $p$ is the unique positive vertex and the algorithm picks it. In particular $v$ is now a sink off $p$, since it has no other outgoing arrow. Deleting $p$ therefore leaves an acyclic quiver: the part off $\{v,p\}$ was already acyclic.
+
+Let $D$ be the matrix with $D_{ii}=2$, $D_{pj}=D_{jp}=b_{pj}$ for $j\ne p$, and $D_{ij}=-|b_{ij}|$ for distinct $i,j\ne p$. We claim $D$ is admissible. A chordless cycle avoiding $p$ lies in the acyclic part $V\setminus\{p\}$, so it is not oriented, and an isotropic vector supported on it would vanish at $p$; so there is no such cycle. An oriented chordless cycle through $p$ has exactly one positive $D$-entry, on the edge leaving $p$. A non-oriented chordless cycle through $p$ carries an isotropic vector with the support of $x_0$, on which $p$ is a sink; so it has no positive $D$-entry. Hence $S=\eps D\eps$ (Lemma~\ref{lem:compunique}).
+
+\emph{The pivot game.} During the game with $H=V\setminus\{p\}$, $d=p$, every mutation is at a vertex $k\ne p$ that is a source of $H$ with $b_{pk}\ge0$. We check that $S=\eps D\eps$ persists, with $D$ recomputed after each mutation. Write $x_i=\eps_i c_i$, so $D$ is their symmetric Gram matrix. Put $z=b_{pk}\ge0$ and $a_j=b_{kj}\ge0$ for $j\ne k,p$. Then $b'_{pj}=b_{pj}+za_j$, $b'_{pk}=-z$, and only the arrows at $k$ reverse inside $H$.
+
+In a seed order a positive companion entry on an arrow $i\to j$ forces $c_i$ negative and $c_j$ positive: that arrow points backwards, and the only allowed signs in slot order at a positive entry are $+,-$. Thus if $c_k$ is positive, all outgoing edges at $k$ have $S_{kj}<0$. If $c_k$ is negative, all incoming edges there have negative companion entries.
+\begin{itemize}
+\item For $c_k$ positive, keep all $\eps_i$. For $a_j>0$, $S_{kj}<0$ gives $\eps_j=\eps_k$. Hence by~\eqref{eq:cchange} the signed vectors on $H$ change by the common reflection in $x_k$: $x'_k=-x_k$, $x'_j=x_j+a_jx_k$. The vector $x_p$ is unchanged. Its new pairings are $-z$ at $k$ and $b_{pj}+za_j$ elsewhere on $H$.
+\item For $c_k$ negative, reverse $\eps_k$ alone. The signed vectors on $H$ now stay fixed. When $z>0$, $S_{pk}<0$ gives $\eps_p=-\eps_k$ before mutation. Thus $x'_p=x_p-zx_k$, also valid when $z=0$. Its pairings become $z-2z=-z$ at $k$ and $b_{pj}-z(-a_j)$ at $j\ne k,p$.
+\end{itemize}
+In either case we obtain precisely the new pivot matrix. It is admissible because switching signs at vertices changes the parity count on no cycle. Also $\mathrm{Rad}(p)$ persists by Lemma~\ref{lem:radmut}.
+
+A block would give (Lemma~\ref{lem:blocked}) a non-oriented chordless cycle through $p$ on which $D$ has exactly one positive entry, on the edge from $p$ to the blocked vertex, contradicting admissibility of $D$. Since $C_H$ is the restriction of $D$ off $p$, it is positive
+definite by $\mathrm{Rad}(p)$ and the sign conjugacy, so the game is done within the round bound, and $B$ is acyclic.
+\end{proof}
+
+
+\begin{example}[why the second game is needed]\label{ex:pivot}
+Consider a position in the last insertion game with $d=3$ and all
+multiplicities one. The five arrows are
+\[
+ 1\to3,\quad 1\to4,\quad 2\to3,\quad 4\to2,\quad 3\to4 .
+\]
+On $H=\{1,2,4\}$ the order $1,4,2$ is topological. Only vertex $4$ has
+positive entry in row $3$, and it has the negative ancestor $1$. The game
+is blocked. The non-oriented triangle on $1,3,4$ witnesses the block;
+vertex $4$ is its sink. The other triangle, on $2,3,4$, is oriented.
+
+Change the distinguished vertex to $4$. In the complement the arrows
+are $1\to3$ and $2\to3$. The only positive vertex is $2$, already a
+source. Firing it creates $4\to3$, cancelling $3\to4$. The new arrows
+are $1\to3$, $1\to4$, $3\to2$, $2\to4$, so $4$ is a sink and we are
+done. The resulting graph is a four-cycle with positive semidefinite
+Cartan matrix. The first block was not a reason to reject.
+\end{example}

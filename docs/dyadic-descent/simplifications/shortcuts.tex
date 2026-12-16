@@ -1,0 +1,450 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\linespread{1.065}
+\emergencystretch=3em
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ST}{\mathrm{StOk}}
+\newcommand{\bl}{\operatorname{bl}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\title[Shortcuts for dyadic descent]{Simpler proofs for dyadic descent}
+\author{Working note on the 48-page manuscript}
+\date{}
+\begin{document}
+\maketitle
+The references to sections of the manuscript are to the December 2026 draft
+of \emph{Mutation-acyclicity in polynomial time}. The aim here is to change
+what has to be proved, not to shorten the exposition. The first four sections
+below require no change to the decision algorithm. The last numbered section describes
+an optional algorithmic change. These are proposed paper proofs, not additions
+to the Lean formalization.
+
+\section{Select the order without rerooting a cluster pattern}
+The first half of manuscript \S7 proves more than selection needs. We do
+not have to identify the seed obtained by a specified tree automorphism.
+We only need one order of the given quiver with the correct windings, a
+frame and a passing sign test. We obtain such an order by reflecting the
+\emph{hidden acyclic quiver} at sinks. Nothing in this construction needs
+to be computed by the algorithm.
+
+\subsection*{A triangular observation}
+Let $U$ be upper unitriangular and $\lambda$ a real row without zero entries
+satisfying $\lambda(-U^{-1}U^T)=\rho\lambda$, $\rho>0$. The sign test
+requires that, after possibly negating $\lambda$, same-sign upper entries of
+$U$ are nonpositive, and every upper entry from a negative to a positive
+index is zero. Put $z=U^{-T}\lambda^T$.
+
+\begin{lemma}\label{tri}
+If the sign test passes, $z$ has one strict sign. This statement needs
+neither a frame nor the simplicity or maximality of $\rho$.
+\end{lemma}
+\begin{proof}
+Choose the global sign that passes. Move the positive indices to the front,
+keeping relative order within each sign. Every inversion being removed is
+zero in both directions. In these coordinates write
+\[
+ U=\begin{pmatrix}A&F\\0&D\end{pmatrix},\qquad
+ \lambda=(\lambda_P,\lambda_N),\qquad \lambda_P>0,\quad\lambda_N<0.
+\]
+Both $A^{-1}$ and $D^{-1}$ are nonnegative, with unit diagonal, by the
+finite geometric series. Use different equations on the two blocks:
+\[
+ U^Tz=\lambda^T,\quad Uz=-\rho\lambda^T
+ \quad\Longrightarrow\quad
+ z_P=A^{-T}\lambda_P^T>0,\qquad z_N=-\rho D^{-1}\lambda_N^T>0 .
+\]
+There is no condition to check on $F$. Undoing the sign choice proves the claim.
+\end{proof}
+
+\subsection*{What to carry from one sink to the next}
+Fix the input $B$ and a connected wild acyclic representative $Q_0$.
+In a current acyclic orientation $Q$ write $E$ for its Euler matrix in
+vertex coordinates and $\chi(x,y)=x^TEy$. Carry a list of labelled real
+roots $w_a$ forming a basis. Write $W$ for their matrix in list order $o$.
+Require
+\[
+ W^TEW=U(B,o),\qquad
+ \text{positive columns first, and same-sign upper entries nonpositive.}
+\]
+An initial list exists by the seed Gram theorem in manuscript \S2. Its
+order belongs to $\Lambda(B)$ by the seed winding theorem, whose proof
+uses only seed Gram and column mutation. Equivalently one may check
+membership just at the end: a list satisfying the displayed conditions
+is a seed order by the shifted certificate with $m=0$, $g=1$.
+
+Let $k$ be a sink of $Q$ and let $Q'$ reverse all arrows at $k$.
+With $k$ last, for a nonnegative column $r$ the two Euler matrices and
+simple reflection are
+\[
+ E=\begin{pmatrix}E_H&-r\\0&1\end{pmatrix},\qquad
+ E'=\begin{pmatrix}E_H&0\\-r^T&1\end{pmatrix},\qquad
+ S=s_k=\begin{pmatrix}I&0\\r^T&-1\end{pmatrix}.
+\]
+In particular $S^TE'S=E$ and $\chi(e_k,x)=x_k$. The simple reflection
+preserves the sign of every real root other than $\pm e_k$.
+
+\begin{lemma}\label{sink}
+The list can be continued to $Q'$ with the same labelled input $B$.
+Normally apply $S$ to every column. The only exception is when the list
+contains $-e_k$: then change that column to $e_k$, leave all other columns
+unchanged and place the changed column first. Orders change only by
+commutations and rotations.
+\end{lemma}
+\begin{proof}
+If neither simple sign occurs, this is just the isometry. If $e_k$ occurs,
+move it to the end of the positive block. Indeed for a later positive $w$,
+$0\ge\chi(e_k,w)=w_k\ge0$, so only orthogonal exchanges are needed.
+Now apply $S$. Only this column changes sign. Against every old negative
+column $w$ its forward entry was $w_k\le0$, which is exactly the new
+same-sign condition. The entire ordered Gram matrix is unchanged.
+
+If $-e_k$ occurs, every other column $w$ has $w_k=0$. For earlier columns
+this follows from triangularity; for later columns, which are negative,
+$0\ge\chi(-e_k,w)=-w_k\ge0$. Thus $-e_k$ commutes to the end. Apply
+the exceptional rule. On the other columns both forms agree. The new
+first column satisfies
+\[
+ \chi'(w,e_k)=0,\qquad \chi'(e_k,w)=-r^Tw_H=-\chi(w,-e_k).
+\]
+This is precisely the change of upper entries required when the last
+label moves to the front for the same $B$. The new forward entry is
+nonpositive for every other positive column. The root set is unchanged
+because the symmetric form is unchanged. This proves all the assertions.
+\end{proof}
+
+\begin{proposition}\label{stabilize}
+Along any sequence of sink changes there are at most $n$ exceptional
+steps. In particular an order in $\Lambda(B)$ with a frame for $Q_0$
+passes the sign test for the largest real Coxeter eigenvalue.
+\end{proposition}
+\begin{proof}
+Track a positive right eigenvector $y$ for $\rho^{-1}$ of the current
+Coxeter matrix. At every step, even an exception, update $y'=Sy$.
+The isometry intertwines the two Coxeter transformations. The new
+eigenline contains a strictly positive vector by manuscript \S3, and
+$Sy$ agrees with $y$ off $k$, so $Sy>0$.
+
+Write $y=\sum_a z_a w_a$, indexing the coefficients by persistent labels,
+not positions. An ordinary step leaves all $z_a$ unchanged. At an exception
+with label $a$, all other columns have zero $k$-coordinate. Thus
+$z_a=-y_k<0$ before the step and $z'_a=y'_k>0$ afterwards. The other
+coefficients are unchanged: delete coordinate $k$ and use the basis of
+the remaining space given by the other columns. Each exception permanently
+removes one negative coefficient.
+
+Take $Q_0$ in topological order and repeat the sink round $n,n-1,\ldots,1$.
+Each round returns to $Q_0$. Starting at a round boundary after the last
+exception, each complete round acts on the labelled columns by
+$s_1\cdots s_n=\Phi_{Q_0}$. Eventually every column has the sign of
+$\ell^+$ evaluated on that column, by the root sign argument below and
+$\ell^+\Phi=\rho\ell^+$. Hence the list passes the sign test, since
+$\ell^+ W$ spans the left $\rho$-eigenline of $c_U$. The order stayed in
+$\Lambda(B)$: commutations change no edge, and rotating one end vertex
+changes the backward-arrow cochain by a coboundary.
+\end{proof}
+
+\subsection*{The exact number of exceptions}
+There is a useful converse to the counting argument. At the end of a
+sufficiently late round take $\lambda=\ell^+W$ with its actual sign. It
+passes without a global sign change. Since $U=W^TEW$ and
+$\ell^+=(y^-)^TE$,
+\[
+ U^{-T}\lambda^T=W^{-1}y^->0
+\]
+by Lemma~\ref{tri}. Here the tracked eigenvector is a positive multiple
+of $y^-$. A zero coordinate could neither change in an ordinary step nor
+trigger an exception. Every initially negative coordinate must therefore
+change, and does so exactly once. For repeated complete sink rounds,
+\[
+ \#\{\text{exceptional steps}\}
+   =\#\{a:(W_{\rm initial}^{-1}y^-)_a<0\}.
+\]
+This count is about the proof construction, not the number of sweeps in
+dyadic descent. It does not bound the waiting time between exceptions.
+
+\subsection*{Consequences for selection}
+Finish selection exactly as in the manuscript: the flip invariant and
+Lemma~\ref{tri} recover the passing orientation from any winding order.
+This replaces the dual-root lemma, the left-end matrix recurrence, and
+the argument through the automorphism of the exchange tree. It removes
+the direct uses of Nakanishi--Zelevinsky and Derksen--Weyman--Zelevinsky;
+it does not give their general results or identify a prescribed rerooted seed.
+
+\section{One chamber suffices for eventual signs}
+Keep the elementary pencil, the arrow inequality and the eigenvector
+identities in manuscript \S3. Defer the eventual-sign result and the
+two-test implication until after the chamber argument of \S6. There is
+no circle: the latter uses the eigenvector identities and arrow inequality,
+not eventual signs.
+
+\subsection*{Find just the section needed}
+Let $p=-\ell^+$ and $q=-\ell^-$, so $\varphi_u=uq-p$. In a current
+rotated simple basis write $\pi_i$ for its projectives and $r_i=p(\pi_i)/q(\pi_i)$.
+Initially $r_i=\rho^{-2}y_i^-/y_i^+$ and $p(\pi_i),q(\pi_i)>0$.
+A sink rotation replaces $\pi_i$ by $\Phi^{-1}\pi_i$, dividing $r_i$
+by $\rho^2$; a source rotation does the opposite. All other $r_j$ stay
+fixed. Hence on every current arrow $i\to j$ we have
+\[
+ r_i<r_j<\rho^2r_i .
+\]
+This holds initially by the arrow inequality, and the replacements preserve
+it on every reversed edge by direct substitution.
+
+Choose $u>0$ outside the geometric progressions $\rho^{2\Z}r_i$. As long
+as a ratio exceeds $u$, take a maximum. It is at a sink, so divide it by
+$\rho^2$ by a sink rotation. As long as a ratio is below $u/\rho^2$,
+take a minimum. It is at a source, so multiply it by $\rho^2$ by a source
+rotation. These operations terminate: each label's progression has a
+unique value in $(u/\rho^2,u)$ and each move takes one step towards it.
+The resulting basis satisfies the hypotheses of the positivity-on-a-section
+lemma of \S6. Thus $\varphi_u$ is strictly positive on it. This proves the
+needed chamber existence without classifying all admissible sections.
+This argument is existential; its step count is not part of the algorithm.
+
+\subsection*{Read the eventual sign}
+Let $h>0$ be the least simple height in this one basis. Every real root
+has absolute height at least $h$ there by integrality and root sign
+coherence. For any real root $x$ and $m\in\Z$,
+\[
+ |\varphi_u(\Phi^m x)|=
+ |\rho^m\ell^+(x)-u\rho^{-m}\ell^-(x)|\ge h .
+\]
+Taking the two tails proves that neither coefficient vanishes. The two
+terms now give the eventual signs in this basis, respectively
+$\sgn\ell^+(x)$ and $-\sgn\ell^-(x)$, and the norms tend to infinity.
+These are also the eventual signs in the original basis: each rotation
+changes the positive half of the real roots by only one pair $\pm\gamma$,
+by the simple-reflection lemma. Finitely many rotations change it on
+only finitely many roots, which the two tails eventually avoid. This
+replaces the rational generating function and the spectral projection
+argument for eventual signs.
+
+\section{A first repetition instead of a historical invariant}
+In manuscript \S5 retain sweep anatomy and monotone choice. Within an
+interval without bit loss, completed sweeps with a fixed goal $y$ occur
+consecutively. Project the order onto $y$ and labels of lower priority.
+The lower-priority roots are fixed throughout this stage. Two of them can change
+relative order only if they are orthogonal. A completed sweep by $x$
+ends with $x,y$ adjacent, their contact negative, and their relative order
+reversed. No other lower label crosses $y$ in this sweep.
+
+Suppose $x$ is the first traveller to complete twice with $y$. Between
+those two sweeps each other traveller $z$ occurs at most once. Suppose
+one of them is nonorthogonal to $x$. Immediately after the first sweep
+of $x$, the labels $x,y$ were adjacent. If $z$ was on the $x$ side, it
+cannot reach $y$ without crossing $x$. If it was on the $y$ side, its
+one crossing with $y$ puts it between $x$ and $y$, where it must stay:
+it cannot recross $y$ before the first repetition, or pass $x$.
+This contradicts sweep anatomy at the start of the second sweep by $x$,
+when all intervening lower labels must be orthogonal to $x$.
+
+Thus all intervening travellers were orthogonal to $x$. The only changes
+to the goal were subtractions of multiples of those travellers, so its
+contact with $x$ stayed negative. A second sweep was impossible. This
+spells out the missing ordering step in the original first-repetition
+argument (gap G1 in the descent notes).
+
+\section{Precision: stay in the final chamber}
+This is a different proof of the cap in manuscript \S8. It uses no
+auxiliary chamber, no wall spacing, no count of walls crossed and no
+spectral projector estimate. The geometric observation is that a second
+positive functional in the \emph{same} chamber can be chosen over
+$\Q(\rho)$, just by adding two boundary rays. The arithmetic estimates
+are included to check the actual cutoff, not just the existence of some
+polynomial cutoff.
+
+\subsection*{Setup}
+Work in the final simple coordinates of the positivity theorem. Thus $E$
+is the Euler matrix of the hidden acyclic quiver in these coordinates,
+$M=L_1$, $M^TEM=U$, and $vM^{-1}$ is strictly positive on the standard
+basis. Write $g_i=M^{-1}e_i$, $\beta=\max |b_{ij}|$, $D=n(1+\beta)$.
+Here $n\ge3$ and $D\ge 2n$ by connectivity.
+We keep the height construction unchanged:
+\[
+ v=t|b'|\lambda_++|a'|\lambda_-,\qquad t=2^{1/(n+1)} ,
+\]
+where $a',b'$ are the first nonzero entries of the respective rows.
+Write $\ell^+=(y^-)^TE$, $\ell^-=(y^+)^TE$ for positive right eigenvectors
+$y^\pm$ of $-E^{-1}E^T$ at $\rho^{\pm1}$, with scales chosen below.
+
+\subsection*{Two bounded scales}
+With $a,b$ defined by $\ell^+M=a\lambda_+$ and $\ell^-M=b\lambda_-$,
+put $J=\ell^+(y^+)>0$. Then
+\begin{equation}\label{product}
+ ab=J/(\lambda_-U^{-1}\lambda_+^T).
+\end{equation}
+This is just the two-coefficient lemma in manuscript \S3. To control the
+\emph{ratio}, write $vM^{-1}=\alpha\ell^+-\delta\ell^-$, where
+$\alpha=t|b'|/a$ and $\delta=-|a'|/b$. Evaluating on $E^{-T}e_i$ and
+$E^{-1}e_i$, both nonzero and nonnegative, gives
+\[
+ -\alpha\rho^{-1}y_i^-+\delta\rho y_i^+>0,
+ \qquad \alpha y_i^--\delta y_i^+>0.
+\]
+These inequalities force $\alpha,\delta>0$ and
+\begin{equation}\label{ratio}
+ \rho^{-2}\frac{y_i^-}{y_i^+}<\frac{\delta}{\alpha}<\frac{y_i^-}{y_i^+},
+ \qquad |a/b|=t|b'/a'|\,\delta/\alpha.
+\end{equation}
+Thus no entry of the unknown $M$ is needed on the right of either bound.
+
+\subsection*{The positive proxy}
+Consider the cone in the $(r,s)$-plane
+\[
+ r,s\ge0,\qquad r\ell^+-s\ell^-\ge0 \quad\text{coordinatewise}.
+\]
+It has interior by the strict inequalities at $(\alpha,\delta)$. Each
+of its two boundary rays can be generated by a coordinate vector or by
+$\pm(\ell^-_i,\ell^+_i)$ for an active nontrivial inequality. Add these
+two generators to get $(r_0,s_0)$. Then
+\[
+ h=r_0\ell^+-s_0\ell^->0,\qquad
+ \|Me_j\|_1\ \le\ \frac{|hMe_j|}{\min_i h_i}.
+\]
+The inequality uses the fact that each column is sign-coherent. The
+numerator is controlled by \eqref{product}--\eqref{ratio}, since
+$hM=r_0a\lambda_+-s_0b\lambda_-$. The denominator is controlled by a
+field norm in $\Q(\rho)$: $h$ is formed entirely from the hidden Euler
+matrix and bounded algebraic eigenvectors. This breaks the apparent
+circularity. In particular the irrational perturbation $t$ need not be
+adjoined at this stage.
+
+\subsection*{Explicit estimates}
+Here are details for comparison with the code. Use $[x]=\log_D x$ for
+positive $x$, and $K=\Q(\rho)$. For embeddings $\sigma:K\hookrightarrow\mathbb C$
+let $R_\sigma=\max(1,|\sigma\rho|)$. Then
+\begin{equation}\label{mahler}
+ \prod_\sigma R_\sigma\le D^n .
+\end{equation}
+Indeed these conjugates are among the roots of the monic
+$f(X)=\det(XU+U^T)$. The product of $\max(1,|z|)$ over its roots is at
+most $\max_{|w|=1}|f(w)|$, by the elementary Mahler measure inequality.
+For clarity, average $\log|f(w)|$ on circles $|w|=r>1$ avoiding the roots.
+Each factor $w-z$ contributes $\log\max(r,|z|)$ by expanding the logarithm
+of $1-z/w$ or $1-w/z$ in powers of the smaller ratio and taking real parts.
+Bound the average by the log of the maximum and let $r\downarrow1$.
+For $|w|=1$ every entry of $wU+U^T$ has modulus at most $1+\beta$, so
+the determinant expansion suffices. In particular $\rho\le D^n$.
+
+The path expansion of $U^{-1}$ gives absolute row sums at most
+$(1+\beta)^{n-1}$. Thus $\tr(-U^{-1}U^T)\le n(1+\beta)^n$. Here and below
+$\tr$ means the matrix trace. The same trace for $-E^{-1}E^T$ is at least
+$-n+\sum_{i<j}E_{ij}^2$, by the nonnegative path expansion for $E^{-1}$.
+Hence $\max|E_{ij}|\le D^{n/2}$, since $n+n(1+\beta)^n\le D^n$.
+
+Choose $y^+$ and $y^-$ as nonzero columns of the adjugates of
+$\rho E+E^T$ and its transpose respectively, adjusting signs to be
+positive. These columns exist by simplicity. They and $\ell^\pm$ are
+algebraic integers entrywise. For all embeddings the bounds are
+\begin{align*}
+ |\sigma\lambda_{\pm,i}|&\le X_\sigma:=D^n R_\sigma^{n-1},\\
+ |\sigma y_i^\pm|,\ |\sigma\ell^\pm_i|&\le H_\sigma:=D^{n+n^2/2} R_\sigma^{n-1} .
+\end{align*}
+Indeed the input rows are signed rows of $\adj(\rho U+U^T)U$ and
+$\adj(U+\rho U^T)U$, including the code's factor $\rho^{n-1}$ for the
+inverse eigenvalue. For a matrix with entries bounded by $B_*$ the
+corresponding cofactors, even after multiplication by that matrix, are
+bounded by $n!2^{n-1}B_*^n R_\sigma^{n-1}$. Use $2^{n-1}n!\le n^n$
+(by induction, since $(1+1/n)^n\ge2$).
+
+Write $X,H$ for the identity-embedding bounds, $W=\prod X_\sigma$,
+$Y=\prod H_\sigma$. From \eqref{mahler} and $[K:\Q]\le n$,
+\begin{equation}\label{sizes}
+ [X]\le n^2,\qquad [W]\le 2n^2-n,\qquad
+ [Y]\le n^3/2+2n^2-n .
+\end{equation}
+For a nonzero algebraic integer, its absolute value is at least the
+reciprocal of the product of upper bounds at the other embeddings.
+Thus the ratio of two nonzero input entries in absolute value is at most
+$W$ and the corresponding ratio for hidden eigenvector entries is at most
+$Y$. By \eqref{ratio}, both $|a/b|$ and $|b/a|$ are at most $2\rho^2 YW$.
+In \eqref{product} we have $J\le nH^2$, while the denominator is a nonzero
+algebraic integer bounded by $D^{n+1}X_\sigma^2$ at $\sigma$, using the
+bound on $U^{-1}$. Hence
+\[
+ |ab|\le nH^2D^{(n+1)(n-1)}(W/X)^2\le D^{n^2}H^2(W/X)^2.
+\]
+Multiplying the product bound by the ratio bound gives
+\[
+ X\max(|a|,|b|)\le\sqrt 2\rho D^{n^2/2}H W^{3/2}Y^{1/2}.
+\]
+Both proxy coefficients are bounded by $2H_\sigma$ at each embedding.
+Thus $|hMe_j|\le 4HX\max(|a|,|b|)$ and $|\sigma h_i|\le 4H_\sigma^2$,
+so $1/\min h_i\le4^{n-1}(Y/H)^2$. Combining, we obtain
+\[
+ \max_j\|Me_j\|_1\le 4^n\sqrt 2\rho D^{n^2/2} W^{3/2} Y^{5/2}.
+\]
+Use $M^{-1}=U^{-1}M^TE$ and bound a row sum of $U^{-1}$, a column sum
+of $M$ and an entry of $E$, respectively. With $G=\max_{ij}|(M^{-1})_{ij}|$
+we get, by \eqref{sizes},
+\begin{align*}
+ [G]&\le n-1+n/2+n+1/2+n+n^2/2+\tfrac32[W]+\tfrac52[Y]\\
+ &\le \tfrac54 n^3+\tfrac{17}2 n^2 .
+\end{align*}
+We may replace $G$ by $D^{5n^3/4+17n^2/2}$ to make it independent of the frame.
+
+\subsection*{Return to the actual height row}
+Now use the field $K(t)$, of degree at most $d=n(n+1)$. For $n=3$ we
+may use $d=8$: a reciprocal cubic has the factor $X+1$. Every conjugate of
+$v(g_i)$ is bounded by $3nG D^{2n^2}$, since each $X_\sigma\le D^{n^2}$
+by \eqref{mahler}. The quantities $v(g_i)$ are positive algebraic integers.
+With $\bar R=\max_j |v_j|/\min_i v(g_i)$, the norm bound now gives
+\[
+ [G\bar R]\le d(2+[G]+2n^2)\le d\left(\tfrac54n^3+11n^2\right),
+\]
+where $3n\le D^2$. This is below the exponent used in the manuscript.
+For $n\ge4$, divide the difference from its unrounded value by $n^3$:
+it is $n^3/2+n^2/4-19n/4-29/4$, positive at four and increasing thereafter.
+For $n=3$ the new bound is $1062$, below $1437.75$.
+Thus the paper's last-trial rounding argument goes through unchanged.
+Indeed, for $2^b>2nG\bar R$ the positive margin from the true height on each $g_i$ exceeds the rounding error $3nG/4$ at precision $b$.
+The estimate also gives a sufficient precision of order $n^5\log D$
+rather than $n^6\log D$. This is a bound on required precision, not a
+one-power improvement claimed for the total bit complexity.
+
+\section{A smaller winding algorithm, if changing the code is acceptable}
+For each non-tree arrow $u\to v$, traverse it and return on the spanning
+tree. The winding of this fundamental cycle is exactly the missing
+coordinate $\kappa_{uv}$ of the tree-normalized cochain. To compute it,
+split recursively along any chord, keeping \emph{both} pieces with their
+inherited traversal directions. The two chord traversals cancel. On each
+chordless piece return $+1,-1$ or $0$ by the prescribed winding rule.
+Sum the results. A length-$m$ cycle has at most $m-2$ leaves in this
+recursion since the two lengths minus two add to $m-2$.
+
+If a winding order exists, the computed values are forced by that order;
+there is no need to select an independent family or solve a linear system.
+Use the same difference constraints and residue sort as before. If no such
+order exists, the algorithm may fail or return a candidate not in $\Lambda$;
+as before, completeness uses the promise and soundness comes from the
+final certificate. This is not a stand-alone test of membership in $\Lambda$.
+
+\section*{One citation tradeoff}
+For the route lemma in manuscript \S5, Buan--Reiten--Thomas,
+\emph{Three kinds of mutation}, \href{https://arxiv.org/abs/1005.0276}{arXiv:1005.0276},
+Lemma 1.3(d,e), packages the two implications about extensions. Given the
+exceptional sequence, a positive Euler entry gives a nonzero map; the
+height comparison decides whether it is a monomorphism or epimorphism.
+An extension contradicting the route would then force a forbidden reverse
+extension by (e) or (d), respectively. This trades a short explanation
+for a citation; it does not remove the exceptional-sequence input. For a
+combinatorics audience the original explanation may be preferable.
+
+\section*{Reproducibility check for the sink calculation}
+The accompanying \texttt{sinkcheck.py} generates 480 seeds in ranks
+three through eight, with a fixed random seed. It predicts the exceptional
+labels from the initial exact Perron coordinates. It checks the triangular
+and exchange identities and column signs after each sink step. In the
+resulting run all 480 predicted sets agreed with the observed ones;
+there were 143 exceptions among 13,200 steps. This is a check of signs
+and conventions, not a proof of stabilization. It does not test the
+precision estimate. Run with \texttt{python3 -I -B sinkcheck.py} in the
+note's directory beside the project's \texttt{src-zip} directory.
+\end{document}

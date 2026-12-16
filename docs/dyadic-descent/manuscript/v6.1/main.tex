@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,microtype,xcolor}
+\definecolor{link}{RGB}{0,72,106}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\linespread{1.055}
+\raggedbottom
+\setlength{\emergencystretch}{1.25em}
+\setlist{leftmargin=*,topsep=.3em,itemsep=.15em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathrm T}}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\max}}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\title[Recognizing mutation-acyclic quivers]{Recognizing mutation-acyclic quivers\\by projection to the Coxeter plane}
+\author{Quiver mutation project \textperiodcentered\ draft 6.1}
+\date{December 2026}
+\thanks{AI-assisted working paper. The argument and implementation in this version have not been refereed or formally verified.}
+\begin{document}
+\begin{abstract}
+A quiver may be very far from acyclic even when a short calculation
+suffices to establish that it is mutation-acyclic. We give a polynomial
+bit-time recognition algorithm for skew-symmetric integer matrices.
+In the indefinite case the algorithm reduces an ordered basis by
+reflections. A projection onto two reciprocal eigenspaces of a Coxeter
+transformation determines an order, supplies a linear functional for
+the reduction, and bounds the sizes of the resulting coordinates.
+We describe the real roots on which the functional vanishes. These
+roots can be used as they stand, without perturbing the functional.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{exchanges}
+\input{plane}
+\input{walls}
+\input{order}
+\input{reduction}
+\input{bounds}
+\input{algorithm}
+\appendix
+\input{roots}
+\input{finite}
+\input{references}
+\end{document}

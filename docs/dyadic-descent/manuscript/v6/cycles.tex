@@ -1,0 +1,47 @@
+\section{The signed count on a cycle}\label{s:cycles}
+\begin{lem}\label{l:cycles}
+Every seed order is compatible in the sense of Section~\ref{s:order}.
+\end{lem}
+\begin{proof}
+We prove an integer version of the companion sign rule (compare Seven
+\cite[Theorem 1.3]{Se}). In vertex labels put $G=L\T G_E L$ and mark an
+arrow $i\to j$ when $G_{ij}>0$. By triangularity $|G_{ij}|=b_{ij}$ on
+the arrow and a mark means precisely that the arrow is backward. Every
+mark goes from a negative column to a positive one, by the seed order.
+In particular no two successive arrows are marked on a directed path.
+
+On a path $i\to k\to j$, mutation at $k$ has the effect
+$G'_{ij}=G_{ij}-G_{ik}G_{kj}$. Indeed for a positive $v_k$ the outgoing
+edge is unmarked and \eqref{e:seed} changes only $v_j$ of the two
+endpoints; for a negative $v_k$ use the incoming edge and $v_i$.
+
+Induct on chordless cycle length at all seeds together. A directed
+triangle has a backward arrow by linear ordering and cannot have two.
+For a mixed triangle with shortcut $i\to j$, mutation increases its
+weight by the full path product. Thus $G_{ij}$ has the sign of
+$-G_{ik}G_{kj}$. The shortcut mark is the sum of the path marks,
+which gives period zero. In a longer cycle containing the directed path,
+mutation creates a shortcut with that same mark sum. Removing $k$
+shortens the cycle without changing its signed count or its directed
+versus mixed status. No chord was introduced: on the cycle the only
+neighbours of $k$ were the path endpoints.
+
+If there is no directed two-step path, the cycle alternates. Mutate at
+a cycle source. When the source column is positive, the source and its
+two cycle neighbours undergo a common reflection and the incident marks
+stay zero. Otherwise the incident marks are both complemented. Since
+the arrows also reverse, the local signed count $a-b$ becomes
+$-(1-a)+(1-b)=a-b$ in the second case. No other cycle edge changes.
+There is now a directed two-step path and the cycle remains mixed,
+so the preceding shortening applies.
+\end{proof}
+
+\head{At $t=1$.}
+On a positive instance the symmetric companion $S$ has diagonal two and
+off-diagonal moduli $|b_{ij}|$. It differs from $G$ by vertex sign
+switches. The number of positive off-diagonal edges on a chordless
+cycle is odd exactly when the cycle is directed, since marking counts
+modulo two ignore traversal signs. This parity determines the switches
+up to an overall sign on each connected component: discrepancies have
+even sum on all cycles by chord splitting, so can be integrated along a
+tree. We use this rule only when proving success on a positive instance.

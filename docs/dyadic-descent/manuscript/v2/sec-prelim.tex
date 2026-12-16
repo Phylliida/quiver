@@ -1,0 +1,156 @@
+\section{From quivers to bases of roots}\label{sec:prelim}
+
+We work with column vectors, compose transformations from right to left,
+and include zero in $\N$. Inequalities between vectors are coordinatewise.
+For a nonzero vector whose coordinates are all nonnegative or all
+nonpositive, its sign is respectively $+1$ or $-1$. We use $[P]$ for the
+indicator of a condition $P$. We need three facts: how the matrix changes
+under mutation, how reflections encode a triangular form, and what it
+means for a change of basis to carry real roots to real roots.
+
+\subsection{Quivers and mutation}\label{sec:quivers}
+A \emph{quiver} on the vertex set $[n]=\{1,\dots,n\}$ is a skew-symmetric matrix $B=(b_{ij})\in\Z^{n\times n}$; it has $b_{ij}$ arrows $i\to j$ when $b_{ij}>0$. We write $\beta(B)=\max_{i,j}|b_{ij}|$. \emph{Mutation} at $k$ is
+\[
+\mu_k(B)_{ij}=\begin{cases}-b_{ij}& k\in\{i,j\},\\ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+ & \text{otherwise,}\end{cases}
+\]
+where $[x]_+=\max(x,0)$. In pictures, for every path $i\to k\to j$ of length two, add one
+arrow $i\to j$, counting choices of the two arrows separately. Reverse
+the arrows incident to $k$ and cancel opposite pairs. At a source
+(no incoming arrows) or a sink (no outgoing arrows), only the reversal
+is needed. Mutation is an involution, and it commutes with relabelling: $\mu_k(B^\pi)=\mu_{\pi(k)}(B)^\pi$ for $B^\pi_{ij}=b_{\pi(i)\pi(j)}$.
+
+A quiver is \emph{upper labelled} if $b_{ij}\ge0$ for all $i<j$, \emph{acyclic} if some relabelling is upper labelled (equivalently, it has no oriented cycle), and \emph{mutation-acyclic} if some sequence of mutations makes it acyclic. The \emph{underlying graph} of $B$ joins $i$ and $j$ when $b_{ij}\ne0$; $B$ is \emph{connected} if this graph is.
+
+\begin{lemma}\label{lem:components}
+Mutation preserves the connected components of the underlying graph, and $B$ is mutation-acyclic if and only if each of its components is.
+\end{lemma}
+
+\begin{proof}
+If $i$ and $j$ lie in different components of $B$, then $b_{ij}=0$, and $b_{ik}b_{kj}=0$ for every $k$, so $\mu_k(B)_{ij}=0$. Hence every edge of $\mu_k(B)$ joins two vertices of one component of $B$: the components of $\mu_k(B)$ refine those of $B$. Applying this to $\mu_k(B)$ and using $\mu_k\mu_k(B)=B$ gives the reverse refinement. Mutations at vertices of different components commute and change disjoint blocks of the matrix, and a quiver is acyclic if and only if each component is.
+\end{proof}
+
+\subsection{Companions, Euler forms and Coxeter matrices}\label{sec:companions}
+A \emph{linear order} of the vertices is a bijection $\sigma:[n]\to[n]$; position $a$ holds the vertex $\sigma(a)$. An upper triangular matrix with all diagonal entries one is
+\emph{upper unitriangular}. The \emph{companion} of $B$ at $\sigma$ is the upper unitriangular matrix
+\[
+U=U(B,\sigma),\qquad U_{aa}=1,\quad U_{ab}=-b_{\sigma(a)\sigma(b)}\ (a<b),\quad U_{ab}=0\ (a>b).
+\]
+Thus $U^T-U$ is $B$ with rows and columns listed in the order $\sigma$. We will use two ways of pairing columns. The first remembers their
+order; the second forgets it and determines reflections. For any upper
+unitriangular integer matrix $U$ we write
+\[
+\begin{gathered}
+ \chi_U(x,y)=x^TUy,\qquad S_U=U+U^T,\qquad c_U=-U^{-1}U^T,\\
+ \ip xy_U=\chi_U(x,y)+\chi_U(y,x)=x^TS_Uy,
+\end{gathered}
+\]
+and, for a vector $v$ with $\chi_U(v,v)=1$, the reflection $s_v(x)=x-\ip vx_U\,v$. We call $\chi_U$ the \emph{Euler form}, $(\,\cdot\,,\,\cdot\,)_U$ the \emph{symmetric form} and $c_U$ the \emph{Coxeter matrix} of $U$. Both forms are defined over $\Z$, and $\det U=1$.
+
+The number $\ip{x}{y}_U$ is the \emph{contact} of $x$ and $y$. When
+$\chi_U(v,v)=1$, we have $\ip{v}{v}_U=2$, so $s_v$ negates $v$ and
+fixes all vectors of contact zero with $v$. Expanding the formula shows
+that $s_v$ preserves the symmetric form. The form need not be positive
+definite; no Euclidean angle is assumed. We call a triangular matrix
+\emph{obtuse} if all entries strictly above its diagonal are nonpositive.
+For a triangular Euler Gram matrix this means that distinct basis vectors
+have nonpositive contacts.
+
+If $Q$ is an upper labelled acyclic quiver, $E_Q:=U(Q,\mathrm{id})$ has nonpositive entries above the diagonal. It is the Euler matrix of the path algebra of $Q$ in the basis of simple modules (Section~\ref{sec:routefacts}), $C_Q=E_Q+E_Q^T$ is the symmetric (generalized) Cartan matrix, and $\Phi_Q=c_{E_Q}$ is the Coxeter transformation.
+
+Why introduce $c_U$? A change of basis that preserves an Euler form
+conjugates its Coxeter matrix. Thus even before we know the hidden
+quiver, we can compute its characteristic polynomial from $U$, provided
+the chosen order has a frame. The next lemma also explains the other
+role of $c_U$: it records one full round of simple reflections.
+
+Write $\operatorname{GL}_n(\Z)$ for the integral matrices with integral
+inverse, equivalently those of determinant $\pm1$.
+\begin{lemma}[Coxeter matrices]\label{lem:coxeter}
+Let $U$ be upper unitriangular.
+\begin{enumerate}[label=(\alph*)]
+\item $c_U$ is the unique linear map with $\chi_U(x,y)=-\chi_U(y,c_Ux)$ for all $x,y$. It preserves $\chi_U$ and $(\,\cdot\,,\,\cdot\,)_U$.
+\item Let $w_1,\dots,w_n$ be a basis of $\R^n$ whose Gram matrix $V=(\chi_U(w_a,w_b))_{a,b}$ is upper unitriangular. Then $s_{w_1}s_{w_2}\cdots s_{w_n}=c_U$, and the matrix of $c_U$ in the basis $(w_a)$ is $c_V$. In particular $c_U=s_{e_1}\cdots s_{e_n}$.
+\item If $L\in\operatorname{GL}_n(\Z)$ and $L^TVL=U$ with $V$ upper unitriangular, then $Lc_U=c_VL$.
+\item The characteristic polynomial of $c_U$ is $\det(tU+U^T)$. It is monic and reciprocal, with constant term $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\chi_U(y,c_Ux)=-y^TUU^{-1}U^Tx=-x^TUy$. Uniqueness holds because $\chi_U$ is nondegenerate. Then $\chi_U(c_Ux,c_Uy)=-\chi_U(y,c_Ux)=\chi_U(x,y)$, and $c_U$ preserves the symmetrization.
+
+(b) Work in the coordinates of the basis $(w_a)$, in which the Gram matrix is $V$. Given $x$, put $x^{(n)}=x$, $x^{(k-1)}=s_{w_k}x^{(k)}$ and $y=x^{(0)}=s_{w_1}\cdots s_{w_n}x$. The reflection $s_{w_k}$ changes only coordinate $k$: it replaces $z_k$ by $-z_k-\sum_{j\neq k}(V_{kj}+V_{jk})z_j$. When it is applied, the coordinates $j>k$ already have their final values $y_j$, and the coordinates $j<k$ still have their initial values $x_j$. Since $V_{kj}=0$ for $j<k$ and $V_{jk}=0$ for $j>k$, this reads
+\[
+y_k+\textstyle\sum_{j>k}V_{kj}y_j=-x_k-\sum_{j<k}V_{jk}x_j,\qquad\text{that is,}\qquad Vy=-V^Tx .
+\]
+So $s_{w_1}\cdots s_{w_n}$ has matrix $c_V$ in these coordinates. This matrix satisfies the identity of (a) for the Gram matrix $V$, so the map is $c_U$ by uniqueness.
+
+(c) $c_U=-U^{-1}U^T=-L^{-1}V^{-1}L^{-T}L^TV^TL=L^{-1}c_VL$.
+
+(d) $\det(tI-c_U)=\det(U^{-1})\det(tU+U^T)=\det(tU+U^T)$. The leading coefficient is $\det U=1$ and the constant term is $\det U^T=1$. Finally $t^n\det(t^{-1}U+U^T)=\det(U+tU^T)=\det(U^T+tU)$, so the polynomial is reciprocal.
+\end{proof}
+
+\subsection{Real roots}\label{sec:roots}
+Let $U$ be upper unitriangular. Its \emph{Weyl group} $W_U$ is the group generated by the simple reflections $s_{e_1},\dots,s_{e_n}$, and its \emph{real roots} are $\Dl_U=W_U\cdot\{e_1,\dots,e_n\}$. Every $v\in\Dl_U$ has $\chi_U(v,v)=1$, $s_v\in W_U$ (if $v=we_j$ then $s_v=ws_{e_j}w^{-1}$), and $-v=s_vv\in\Dl_U$. Real roots depend on $U$ only through $S_U$; for an acyclic quiver $Q$ we write $\Dl_Q=\Dl_{E_Q}$, $W_Q=W_{E_Q}$ and $s_i=s_{e_i}$.
+
+For example, in the output matrix $V$ of Section~\ref{sec:preview},
+$s_2(e_3)=e_3+2e_2$. Applying $s_3$ next gives $2e_2+3e_3$.
+All these vectors are real roots although their entries can grow.
+The word ``real'' refers to the reflection orbit, not to a choice of
+number system. In particular, all these vectors are integral. We call the unit
+vectors the \emph{simple roots}.
+
+\begin{lemma}[transport]\label{lem:transport}
+Let $U,U'$ be upper unitriangular and let $N\in\operatorname{GL}_n(\Z)$ satisfy $N^TS_{U'}N=S_U$. If $Ne_i\in\Dl_{U'}$ for every $i$, then $N(\Dl_U)\subseteq\Dl_{U'}$ and $NW_UN^{-1}\subseteq W_{U'}$.
+\end{lemma}
+
+\begin{proof}
+For every $v$ with $\chi_U(v,v)=1$, $Ns_vN^{-1}=s_{Nv}$, because $N$ is an isometry of the symmetric forms. So $Ns_{e_i}N^{-1}=s_{Ne_i}\in W_{U'}$, hence $NW_UN^{-1}\subseteq W_{U'}$, and $N(we_i)=(NwN^{-1})Ne_i\in W_{U'}\Dl_{U'}=\Dl_{U'}$.
+\end{proof}
+
+For an acyclic upper labelled quiver $Q$ put $\Dl_Q^+=\Dl_Q\cap\N^n$, the \emph{positive} real roots.
+
+\begin{theorem}[Kac~{\cite[\S\S1.3, 5.1]{Kac}}]\label{thm:kac}
+For an acyclic quiver $Q$, $\Dl_Q=\Dl^+_Q\sqcup(-\Dl^+_Q)$: every real root has all coordinates $\ge0$ or all coordinates $\le0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:simplerefl}
+Let $Q$ be acyclic and upper labelled. For each $i$, $s_i$ permutes $\Dl_Q^+\setminus\{e_i\}$. Consequently, if $w=s_{i_1}\cdots s_{i_r}$ and $\beta\in\Dl^+_Q$ has $w\beta\notin\Dl_Q^+$, then $\beta=s_{i_r}s_{i_{r-1}}\cdots s_{i_{j+1}}e_{i_j}$ for some $j$; in particular $w$ maps at most $r$ positive real roots to negative ones.
+\end{lemma}
+
+\begin{proof}
+Let $\beta\in\Dl^+_Q\setminus\{e_i\}$. A real root has $\ip\beta\beta=2$, so the only real roots on the line $\R e_i$ are $\pm e_i$. Hence $\beta$ has a positive coordinate $j\neq i$. The vector $s_i\beta$ differs from $\beta$ only in coordinate $i$, so its coordinate $j$ is positive, and $s_i\beta\in\Dl_Q^+$ by Theorem~\ref{thm:kac}. As $s_i$ is an involution, it permutes $\Dl_Q^+\setminus\{e_i\}$. For the second claim, let $j$ be the largest index such that $\beta'=s_{i_{j+1}}\cdots s_{i_r}\beta$ is positive and $s_{i_j}\beta'$ is not (it exists because $\beta$ is positive and $w\beta$ is not). By the first claim $\beta'=e_{i_j}$.
+\end{proof}
+
+\subsection{Frames}\label{sec:frames}
+\begin{definition}[frames]\label{def:frame}
+Let $U$ be upper unitriangular and $Q$ an upper labelled acyclic quiver. A \emph{frame} of $(U,Q)$ is a matrix $L\in\Z^{n\times n}$ with $L^TE_QL=U$ whose columns $Le_1,\dots,Le_n$ are real roots of $Q$.
+\end{definition}
+
+The identity $L^TE_QL=U$ implies that a column $x$ has the same
+pairings in input coordinates as $Lx$ does in $Q$-coordinates. The
+additional root condition lets us say more. A whole sequence of
+reflections can be transported to $Q$, even though we only checked
+the columns of $L$.
+
+\begin{lemma}\label{lem:frame}
+Let $L$ be a frame of $(U,Q)$, $\Phi=\Phi_Q$.
+\begin{enumerate}[label=(\alph*)]
+\item $L\in\operatorname{GL}_n(\Z)$, $\Phi L=Lc_U$, and $L(\Dl_U)\subseteq\Dl_Q$.
+\item $\Phi^jL$ is a frame of $(U,Q)$ for every $j\in\Z$.
+\item $c_U$ and $\Phi$ have the same characteristic polynomial.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Taking determinants, $\det(L)^2=1$. Lemma~\ref{lem:coxeter}(c) gives $\Phi L=Lc_U$, and Lemma~\ref{lem:transport} gives $L(\Dl_U)\subseteq\Dl_Q$. (b) $\Phi$ preserves $\chi_{E_Q}$, and $\Phi=s_1\cdots s_n\in W_Q$ maps $\Dl_Q$ to itself. (c) follows from (a).
+\end{proof}
+
+\begin{remark}[Which way does the map go?]
+If $P$ is the matrix in Section~\ref{sec:preview}, the frame to check is
+$P^{-1}$, not $P$. The inverse has columns
+$e_1$, $7e_2+6e_3$, $-6e_2-5e_3$. They are real roots for the output
+matrix $V$: starting with $e_2$ or $e_3$ and alternating reflections on
+the other coordinate gives the nonnegative vectors here, up to sign.
+Lemma~\ref{lem:ghost} proves this directly for every division in the
+algorithm.
+\end{remark}

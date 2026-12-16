@@ -1,0 +1,150 @@
+\section{Reduction of a triangular matrix}\label{reduce}
+
+In this section $U$ is an arbitrary upper unitriangular integer matrix of size $n\ge1$, and $w$ is an integer row of length $n$. We use the forms~\eqref{forms} for $U$. The \emph{height} of a column $x$ is $wx$; the \emph{contact} of $x$ and $y$ is $(x,y)_U$.
+
+\begin{theorem}\label{redtheorem}
+The reduction described below takes polynomial bit time. If it succeeds, it gives a frame for $U$ in an acyclic quiver. It is guaranteed to succeed if there exists a frame $L$ for $U$ for which
+\begin{equation}\label{good}
+                             wL^{-1}>0
+\end{equation}
+entrywise.
+\end{theorem}
+
+The distinction between the two assertions is useful. To certify a success one only needs to reverse the steps actually made. To prove that our choice of steps will work, we shall use~\eqref{good}.
+
+Start with the ordered coordinate basis. Give its columns the labels $1,\ldots,n$. Each column keeps its label as it moves from one position to another. Negate each column of negative height, and stop with failure if a height is zero. Throughout, the matrix of the form $\ang{\,}{\,}_U$ in the current ordered basis will be upper unitriangular. In particular the contact of two columns is the entry above the diagonal corresponding to this pair.
+
+\begin{definition}[Elementary exchanges]
+Suppose the columns $x,y$ are adjacent, in that order. We may replace them by either pair
+\[
+                   (s_xy,x),\qquad (y,s_yx).
+\]
+We may also change individual signs. For example,
+$\ang{x}{s_xy}_U=\ang{x}{y}_U-(x,y)_U=0$ since $\ang{y}{x}_U=0$.
+This verifies triangularity for the first exchange, and the second is its inverse. Entries relating the pair to the preceding and following columns cause no difficulty.
+\end{definition}
+
+If~\eqref{good} holds, multiplication by $L$ takes the current columns to real roots, since it intertwines the reflections. A column has positive height exactly when its image is a positive root. This is the only interpretation of height needed in this section.
+
+\begin{lemma}\label{gap}
+Let $x,y$ be independent positive real roots of an acyclic quiver, with $c=(x,y)>0$. Let $a,b$ be their values under any real linear form strictly positive on the coordinate vectors. Then
+\begin{equation}\label{strict}
+                        a\ne b,\qquad a^2+b^2>cab.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $c=1$, $y-x$ is a real root and its height cannot be zero. The second inequality is immediate. For $c\ge2$, extend $u_0=y$, $u_1=x$ in both directions by
+\[
+            u_{j+1}=c u_j-u_{j-1}=-s_{u_j}u_{j-1}.
+\]
+Successive terms have contact $c$, so all terms are real roots. Their heights $a_j$ satisfy
+\[
+                  a_j^2-a_{j-1}a_{j+1}=a^2+b^2-cab.
+\]
+If the right side were nonpositive, two consecutive positive heights would force both neighboring heights to be positive. Hence every $u_j$ would be positive. But $s_y u_j=-u_{-j}$, as is seen by checking $j=0,1$ and using the recurrence. The coefficient of $x$ in $u_j$ increases strictly for $j\ge0$. Thus $s_y$ would take infinitely many positive roots to negative roots, which is impossible. For $c\ge2$ the inequality just proved also implies $a\ne b$.
+\end{proof}
+
+The next lemma explains why we may look for pairs of columns without regard to their positions, although only adjacent exchanges are allowed.
+
+\begin{lemma}\label{route}
+Assume~\eqref{good}. In a current basis of positive heights, suppose two columns have positive contact. The shorter of the two has nonnegative contact with each column lying strictly between them.
+\end{lemma}
+\begin{proof}
+Map the basis by $L$. By Lemma~\ref{product} the ordered product of the resulting reflections is $\Phi$. Apply Proposition~\ref{isfact}. Denote the representations corresponding to the two endpoints in their present order by $X,Y$. Their forward Euler pairing is positive, so there is a nonzero morphism $X\to Y$.
+
+Such a morphism must be injective or surjective. To see this let $I$ be its image. If $X\to I$ is not injective, every map $I\to X$ vanishes: its composite with $X\to I$ is a scalar endomorphism with nonzero kernel. From
+\[
+     \Hom(I,X)\longrightarrow\Ext^1(Y/I,X)\longrightarrow\Ext^1(Y,X)
+\]
+we get $\Ext^1(Y/I,X)=0$, the last group being zero by exceptionality. The surjection $X\to I$ now gives $\Ext^1(Y/I,I)=0$ by~\eqref{homext}. Thus $I$ is a nonzero summand of $Y$, necessarily $Y$ itself since $\End(Y)=\mathbb C$.
+
+For an intervening representation $Z$ we have
+$\Ext^1(Y,Z)=\Ext^1(Z,X)=0$. If $X$ is shorter, the map $X\to Y$ must be injective, since~\eqref{good} makes heights strictly increasing under proper inclusion. Hence $\Ext^1(X,Z)=0$ by the surjection from $\Ext^1(Y,Z)$. Similarly, if $Y$ is shorter, the map is onto and $\Ext^1(Z,Y)=0$ by the surjection from $\Ext^1(Z,X)$. In either case the required pairing is a dimension of a space of morphisms.
+\end{proof}
+
+\begin{algorithm}[Crossing two neighbors]\label{cross}
+At contact zero interchange the columns. At negative contact report failure. At positive contact $c$, require~\eqref{strict} and write $x,y$ for the shorter and taller column, respectively, with heights $a<b$. This notation does not specify which column is on the left. Exchange the positions of the two labels, updating their columns as follows:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Ordinarily, keep $x$ and replace $y$ by $y-cx$ or its negative, whichever has positive height.
+\item If $c=2$ and $b<2a$, put $d=b-a$, $\Delta=y-x$, $k=\lfloor a/d\rfloor$ and use instead
+\begin{equation}\label{division}
+                x'=x-k\Delta,\qquad y'=\Delta-x'.
+\end{equation}
+The labels of $x,y$ now carry $x',y'$, respectively.
+\end{enumerate}
+In either case require both output heights to be strictly positive.
+\end{algorithm}
+
+\begin{lemma}\label{crosslemma}
+Under~\eqref{good} a crossing at nonnegative contact succeeds. Every successful crossing, with or without~\eqref{good}, is a sequence of elementary exchanges and sign changes. Neither label gains height. In case \textup{(ii)}, or if the sign of $y-cx$ is reversed in case \textup{(i)}, the new height of the taller label is less than $b/2$.
+\end{lemma}
+\begin{proof}
+For~\eqref{division} put $r_j=x-j\Delta$. In the positions originally occupied by $x$ and $y$, respectively, we have the following successive pairs:
+\[
+ (r_0,r_{-1}),\ (r_1,r_0),\ \ldots,\ (r_{k+1},r_k).
+\]
+Indeed $r_{j+1}=2r_j-r_{j-1}=-s_{r_j}r_{j-1}$. Change the sign of $r_{k+1}$ to get $(y',x')$. Thus a single division replaces $k+1$ exchanges, even though the labels are interchanged just once. The two new heights are the remainder of $a$ modulo $d$ and its complement in $d$. Under~\eqref{good} neither can vanish: every $r_j$ maps to a real root. We have $d<b/2$.
+
+For an ordinary exchange, vanishing is excluded in the same way. If $b-ca<0$, then $c\ge3$ since the division case has been removed. By~\eqref{strict}, $b>2a$: otherwise $c<b/a+a/b\le5/2$. Hence $0<ca-b<a^2/b<b/4$. All remaining cases are immediate.
+\end{proof}
+
+We now specify which pairs to use. There are two linear orders on the labels. One is the current order of the columns. The other, called \emph{priority}, is recomputed considerably less often.
+
+\clearpage
+\begin{algorithm}[Reduction]\label{sweep}
+At the beginning of a round record each height as a reference height. List the labels in order of increasing reference height, breaking ties by label. This is their priority order. After each crossing compare the new heights with the recorded ones. If a height is at most half its recorded value, interrupt the sweep and begin a new round.
+
+Within a round repeat the following procedure, called a \emph{sweep}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Take the first label $j$ in priority which has positive contact with some earlier label. If no such $j$ exists, return the current basis matrix $P$ and $V=P\T UP$.
+\item Among those earlier labels choose $i$ closest to $j$ in the current order of columns. Compare the two current heights, rejecting a tie.
+\item Move the label of smaller height towards and past the other label by successive crossings as in Algorithm~\ref{cross}. Use the same moving label throughout the sweep. At each positive contact compare the heights of the two columns then involved.
+\end{enumerate}
+Report failure on a failed crossing or if more than $\binom n2$ sweeps are completed in a round. A sweep cut short by the end of a round is not counted, even if the interruption occurs at its last crossing.
+\end{algorithm}
+
+\begin{example}\label{ex:slots}
+For the small row in Example~\ref{ex:hand}, the two exchanges involving label $1$ are made in different rounds. The following table lists heights in the order of the labels, not in the order of the columns.
+\begin{center}
+\begin{tabular}{cccc}\toprule
+columns (labels)&heights&priority&pair chosen\\\midrule
+$1,2,3$ & $1,23,19$ &$1,3,2$&$1,3$\\
+$2,1,3$ & $1,11,19$ &$1,2,3$&$1,3$\\
+$2,3,1$ & $1,11,9$ &$1,3,2$&$3,2$\\
+$3,2,1$ & $1,1,1$ &$1,2,3$&none\\\bottomrule
+\end{tabular}
+\end{center}
+The first sweep is to bring $1$ past $3$. It is interrupted on crossing $2$, since $11<23/2$.
+\end{example}
+
+\begin{lemma}\label{barrier}
+If~\eqref{good} holds, the moving column encounters no negative contact. Within a round, no pair $i,j$ is chosen twice for completed sweeps.
+\end{lemma}
+\begin{proof}
+Consider a crossing at positive contact $c$ which does not end the round. By Lemma~\ref{crosslemma}, it is an ordinary subtraction without a sign reversal. The shorter label has earlier priority: its reference height is less than $2a\le 2ca<b$, while the taller label's reference height is at least $b$. Here $b-ca>b/2$ since the round did not end.
+
+At the start of a sweep all labels earlier in priority than $j$ have pairwise nonpositive contacts. By Lemma~\ref{route} the moving column has nonnegative contacts with all intervening columns. Those earlier than $j$ in priority have contact zero with it: use the preceding pairwise assertion if $i$ moves, and the nearest choice in step~(2) if $j$ moves. All other intervening labels have later priority than the moving one. Therefore until an interruption the moving column itself does not change. Its contacts with the columns still to be crossed remain the ones computed at the start.
+
+In particular a completed sweep must move $i$ across $j$. It changes $j$, leaves all earlier labels unchanged as vectors, and makes the contact of $i,j$ strictly negative. It follows that the priority of the successive choices of $j$ can only stay the same or increase.
+
+Assume there is a first repetition of a pair $i,j$. Since the index in the priority order never decreases, step (1) must have chosen the same $j$ in every intervening sweep. Delete from view all labels later than $j$ in priority. Apart from $j$, the remaining columns are fixed, and can pass each other only at zero contact. Each completed sweep moves one of them across $j$.
+
+Suppose a label $k$ nonorthogonal to $i$ crosses $j$ between the two meetings. It must come from the side opposite $i$, since it cannot pass $i$. Up to reversing the order the situation is
+\[
+  k\ i\ j\ \xrightarrow{\ i\text{ crosses }j\ }\ k\ j\ i
+            \ \xrightarrow{\ k\text{ crosses }j\ }\ j\ \boxed{k}\ i .
+\]
+The label $k$ cannot cross $j$ back, by minimality of the repetition. It now obstructs the second meeting: every intervening earlier column would have to be orthogonal to $i$. Thus every subtraction from $j$ between the two meetings is orthogonal to $i$, and the negative contact with $i$ cannot become positive again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{redtheorem}]
+Whenever the algorithm returns $P,V$, the matrix $V$ is obtuse, since every positive entry would have supplied a pair in step (1). Regard it as the Euler matrix of the acyclic quiver given by $V\T-V$. In its coordinate system reverse the exchanges, beginning with the simple roots. By Lemma~\ref{crosslemma} we encounter only real roots. Hence $P^{-1}$ has real-root columns and $U=P^{-\mathrm T}VP^{-1}$. No expansion of a division is needed to compute $P$.
+
+Set $W=\max(2,\max_i|w_i|)$. There are at most $1+n\log_2 W$ rounds, since each restart may be charged to a halving of one label and positive integer heights never increase. In each round there are at most $\binom n2$ completed sweeps and one interrupted sweep, with at most $n-1$ crossings each. The first excess ends the calculation. Lemmas~\ref{crosslemma} and~\ref{barrier} exclude all failures under~\eqref{good}.
+
+Even when~\eqref{good} is unavailable, the tested inequality~\eqref{strict} gives $c<1+W$ for a contact used in a subtraction; also $k\le W$. The largest absolute basis entry grows by at most a factor $2W+3$ per crossing. This gives polynomial bit length. All pairings can be recomputed directly from the current basis, including those used in a test that fails.
+\end{proof}
+
+\begin{remark}\label{connected}
+If $B$ is connected, so is any acyclic quiver in which its companion has a frame. Indeed real roots in distinct components are orthogonal, and a basis includes roots from every component. This would partition the support of $B$.
+\end{remark}

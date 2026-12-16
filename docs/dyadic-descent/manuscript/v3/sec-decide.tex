@@ -1,0 +1,106 @@
+\section{The decision procedure}\label{sec:decide}
+
+We can now discard the hidden quiver. The algorithm uses only the
+input matrix, and it never has to guess whether a component is wild.
+The extension procedure amounts to a search for one particular kind of
+mutation sequence. Its failure prompts a different test; it does not by
+itself justify a negative answer.
+
+For an order $o$, the following \emph{spectral test} either fails or
+returns $(U,\rho,\lambda_+,\lambda_-)$:
+\begin{enumerate}[label=(S\arabic*)]
+\item Put $U=U(B,o)$. Find the largest real root $\rho>1$ of
+$\det(XU+U^T)$. Fail if there is none or if this root is multiple.
+Do not skip a multiple root to use a smaller one.
+\item Take the two rows specified at the start of Section~\ref{sec:heights}.
+Fail if the scalar on the left of~\eqref{eq:signrule} is zero. If negative,
+negate $\lambda_-$. Return the data.
+\end{enumerate}
+The sign correction works even without a frame. Indeed $c_U$ preserves
+$U$, hence $c_UU^{-1}c_U^T=U^{-1}$. Thus
+$\lambda_\pm U^{-1}\lambda_\pm^T=0$ since $\rho^{\pm2}\ne1$, so only
+cross terms contribute. The rows exist by simplicity and reciprocity.
+The test makes no assertion about the moduli of nonreal eigenvalues.
+
+\begin{algorithm}[decide mutation-acyclicity]\label{alg:decide}
+Split the skew-symmetric integer matrix into connected components. Accept
+if all are accepted, including the empty list. On each component, again
+called $B$ with $n$ vertices, do the following.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+\item If $B$ is acyclic or Algorithm~\ref{alg:unit} succeeds, accept.
+Otherwise discard all mutations tried in this step and use the
+original $B$ from now on.
+\item Run the three steps of Proposition~\ref{prop:winding} and apply
+the spectral test at the resulting order $o$. Reject on either failure.
+Compute $z=U^{-T}\lambda_+^T$, putting its $a$-th entry at vertex $o(a)$.
+Reject if an entry is zero.
+\item Orient the underlying graph from earlier to later in $o$, then
+reverse precisely the edges whose endpoints have opposite signs in $z$.
+Take a topological order $\sigma$ of this orientation, rejecting if none
+exists. Repeat the spectral test at $\sigma$ and now use its data only.
+Reject if this test or the sign test of Definition~\ref{def:signtest} fails.
+\item Put $b=\min(64,\mathrm{limit})$, with $\mathrm{limit}$ as in
+Section~\ref{sec:heights}. At precision $\mathrm{bits}=b$, compute the
+integer row $w$ by the rounding rule preceding~\eqref{eq:round}. Start a fresh run of
+Algorithm~\ref{alg:descent} with $U=U(B,\sigma)$ and error allowance
+$1$ if $b<\mathrm{limit}$, $0$ otherwise.
+\begin{itemize}
+\item On output $V$, accept exactly when the graph with edges
+$\{i,j\}$ for $i<j$ and $V_{ij}\ne0$ is connected.
+\item On $\mathsf{obstruct}$, reject.
+\item On $\mathsf{more}$, reject if $b=\mathrm{limit}$. Otherwise
+replace $b$ by $\min(2b,\mathrm{limit})$ and repeat the trial.
+\end{itemize}
+\end{enumerate}
+\end{algorithm}
+
+For definiteness, use the least available vertex at ties in topological
+sorting, and round half integers to the nearest even integer. Source
+removal implements both the acyclicity test and topological sorting:
+a nonempty remainder with no source contains a directed cycle, found by
+following incoming arrows backwards until some vertex repeats.
+
+\begin{theorem}[correctness]\label{thm:decide}
+Algorithm~\ref{alg:decide} accepts exactly the mutation-acyclic quivers.
+\end{theorem}
+\begin{proof}
+We defer only the implementation and termination of the exact real
+calculations to Section~\ref{sec:complexity}. All other loops have finite
+bounds by Theorem~\ref{thm:unit}, Proposition~\ref{prop:winding}, the
+precision limit and Theorem~\ref{thm:dfuel}. By Lemma~\ref{lem:components}
+it suffices to consider one connected component.
+
+\emph{Acceptance implies mutation-acyclicity.} In step 1 we have an
+acyclic representative by construction. Otherwise step 4 returned a
+connected obtuse endpoint. Theorem~\ref{thm:dsound} supplies a frame
+relative to $Q=V^T-V$. The eigenvalue and sign checks of step 3 are
+exactly the other hypotheses of Theorem~\ref{thm:twotest}. Thus $B$ is
+mutation equivalent to $Q$. In particular a successful trial does not
+require a separate verification that the rounded heights were good.
+
+\emph{Mutation-acyclicity implies acceptance.} Fix a connected acyclic
+representative $Q_0$, labelled in topological order. If $C_{Q_0}$ is
+positive semidefinite, Theorem~\ref{thm:unit} suffices. Otherwise $Q_0$
+is wild by Theorem~\ref{thm:ringel}. Assume step 1 did not accept.
+Theorem~\ref{thm:P} gives a seed order in $\Lambda(B)$ after relabelling.
+Proposition~\ref{prop:winding} therefore produces an order $o$ in this
+set. It has a frame by Theorem~\ref{thm:wiggle}, Corollary~\ref{cor:seedorder}
+and Lemma~\ref{lem:framesrotate}. At any such frame the spectral test
+succeeds by Lemma~\ref{lem:frame}, Theorem~\ref{thm:ringel} and
+Lemma~\ref{lem:ab}. Theorem~\ref{thm:select} now guarantees that $z$ has
+no zero, the corrected orientation is acyclic, and $\sigma$ has a frame
+and passes the sign test. This takes care of steps 2 and 3.
+
+In step 4 the acyclic quiver $Q_1$ of Proposition~\ref{prop:valid} is
+connected because source and sink changes keep the underlying graph. Every trial
+before the limit is valid with error allowance one. Theorem~\ref{thm:dcomplete}
+therefore permits only a connected endpoint or a request for more precision.
+At the limit, Corollary~\ref{cor:exact} makes the trial valid with error
+allowance zero. The same theorem now forces a connected endpoint.
+\end{proof}
+
+The last change of error allowance matters. We have not proved that every
+comparison along an unknown, potentially very long run is stable under
+rounding. We proved instead that at the final precision the integer row
+\emph{itself} defines a valid positive functional. Its run need not
+follow the run of any prescribed exact eigenvector combination.

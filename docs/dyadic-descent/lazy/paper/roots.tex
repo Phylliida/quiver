@@ -1,0 +1,108 @@
+\section{Root bases and the certificate}\label{sec:root}
+A permutation of vertices commutes with mutation provided we permute
+the mutation indices too. We use vertex names as indices, or list them
+in a specified order. The triangular companion $U$ at that order has
+ones on the diagonal and $-b_{ij}$ above it, with $B$ listed in that
+order. Thus $U\T-U=B$. We call $U$ \emph{obtuse} if its entries above the
+diagonal are nonpositive. This means the order is topological for $B$.
+
+For any upper unitriangular $U$ write
+\[
+ \chi_U(x,y)=x\T U y,\qquad (x,y)_U=x\T(U+U\T)y,
+ \qquad c_U=-U^{-1}U\T .
+\]
+A vector $x$ of squared length two defines $s_x v=v-(x,v)_U x$.
+The coordinates of $s_{e_1}\cdots s_{e_n}v=w$ are computed from last
+to first: $w_i+\sum_{j>i}U_{ij}w_j=-v_i-\sum_{j<i}U_{ji}v_j$.
+Thus the product is $c_U$. We have $\chi_U(x,y)=-\chi_U(y,c_U x)$, so
+$c_U$ preserves $\chi_U$. The construction commutes with basis change:
+if $U=L\T E L$ then $Lc_U=c_E L$. In particular the ordered product
+of the reflections in these columns is $c_E$.
+
+\subsection{The two external inputs}
+Fix an acyclic quiver $Q$ in topological order. Put $E=I-N$, where $N$
+counts the arrows of $Q$, and $\Phi=c_E$. Suppress the subscript $E$.
+A real root is the image of some $e_i$ under a product of the simple
+reflections $s_i=s_{e_i}$. We use the real-root facts recalled in
+\cite[\S5, p.~14]{ST}: every real root has one weak coordinate sign,
+and a reflection determines its real root up to sign. Indeed $s_{w e_i}
+=w s_i w^{-1}$ for such products $w$. The roots are closed under negation
+and reflection in one another. Since $s_i$ changes only coordinate $i$,
+it changes the sign only of $\pm e_i$. Any fixed product therefore takes
+only finitely many positive roots to negative ones.
+
+\lead{Exceptional sequences.}
+Use finite-dimensional complex quiver representations, i.e. vector
+spaces at the vertices and linear maps along the arrows. We use the
+following consequence of Igusa--Schiffler~\cite[\S\S4.1--4.2, Theorem 4.1]{IS}:
+if $n$ positive real roots have ordered reflection product $\Phi$, they
+are the dimension vectors of an exceptional sequence $(X_i)$ in that
+order. In particular $\End(X_i)=\mathbb C$, and $\Hom(X_j,X_i)$ and
+$\Ext^1(X_j,X_i)$ vanish for $j>i$. Their $C^{-1}$ is our product in source-first order. Equivalently, start
+with the simple representations in topological order. By the reflection
+factorization theorem \cite[Theorem 1.4]{IS}, braid moves take their
+reflections to the prescribed list. These moves lift to exceptional
+sequences by \cite[\S2.2, Theorem 2.3 and Corollary 2.4]{IS}; a reflection
+determines its positive root uniquely. This argument works also in finite
+type. For parallel
+arrows use the identification by reflections in their \S4.1, not an
+identification of the two geometric representations. For disconnected
+systems apply the assertion componentwise to bases; a root belongs to
+one component and the basis counts there are the component ranks.
+
+For representations $X,Y$, the map
+\[
+ \bigoplus_i\Hom_{\mathbb C}(X_i,Y_i)\longrightarrow
+ \bigoplus_{a:i\to j}\Hom_{\mathbb C}(X_i,Y_j),\qquad
+ (f_i)\longmapsto (Y_a f_i-f_jX_a)
+\]
+has kernel $\Hom(X,Y)$ and cokernel $\Ext^1(X,Y)$: split an extension
+at each vertex; the free arrow blocks describe the extension modulo
+changes of splitting. Thus $\chi(\dim X,\dim Y)=\dim\Hom-\dim\Ext^1$.
+Short exact sequences in either argument give exact sequences of these
+two-term complexes, so the induced long exact sequences end at $\Ext^1$.
+
+\lead{Seeds.}
+Starting with $\binom{E\T-E}{I}$, apply the mutation rule to all rows,
+mutating only at the original vertices. The bottom columns are the
+$c$-vectors. We use the criterion of Speyer--Thomas~\cite[Theorem 1.4]{ST}:
+a collection of $n$ columns occurs, up to labels, exactly when they are
+real roots, distinct columns of the same sign have nonpositive mutual
+pairing, and some positives-first ordering has reflection product $\Phi$.
+We take the Euler convention of \cite[\S2.1]{ST}, so $i\to j$ contributes
+$-1$ to $\chi(e_i,e_j)$.
+
+Write $B$ for the current top block and $L$ for the bottom one. Mutation
+at $v$ changes $L$ by the column operation
+\begin{equation}\label{eq:seed}
+ c'_v=-c_v,\qquad c'_j=c_j+[\epsilon b_{vj}]_+ c_v\quad(j\ne v),
+               \qquad \epsilon=\sgn c_v .
+\end{equation}
+Here $c_i$ denotes a column, not a Coxeter matrix. This follows from
+one-signedness. The operation is unimodular and, with matrix $A$, gives
+$B'=A\T BA$: for $i,j\ne v$ the two extra terms are
+$[\epsilon b_{vi}]_+ b_{vj}+b_{iv}[\epsilon b_{vj}]_+$,
+which give the mutation increment for either sign. Thus $B=L\T(E\T-E)L$. Order the columns
+as in the criterion and temporarily remove their signs. The reflection
+product has not changed, so the exceptional-sequence assertion gives
+zero Euler entries below the diagonal. Restoring signs, we get
+\begin{equation}\label{eq:seedframe}
+                      U=L\T E L
+\end{equation}
+in this order. Entries between distinct columns of the same sign are
+nonpositive. Call this a \emph{seed order}.
+
+\subsection{A frame is almost a certificate}
+A \emph{frame} for $U$ in $Q$ is a unimodular $L$ satisfying
+\eqref{eq:seedframe} with real-root columns. For signs $\epsilon_i$
+use the following test for $i<j$:
+\begin{equation}\label{eq:test}
+ \epsilon_i=\epsilon_j\ \Rightarrow\ U_{ij}\le0,\qquad
+ (\epsilon_i,\epsilon_j)=(-,+)\ \Rightarrow\ U_{ij}=0 .
+\end{equation}
+If the signs of the columns pass, $B$ is mutation equivalent to $Q$.
+Indeed each negative-positive inversion can be commuted away by swapping
+orthogonal neighbours, preserving the reflection product. The criterion
+and the top-block identity apply. This also works if the signs are
+those of the columns of $\pm\Phi^m L$, since these matrices too are
+frames. We will read the eventual signs from an eigenrow.

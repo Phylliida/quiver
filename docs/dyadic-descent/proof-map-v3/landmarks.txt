@@ -1,0 +1,87 @@
+% v3 · Proof by mutation
+Plane.V3.order_complete|Laurent selector · v3|For any chosen adjugate column the actual orderP returns a passing order on the connected wild YES branch. Uses V3.passing and V3.recover, not the old class-stabilization or Perron-limit arguments. The existing end-to-end driver proof is unchanged.
+Plane.V3.passing|Existence · new proof|A witnessed mutation word from a connected wild acyclic system, with an arbitrary final relabelling, yields a compatible passing order and a real transport with nonvanishing expanding row. No re-rooted path or old selector theorem is used.
+Plane.V3.aligned|One aligned realization|Choose a large exponent after the final mutation. The actual seed signs now agree with the expanding row on the actual columns.
+Plane.V3.all_paths|Induct on the mutation word|A template exists for every finite word, by the starting family and the single-mutation transition. No uniform exponent for all words is asserted.
+Plane.V3.step|One mutation preserves the family|After the pivot sign has stabilized, the column additions are independent of the exponent. The proof transports the same permutation through the mutated pair.
+Plane.V3.update|Template update|Negate the pivot and make the indicated additions using the sign of its expanding evaluation. The columns of the template are indexed by the persistent labels.
+Plane.V3.nonzero|Use an actual root first|Nonvanishing on one realized power implies nonvanishing on the fixed template. This avoids assuming an unproved lifting property of numerical bases.
+Plane.V3.initial|Starting family|The sufficiently translated simple columns are realized as seed columns by the signed criterion. Their labelled skew matrix is the original one.
+Plane.V3.top_of_power|Check the two labellings|The permutation that identifies translated columns with the bottom block identifies the top block as well. The simple coordinate axes stay fixed.
+Plane.V3.initial_signs|Acyclic sign test|In the source-first order all upper entries are nonpositive; every negative-before-positive pair is a nonedge.
+Plane.V3.forward|A sign travels along an arrow|A nonpositive expanding coordinate cannot have a positive immediate successor. This follows from the two weighted neighbor sums for a positive contracting eigenvector.
+Plane.V3.Tail|Exact quantifiers|For every sufficiently large exponent a pair with the prescribed top matrix and translated template bottom occurs, up to matching labels. The path realizing a seed may vary with the exponent.
+Plane.V3.wall_tail|Root signs without dominance|A generic positive section has a finite inversion set. Its height eventually has large magnitude and the required sign. For a finite list this holds uniformly on all sufficiently large real translates.
+Plane.V3.positive_solve|Two triangular systems|An abstract positivity lemma. A first bad positive index or a last bad negative index contradicts one of the two triangular equations. Does not require an Euler realization.
+Plane.V3.dual_pos|Apply the positivity lemma|Uses the conjugated Coxeter matrix and the expanding row to derive the two systems on a transported passing order.
+Plane.V3.same_sign|One sign per column|The cofactor factorization and the triangular solves show that a fixed column has a single, nonzero sign before the Laurent gauge.
+Plane.V3.transported_switch|Restore the gauge|Signs from a chosen adjugate column are the diagonal gauge switches, up to a common sign. The cofactor identity handles arbitrary column choice.
+Plane.V3.gram|Recover the symmetric form|Two copies of the common sign cancel. The switched symmetric matrix is the one prescribed by a passing witness in the original vertex labels.
+Plane.V3.recover|From witness to output|Exact switching recovers edge precedences. The existing topological extension and invariance under commuting nonedges provide an actual passing output.
+Plane.Laurent.order_complete|Original selector proof|Same correctness conclusion as V3.order_complete. The earlier route, still used by the bundled solver, follows the class-stability argument. Do not identify this with the paper’s alternative sink proof.
+% Uncapped recognition · full result
+Plane.Free.projected_in_P|Projected recognition in P|For every skew input, success of the uncapped scheduled driver is equivalent to mutation-acyclicity and its bit-weighted charge is at most $Z^{423}$, where $Z=n+\operatorname{size}(\max|B|)+3$. This is not an instruction count or a Python theorem.
+Plane.Free.projectedC|The measured solver|Apply the component recursion with the selected tariff. There is no coordinate box, quotient cutoff or sweep budget. Follow meter and components for their actual definitions.
+Plane.Free.projectedC_iff|Projected decision · iff|Correctness with the chosen tariff. This specializes components_iff and is independent of the size of the bill.
+Plane.Free.projectedC_cost|Cost of both answers|The sharper bound is $C Z^{211}$ with $C=2\,\mathrm{total}(1,1)$. No YES, realization, or spectral hypothesis is supplied by the caller.
+Plane.Free.degree|Why 211?|The charged expression for one component and the split overhead has degree 210. The function identity graded is checked by reflexivity. Recursive splitting supplies the additional degree.
+Plane.Free.coefficient_le|Absorb the constant|The constant $C$ is at most $3^{212}$. Since $Z\ge3$, absorbing it increases 211 to 423. The exponents are conservative majorants.
+Plane.Free.components_cost|Charge the recursion|Bound a connected component at each recursive call, using that the induced matrices do not increase rank or the maximum absolute entry. This lemma accepts a uniform bound on the cell cost.
+Plane.Free.component_cost|Both connected branches|Charge classification, the indefinite trial and the insertion game. Rejection during classification needs neither final branch. Skew-symmetry and connectivity matter.
+Plane.Free.trial_cost|Prepare, check, run|The chosen meter charges a candidate order on arbitrary input, including failure before or during reduction. The argument combines prep_cost, gate_cost and run_cost.
+Plane.Free.Fees.cost|Descent under a tariff|Room for the transient computation and estimates of the query bill are hypotheses here. The concrete run_cost instantiation establishes them.
+Plane.Free.initial_scale|Starting scale|Bounds on the initial rows, algebraic evaluations and the simple spectral root yield a polynomial logarithmic height range at a successful initialization. This is not a bound away from zero for all moving heights.
+Plane.Free.limit|Growth at a checked trial|Turns scale and projection bounds into the local multiplier estimates needed for the width argument, even on trials with no hidden acyclic system.
+% Guarded recognition · full result
+Plane.direct_in_P|Guarded recognition in P|For skew-symmetric integer input, the charged solver answers YES exactly on mutation-acyclic quivers. Its bit-weighted tariff is at most $Z^{169}$, $Z=n+\operatorname{size}(\max|B|)+3$. The charge is for an instrumented algorithm, not actual machine instructions. This is the guarded route.
+Plane.directC_bit_bound|Degree-67 ledger|The sharper charge is $128576567597543894407548489978958997499002840992\,Z^{67}$. The headline exponent absorbs the constant. The bound includes negative inputs.
+Plane.directC_iff|Costed algorithm · iff|The value of the bit-instrumented procedure decides existence of a mutation sequence to an acyclic quiver.
+Plane.directC_val|Erasing charges|For every matrix, even without skew symmetry, ignoring the charges recovers the plain solver’s Boolean.
+Plane.direct_iff|Direct Laurent · iff|On skew input, including disconnected and empty matrices, the uninstrumented direct solver returns true if and only if the input is mutation-acyclic.
+Plane.staged_iff|Winding selector · iff|The earlier staged solver uses the winding-order front end and the same guarded on-wall reduction. Its equivalence theorem is separate from that of the Laurent solver.
+Plane.direct_eq_staged|Agreement of solvers|The two guarded algorithms agree on skew inputs, by their two correctness proofs. There is no call to the older solver to salvage failure of the new one.
+% Uncapped recognition · geometry
+Plane.Free.components_iff|Projected driver · iff|For any tariff and skew-symmetric integer input, the uncapped solver accepts exactly the mutation-acyclic matrices. Free.realGeometry discharges the conditional theorem’s premise. This is the semantic half. For the chosen meter, see projected_in_P.
+Plane.Free.realGeometry|Discharge the geometry|Both required assertions hold in every connected indefinite acyclic system. Follow bounds for projected mass, and periods for the three-line obstruction.
+Plane.Free.bounds|Mass inequalities proved|A single threshold works for roots and for the directions of contact-two divisions. The sign of the latter is proved by the quadratic on the real-root string.
+Plane.Free.Solid.floor|Choose a nearby clear point|The magnitude of the projected mass of any solid vector has a quantitative lower bound. This unifies the estimate for roots and division directions.
+Plane.Free.diff_nonneg|Mass of a division gap|As the mass along the infinite root string is bounded below, its quadratic coefficient cannot be negative.
+Plane.Free.sound|Projected driver · YES|For every tariff and skew input, acceptance of the component driver implies existence of a finite mutation sequence to an acyclic matrix. This is one direction only.
+Plane.Free.iff_of_geometry|Conditional correctness|The equivalence for the full projected driver assumes Free.RealGeometry. Free.realGeometry proves that premise; use Free.components_iff for the combined result. Its Boolean statement says nothing about a polynomial aggregate tariff.
+Plane.Free.RealGeometry|The geometry contract|This proposition requests two packages on every connected indefinite acyclic model: projection bounds and the single-period exclusion. It is not an axiom and not itself a proof.
+Plane.Free.Bounds|Two inequalities|Every real root must obey the two mass tests; distinct real roots of contact two must have a difference with the timelike lower bound. This is a proposition encoding obligations.
+Plane.Free.periods|Three lines are impossible|Given two independent real roots in the half-open period, no real root that uses both with nonzero integral coefficients can also belong to that period.
+Plane.Free.cofactor|Bound diagonal cofactors|For the acyclic pencil at the Perron root each diagonal adjugate entry lies between $2^{1-n}$ and $(1+r)^{n-1}$.
+Plane.Free.space_bounds|Spacelike masses|On spacelike real roots the negative of the mass satisfies the same lower and upper bounds as the diagonal cofactors.
+Plane.Free.geom_to_tests|From geometry to guards|Convert the geometric Model-side hypotheses into the local obligations used for execution.
+Plane.Free.Admissible|Local input obligations|The tests must approve columns and gaps on reachable states and exclude a third central reachable column in the span of two central columns.
+Plane.Free.reduce_of_checks|Reduction · conditional|Given reduction laws, admissible guards, the device model and the displayed input hypotheses, the uncapped reduction succeeds. This is not the full algorithm’s unconditional completeness theorem.
+Plane.Free.terminates|No infinite reduction|Under a valid device model and initialization, the starting stage is accessible for the actual step relation. This is the well-foundedness witness used by the loop.
+Plane.Free.reduce_cost|Loop bill under local estimates|The charge bound uses a model, an upper bound on initial heights relative to the scale, and a bound on individual steps. These input estimates must be proved separately.
+Plane.Free.trial_sound|A successful trial is sound|An accepted projected order trial on skew input certifies mutation-acyclicity. No completeness hypothesis is needed for this direction.
+Plane.Free.divideC_spec|Quotient by doubling|The two-phase division search computes the exact floor and bounds its query charge under the stated height and probe hypotheses.
+Plane.Free.components|Component recursion|The uncapped driver runs a component, then recurs on the strictly smaller complement. A tariff is supplied as a parameter.
+% Semidefinite insertion · structural branch
+Plane.FreeGame.game_iff|One game decides this branch|For a connected skew matrix of positive rank with a regular Schur result, use the chosen reservation (vertex zero by default). The guard-tested single game succeeds exactly for mutation-acyclic inputs.
+Plane.FreeGame.game_cost|Insertion bit charge|For any input and reservation, the instrumented insertion cost is at most $Z^{40}$ in the stated model. There is no positivity hypothesis in this cost bound.
+Plane.FreeGame.oneGameC|Single game implementation|Initial weight guard, preflight before each insertion and one possible change of reservation. The game does not decrement a round counter.
+Plane.FreeGame.play_eq|Transfer the existing proofs|With a checked history, the structurally terminating game agrees with the earlier fuelled computation at the proof-specified fuel. The equality is used in proofs only.
+Plane.FreeGame.clear_eq|Clear the ancestors|For a ranked settled part, ancestor recursion agrees with its older implementation whenever the proof supplies sufficient iterations. Execution recurses by strict ancestor removal.
+% Selection and reduction
+Plane.Laurent.order_complete|Recover a passing order|Under the exact transport and spectral hypotheses shown, the Laurent order construction finds a passing order. Compare the gauge and signed support lemmas below it.
+Plane.Laurent.column_support|Every column works|The formal route uses Euler-dual real roots. The proof in the paper may instead use reversal, or select a nonzero adjugate column explicitly.
+Plane.Laurent.classify_spec|Rational inertia|The Schur recursion detects negativity, a regular case with at most a one-dimensional radical, or excess corank. Compare the definition of Outcome below.
+Plane.reduce_complete|Reduction completeness|Given the displayed acyclic transport and spectral data, the guarded solver finds an endpoint for the requested anchor.
+Plane.reduce_sound|Check a returned endpoint|The accepted reduction yields a certificate independently of the reliability of the sign oracle. This separates the reverse-exchange argument from height analysis.
+Plane.anchored_atlas|Two-area proof|The anchored axis gives a supply of compatible small charts in the actual box. Lean controls total mass; the stronger coordinatewise assertion in the paper is not required.
+Plane.Atlas.laws|Discharge sweep assumptions|An atlas supplies the local laws needed by the scheduler, including ordering at ties and orientation of zero columns.
+Plane.cert_connected|Connectivity of an endpoint|Real-root support and unimodularity transfer connectedness. This takes the place of a uniqueness argument for the final chamber.
+Plane.epoch_ok|Finish an epoch|The first-repetition argument ensures that an epoch reaches a result or a legal restart in the allowed number of sweeps.
+Plane.Bit.Residual.fraction|No exploding denominators|Each Schur column has a representation via the original integer matrix and the adjugate of a padded system. This is the key to bounding reduced rational widths.
+Plane.Bit.proposal|Rejected proposals count|Bound the entries produced at a crossing even before the new basis is tested against the coordinate box. A final failed attempt still has polynomial width.
+% Deeper formal dependencies
+speyerThomas|Seed recognition|The project proves the criterion used as a citation in the paper. Its internal proof is available here rather than treating the reference as an added axiom.
+seedOrder|Build the seed frame|The seed-order transport and sign conditions connect the acyclic mutation class to the ordered matrix criterion.
+neville_fn|Chordless winding|The local Lean route proves winding combinatorially. The publication route can delegate it to total properness plus the labelled companion identification.
+arrow_ineq|Strict ratios|The balanced-flow estimate controls how the clocks are ordered across an arrow.
+spectralData_nonempty|Spectral existence|This is the internal formal spectral construction. Its dependencies need not follow the shorter paper argument.

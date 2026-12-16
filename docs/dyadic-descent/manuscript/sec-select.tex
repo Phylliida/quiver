@@ -1,0 +1,276 @@
+\section{Selecting the order}\label{sec:select}
+
+Let $B$ be connected and mutation equivalent to a connected wild acyclic quiver $Q_0$. This section shows how to find, in polynomial time, an order $\sigma$ of the vertices of $B$ at which both tests of Theorem~\ref{thm:twotest} can succeed. We use three steps. First we prove that some seed order passes the sign
+test, without trying to find the seed. Then we show that its order
+orientation can be recovered from any order with the right cycle sums.
+Finally we find one such starting order by linear algebra. Only the last
+two steps are part of the algorithm.
+
+Throughout, $Q_0$ is upper labelled, with the notation of Sections~\ref{sec:perronfun} and~\ref{sec:perrongeom}.
+
+When $B$ is a relabelling of $B^t$ we transport its vertex names by
+that relabelling. Statements such as $B^t=B$ below allow this identification;
+the coordinates of the original simple roots are not renamed.
+
+\subsection{Duals of \texorpdfstring{$c$}{c}-vectors}
+For a seed $t$ of the $Q_0$-pattern, the \emph{right duals} $d_1,\dots,d_n$ of its $c$-vectors are defined by $\chi_0(d_a,c^t_b)=\delta_{ab}$.
+
+\begin{lemma}\label{lem:duals}
+Let $w_1,\dots,w_n$ be real roots of $Q_0$ forming a basis with upper unitriangular Gram matrix $V=(\chi_0(w_a,w_b))$, and let $d_a$ be the right duals and $l_a$ the left duals ($\chi_0(w_b,l_a)=\delta_{ab}$). Then $l_a=s_{w_1}\cdots s_{w_{a-1}}w_a$ and $d_a=-\Phi^{-1}l_a$; in particular all $d_a,l_a$ are real roots. If moreover $w_1,\dots,w_p$ are positive, $w_{p+1},\dots,w_n$ are negative, and $V_{ab}\le0$ whenever $a<b$ and $w_a,w_b$ have the same sign, then every $d_a$ is either a negative root or one of the projective classes $P_1,\dots,P_n$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf W$ be the matrix with columns $w_a$. From $V=\mathsf W^TE_0\mathsf W$ we get that the matrices of left and right duals are $\mathsf WV^{-1}$ and $\mathsf WV^{-T}$; so $l_a$ has coordinates $V^{-1}e_a$ in the basis $(w_b)$. The computation in the proof of Lemma~\ref{lem:inv} (which used only that the Gram matrix is upper unitriangular) gives $V^{-1}e_a=s_1\cdots s_{a-1}e_a$ for the simple reflections of $V$, which correspond to the $s_{w_b}$. By Lemma~\ref{lem:coxeter}(a), $\chi_0(-\Phi^{-1}l_a,w_b)=\chi_0(w_b,l_a)=\delta_{ab}$, so $d_a=-\Phi^{-1}l_a$.
+
+Under the sign hypothesis $V$ is block upper triangular with diagonal blocks $V_{PP}$, $V_{NN}$ of the form $1-M$ with $M\ge0$ strictly upper triangular, so their inverses are $\sum_rM^r\ge0$. For $a>p$, $d_a=\sum_{b\ge a}(V^{-1})_{ab}w_b$ involves only negative $w_b$ with nonnegative coefficients and coefficient $1$ at $b=a$, so $d_a$ is a negative root. For $a\le p$, $l_a=\sum_{b\le a}(V^{-1})_{ba}w_b$ is a positive root. If $l_a=I_i$ for some $i$, then $d_a=-\Phi^{-1}I_i=P_i$. Otherwise $\Phi^{-1}l_a$ is positive by Lemma~\ref{lem:inv}, and $d_a$ is negative.
+\end{proof}
+
+By Theorem~\ref{thm:STrep}(c), in a seed order a negative $c$-vector immediately followed by a positive one is orthogonal to it for $\chi_0$ in both directions, so adjacent pairs of this kind can be exchanged. Moving all positive $c$-vectors to the front in this way keeps the Gram matrix upper unitriangular. So Lemma~\ref{lem:duals} applies to the $c$-vectors of every seed:
+
+\begin{corollary}\label{cor:dualsign}
+Every right dual of the $c$-vectors of a seed of the $Q_0$-pattern is a real root, and it is either negative or equal to some $P_i$.
+\end{corollary}
+
+\subsection{The Coxeter shift of seeds}
+The difficulty is to shift all roots of a seed by $\Phi$ while keeping
+the exchange matrix fixed. Rerooting a principal-coefficient pattern is
+not usually linear in the seed data. In the dual basis, however, a whole
+round of source changes has just one exception to a common linear rule:
+a projective class is replaced by an injective one. This exception can
+occur at most once per label.
+
+ For $0\le j\le n$ let $r_j$ be the vertex of the exchange tree reached from $t_0$ by the mutations $1,2,\dots,j$, and $\Gamma_j=s_1s_2\cdots s_j$, so that $\Gamma_n=\Phi$. The exchange matrix $R_j$ at $r_j$ is $B^0$ with the arrows between $\{1,\dots,j\}$ and $\{j+1,\dots,n\}$ reversed; it is acyclic, in the topological order $(j+1,\dots,n,1,\dots,j)$, and $R_n=B^0$.
+
+\begin{lemma}[Coxeter shift]\label{lem:shiftseeds}
+Let $\alpha$ be the label-preserving tree automorphism sending $t_0$ to
+$r_n$: follow the same edge words from the new root. For every seed $s$, the seed $\alpha(s)$ has $B^{\alpha(s)}=B^s$, and the right duals of their $c$-vectors (indexed by labels) satisfy
+\[
+\Phi\,d^s_a=\begin{cases}I_x&\text{if } d^{\alpha(s)}_a=P_x,\\ d^{\alpha(s)}_a&\text{otherwise.}\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+We keep the original vertex labels even when the displayed topological order changes. In particular, $E_{R_j}$ means the Euler matrix in vertex coordinates (upper triangular after the indicated permutation).
+
+For a seed $t$ and $0\le j\le n$ let $\mathsf C^{(j)}_t$ be the $c$-vector matrix of $t$ for the pattern rooted at $r_j$ with initial matrix $R_j$ (principal coefficients at $r_j$), and $D^{(j)}_t$ the matrix of right duals for the Euler form $\chi_j$ of $R_j$. Since $R_n=B^0$, the pattern rooted at $r_n$ is the translate of the pattern rooted at $t_0$ by $\alpha$; hence $B^{\alpha(s)}=B^s$ and $\mathsf C^{(n)}_{\alpha(s)}=\mathsf C^{(0)}_s$, $D^{(n)}_{\alpha(s)}=D^{(0)}_s$.
+
+\emph{Transport.} By Lemma~\ref{lem:rotation} applied $j$ times, starting from the standard basis, the basis $(\Gamma_je_x)_x$ is exceptional of type $R_j$: $\chi_0(\Gamma_ju,\Gamma_jv)=\chi_j(u,v)$. (Each rotation applies $s_{\gamma_1}=\Gamma_{i}s_{i+1}\Gamma_i^{-1}$ to the current basis $\Gamma_i(e_x)_x$.) So $\Gamma_j$ is an isometry from $\chi_j$ to $\chi_0$, and it maps $\chi_j$-duals to $\chi_0$-duals. Put $X_j(t)=\Gamma_jD^{(j)}_t$. For $0\le j<n$ we need two more identities. First, $\Gamma_je_{j+1}=s_1\cdots s_je_{j+1}=I_{j+1}$ (Lemma~\ref{lem:inv}). Second, $\Gamma_jP^{(j)}_x=P_x$ for $x>j$, where $P^{(j)}_x$ are the projective classes of $R_j$: indeed $\chi_0(P_x,\Gamma_je_y)=(\Gamma_je_y)_x=\delta_{xy}=\chi_j(P^{(j)}_x,e_y)$, because $s_1,\dots,s_j$ change only the coordinates $1,\dots,j$.
+
+\emph{One step.} Fix $j<n$ and set $k=j+1$, a source of $R_j$. For
+this calculation abbreviate the Euler matrix by $A=E_{R_j}$ and the
+current matrices by $C=\mathsf C^{(j)}_t$, $D=D^{(j)}_t$. Put $J_k=I-2e_ke_k^T$
+and write $M^{k\bullet}$ for the matrix obtained by retaining just row
+$k$ of $M$ and zeroing the others. The left-end formula of
+Nakanishi--Zelevinsky~\cite[Thm.~1.2 and Prop.~1.4]{NZ} reads
+\[
+ \mathsf C^{(j+1)}_t=\bigl(J_k+[-\eps R_j]_+^{k\bullet}\bigr)C,
+ \qquad \eps=\sgn(C^{-1}e_k).
+\]
+Indeed, in their notation the inverse of the $c$-matrix based at $r_j$
+is the $c$-matrix based at $t$ with initial matrix $-B^t$, evaluated
+at $r_j$. This is the matrix whose column sign enters their formula.
+Sign coherence for these possibly cyclic skew-symmetric initial matrices
+follows from Derksen--Weyman--Zelevinsky~\cite{DWZ2} (see also the
+discussion before Theorem~1.2 of~\cite{NZ}).
+
+Since $D^TA=C^{-1}$ and $Ae_k=e_k$, the column $C^{-1}e_k$ lists
+the $k$-th coordinates of the duals. By Corollary~\ref{cor:dualsign}
+each dual is negative or a projective $P^{(j)}_y$. No arrow enters $k$,
+so $(P^{(j)}_y)_k=\delta_{yk}$. If one dual is $P^{(j)}_k$, say in
+column $a_0$, the common sign is positive and $C^{-1}e_k=e_{a_0}$:
+no second column equals that projective. Otherwise the common sign is
+negative, since the column cannot vanish.
+
+Let $r$ be row $k$ of $R_j$. It is nonnegative and $re_k=0$.
+In vertex coordinates $s_k=J_k+e_kr$ is the same reflection for both
+$R_j$ and $Q_0$, because the symmetric forms coincide. Also
+$\Gamma_{j+1}=\Gamma_j s_k$.
+\begin{itemize}
+\item If $\eps=-1$, the left-end formula gives $\mathsf C^{(j+1)}_t=s_k C$.
+The two reflections cancel after transport by $\Gamma_{j+1}$, giving
+$\Gamma_{j+1}\mathsf C^{(j+1)}_t=\Gamma_jC$. The transported dual matrices
+therefore agree.
+\item If $\eps=+1$, then $\Gamma_{j+1}\mathsf C^{(j+1)}_t=\Gamma_j(I+e_kr)C$.
+Before applying $\Gamma_j$, compute the duals for $A$. The identity
+$(I+e_kr)^{-1}=I-e_kr$ gives
+\[
+ D'=A^{-T}(I-r^Te_k^T)A^TD
+    =D-A^{-T}r^T e_{a_0}^T .
+\]
+Only column $a_0$ changes. Its new value is
+$P^{(j)}_k-A^{-T}r^T=A^{-T}(e_k-r^T)=e_k$, since $A^Te_k=e_k-r^T$.
+Transporting by $\Gamma_j$ therefore replaces $P_k$ by $I_k$.
+\end{itemize}
+In either case $X_{j+1}(t)$ is $X_j(t)$ with a column equal to $P_{j+1}$, if there is one, replaced by $I_{j+1}$ (by the transport facts, a column of $X_j(t)$ equals $P_k$ exactly when $d^{(j)}_{a}=P^{(j)}_k$). A column replaced at step $x$ is never replaced again: $I_x$ is supported on $\{1,\dots,x\}$ and has $x$-th coordinate $1$, while $P_y$ is supported on $\{y,\dots,n\}$, so $I_x\neq P_y$ for $y>x$. Therefore $\Phi D^{(n)}_t=X_n(t)$ is obtained from $X_0(t)=D^{(0)}_t$ by replacing every column $P_x$ by $I_x$. Apply this to $t=\alpha(s)$, using $D^{(n)}_{\alpha(s)}=D^{(0)}_s$.
+\end{proof}
+
+\begin{proposition}[eventual Coxeter shift]\label{prop:taushift}
+Let $s$ be a seed. There are seeds $t'_k$ $(k\ge0)$ with $B^{t'_k}=B^s$ (same labels) and $\mathsf C_{t'_k}=\Phi^k\mathsf C_{t'_0}$.
+\end{proposition}
+
+\begin{proof}
+Put $s_m=\alpha^m(s)$, so $B^{s_m}=B^s$, and fix a label $a$. Write $\delta_m=d^{s_m}_a$, a real root. By Lemma~\ref{lem:shiftseeds}, $\delta_{m+1}=\Phi\delta_m$ unless $\delta_{m+1}=P_x$ for some $x$, in which case $\Phi\delta_m=I_x$, that is, $\delta_m=-P_x$. So $\delta_{m+1}=\Phi\delta_m$ unless $\delta_m$ is one of the vectors $-P_x$, which are negative with $p(-P_x)<0$. Once the exceptional alternative occurs, the next vector is $P_x$ and has $p(P_x)>0$. All subsequent vectors must keep positive $p$-value: $\Phi$ multiplies that value by $\rho$, and an exception would require the current value to be $p(-P_y)<0$. Thus each label has at most one exceptional step. So there is $m_0$ with $\delta_{m+1}=\Phi\delta_m$ for all $m\ge m_0$ and all labels $a$. Then $D_{s_{m+1}}=\Phi D_{s_m}$, and since $\Phi$ preserves $\chi_0$, the $c$-vectors, which are the bases dual to the right duals, satisfy $\mathsf C_{s_{m+1}}=\Phi \mathsf C_{s_m}$. Put $t'_k=s_{m_0+k}$.
+\end{proof}
+
+\subsection{Sign-passing orders}
+For an order $\sigma$ with a frame $L$ of $(U(B,\sigma),Q_0)$, let $\lambda_\pm$ be left eigenvectors of $c_U$ for $\rho^{\pm1}$, and put $z^\sigma=U^{-T}\lambda_+^T$, the \emph{Perron vector} of $\sigma$. It is a right eigenvector of $c_U$ for $\rho^{-1}$ (from $\lambda_+c_U=\rho\lambda_+$), so $z^\sigma\propto L^{-1}y^-$ by Lemma~\ref{lem:frame}(a): $z^\sigma$ lists the coordinates of $y^-$ in the basis $(Le_a)$. To check the eigenvector calculation, transpose the left eigenvector
+equation to get $U U^{-T}\lambda_+^T=-\rho\lambda_+^T$.
+Consequently $(U+\rho U^T)z^\sigma=0$ in slot coordinates.
+We index $z^\sigma$ by vertices: $z^\sigma_{\sigma(a)}$ is its $a$-th entry.
+
+\begin{theorem}[sign-passing orders]\label{thm:passing}
+Let $B$ be connected and mutation equivalent to a connected wild acyclic quiver $Q_0$.
+\begin{enumerate}[label=(\alph*)]
+\item There is a seed order $\sigma^*$ of a seed $t$ with $B^t=B$ at which the sign test passes for $(U(B,\sigma^*),\lambda_+)$.
+\item If an order $\sigma$ has a frame of $(U(B,\sigma),Q_0)$ and the sign test passes for $\lambda_+$ at $\sigma$, then all entries of $z^\sigma$ are nonzero and have the same sign.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Take a seed $s$ with $B^s=B$ (after relabelling) and the seeds $t'_k$ of Proposition~\ref{prop:taushift}. The $c$-vectors $c'_a$ of $t'_0$ are real roots, so $\ell^+(c'_a)\ne0$ (Corollary~\ref{cor:pervanish}), and by Lemma~\ref{lem:perron}(d) there is a common $K$ such that the $c$-vector $\Phi^kc'_a$ of $t'_k$ has the sign of $\ell^+(c'_a)$ for all $k\ge K$. Let $\sigma^*$ be a seed order of $t'_K$, with transport map $L$. By Theorem~\ref{thm:STrep}(c), $\StOk(U,\eps)$ holds for the signs $\eps_a$ of $L e_a=\Phi^Kc'_{\sigma^*(a)}$, which are $\sgn\ell^+(Le_a)=\sgn(a_+)\sgn\lambda_+(e_a)$ by Lemma~\ref{lem:ab}. This is the sign test with $\eta=\sgn a_+$.
+
+(b) Let $L$ be the frame, $\eta$ the sign of the test, $g=\eta\sgn(a_+)$. As in the proof of Theorem~\ref{thm:twotest}, for all $m\ge m_1$ the vectors $r^m_a=g\Phi^mLe_a$ are the $c$-vectors of a seed $t_m$ (in some labelling), all with the Gram matrix $U$, in which they have the signs $\eta\sgn\lambda_+(e_a)$. Their right duals are $g\Phi^md_a$, where $d_a$ are the right duals of the $Le_a$. By Corollary~\ref{cor:dualsign}, for every $m\ge m_1$ and every $a$, $g\Phi^md_a$ is negative or one of the finitely many $P_i$.
+
+Now $d_a$ is a real root, so $\ell^+(d_a)\neq0$, and by Lemma~\ref{lem:perron}(d) the vector $g\Phi^md_a$ has the sign $g\sgn\ell^+(d_a)$ and tends to infinity. Hence $g\sgn\ell^+(d_a)=-1$, that is, $\sgn p(d_a)=g$, for every $a$. The coordinates of $y^-$ in the basis $(Le_a)$ are $\chi_0(d_a,y^-)=-\chi_0(y^-,\Phi d_a)=\rho\,p(d_a)$ (Lemma~\ref{lem:coxeter}(a)), and they are proportional to $z^\sigma$.
+\end{proof}
+
+\subsection{Winding numbers and the flip invariant}
+For a linear order $\sigma$ and a cycle $(w_0,w_1,\dots,w_k=w_0)$ of the underlying graph of $B$, the \emph{winding number} is the number of $i$ with $w_i\to w_{i+1}$ and $w_{i+1}$ before $w_i$ in $\sigma$, minus the number of $i$ with $w_{i+1}\to w_i$ and $w_i$ before $w_{i+1}$ in $\sigma$. Let $\Lambda(B)$ be the set of orders for which every chordless cycle of the underlying graph has winding number $1$ if it is oriented and traversed along its arrows, and $0$ if it is not oriented.
+
+Here a cycle in the underlying graph has distinct vertices before it
+closes, and length at least three. It is \emph{chordless} if no two
+nonconsecutive cycle vertices are joined. We give the winding arguments
+explicitly so that testing total properness is not an assumption of the
+algorithm. The connection with total properness is due to
+Fomin--Neville~\cite[Cor.~14.10]{FN} and Neville~\cite[Thm.~1.1]{Ne}.
+
+\begin{theorem}[windings of seed orders]\label{thm:P}
+If $\sigma$ is a seed order of a seed $t$ of an acyclic quiver, then
+$\sigma\in\Lambda(B^t)$.
+\end{theorem}
+\begin{proof}
+We keep the signs in the chordless-cycle argument of Seven~\cite[Lemmas~3.2--3.3]{Se}.
+Drop the seed superscripts and put $S_{ij}=\ip{c_i}{c_j}_0$. On an arrow
+$i\to j$ put $d_{ij}=[S_{ij}>0]$. By the seed Gram matrix theorem,
+$|S_{ij}|=|b_{ij}|$ off the diagonal; moreover $d_{ij}=1$ exactly when
+the arrow goes backwards in the order. Such an arrow starts at a negative
+column and ends at a positive column by $\StOk$. Thus the winding is the
+signed sum of the indicators $d_{ij}$, computed in \emph{any} seed order. In particular
+the sum is independent of that choice.
+
+Consider two consecutive arrows $p\to k\to q$ on a chordless cycle.
+Mutate at $k$. By~\eqref{eq:cchange},
+\[
+ S'_{pq}=S_{pq}-S_{pk}S_{kq}.
+\]
+Indeed, if $c_k$ is positive only $c_q$ of the two changes, by adding
+$b_{kq} c_k$, and $S_{kq}=-b_{kq}$. If $c_k$ is negative only $c_p$
+changes, by adding $b_{pk}c_k$, and $S_{pk}=-b_{pk}$.
+At most one of $d_{pk},d_{kq}$ is one. Hence the sign indicator of
+$-S_{pk}S_{kq}$ equals $d_{pk}+d_{kq}$.
+
+For length at least four, $p,q$ were not joined. Replacing the two
+arrows by the new arrow $p\to q$ gives a shorter chordless cycle with the
+same signed sum, since all other vertices on the cycle are orthogonal to
+$c_k$ and not adjacent to $k$. Orientedness, including the direction of
+traversal, is preserved. In an oriented triangle at least one edge must
+go backwards and no two can do so. In a non-oriented triangle write the
+arrows as above with the third arrow $p\to q$. Here
+$|S'_{pq}|=b_{pq}+b_{pk}b_{kq}$ forces $S_{pq}$ and $-S_{pk}S_{kq}$ to
+have the same sign, so $d_{pq}=d_{pk}+d_{kq}$ and the winding is zero.
+
+It remains to start the shortening when the arrows alternate. Mutate at
+a source of the cycle. Its two incident arrows reverse; no other edge
+or chord inside the cycle changes. If the source column is positive,
+both indicators were zero and stay zero: the two neighbours and the
+source are reflected together. If it is negative, only the source column
+changes sign among cycle vertices, so the two indicators are complemented.
+In either case the signed sum stays fixed, since the two edges are
+traversed with opposite signs. The resulting cycle is still non-oriented
+but now has a directed two-edge path at a former neighbour. Shortening
+and induction on the length prove the claim simultaneously for all seeds.
+\end{proof}
+
+\begin{theorem}[rotation and commutation, cf.~{\cite[Thm.~2.14]{FN}}]\label{thm:wiggle}
+Two orders in $\Lambda(B)$ are related by \emph{rotations} (moving the
+first vertex to the end) and \emph{commutations} (exchanging consecutive
+vertices not joined by an arrow).
+\end{theorem}
+\begin{proof}
+For an order $o$, define $\eta_o(u,v)=[v\text{ precedes }u]$ on arrows
+$u\to v$ and extend by antisymmetry to reverse traversals. Its sum along
+a cycle is the winding. The difference $\eta_{o'}-\eta_o$ has zero sum
+on all chordless cycles, thus on all closed walks, by splitting at chords
+and repeated vertices. It is therefore $h_u-h_v$ on $(u,v)$ for an integer
+potential $h$: fix a base vertex and take the negative sum along a path
+from it. Normalize $\min h=0$.
+
+If $h_u>h_v$ on adjacent vertices, then $u$ must precede $v$ in $o$, regardless
+of the actual arrow direction. If the maximum is positive, the first
+vertex of maximum height therefore has no earlier neighbour. Commute it
+to the front and rotate it to the end. The effect on $\eta_o$ is to add
+one on each traversal starting at that vertex and subtract one on the
+reverse. Thus we can lower its $h$ by one. Iterate until all $h$ vanish.
+Now both orders agree on the relative order of the endpoints of every
+edge. They differ only by commutations: bring the desired first vertex
+to the front and proceed on the remaining list.
+\end{proof}
+
+The \emph{orientation} $O_\sigma$ of an order is the acyclic orientation of the underlying graph of $B$ in which every edge points from the earlier to the later vertex. Commutations do not change it; a rotation turns the first vertex, a source of $O_\sigma$, into a sink (or conversely).
+
+\begin{lemma}[frames along $\Lambda$]\label{lem:framesrotate}
+If $\sigma$ has a frame $L$ of $(U(B,\sigma),Q_0)$, so does every order obtained from $\sigma$ by rotations and commutations. Under a commutation the frame columns are exchanged; under the rotation moving $\sigma(1)$ to the end, the columns $(w_1,\dots,w_n)$ become $(s_{w_1}w_2,\dots,s_{w_1}w_n,w_1)$.
+\end{lemma}
+
+\begin{proof}
+For a commutation this is the argument of Corollary~\ref{cor:seedorder}. For the rotation, write $U=U(B,\sigma)$ and $U'=U(B,\sigma')$. Since $\sigma(1)$ comes first, $\ip{w_1}{w_b}_0=U_{1b}$, so $s_{w_1}w_b=w_b-U_{1b}w_1$, and for $2\le a,b\le n$: $\chi_0(s_{w_1}w_a,s_{w_1}w_b)=U_{ab}-U_{1b}\cdot0-U_{1a}U_{1b}+U_{1a}U_{1b}=U_{ab}$, $\chi_0(w_1,s_{w_1}w_b)=U_{1b}-U_{1b}=0$, $\chi_0(s_{w_1}w_b,w_1)=-U_{1b}=b_{\sigma(1)\sigma(b)}=-b_{\sigma(b)\sigma(1)}$, which is the entry of $U'$ in the rows of $\sigma(b)$ and $\sigma(1)$. The new vectors are real roots.
+\end{proof}
+
+\begin{lemma}[the flip invariant]\label{lem:flip}
+Suppose that every order obtained from $\sigma$ by rotations and commutations has a frame of $(U(B,\cdot),Q_0)$. For such an order $\tau$, define the orientation $F_\tau$ from $O_\tau$ by reversing every edge whose endpoints $u,v$ have $z^\tau_u z^\tau_v<0$ (this requires $z^\tau$ to have no zero entry). Then $z^\tau$ has no zero entry if and only if $z^\sigma$ has none, and in that case $F_\tau=F_\sigma$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be $U(B,\tau)$ indexed by vertices: $X_{uu}=1$, $X_{uv}=-b_{uv}$ if $u$ precedes $v$, $X_{uv}=0$ otherwise. It depends only on $O_\tau$. The eigenvector calculation preceding Theorem~\ref{thm:passing} shows that $z^\tau$ spans the kernel of $M(O_\tau)=X+\rho X^T$, which is a line because $\rho^{-1}$ is a simple eigenvalue of $c_U$. Commutations change neither $X$ nor the line spanned by $z$.
+
+Let $O'$ be obtained from $O$ by turning a source $v$ into a sink. For a neighbour $w$ of $v$, $M(O)_{vw}=-b_{vw}$ and $M(O)_{wv}=-\rho b_{vw}$, while $M(O')_{vw}=\rho b_{vw}$ and $M(O')_{wv}=b_{vw}$; all other entries agree. So $M(O')=\Delta M(O)\Delta^{-1}$ with $\Delta=\diag(1,\dots,-\rho,\dots,1)$ ($-\rho$ at $v$), and $z'\propto\Delta z$: up to common scale, the entry at $v$ is multiplied by $-\rho$ and the others are unchanged. Thus zero entries are preserved; and for every edge, the product of the orientation indicator and the sign $\sgn(z_uz_v)$ is unchanged, which is the claim $F_{O'}=F_O$.
+\end{proof}
+
+\begin{theorem}[selection]\label{thm:select}
+Let $B$ be connected and mutation equivalent to a connected wild acyclic quiver $Q_0$, and let $\sigma\in\Lambda(B)$. Then $z^\sigma$ has no zero entry, the orientation $F_\sigma$ is acyclic, and every order $\sigma'$ with $O_{\sigma'}=F_\sigma$ has a frame of $(U(B,\sigma'),Q_0)$ and passes the sign test for $\lambda_+$.
+\end{theorem}
+
+\begin{proof}
+Let $\sigma^*$ be as in Theorem~\ref{thm:passing}(a). Relabelled, it is an order of $B$ with a frame (Corollary~\ref{cor:seedorder}), in $\Lambda(B)$ by Theorem~\ref{thm:P}. By Theorem~\ref{thm:wiggle}, $\sigma$ and $\sigma^*$ are related by rotations and commutations, so by Lemma~\ref{lem:framesrotate} all orders in between have frames, and Lemma~\ref{lem:flip} applies. By Theorem~\ref{thm:passing}(b), $z^{\sigma^*}$ is one-signed, so $F_{\sigma^*}=O_{\sigma^*}$, and $F_\sigma=O_{\sigma^*}$ is acyclic. An order $\sigma'$ with $O_{\sigma'}=O_{\sigma^*}$ is obtained from $\sigma^*$ by commutations (both are linear extensions of the same acyclic orientation). Commutations transport the frame, permute the entries of $\lambda_+$ up to a common nonzero factor, and keep $\StOk$, because the exchanged entry of $U$ is $0$.
+\end{proof}
+
+\subsection{Finding an order in \texorpdfstring{$\Lambda(B)$}{Lambda(B)}}
+Algorithm~\ref{alg:decide} needs one order in $\Lambda(B)$. For a cycle $C$ and an order $\sigma$, the winding number is determined by the cochain $\eta_\sigma(u,v)=[v\text{ precedes }u]$ on arrows $u\to v$ (extended antisymmetrically), namely as its sum along $C$. Fix a spanning tree $T$ (breadth-first from vertex $1$) and let $h$ be the potential with $h(\text{root})=0$ and $h(v)=h(\mathrm{par}(v))+\eta_\sigma(\mathrm{par}(v),v)$. The \emph{tree-normalized} cochain $\kappa=\eta_\sigma+h(u)-h(v)$ vanishes on $T$ and has the same sums along cycles.
+
+\begin{proposition}[winding order]\label{prop:winding}
+There is a polynomial-time algorithm that, given a connected quiver $B$ with $\Lambda(B)\ne\emptyset$, returns an element of $\Lambda(B)$:
+\begin{enumerate}[label=(\arabic*)]
+\item compute a breadth-first spanning tree and, for each non-tree edge, its fundamental cycle; split cycles along chords, keeping the family independent over $\mathrm{GF}(2)$, until all are chordless (at most $n-2$ splits per cycle);
+\item solve the integer linear system $A\kappa=\mathrm{target}$ for the values of $\kappa$ on the non-tree edges, where row $i$ sums $\kappa$ along the $i$-th chordless cycle and the target is $+1$, $-1$ or $0$ (oriented along, against the traversal, or not oriented);
+\item with $N=n+1$, find integers $Y$ with $1\le Y_v-Y_u+N\kappa_{uv}\le N-1$ for every arrow $u\to v$ by the Bellman--Ford algorithm ($n+1$ rounds), and sort the vertices by $Y\bmod N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The fundamental cycles are independent because their incidence vectors
+restrict to distinct unit vectors on the non-tree edges. If a cycle is
+split by a chord, the two new incidence vectors add to the old one modulo
+two. They cannot both be in the span of the remaining family. Keep a half
+outside that span, testing by elimination. Its length is strictly smaller,
+so the stated bound holds. There are at most $\binom n2$ initial cycles.
+
+(2) The family has one cycle per non-tree edge, and the restriction of their $\mathrm{GF}(2)$ vectors to the non-tree edges is invertible: a $\mathrm{GF}(2)$-combination of cycles has even degree at every vertex, and if it vanishes off the tree, its support is a set of tree edges with even degrees, hence empty (look at a deepest vertex). So $\det A$ is odd, the solution is unique, and for $\sigma_0\in\Lambda(B)$ the tree-normalized cochain of $\sigma_0$ solves it (its sums along the chordless cycles are the targets).
+
+(3) Constraints with $Z_v=Nh(v)+\mathrm{pos}_{\sigma_0}(v)$ are feasible: the potential terms cancel and the position difference is adjusted by $N$ exactly on backward arrows. For each inequality $Y_v\le Y_u+c$ put an arc of weight $c$ from $u$ to $v$. Initialize all values to zero and repeatedly decrease $Y_v$ to $Y_u+c$ whenever the inequality fails. Feasibility rules out negative cycles by summation. Each value is a walk weight, and after $j$ passes it is at most the weight of every walk of length at most $j$ ending there. Removing cycles gives a minimum on paths of at most $n-1$ edges, so a pass with no change occurs within $n+1$ passes.
+
+For the order $\sigma$ by $Y\bmod N$ (ties broken arbitrarily), write $Y_v=Nq_v+y_v$ with $0\le y_v<N$. The constraint on an arrow $u\to v$ says $1\le y_v-y_u+N(q_v-q_u+\kappa_{uv})\le N-1$, which forces $q_v-q_u+\kappa_{uv}\in\{0,1\}$ with value $1$ exactly when $y_v<y_u$; so $\eta_\sigma(u,v)=\kappa_{uv}+q_v-q_u$. Hence $\eta_\sigma$ and $\kappa$ have the same sums along every cycle. By uniqueness, $\kappa$ equals the tree-normalized cochain of $\sigma_0$, which has the cycle sums of $\eta_{\sigma_0}$. So $\sigma$ has the winding numbers of $\sigma_0$ on every cycle, and $\sigma\in\Lambda(B)$. If the rational solution is not integral or the constraints are infeasible, report failure. The proof shows that this cannot happen when $\Lambda(B)$ is nonempty. For the time bound see Section~\ref{sec:complexity}.
+\end{proof}
+
+\begin{remark}
+If $\Lambda(B)=\emptyset$ then $B$ is not mutation-acyclic (Theorem~\ref{thm:P}). The implementation may then return an order not in $\Lambda(B)$; this is harmless, because \YES{} answers are certified independently (Theorem~\ref{thm:twotest}).
+\end{remark}

@@ -1,0 +1,256 @@
+\section{Recovering the order of the vertices}\label{sec:order}
+We have so far assumed that the vertices were presented in a suitable
+order. In the indefinite case we can find one without searching through all orders. In describing an ordering
+we keep the original vertex labels; thus, for example, an entry of $U$
+above the diagonal in the chosen order may be below it in the original
+labeling.
+
+\begin{definition}\label{def:good}
+Let the largest real root $\rho$ of \eqref{eq:f} for $V=U$ be simple
+and greater than 1. The order \emph{passes the sign test} if a left
+$\rho$-eigenvector of $c_U$ has no zero entries and, for one of its
+two signs, satisfies \eqref{eq:sign}.
+\end{definition}
+
+\begin{proposition}\label{prop:pass}
+If an order passes the sign test and admits a frame in a connected
+acyclic system, then the quiver is mutation-acyclic.
+\end{proposition}
+\begin{proof}
+The symmetric form of the acyclic system must be indefinite. Otherwise
+$\Phi$ would act as the identity on the radical and as an orthogonal
+transformation on the positive definite quotient, precluding $\rho>1$.
+The row of the test is proportional to $aL$. By
+Corollary~\ref{cor:sign}, for a single sufficiently large $k$ the
+columns of $\Phi^k L$ have the signs of $aL$. Negate the whole matrix
+if necessary. This is still a frame, by \eqref{eq:cox}, so we may
+apply Proposition~\ref{prop:seed}.
+\end{proof}
+
+\subsection{One matrix for several orders}
+To an order associate the numbers $k_{ij}=0$ or $1$ on the arrows
+$i\to j$, according as the arrow points forward or backward. Count
+$k_{ij}$ with a minus sign if the edge is traversed in reverse. The
+sum on a cycle is called its \emph{period}. Here and in choosing trees
+we ignore multiplicities. We call an order \emph{compatible} if the
+period of each chordless cycle is
+\[
+ \begin{cases}
+ 1&\text{if traversed with all its arrows},\\
+ -1&\text{if traversed against all its arrows},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+This is a winding-number condition; compare \cite{FN,Ne}. We prove
+in Appendix~\ref{app:roots} that the orders coming from seeds have this
+property.
+
+For the moment allow the $k_{ij}$ to be arbitrary integers. Define a
+matrix $M(t)$ with diagonal entries $1+t$, and for every arrow of
+multiplicity $b$ put
+\begin{equation}\label{eq:pencil}
+             M_{ij}=-b(-t)^{k_{ij}},\qquad
+             M_{ji}=b(-t)^{1-k_{ij}} .
+\end{equation}
+Entries corresponding to nonedges are zero. Notice that $M(-1)=-B$.
+For the exponents coming from an order, $M(t)=U+tU\T$.
+
+\begin{lemma}\label{lem:tree}
+For a connected quiver we can compute, in polynomial time, exponents
+with $|k_{ij}|\le n-2$ such that, for every compatible order,
+\begin{equation}\label{eq:gauge}
+ M(t)=D(t)(U+tU\T)D(t)^{-1},\qquad
+ D(t)=\diag\big((-t)^{d_i}\big)
+\end{equation}
+for some integers $d_i$ depending on the order.
+\end{lemma}
+\begin{proof}
+Set all exponents on a spanning tree equal to zero. For a remaining
+arrow $i\to j$ follow the arrow and return from $j$ to $i$ along the
+tree. Split this cycle recursively at chords. Add the prescribed periods
+of the resulting chordless cycles, with the directions of traversal
+inherited from the initial cycle. Use the sum as $k_{ij}$. A split
+preserves the sum of the lengths minus two per piece, so a cycle of
+length $l$ gives at most $l-2$ summands.
+
+Adding $d_i-d_j$ on each arrow has the effect of conjugating by $D(t)$.
+Starting with any compatible order we can choose the $d_i$ along the
+tree to make all its exponents zero. Periods have not changed. The
+exponent of each remaining arrow is now exactly the sum computed above,
+since each splitting chord is traversed twice in opposite directions.
+\end{proof}
+
+In particular, this construction does not require listing the chordless
+cycles. It makes sense whether a compatible order exists or not. From
+now on $M$ is computed in this way and $S=M(1)$. In the presence of a
+compatible frame, $S$ has the inertia of $G_E$ and $\det M(t)$ is the
+characteristic polynomial of $\Phi$.
+
+\subsection{A sign rule for the order}
+Suppose $f(t)=\det M(t)$ has a simple largest real zero $\rho>1$.
+Take a nonzero $z\in\ker M(\rho)$. In the coordinates of an order,
+$U+\rho U\T=U(I-\rho c_U)$; thus it is the \emph{contracting} line
+that we are computing.
+
+\begin{proposition}\label{prop:select}
+If a compatible order passes the sign test, all entries of $z$ are
+nonzero and its companion in vertex labels is
+\begin{equation}\label{eq:select}
+               U_*=(J_z S J_z-B)/2,\qquad J_z=\diag(\sgn z_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Work first in the given order, and let $\lambda$ be the row satisfying
+\eqref{eq:sign}. For $z_0=U^{-T}\lambda\T$ we have
+\[
+                  U\T z_0=\lambda\T,\qquad Uz_0=-\rho\lambda\T.
+\]
+Thus $z_0$ is in the required kernel. Bring the positive entries of
+$\lambda$ to the front by successively exchanging neighboring negative
+and positive entries. By \eqref{eq:sign} all these pairs are nonedges.
+In this order $U$ has two obtuse diagonal blocks, whose inverses are
+entrywise nonnegative with diagonal one. Solve the first equation on
+the positive block, the second on the negative block. This proves
+$z_0>0$.
+
+In vertex labels $z$ is proportional to $D(\rho)z_0$. But the signs of
+$D(\rho)$ are precisely the diagonal entries of $D(1)$. Consequently
+$J_z S J_z=U+U\T$. Subtracting $B=U\T-U$ gives \eqref{eq:select}.
+\end{proof}
+
+\begin{example}\label{ex:pencil}
+For $Q_5$ take the two edges at vertex 1 as the tree. Only $2\to3$
+gets exponent one. We obtain
+\[
+ M(t)=\begin{pmatrix}1+t&-12&-10t\\-12t&1+t&2t\\-10&2&1+t\end{pmatrix},
+ \qquad z=\begin{pmatrix}(1-\rho)^2\\12\rho^2-8\rho\\10-14\rho\end{pmatrix}
+\]
+by using the first column of the adjugate at $\rho=3+2\sqrt2$.
+Switching the signs at the third vertex of $S$ recovers $U_5+U_5\T$.
+The nonzero off-diagonal entries of $U_*$ force the order $1,2,3$.
+\end{example}
+
+\subsection{Why an appropriate order exists}
+Proposition~\ref{prop:select} solves a uniqueness problem. It does
+not guarantee that the signs will pass, or that a frame will exist.
+The next theorem is the required existence statement.
+
+\begin{theorem}\label{thm:select}
+Suppose a connected quiver is mutation-acyclic and $S$ is indefinite.
+The spectral hypotheses of Proposition~\ref{prop:select} hold. There is
+a compatible order passing the sign test and admitting a frame. Any
+topological ordering of the nonzero off-diagonal positions of $U_*$,
+with $ij$ directed from $i$ to $j$, has these properties.
+\end{theorem}
+\begin{proof}
+By Appendix~\ref{app:roots} we can start with a compatible seed order
+in a connected acyclic system: its columns are real roots, the positive
+ones preceding the negative ones, with nonpositive pairings within
+each group. The Euler matrix of the list is $U$. Hence
+Lemma~\ref{lem:tree} and Proposition~\ref{prop:pos} apply.
+
+We change the acyclic system by successively reversing sinks, keeping
+the quiver to be recognized fixed. With sink $k$ placed last, write
+\[
+ E=\begin{pmatrix}D&-r\\0&1\end{pmatrix},\quad
+ E'=\begin{pmatrix}D&0\\-r\T&1\end{pmatrix},\quad
+ J=s_{e_k}=\begin{pmatrix}I&0\\r\T&-1\end{pmatrix}.
+\]
+Then $J\T E'J=E$. The vector $J\eta$ is a positive contracting
+vector for the new system: its line has a positive generator and
+all coordinates except the $k$th have stayed positive.
+
+\emph{Case 1.} The list does not contain $-e_k$. Apply $J$ to each
+column. Only $e_k$ can change sign. If present, commute it first to
+the end of the positive group: any later positive $w$ satisfies
+$0\ge\chi_E(e_k,w)=w_k\ge0$. The newly negative column has nonpositive
+pairings with all the old negatives since their old $k$th coordinates
+were nonpositive. Thus all the conditions on the list persist.
+
+\emph{Case 2.} The list contains $-e_k$. Every other column $w$ has
+$w_k=0$, by triangularity for earlier columns and by
+$0\ge\chi_E(-e_k,w)=-w_k\ge0$ for later ones. Commute $-e_k$ to the
+end, then replace it by $e_k$ at the beginning. Leave all other vectors
+unchanged. Indeed
+\[
+ \chi_{E'}(w,e_k)=0,\qquad
+ \chi_{E'}(e_k,w)=-r\T w_{\hat k}=-\chi_E(w,-e_k),
+\]
+where $w_{\hat k}$ omits coordinate $k$. This gives just the companion
+of the same input for the new order, and the new first column has
+nonpositive pairing with the other positives. The symmetric form has
+not changed in vertex labels. Compatibility persists in both cases:
+commutations do not affect the indicators on arrows and a cyclic shift
+adds a difference of vertex potentials.
+
+Why can Case 2 occur only finitely often? Expand $\eta$ in the ordered
+basis, tracking the coefficients by label. In Case 1 none changes.
+In Case 2 the other vectors span the hyperplane $w_k=0$, so the
+coefficient at the exceptional label changes from $-\eta_k$ to
+$(J\eta)_k$, and all others stay fixed. Each label can be exceptional
+at most once.
+
+Use reverse topological order for a round of sink reversals and repeat
+these rounds. A full round restores the orientation. Starting at a round
+boundary after the last exception, with list $L$, the columns after
+$l$ rounds are those of $\Phi^l L$ tracked by label, by \eqref{eq:cox}.
+Their signs eventually agree with the signs of $a\Phi^l L=\rho^l aL$,
+by Corollary~\ref{cor:sign}. In the current order the list therefore
+passes the sign test. Proposition~\ref{prop:select} identifies its
+companion. Any other topological order changes comparisons only at
+nonedges and hence preserves the frame, the periods and the test.
+\end{proof}
+
+\begin{remark}\label{rem:first}
+Under the hypotheses of Theorem~\ref{thm:select}, \emph{any} column of
+$\adj M(\rho)$ is nonzero. In a compatible frame the left kernel of
+$U+\rho U\T$ is spanned by $\xi\T L^{-T}$. Its $j$th entry is
+\[
+ e_j\T L^{-1}\xi=\chi_E(LU^{-T}e_j,\xi)=-\rho^{-1}b(LU^{-T}e_j).
+\]
+Here $LU^{-T}e_j$ is a real root. Reflect column $j$ successively in
+columns $j+1,\ldots,n$: the coefficient gained at $i$ is
+$-\sum_{k<i}U_{ki}v_k$, with $v_k$ the earlier coefficients. This is
+forward substitution in $U\T v=e_j$. Thus Corollary~\ref{cor:sign}
+excludes zeros. Permutation and diagonal conjugation preserve full
+support, and the adjugate at a simple zero has rank one.
+\end{remark}
+
+\subsection{What the sign test misses}
+\begin{example}\label{ex:fail}
+Let $B=U\T-U$, where
+\[
+ U=\begin{pmatrix}1&-2&-2&2\\0&1&-1&-2\\0&0&1&0\\0&0&0&1\end{pmatrix},
+ \qquad f(t)=(t-1)^2(t^2-7t+1).
+\]
+The displayed order is compatible: the chordless triangles $123,124$
+have periods zero and one in the indicated traversal. The principal minor of
+$G_U$ on $123$ is negative, so $S$ is indefinite by \eqref{eq:gauge}. At the larger quadratic root $\rho$ the
+expanding row $(16\rho-2,23\rho-4,1-11\rho,2-10\rho)$ passes the test.
+Consequently \eqref{eq:select} recovers this very $U$.
+
+Suppose a frame existed. Then the following vectors would represent
+real roots:
+\[
+ v=s_{e_1}e_4,\qquad w=-s_{e_1}e_2,\qquad
+ z=-s_v s_w v=2w-3v=(2,-2,0,-3)\T.
+\]
+But $G_U(z-e_1)=0$. The radical is fixed by $c_U$, so $p(z)=p(e_1)$.
+This is a spacelike point since $K_{11}=-(\rho+1)(\rho^2-3\rho+1)<0$.
+The two vectors are independent and have pairing two, contradicting
+Corollary~\ref{cor:zeros}. Thus there is no frame. By
+Theorem~\ref{thm:select} the quiver is not mutation-acyclic.
+\end{example}
+
+\begin{example}\label{ex:twins}
+Compare the two end vertices of the chain in \eqref{eq:opening}.
+In the basis $W_m$ the two rows of \eqref{eq:rows} become
+\[
+ AW_m=(4\rho,6\rho-2,-4\rho),\qquad FW_m=(-4\rho,6\rho-2,4\rho).
+\]
+The two end vectors project onto opposite points of the same spacelike
+line. Negating the first vector makes the projections identical, just
+as in Example~\ref{ex:fail}. The full pairing, however, is zero. It is
+this distinction that obliges us to work with the original vectors in
+the reduction below.
+\end{example}

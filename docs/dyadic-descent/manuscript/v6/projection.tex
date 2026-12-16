@@ -1,0 +1,113 @@
+\section{The plane and a choice of direction}\label{s:plane}
+Fix $V$ and abbreviate $c=c_V$. The identity $V\T=-Vc$ gives
+\[
+ \chi_V(v,w)=-\chi_V(w,cv),\qquad c\T Vc=V.
+\]
+Also $c=s_{e_1}\cdots s_{e_n}$ when $V$ is upper unitriangular.
+Indeed, applying the reflections from the last coordinate to the first
+computes $w$ by back substitution in $Vw=-V\T v$.
+Under \eqref{e:frame} all these structures are transported by $L$;
+in particular $Lc_U=c_E L$.
+
+Suppose the largest real root $\rho$ of
+\[
+ f(t)=\det(tI-c)=\det(V+tV\T)
+\]
+is simple and greater than one. The determinant identity follows by
+transposition and $\det V=1$; it also proves reciprocity. We call the
+sum of the eigenlines of $\rho$ and $\rho^{-1}$ the \emph{Coxeter plane}
+here. The action on it is a hyperbolic stretch, not a rotation. Denote the
+spectral projections by $P_+$ and $P_-$ and their sum by $P$. These
+projections are zero on the other generalized eigenspaces. No ordering
+of the moduli of the other eigenvalues is assumed.
+
+\subsection{What survives projection?}
+The Euler form pairs either eigenline only with the other. For instance,
+if $cu=\rho u$ then $\chi_V(u,cw)=\rho^{-1}\chi_V(u,w)$, so this row
+annihilates the image of $c-\rho^{-1}I$. The same holds in the other
+argument. Hence the two lines are null for $G_V$, and their mutual Euler
+pairing is nonzero by invertibility. Define
+\[
+             R(v,w)=-\chi_V(P_+v,P_-w)=-\chi_V(P_+v,w).
+\]
+The two orders of pairing are related by $\chi_V(P_-w,P_+v)=\rho^{-1}R(v,w)$.
+Consequently, as matrices,
+\begin{equation}\label{e:split}
+ \boxed{\quad P\T G_VP=-(1-\rho^{-1})(R+R\T),\qquad
+ P\T B_VP=(1+\rho^{-1})(R-R\T).\quad}
+\end{equation}
+Thus the symmetric part of one rank-one form gives a metric and the
+alternating part gives area. In rank three the third eigenvalue is $-1$.
+Since $B_V=-V(I+c)$, the arrow pairing itself already lives on the plane.
+
+\subsection{The first column fixes the units}
+Choosing a direction by adding eigenvectors is ambiguous: one could
+rescale either eigenvector. Instead use an actual column of the frame.
+In input coordinates take $e=e_1$, and assume $R(e,e)\ne0$. In
+Section~\ref{s:hidden} we will see why any column works on a positive
+instance. Use these two vectors as a basis of the plane:
+\[
+ u_+=\sigma P_+e,\qquad u_-=P_-e,\qquad \sigma=\sgn R(e,e).
+\]
+They satisfy $R(u_+,u_-)=|R(e,e)|$. Write $p(v)=(x(v),y(v))$ for the
+coordinates of $Pv$. In particular
+\begin{equation}\label{e:units}
+ p(e)=(\sigma,1),\qquad p(cv)=(\rho x(v),\rho^{-1}y(v)),\qquad
+ R(v,w)=|R(e,e)|x(v)y(w).
+\end{equation}
+The arrow pairing of projections is a positive multiple of
+$\det(p(v),p(w))$. A nonzero projection is \emph{timelike} for $xy>0$
+(negative squared length) and \emph{spacelike} for $xy<0$.
+
+\head{A rule for the height.}
+A vector in the positive timelike cone has coordinates proportional to
+$(s,1)$, $s>0$. Pairing with it by the negative symmetric form gives,
+up to a positive scalar, $x+s y$. There is a distinguished such vector.
+For a timelike anchor take its projection; for a spacelike anchor take
+the perpendicular to its projection in the plane, with second coordinate
+one. Either way it is $(1,1)$. In particular, for a spacelike anchor the
+height is a multiple of the \emph{arrow} pairing against $Pe$.
+For a timelike anchor it is a multiple of the symmetric pairing.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{anchor.pdf}\\[-1mm]
+\parbox{.92\linewidth}{\small
+The horizontal and vertical axes are the two null lines. The chosen
+timelike direction (solid arrow) has the same perpendicular (dashed)
+in both pictures. On the right the anchor itself lies on that perpendicular.
+The small arrow shows a nearby direction, used only in the proof.}
+\end{center}
+
+We will use one height, even on a wall:
+\begin{equation}\label{e:reading}
+                \boxed{\quad h(v)=x(v)+y(v).\quad}
+\end{equation}
+We could tilt the direction slightly to break ties. Instead, if a root
+projects onto the dashed line, we will keep it fixed. The next section
+explains why different roots on that line need no tie-breaking order.
+
+\head{Computing the projection.}
+The following integral scaling is useful for the proof of bit complexity:
+\begin{equation}\label{e:K}
+ K(V)=f'(\rho)R=-\adj(\rho I-c)\T V
+               =-V\T\adj(V+\rho V\T)V .
+\end{equation}
+Indeed $\adj(\rho I-c)=f'(\rho)P_+$ by splitting off the simple eigenline.
+For the last equality factor $V+tV\T=(tI-c)\T V\T$. Since $f$ is monic
+and $\rho$ is its largest real root, $f'(\rho)>0$. From now on, for $V=U$
+use
+\begin{equation}\label{e:rows}
+ q=|K(U)_{11}|,\qquad A=K(U)_{\bullet1}\T=q x,\qquad
+ F=\sigma K(U)_{1\bullet}=q y.
+\end{equation}
+The algorithm uses $A+F=q h$, a single row over $\ZZ[\rho]$.
+In particular \eqref{e:split} identifies the two possibilities directly:
+\[
+ qh(v)=
+ \begin{cases}
+ -\dfrac{f'(\rho)}{1-\rho^{-1}}\,(Pv,Pe)_V,&\sigma=+1,\\[4pt]
+ \phantom{-}\dfrac{f'(\rho)}{1+\rho^{-1}}\,(Pv)\T B_V Pe,&\sigma=-1.
+ \end{cases}
+\]
+Here $V=U$. Thus the algebraic formula simply computes a symmetric
+or alternating pairing with the projected anchor.

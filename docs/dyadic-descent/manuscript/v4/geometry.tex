@@ -1,0 +1,127 @@
+\section{Deletion and the circle of walls}\label{sec:geometry}
+Assume again a connected wild positive input. Write
+\[
+       f_j(t)=\det M_k(t)_{\hat j},\qquad
+       R_j=\max\bigl(\{1\}\cup\{x>1:f_j(x)=0\}\bigr).
+\]
+By Proposition~\ref{prop:restriction} these are the polynomials obtained
+on the induced quivers. In particular the definition of $R_j$ involves
+only real zeros. In acyclic coordinates, deleting a vertex strictly
+lowers this number relative to $\rho$. In a mutated coordinate system it
+can \emph{increase} at every vertex.
+
+\begin{theorem}[strict deletion dichotomy]\label{thm:deletion}
+No $f_j(\rho)$ vanishes. In the notation of~\eqref{eq:realization} put
+$d_j=L X^{-T}e_j$, so $\chi(d_j,c_i)=\delta_{ji}$. With
+$P_i=E^{-T}e_i$ one has
+\begin{align*}
+ R_j<\rho &\quad\Longleftrightarrow\quad f_j(\rho)>0
+       \quad\Longleftrightarrow\quad d_j=\pm\Phi^m P_i
+                       \text{ for some }i,\ m\in\Z,\\
+ R_j>\rho &\quad\Longleftrightarrow\quad f_j(\rho)<0.
+\end{align*}
+In particular the first column of $\adj M_k(\rho)$ always supplies the
+nonzero kernel vector needed in Theorem~\ref{thm:selection}.
+\end{theorem}
+
+\begin{proof}
+\emph{Which roots do the cofactors measure?} By Lemma~\ref{lem:column},
+$d_j$ is a real root. Put $g^+(x)=-\ell^+(x)$ and $g^-(x)=-\ell^-(x)$ for this section only.
+The right and left nullspaces of $E+\rho E\trp$ are spanned by $y^-$
+and $(y^+)\trp$, respectively. Its adjugate is
+$\alpha y^-(y^+)\trp$ with $\alpha>0$. One way to fix the sign is to
+differentiate $f$ at its largest real zero. It is monic with a simple
+zero there, so
+\[
+ 0<f'(\rho)=\alpha (y^+)\trp E\trp y^-
+             =\alpha\ell^+(y^+),
+\]
+where $\ell^+(y^+)>0$ by~\cite[Lemma 6.4]{D}.
+Since $\chi(d_j,x)=e_j\trp L^{-1}x$ and
+$\chi(x,y)=-\chi(y,\Phi x)$, we have
+\[
+ (L^{-1}y^-)_j=\rho g^+(d_j),\qquad
+ (L^{-1}y^+)_j=\rho^{-1}g^-(d_j).
+\]
+Taking the adjugate of~\eqref{eq:realization} now gives
+\begin{equation}\label{eq:product}
+                  f_j(\rho)=\alpha g^+(d_j)g^-(d_j)\ne0 .
+\end{equation}
+Indeed the diagonal gauge cancels and the eventual-sign result applies
+to $d_j$. In particular the first diagonal cofactor is nonzero, so the
+first adjugate column spans the right kernel.
+
+\emph{Which sign gives a translate?} If the product in~\eqref{eq:product}
+is positive, the two tails of the sequence $\Phi^a d_j$ have opposite
+signs. At some step a positive real root goes negative, after possibly
+negating the sequence. The only possible input roots to such a step are
+$P_i$. In fact $\Phi=s_1\cdots s_n$; apply the letters from right to
+left until the first sign change, which must occur on $e_i$ at $s_i$.
+Undoing the earlier letters gives $s_n\cdots s_{i+1}e_i=P_i$ by the
+same triangular substitution used above. Conversely,
+$g^+(P_i)=\rho^{-1}y_i^-$ and $g^-(P_i)=\rho y_i^+$ are positive and their
+product is unchanged under powers of $\Phi$ or a common negation.
+
+\emph{Which way does the zero move?} For $d_j=\pm\Phi^m P_i$, row $i$
+of $\Phi^{-m}L$ equals $\pm e_j\trp$ because $\Phi$ preserves $E$.
+Deleting row $i$ and column $j$ of that unimodular matrix gives a
+unimodular matrix. Hence $f_j$ is the polynomial of the hidden matrix
+$E$ with vertex $i$ deleted. For $x\ge\rho$ consider
+\[
+                H(x)=\frac{xN+N\trp}{x+1},\qquad E=I-N .
+\]
+Its spectral radius is one at $\rho$ by the positive eigenvector, and
+less than one for larger $x$: it tends to zero by nilpotence of $N$,
+and another crossing of one would give another real root. It is
+nonnegative irreducible, so every proper principal restriction has
+spectral radius strictly below one throughout this range. The deleted
+pencil therefore has no zero at or above $\rho$. If instead $f_j(\rho)<0$,
+monicity forces a real zero strictly above $\rho$. This proves both
+alternatives without needing a convergence rate for Coxeter iterates.
+\end{proof}
+
+\begin{example}[All deletions go up]\label{ex:up}
+Use the upper entries $(b_{12},b_{13},b_{23})$. Here is an explicit
+mutation path to an acyclic quiver:
+\[
+ (4,-3,10)\xrightarrow{1}(-4,3,-2)\xrightarrow{3}(2,-3,2)
+ \xrightarrow{2}(-2,1,-2)\xrightarrow{1}(2,-1,0).
+\]
+We have $f(t)=(t+1)(t^2-3t+1)$. Deleting a vertex leaves an edge
+of weight $b=10,3$ or $4$. In each case
+\[
+ f_j(\rho)=\rho^2+(2-b^2)\rho+1=(5-b^2)\rho<0 .
+\]
+There is no decreasing deletion to choose. Nevertheless selection works:
+in the tree gauge of~\eqref{eq:tri} the first adjugate column at $\rho$
+is strictly negative, and the selected order is $(3,1,2)$. The algorithm
+needs a \emph{nonzero} cofactor, not a positive one.
+\end{example}
+
+\subsection{What survives when one label changes?}
+In the plane spanned by $g^+,g^-$ consider height rows $u g^- - g^+$
+for $u>0$. A real root $x$ gives a
+wall when its height is zero. This happens at a positive $u$ just when
+$g^+(x)g^-(x)>0$. The parameter is $u=g^+(x)/g^-(x)$ and changes by $\rho^2$
+under $x\mapsto\Phi x$. Thus logarithm to the base $\rho^2$ turns a
+Coxeter shift into a full turn on $\R/\Z$.
+
+Take a right nullvector $z$ and a left nullvector $w\trp$ of $M_k(\rho)$.
+By~\eqref{eq:product} all coordinates of both are nonzero. Mark a point
+only for vertices with $f_j(\rho)>0$, at
+\begin{equation}\label{eq:phases}
+                \theta_j=\log_{\rho^2}|z_j/w_j|\pmod{1} .
+\end{equation}
+In the seed gauge one may take $z=L^{-1}y^-$, $w=L^{-1}y^+$. The ratio
+is then $\rho^2 g^+(d_j)/g^-(d_j)$, exactly the claimed wall modulo one turn.
+In another gauge the two vectors are multiplied by $D(\rho)$ and
+$D(\rho)^{-1}$ respectively. This adds the integer $h_j$ to the logarithm.
+Arbitrary rescalings of the two vectors rotate all points together.
+
+Now mutate at $v$. In the gauges of Theorem~\ref{thm:mutation} both
+nullvectors, read as columns, transform by the same involution $A_+$.
+Only their $v$-coordinates change. By Corollary~\ref{cor:unchanged},
+every other label retains both its membership in the marked set and
+its position up to a single common rotation. A diagram of these points
+need not display all walls of the hidden system: in Example~\ref{ex:up}
+it displays none. No logarithm is needed for the decision procedure.

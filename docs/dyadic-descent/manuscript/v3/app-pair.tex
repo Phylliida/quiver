@@ -1,0 +1,73 @@
+\section{An alternative with two rational parameters}\label{sec:pair}
+
+The supplied program chooses $t=2^{1/(n+1)}$ so that it cannot accidentally
+land at a zero. There is another option. Choose two nearby rational
+numbers. We cannot tell which one is safe, but we can afford to try both.
+This is an alternative to step 4 of Algorithm~\ref{alg:decide}, not a
+description of the Python routine.
+
+\begin{theorem}[two trials suffice]\label{thm:twochoices}
+Keep steps 1--3 and the sign choice of Section~\ref{sec:heightrow}. With
+$D=n(1+\beta)$ and $\omega$ from~\eqref{eq:omega}, set
+\[
+  s_-=\frac32-\frac{\omega}{8},\qquad
+  s_+=\frac32+\frac{\omega}{8},\qquad
+  b_* = \bl(2n)+\Big\lceil\frac32n^3+24n^2\Big\rceil\bl(D).
+\]
+At each of these parameters round $v(s)=sA_++A_-$ at $b_*$ bits by
+Section~\ref{sec:heights}. Start a fresh descent with error allowance
+zero. Accept the component if either run returns a connected endpoint;
+otherwise reject it. This is a polynomial-time decision procedure.
+Each initial height has $O(n^3\log D)$ bits and the construction requires
+no field extension beyond $\Q(\rho)$.
+\end{theorem}
+
+\begin{proof}
+If a trial succeeds, the usual proof of soundness applies. A failed trial
+by itself has no force here: in particular, we must not reject just
+because the first trial returns $\mathsf{obstruct}$.
+
+Now suppose the input is mutation-acyclic and we reach step 4. The proof
+of Theorem~\ref{thm:decide} through step 3 gives the selected frame.
+Choose a generic starting point $s_0$ within $\omega/32$ of $3/2$ as in
+Section~\ref{sec:capproof}. This choice is for analysis only. Its balanced
+frame $M$ has a positivity interval $I$ of length at least $\omega$ by
+Lemma~\ref{lem:width}. At least one side of $s_0$ has room for half that
+length. In units of $\omega/32$, this is room for at least $16$ units.
+On that side one of the two marked points has the required margin:
+\[
+\begin{array}{c|ccc}
+ \text{position in units of }\omega/32\text{ from }3/2
+     & s_- & s_0 & s_+ \\ \hline
+ \text{centre} & -4 & (-1,1) & 4 \\
+ \text{interval needed} & [-6,-2] & \text{none} & [2,6]
+\end{array}
+\]
+Indeed the corresponding closed interval is wholly on that side and
+extends less than $7\omega/32$ from $s_0$. Thus one sample, say $s$,
+has margin $\omega/16$ in the \emph{same} frame. We need no genericity
+assumption on the sample itself.
+
+By Lemma~\ref{lem:margin} both $\|g_i\|_\infty$ and
+$\|v(s)\|_\infty/\min_i v(s)g_i$ are at most $G=T^{3n/4+12}$. Hence
+\[
+            2^{b_*}>2nD^{3n^3/2+24n^2}=2nG^2 .
+\]
+The rounding argument of Corollary~\ref{cor:exact}, with both bounds
+replaced by $G$, gives $w(g_i)>0$ for every $i$. This trial is valid
+with zero error. Theorem~\ref{thm:dcomplete} now guarantees acceptance.
+
+Even without a frame, $v(s)$ is nonzero by independence of the two
+eigenrows. Both rational parameters have a common positive denominator
+$8/\omega$ of polynomial bit length. Clear it before evaluating the row;
+this common factor cancels in normalization. Each coordinate is now an
+integer polynomial in $\rho$ of polynomial size. The nonzero-value and
+interval bounds of Section~\ref{sec:complexity} suffice for rounding,
+without the integer root calculation for $t$. All other work has already
+been bounded there.
+\end{proof}
+
+This is a bound on the bit length of \emph{one initial height}, not on
+running time. Even the new $b_*$ can be much larger than 64. In practice
+one could keep the early guarded trials of the supplied algorithm and
+use the two rational samples only as a fallback.

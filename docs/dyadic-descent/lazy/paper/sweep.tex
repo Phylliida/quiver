@@ -1,0 +1,215 @@
+\section{Integer descent}\label{sec:sweep}
+Here is the entire task after rounding. We have $U$ upper unitriangular
+and one integer row $w$. Call the trial \emph{valid} if $U=L\T E L$ has
+a frame in an acyclic system with $wL^{-1}>0$ entrywise. We want:
+\begin{enumerate}
+\item successful trials always give a frame in an acyclic system;
+\item a valid trial succeeds;
+\item polynomial bit cost even for invalid trials.
+\end{enumerate}
+Use columns in the input coordinates. There is a current ordered basis,
+initially the coordinate columns, and each column has a permanent label.
+Its height is $w x$. Negate individual columns initially to make their
+heights positive; a zero fails the trial. Keep the Euler Gram matrix
+upper unitriangular. Call $(x,y)_U$ the contact. At adjacent positions
+one can exchange $x,y$ and simultaneously reflect either in the other,
+with arbitrary sign corrections. Indeed if $x$ precedes $y$ then
+$\chi_U(y,x)=0$ and $\chi_U(x,y)=(x,y)_U$, so the new lower entry is
+zero in either choice. These operations are reversible using the same
+kinds of moves.
+
+\subsection{A local comparison and a route}
+In a valid trial all current columns map under $L$ to positive real roots
+of the hidden system, as long as the moves are as above and heights are
+positive. Reflection commutes with this isometry, and a positive height
+detects a positive root. Write $x,y$ also for those images.
+
+\begin{lemma}[gap]\label{lem:gap}
+For positive contact $c$ and heights $a,b$ one has $a\ne b$ and
+$a^2+b^2>cab$.
+\end{lemma}
+\begin{proof}
+For $c=1$ the difference of the roots is a real root, hence has nonzero
+height; the inequality is automatic. For $c\ge2$ form the sequence
+$f_0=y$, $f_1=x$, $f_{j+1}=c f_j-f_{j-1}$ for all $j\in\Z$.
+These are real roots: consecutive terms have contact $c$ and the next
+is the negative of the reflection of the previous in the current one,
+in either direction. Their heights $h_j$ satisfy
+\[
+            h_j^2-h_{j-1}h_{j+1}=a^2+b^2-cab .
+\]
+If this were nonpositive then all heights would be positive, propagating
+from the initial two. But $s_y f_j=-f_{-j}$ by the recurrence. This
+would negate the signs of infinitely many distinct positive roots:
+the coefficient of $x$ in $f_j$ increases strictly from $0,1$ for
+$j\ge0$. This contradicts Section~\ref{sec:root}. The strict inequality
+also excludes equality of heights.
+\end{proof}
+
+\begin{lemma}[route]\label{lem:route}
+The shorter endpoint of any positive contact has nonnegative contact
+with every intervening column.
+\end{lemma}
+\begin{proof}
+The reflection product of the ordered positive roots is $\Phi$ by
+triangularity. Use the exceptional sequence of Section~\ref{sec:root}.
+For endpoints $X$ before $Y$, positive contact means positive forward
+Euler entry, hence there is a nonzero map $X\to Y$.
+
+Here is the needed mono-or-epi argument. Factor through the image $I$.
+If $X\to I$ has kernel, then $\Hom(I,X)=0$ since every endomorphism
+of $X$ is scalar. Together with $\Ext^1(Y,X)=0$ the exact sequence for
+$I\subseteq Y$ gives $\Ext^1(Y/I,X)=0$. Thus $\Ext^1(Y/I,I)=0$ by the
+surjection $X\to I$. This splits $I\subseteq Y$, forcing $I=Y$ by
+indecomposability.
+
+Heights strictly respect a proper inclusion of dimension vectors. So
+when $X$ is shorter the map is injective. For $Z$ between them,
+$\Ext^1(X,Z)$ is a quotient of $\Ext^1(Y,Z)=0$. When $Y$ is shorter
+the map is surjective and $\Ext^1(Z,Y)$ is a quotient of
+$\Ext^1(Z,X)=0$. The corresponding forward Euler entry is therefore
+nonnegative in either case.
+\end{proof}
+
+\subsection{Crossing two neighbours}
+Contact zero means swap. At positive contact $c$ call the currently
+shorter column $x$, the taller $y$, with heights $a<b$, irrespective of
+slot order. Require unequal heights and the gap of Lemma~\ref{lem:gap}. In both rules below,
+exchange the two slots, carrying the labels with their updated columns.
+\begin{itemize}
+\item Ordinarily keep $x$ and replace $y$ by the positive-height sign
+of $y-cx$.
+\item If $c=2$ and $b<2a$, put $d=b-a$, $k=\lfloor a/d\rfloor$,
+$\Delta=y-x$ and use
+\begin{equation}\label{eq:jump}
+        x'=x-k\Delta,\qquad y'=\Delta-x'.
+\end{equation}
+The new heights are $a\bmod d$ and its complement in $d$.
+\end{itemize}
+Fail the trial at a tie, a violated gap, or a nonpositive output height.
+No such failure occurs on valid data. To check the division, write
+$r_j=x-j\Delta$. Starting with $r_0,r_{-1}$ in the old shorter and
+taller \emph{positions}, the recurrence
+$r_{j+1}=2r_j-r_{j-1}=-s_{r_j}r_{j-1}$ gives successive pairs
+$r_{j+1},r_j$ in those same positions by signed adjacent exchanges.
+After $k+1$ steps use $-r_{k+1},r_k$, exactly the stated slot order.
+Thus both outputs are roots in the valid case, excluding height zero.
+The computation uses one division, not the expanded word.
+
+\lead{The halving property.}
+Heights never increase. A division makes the taller label shorter than
+$d<b/2$. An ordinary change of sign requires $c\ge3$ and $b>2a$
+by the gap (for $1<b/a\le2$, $b/a+a/b\le5/2$). The new height is then
+$ca-b<a^2/b<b/4$. An unsigned subtraction that does not halve the
+taller height satisfies $ca<b/2$. This last observation controls the
+order of the moves.
+
+\subsection{The schedule}
+At the start of an epoch save each label's current height as its reference
+height. Order the labels by increasing reference height, breaking ties
+by name; call this fixed order priority. Restart the epoch immediately
+if any label reaches at most half its reference height.
+\begin{algorithm}[sweep]\label{alg:sweep}
+Choose the first label $y$ in priority having positive contact with an
+earlier label. If none exists, return the current Euler matrix $V$ in
+slot order. Otherwise choose the nearest such earlier partner $x$ in
+slot distance. Fail on an endpoint tie. Use the currently shorter
+endpoint as traveller. Cross it
+one neighbour at a time toward and through the other endpoint, stopping
+at once on a restart. A negative encountered contact fails the trial.
+After a completed sweep, repeat the search in the same epoch. Allow at
+most $\binom n2$ completed sweeps per epoch; fail on any excess. Use
+fixed tie breaking throughout.
+\end{algorithm}
+
+\begin{lemma}\label{lem:schedule}
+On a valid trial the sweep does not fail.
+\end{lemma}
+\begin{proof}
+In a positive crossing without restart, only the taller column changes,
+without a sign change. The shorter label is earlier in priority: its
+reference is less than $2a\le 2ca<b$ while the taller reference is at
+least $b$.
+
+For the chosen pair, all labels earlier than $y$ are mutually obtuse.
+By the route lemma all intervening contacts with the traveller are
+nonnegative. An intervening label earlier than $y$ must be orthogonal
+to the traveller: by obtuseness if $x$ travels, by nearest choice if
+$y$ travels. Every remaining intervening label is later in priority than
+the traveller. Thus until a restart only the neighbours crossed can change.
+This proves inductively that the route stays available. On completing a
+sweep without restart the traveller must be $x$; only $y$ and possibly
+later labels have changed, and the new contact of $x,y$ is strictly
+negative. In particular the chosen priority of $y$ cannot decrease.
+
+Suppose a pair repeats among completed sweeps and take the first such
+repetition. Between these meetings the chosen goal must always be the
+same $y$. Ignore labels later than $y$. The remaining labels other than
+$y$ are fixed vectors and can pass one another only when orthogonal.
+After the first meeting $x,y$ are adjacent. A traveller nonorthogonal
+to $x$ could not reach $y$ from the $x$ side; arriving from the other
+side it would become trapped between $x$ and $y$. Indeed it cannot pass
+$x$, and passing $y$ back would be an earlier repetition. Such a trapped
+label contradicts the orthogonality of the intervening earlier labels
+at the proposed second meeting. Thus all intervening subtractions from
+$y$ are orthogonal to $x$, leaving their contact negative. This excludes
+the repetition and proves the cap.
+\end{proof}
+
+\subsection{Soundness and cost without any promise}
+The returned $V$ is obtuse: a positive entry above the diagonal
+would give an eligible pair, whichever label has lower priority. Put $Q'=V\T-V$; then $E_{Q'}=V$. If the final
+basis in original coordinates is $P$, we have $P\T U P=V$. In the final
+coordinates start with the standard simple roots and reverse the signed
+exchanges, including the expansions of divisions. This proves that
+$P^{-1}$ has real-root columns in $Q'$, so gives a frame for $U$. The
+quiver $Q'$ is connected if the input is: a partition into two orthogonal
+parts survives reversal, since each nontrivial reflection uses a pair
+with nonzero contact. Swaps and negations preserve such a partition.
+For example the compressed contact-two move is a unimodular change by
+\eqref{eq:jump}; replay can check it directly without expanding $k+1$
+letters. We assert only the existence of an acyclic frame, not that
+an arbitrary integral congruence to an obtuse matrix suffices, or that
+we have constructed a mutation word of polynomial length.
+
+For any trial put $W=\max(2,\max_i|w_i|)$. There are at most
+$1+n\log_2 W$ epochs by monotonicity and halving, and at most one
+interrupted sweep per epoch. A sweep has at most $n-1$ exchanges.
+The coefficient $c$ actually used in a subtraction is bounded by
+$a/b+b/a\le1+W$ by the tested gap. Also $k\le W$ in a division. Thus
+one update of the current basis increases the largest absolute entry
+by at most a factor $2W+3$. With polynomially many updates this gives
+polynomial bit size. One can recompute the Gram matrix by ordinary
+multiplication even before a failed test. This proves polynomial time
+without assuming a hidden frame or a successful output.
+
+\begin{example}[starting on a wall]\label{ex:wall}
+Return to Example~\ref{ex:tri}, with $\rho=3+2\sqrt2$. The first column
+of $\adj M(\rho)$ has entries $(1-\rho)^2,\,12\rho^2-8\rho,\,10-14\rho$.
+Their signs are $+,+,-$, giving the order $1,2,3$ and
+\[
+ U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix},\qquad
+ \begin{aligned}
+ A&=(-4\rho,12-16\rho,14\rho-10),\\
+ F&=(4\rho,12-56\rho,46\rho-10).
+ \end{aligned}
+\]
+The signs $-,-,+$ of $A$ pass~\eqref{eq:test} after global reversal.
+With $l=12\rho-4$, the unperturbed height is $(0,-6l,5l)$: the first
+root is exactly on a wall. Use $\epsilon=1/R$ and divide the integer
+heights by $R^2$ for display. Before rounding the first height is
+$4\rho\epsilon$. Negate label 2. Label 1 now travels across 2 and 3,
+with contacts 12 and 10. The slots become $2,3,1$. The remaining
+positive pair has contact two and heights, shorter first,
+\[
+      a=5l+(6\rho-10)\epsilon,\qquad b=6l+(8\rho-12)\epsilon .
+\]
+Here $5(b-a)-a=4\rho\epsilon$, so the quotient is \emph{four}, not five.
+The floors change each initial displayed entry by at most $\epsilon^2$,
+hence $a,b$ by at most $13\epsilon^2$ each; this does not change any
+choice or the quotient ($R>10^3$). The final slots are $3,2,1$ and
+\[
+ P=\begin{pmatrix}-2&0&1\\4&-5&0\\5&-6&0\end{pmatrix},\qquad
+ P\T U P=\begin{pmatrix}1&-2&-2\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+\end{example}

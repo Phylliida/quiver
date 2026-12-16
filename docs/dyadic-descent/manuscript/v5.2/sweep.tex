@@ -1,0 +1,286 @@
+\section{Integer descent}\label{sec:sweep}
+Our final reduction uses no algebraic-number calculations. Its purpose
+is to produce the frame required by Lemma~\ref{lem:cert}. We have $U$ upper unitriangular
+and one integer row $w$. Call the trial \emph{valid} if $U=L\T E L$ has
+a frame in an acyclic system with $wL^{-1}>0$ entrywise.
+\begin{proposition}[integer sweep]\label{prop:sweep}
+For every nonempty upper unitriangular integer $U$ and integer row $w$ of matching
+size, Algorithm~\ref{alg:sweep} terminates in polynomial bit time.
+It succeeds on every valid trial. Each success, valid or not, supplies a
+frame in an acyclic system, connected if the input is connected.
+\end{proposition}
+
+We first show how to bring a positive pair together, then how to
+compress a long sequence of reflections. We give the schedule and bound the number of moves. The
+last part of the proof uses only the recorded changes of basis, even
+when no acyclic system is known in advance.
+
+Use columns in the input coordinates. There is a current ordered basis,
+initially the coordinate columns, and each column has a permanent label.
+The height of a column $x$ is $wx$. Negate individual columns initially to make their
+heights positive; a zero fails the trial. Keep the Euler Gram matrix
+upper unitriangular. Call $(x,y)_U$ the contact. At adjacent positions
+one can exchange $x$ and $y$ and simultaneously reflect either in the other,
+with arbitrary sign corrections. Indeed if $x$ precedes $y$ then
+$\chi_U(y,x)=0$ and $\chi_U(x,y)=(x,y)_U$, so the new lower entry is
+zero in either choice. These operations are reversible using the same
+kinds of moves.
+
+\subsection{A local comparison and a route}
+In a valid trial all current columns map under $L$ to positive real roots
+of the hidden system, as long as the moves are as above and heights are
+positive. Reflection commutes with this isometry, and a positive height
+detects a positive root. Write $x,y$ also for those images.
+
+\begin{lemma}[gap]\label{lem:gap}
+Let $x$ and $y$ be independent positive real roots of contact $c>0$ in an
+acyclic system. For every linear functional strictly positive on all
+simple roots, their heights $a$ and $b$ satisfy $a\ne b$ and
+$a^2+b^2>cab$.
+\end{lemma}
+\begin{proof}
+For $c=1$ the difference of the roots is a real root and has nonzero
+height. The inequality is automatic. For $c\ge2$ form the sequence
+with $f_0=y$ and $f_1=x$ by setting $f_{j+1}=c f_j-f_{j-1}$ for all
+integers $j$.
+These are real roots: consecutive terms have contact $c$ and the next
+is the negative of the reflection of the previous in the current one,
+in either direction. Their heights $h_j$ satisfy
+\[
+            h_j^2-h_{j-1}h_{j+1}=a^2+b^2-cab .
+\]
+If the gap were nonpositive, then all heights would be positive, propagating
+from the initial two. But $s_y f_j=-f_{-j}$ by the recurrence. This
+would negate the signs of infinitely many distinct positive roots:
+the coefficient of $x$ in $f_j$ increases strictly from $0,1$ for
+$j\ge0$. This contradicts Section~\ref{sec:root}. The strict inequality
+also excludes equality of heights.
+\end{proof}
+
+\begin{example}[why we still need a frame]\label{ex:fail}
+Consider the companion and polynomial
+\[
+ U=\begin{pmatrix}1&-2&-2&2\\0&1&-1&-2\\0&0&1&0\\0&0&0&1\end{pmatrix},
+ \qquad \det(U+tU\T)=(t-1)^2(t^2-7t+1).
+\]
+For the larger quadratic root $\rho$, a left $\rho$-eigenrow of $c_U$
+is $(16\rho-2,23\rho-4,1-11\rho,2-10\rho)$. Its signs $+,+,-,-$
+pass~\eqref{eq:test}. Nevertheless this $U$ has no frame.
+
+Indeed, put $x=s_1e_4$, $y=-s_1e_2$ and $z=-s_xs_yx$, using the
+symmetric form of $U$ and writing $s_i$ for reflection in $e_i$.
+The contact of $x$ and $y$ is two. Direct calculation gives
+\[
+ z=2y-3x=(2,-2,0,-3)\T,\qquad (U+U\T)(z-e_1)=0.
+\]
+In a frame, $z$ and $e_1$ would map to independent real roots.
+The hidden system would be connected: real roots supported on different
+components have zero contact, and our four columns span and have connected
+contact graph. Its form would be indefinite by the argument of
+Lemma~\ref{lem:cert}. The difference of the two roots lies in the
+radical, fixed by $\Phi$. Both $e^+$ and $e^-$ annihilate that radical
+since their eigenvalues differ from one. Thus the functional from
+Lemma~\ref{lem:chamber} gives the roots equal nonzero heights. After a common sign change these would be positive roots of
+contact two, contradicting Lemma~\ref{lem:gap}.
+
+Could another order rescue the input $B=U\T-U$? Its two chordless
+cycles are \mbox{$1\to2\to3\leftarrow1$} and \mbox{$1\to2\to4\to1$}. The displayed
+order is compatible: it has no backward edge on the first and just one
+on the second. Thus $S$ is sign-congruent to $U+U\T$, which is indefinite
+(the principal minor on $1,2,3$ is negative). By the kernel calculation
+in Proposition~\ref{prop:choice}, this compatible passing order forces
+$U_*=U$. Were the input mutation-acyclic, the proposition would give a
+frame in the displayed order, which we have ruled out.
+\end{example}
+
+A positive contact need not be adjacent. To reach it, we need an
+inequality for every column along the way.
+\begin{lemma}[route]\label{lem:route}
+In a valid trial the shorter endpoint of a positive contact has
+nonnegative contact
+with every intervening column.
+\end{lemma}
+\begin{proof}
+The reflection product of the ordered positive roots is $\Phi$ by
+triangularity. Use the exceptional sequence of Section~\ref{sec:root}.
+For endpoints $X$ before $Y$, positive contact means positive forward
+Euler entry, so there is a nonzero map $X\to Y$.
+
+Here is the needed mono-or-epi argument. Factor through the image $I$.
+If $X\to I$ has nonzero kernel, then $\Hom(I,X)=0$ since every endomorphism
+of $X$ is scalar. Together with $\Ext^1(Y,X)=0$ the exact sequence for
+$I\subseteq Y$ gives $\Ext^1(Y/I,X)=0$. Thus $\Ext^1(Y/I,I)=0$ by the
+surjection $X\to I$. This splits $I\subseteq Y$, forcing $I=Y$ by
+indecomposability.
+
+Heights strictly respect a proper inclusion of dimension vectors. So
+when $X$ is shorter the map is injective. For $Z$ between them,
+$\Ext^1(X,Z)$ is a quotient of $\Ext^1(Y,Z)=0$. When $Y$ is shorter
+the map is surjective and $\Ext^1(Z,Y)$ is a quotient of
+$\Ext^1(Z,X)=0$. The corresponding forward Euler entry is therefore
+nonnegative in either case.
+\end{proof}
+
+\subsection{Crossing two neighbours}
+Contact zero means swap. At positive contact $c$ call the currently
+shorter column $x$, the taller $y$, with heights $a<b$, irrespective of
+slot order. Require unequal heights and the gap of Lemma~\ref{lem:gap}. In both rules below,
+exchange the two slots, carrying the labels with their updated columns.
+\begin{itemize}
+\item Ordinarily keep $x$ and replace $y$ by the positive-height sign
+of $y-cx$.
+\item For $c=2$ and $b<2a$, let $d=b-a$ and $\Delta=y-x$. With
+$k=\lfloor a/d\rfloor$ use
+\begin{equation}\label{eq:jump}
+        x'=x-k\Delta,\qquad y'=\Delta-x'.
+\end{equation}
+The new heights are $a\bmod d$ and its complement in $d$.
+\end{itemize}
+On a positive contact fail at a tie, a violated gap, or a nonpositive
+output height. A zero contact requires no height comparison.
+No such failure occurs on valid data. To check the division, write
+$r_j=x-j\Delta$. Starting with $r_0,r_{-1}$ in the old shorter and
+taller \emph{positions}, the recurrence
+$r_{j+1}=2r_j-r_{j-1}=-s_{r_j}r_{j-1}$ gives successive pairs
+$r_{j+1},r_j$ in those same positions by signed adjacent exchanges.
+After $k+1$ steps use $-r_{k+1},r_k$, exactly the stated slot order.
+Thus both outputs are roots in the valid case, excluding height zero.
+The computation uses one division, not the expanded word.
+
+\lead{The halving property.}
+Heights never increase. A division makes the taller label shorter than
+$d<b/2$. An ordinary change of sign requires $c\ge3$ and $b>2a$
+by the gap: a ratio $1<b/a\le2$ gives $b/a+a/b\le5/2$. The new height is then
+$ca-b<a^2/b<b/4$. An unsigned subtraction that does not halve the
+taller height satisfies $ca<b/2$. This last observation controls the
+order of the moves.
+
+\subsection{The schedule}
+At the start of an epoch save each label's current height as its reference
+height. Order the labels by increasing reference height, breaking ties
+by name; call this fixed order priority. Restart the epoch immediately
+if any label reaches at most half its reference height. Thus a label has
+three attributes: its slot can change at every exchange, its height can
+decrease and its priority stays fixed until the next restart.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\begin{algorithm}[sweep]\label{alg:sweep}
+Choose the first label $y$ in priority having positive contact with an
+earlier label. In the absence of such a goal, return the current Euler
+matrix $V$ in slot order. Otherwise choose the nearest such earlier partner $x$ in
+slot distance. Fail on an endpoint tie. Use the currently shorter
+endpoint as traveller. Keep this label as traveller for the sweep,
+but compare heights afresh at each positive crossing. Cross it
+one neighbour at a time toward and through the other endpoint, stopping
+at once on a restart. A negative encountered contact fails the trial.
+After a completed sweep, repeat the search in the same epoch. Allow at
+most $\binom n2$ completed sweeps per epoch; fail on any excess. Use
+fixed tie breaking throughout.
+\end{algorithm}
+\end{minipage}\par\smallskip
+
+A completed sweep changes the goal but no earlier label. To exclude
+a repeated meeting, we show that any earlier label capable of restoring
+the lost contact would also stand in the way of that meeting.
+\begin{lemma}\label{lem:schedule}
+On a valid trial the sweep does not fail.
+\end{lemma}
+\begin{proof}
+In a positive crossing without restart, only the taller column changes,
+without a sign change. The shorter label is earlier in priority: its
+reference is less than $2a\le 2ca<b$ while the taller reference is at
+least $b$.
+
+For the chosen pair, all labels earlier than $y$ are mutually obtuse.
+By Lemma~\ref{lem:route} all intervening contacts with the traveller are
+nonnegative. An intervening label earlier than $y$ must be orthogonal
+to the traveller: by obtuseness if $x$ travels, by nearest choice if
+$y$ travels. Every remaining intervening label is later in priority than
+the traveller. Thus until a restart only the neighbours crossed can change.
+The traveller therefore keeps its original contacts with the unvisited
+columns. On completing a
+sweep without restart the traveller must be $x$; only $y$ and possibly
+later labels have changed, and the new contact of $x,y$ is strictly
+negative. In particular the priority of the next goal cannot be earlier
+than that of $y$.
+
+\lead{The barrier.}
+Ignore priorities later than $y$. Here is the obstruction on three labels
+when $x$ crosses $y$ from the left and then $z$ does the same:
+\[
+  z\;x\;y\ \xrightarrow{\ x\text{ crosses }y\ }\ z\;y\;x
+  \ \xrightarrow{\ z\text{ crosses }y\ }\ y\;\boxed{z}\;x .
+\]
+A nonorthogonal $z$ cannot pass $x$. Yet $x$ cannot reach $y$ while
+$z$ stands between them.
+
+Suppose a pair repeats among completed sweeps and take the first such
+repetition. Between these meetings the chosen goal must always be the
+same $y$. Ignore labels later than $y$. The remaining labels other than
+$y$ are fixed vectors and can pass one another only at zero contact.
+After the first meeting $x,y$ are adjacent. A traveller nonorthogonal
+to $x$ could not reach $y$ from the $x$ side; arriving from the other
+side it would become trapped between $x$ and $y$. Indeed it cannot pass
+$x$, and passing $y$ back would be an earlier repetition. Such a trapped
+label contradicts the orthogonality of the intervening earlier labels
+at the proposed second meeting. Thus all intervening subtractions from
+$y$ are orthogonal to $x$, leaving their contact negative. This excludes
+the repetition and proves the cap.
+\end{proof}
+
+\subsection{Soundness and cost without any promise}
+\begin{proof}[Proof of Proposition~\ref{prop:sweep}]
+Lemma~\ref{lem:schedule} excludes failure for a valid trial. We check
+the output and bound the work without assuming validity.
+The returned $V$ is obtuse: a positive entry above the diagonal
+would give an eligible pair, whichever label has lower priority. Put
+$Q'=V\T-V$, so $E_{Q'}=V$. The final basis $P$ in input coordinates
+satisfies $P\T U P=V$. In the final
+coordinates start with the standard simple roots and reverse the signed
+exchanges, including the expansions of divisions. Each reverse step
+preserves real roots. Thus $P^{-1}$ has real-root columns in $Q'$, so gives a frame for $U$. The
+quiver $Q'$ is connected if the input is: a partition into two orthogonal
+parts survives reversal, since each nontrivial reflection uses a pair
+with nonzero contact. Swaps and negations preserve such a partition.
+For example the compressed contact-two move is a unimodular change by
+\eqref{eq:jump}; replay can check it directly without expanding $k+1$
+letters. We assert only the existence of an acyclic frame, not that
+an arbitrary integral congruence to an obtuse matrix suffices, or that
+we have constructed a mutation word of polynomial length.
+
+For any trial put $W=\max(2,\max_i|w_i|)$. There are at most
+$1+n\log_2 W$ epochs by monotonicity and halving, and at most one
+interrupted sweep per epoch. A sweep has at most $n-1$ exchanges.
+The coefficient $c$ actually used in a subtraction is bounded by
+$a/b+b/a\le1+W$ by the tested gap. Also $k\le W$ in a division. Thus
+one update of the current basis increases the largest absolute entry
+by at most a factor $2W+3$. With polynomially many updates this gives
+polynomial bit size. One can recompute the Gram matrix by ordinary
+multiplication even before a failed test. The bit bound therefore covers
+failed trials as well as successful ones.
+
+\end{proof}
+\begin{example}[starting on a wall]\label{ex:wall}
+Return to the triangle of Examples~\ref{ex:tri} and~\ref{ex:order},
+with $\rho=3+2\sqrt2$ and rows $A,F$ from Section~\ref{sec:height}.
+With $\ell=12\rho-4$, the unperturbed height is $(0,-6\ell,5\ell)$: the first
+root is exactly on a wall. Use $\epsilon=1/R$ and divide the integer
+heights by $R^2$ for display. Before rounding the first height is
+$4\rho\epsilon$. Negate label 2. Label 1 now travels across 2 and 3,
+with contacts 12 and 10. The slots become $2,3,1$. The remaining
+positive pair has contact two and heights, shorter first,
+\[
+      a=5\ell+(6\rho-10)\epsilon,\qquad b=6\ell+(8\rho-12)\epsilon .
+\]
+Here $5(b-a)-a=4\rho\epsilon$, so the quotient is \emph{four}, not five.
+Before the division, $a>4(b-a)$ by a margin greater than $\ell/2$.
+The floors perturb each scaled starting entry by at most $\epsilon^2$,
+so they change each of $a$ and $b$ by at most $13\epsilon^2$. The error
+in either quotient comparison is at most $143\epsilon^2<4\rho\epsilon$
+since $R>10^3$. The final slots are $3,2,1$ and
+\[
+ P=\begin{pmatrix}-2&0&1\\4&-5&0\\5&-6&0\end{pmatrix},\qquad
+ P\T U P=\begin{pmatrix}1&-2&-2\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+The sign test and this reversible reduction complete the certificate.
+\end{example}

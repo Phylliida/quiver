@@ -1,0 +1,144 @@
+\clearpage
+\section{A calculation with ordered bases}\label{sec:exchanges}
+\begin{definition}\label{def:companion}
+Order the vertices of a quiver, and index its matrix $B$ accordingly.
+Its \emph{unipotent companion} \cite[Definition 4.2]{FN} is the unique
+upper unitriangular matrix $U$ satisfying $U\T-U=B$. In other words,
+$U_{ij}=-b_{ij}$ for $i<j$. We call $U$ \emph{obtuse} if all its
+entries above the diagonal are nonpositive.
+\end{definition}
+
+An obtuse companion amounts to a topological ordering of an acyclic
+quiver. We usually denote it by $E=I-N$, so $N_{ij}$ counts arrows
+$i\to j$. Occasionally we keep the vertex labels instead of listing
+them in topological order; $E$ then need only be triangular up to a
+simultaneous permutation of rows and columns.
+
+A matrix $V$ of either kind determines the forms
+\[
+ \chi_V(v,w)=v\T Vw,\qquad (v,w)_V=v\T G_V w,
+ \qquad G_V=V+V\T,\quad B_V=V\T-V.
+\]
+We will use all three pairings, including $v\T B_V w$. The subscript
+is omitted when the lattice is understood. For $(v,v)=2$, let
+$s_v(w)=w-(v,w)v$. This is the reflection in the hyperplane orthogonal
+to $v$.
+
+\begin{proposition}\label{prop:exchange}
+Let $v,w$ occupy consecutive places in a basis whose matrix for $\chi$
+is upper unitriangular. Either replacement
+\begin{equation}\label{eq:exchange}
+        (v,w)\longmapsto (s_v(w),v)\quad\text{or}\quad(w,s_w(v))
+\end{equation}
+preserves this property. So does negating any of the basis vectors.
+\end{proposition}
+\begin{proof}
+We have $\chi(w,v)=0$, whence $\chi(v,w)=(v,w)$. In the first case
+$\chi(v,s_v(w))=\chi(v,w)-(v,w)\chi(v,v)=0$. In the second case
+$\chi(s_w(v),w)=0$ for the same reason. The remaining orthogonality
+conditions follow by linearity, and the diagonal entries are unchanged.
+\end{proof}
+
+We refer to the operations in \eqref{eq:exchange} as \emph{exchanges}.
+They are mutually inverse. If $(v,w)=0$, either one simply interchanges
+$v$ and $w$.
+
+\begin{example}\label{ex:start}
+Take $U_m$ in \eqref{eq:opening}. Assign to $e_1,e_2,e_3$ the heights
+\eqref{eq:heights}, extending by linearity. Make the heights nonnegative
+by negating $e_2$. Move $e_1$ to the right by two exchanges:
+\[
+ (e_1,-e_2,e_3)\longmapsto(w,e_1,e_3)\longmapsto(w,v,e_1),
+\]
+where
+\[
+ w=-2(m+1)e_1-e_2,\qquad v=-2me_1+e_3.
+\]
+These exchanges have not changed the height of a single vector. Now
+$(w,v)=2$, and the heights of $w,v$ are $m+1,m$. Reflecting $w$ in $v$
+and changing the sign gives $2v-w$, of height $m-1$. Repeating this
+calculation gives heights $m-2,m-3,\ldots,0$. We appear to have gained
+nothing over the original sequence of mutations.
+\end{example}
+
+The following observation will be useful even when the heights are
+not integers.
+\begin{lemma}[division]\label{lem:division}
+Suppose $(v,w)=2$ for two consecutive basis vectors, and put $\Delta=w-v$. For any integer $k\ge0$ the
+vectors
+\begin{equation}\label{eq:division}
+             v'=v-k\Delta,\qquad w'=\Delta-v'
+\end{equation}
+can be obtained by $k+1$ exchanges and sign changes, with $v'$ in the
+old place of $w$ and $w'$ in the old place of $v$.
+\end{lemma}
+\begin{proof}
+Write $r_j=v-j\Delta$, so $r_{-1}=w$. Since $(\Delta,\Delta)=(v,\Delta)=0$,
+we have $-s_{r_j}(r_{j-1})=2r_j-r_{j-1}=r_{j+1}$. List the two places in the order initially occupied by $v,w$, even
+if this means reading from right to left. After $j$ such steps they
+contain $r_j,r_{j-1}$. At $j=k+1$ negate the first vector.
+\end{proof}
+
+\begin{example}[continuation of Example~\ref{ex:start}]\label{ex:chain}
+The height of $\Delta=w-v$ is 1. Thus division of the height of $v$ by that
+of $\Delta$ gives $k=m$ and remainder zero. Formula~\eqref{eq:division}
+gives
+\[
+ v'=me_2+(m+1)e_3,\qquad w'=-2e_1-(m+1)e_2-(m+2)e_3.
+\]
+The basis $(v',w',e_1)$ is precisely \eqref{eq:W}. The height-zero
+vectors occupy the two ends of the acyclic quiver. For $m=1$ we have used an optional division. The algorithm in
+Section~\ref{sec:reduction} instead uses a single exchange at $b=2a$,
+where $a,b$ are the two heights, creating the zero-height vector $w-2v$;
+it can then use that vector in a further exchange.
+\end{example}
+
+\subsection{Which changes of basis suffice?}
+A \emph{real root} of the acyclic system $E$ is a vector obtained from
+some $e_i$ by a sequence of simple reflections $s_{e_j}$. It has
+squared length two. We use the fact that its coordinates are either
+all nonnegative or all nonpositive (Appendix~\ref{app:roots}). We call
+this common sign the sign of the root.
+
+\begin{definition}\label{def:frame}
+A \emph{frame} for $U$ consists of an acyclic system $E$ and a matrix
+$L\in\mathrm{GL}_n(\Z)$ such that
+\begin{equation}\label{eq:frame}
+                   U=L\T E L
+\end{equation}
+and the columns of $L$ are real roots of $E$.
+\end{definition}
+
+If exchanges and sign changes produce an obtuse matrix $E=W\T UW$,
+then $L=W^{-1}$ gives a frame. Indeed, start with the simple roots of
+$E$ and undo the operations. Reflection in a real root is conjugate to
+a simple reflection, so that we never leave the set of real roots. This
+argument applies to a division by Lemma~\ref{lem:division}; we need not
+carry out the individual exchanges. A connected input gives a connected
+output, since an orthogonal partition of the final list would persist
+in the reverse calculation.
+
+\begin{proposition}[sign condition]\label{prop:seed}
+A quiver is mutation-acyclic if and only if some order admits a frame
+with column signs $\epsilon_i$ satisfying, for $i<j$,
+\begin{equation}\label{eq:sign}
+ \epsilon_i=\epsilon_j\ \Longrightarrow\ U_{ij}\le0,
+ \qquad(\epsilon_i,\epsilon_j)=(-,+)\ \Longrightarrow\ U_{ij}=0.
+\end{equation}
+\end{proposition}
+The proof, given in Appendix~\ref{app:roots}, uses the description of
+$c$-vectors due to Speyer and Thomas \cite{ST}. In particular an
+integral congruence alone is not the certificate in this proposition.
+
+\begin{example}\label{ex:shift}
+The columns of $W_m^{-1}$ have signs $+,-,+$. They violate both
+conditions in \eqref{eq:sign}. Let $E$ be the second matrix in
+\eqref{eq:opening}. Replace $W_m^{-1}$ by
+\[
+ -\Phi W_m^{-1}=\begin{pmatrix}4&m+4&-m-3\\2&m+3&-m-2\\1&0&0\end{pmatrix},
+ \qquad \Phi=-E^{-1}E\T.
+\]
+The new signs $+,+,-$ satisfy \eqref{eq:sign}. The matrix $\Phi$ is the
+Coxeter transformation. As we next explain, it preserves the Euler form
+$\chi_E$ and permutes the real roots, so the new matrix is again a frame.
+\end{example}

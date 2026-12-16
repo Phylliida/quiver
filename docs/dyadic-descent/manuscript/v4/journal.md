@@ -1,0 +1,40 @@
+# Laurent matrix draft — work log
+
+User: try the Laurent approach after the Connectome comparison. Separate proof and reference algorithm, no changes to v3, solver or Lean. Plan: audit hypotheses; prototype and test on both signs; make the selection, finite case and bit bound fit a single draft; compile and check the examples and portable source.
+
+- Read v3 layout and check what must change. Starting with review note, selection and complexity dependencies.
+- Use degree bounds/interpolation for Laurent determinant column. Inspect v3 SELECT proof to remove auxiliary-order rotations. Keep v3 spectral row normalization for descent unless a simplification eliminates it.
+- New shortcut: interpolation using YES-only degree n for determinant and support [1-n,2n-2] for adjugate in tree gauge; no Laurent arithmetic library. On arbitrary inputs, verify f against final companion. Check intervals and dependencies.
+- Prefer exact single evaluation at a sufficiently large power of 2 with balanced digits, determinant and one adjugate column in one integer solve. Scalar sizes polynomial including arbitrary trials. Check v3 units and proofs before choosing precision.
+- Decision: compute PSD and last label by symmetric Schur elimination (zero pivot iff remaining zero or indef.). Wild uses one signed digit expansion, first adjugate column (nonvanishing proof), monic/constant and charpoly checks. Keep v3 precision and rational result, update references.
+- Stronger formulation: Hermitian-style Laurent congruence from different seed orders to the same hidden pencil with t ↦ 1/t; determinant invariant on MA, principal determinants restrict to induced subquivers. Use first adjugate column by proving every dual is real. Build prototype now.
+- Prototype files: laurent.py uses exact polynomial-time digit encoding and Schur pivots. First adjugate column guaranteed nonzero on wild positives; compare with independent initial and final checks. Use unchanged d._game, d._Frame, d._heights.
+- Prototype running. Main triangle signs (+,+,-) in star gauge. Markov triangle rejected via PSD corank 2, rank-four reaches obstruction. Add independent rank-three, exhaustive small, root-invariance and coefficient oracle tests.
+- Cross-checking rank-three criterion notation and identifying pivot and negative test cases. Design manuscript as original Laurent-centered draft with all new proofs and precise interface to established descent results.
+- New local law p=-t: star gauge all incident exponents zero. A=I away from row k, row k has -1 diagonal and outgoing multiplicities. A^T M A gives mutated representative (new outgoing exponent 1, incoming 0), paths compose by addition. In seed gauge choose mutation sign from c_k; prove both choices gauge-equivalent. Adjugate off k unchanged up to gauge, cross-ratio phases persist. Test full identities incl cancellation using numeric specializations. Check prior sources.
+- Proof: in a seed order use column update A+ or A- according to sign. Incident exponents touching changed neighbours are 0. All two-path contributions have exponent r+s in {0,1}; triangle parity winding gives exact exponent for third arrow. After star normalization the two updates differ by p at k only. Test the root-normalized mutation relation and both initial gauges on YES examples.
+- Wrote and launched check_v4.py: independent rank-three criterion, compare all rank-4 weights 0..2, local law and minors at two rational points. Inspect results.
+- Background call left empty output, run foreground to get exit code.
+- Initial local check exposed wrong gauge in test: to compare with the BFS-normalized matrix after mutation, shift each tree branch at old incoming neighbours by -1 (not just shift the pivot), since new outgoing must be 1, incoming 0. BFS tree unchanged because only edges between neighbours change.
+- Tests passed: 15,625 labelled 4-vertex inputs + 320 rank 5–8 comparisons, 1,000 independent rank-three, 1,500 local changes. Next: prove direct Laurent selector and local law, examine how much of v3 geometry needed for standalone exposition.
+- Keep precision code and v3 proofs as clear prior results. New standalone manuscript centered on Laurent construction, mutation law, phase and deletion geometry, explicit decision interface. Verify which theorem numbers to cite and check for mathematical related work in local references.
+- Cite Fomin–Neville carefully: check variable for the Alexander polynomial and result numbering. Keep v4 standalone, first read self-contained on selection using only bridge statements from v3. Prepare a worked sign-correction, deletion and pivot.
+- Begin paper. v4 Laurent companion: original mathematical exposition, v3 cited explicitly for upstream seed and downstream descent ingredients, proofs here for winding, selection, the mutation law, geometry and bit cost. Not a claim of priority or Lean verification.
+- Introduction and cochain definitions written. Use an acyclicizable quadrilateral with one chord to illustrate a negative exponent. Write selection proof (including sink transport) and mutation formula, not assuming any rotation-class search.
+- Established writing dependencies through selection. Now record mutation and cofactor arguments, including vertex labels versus projective orbits, explicit sign direction, and examples where the canonical first column is negative.
+- Local update, inverse-chart comparison, deletion dichotomy and phases drafted. Now add exact branch algorithm, polynomial bound for integer evaluation, examples, and build PDF.
+- Build issue: missing cached 9pt mono font. Use italic path in references. Review proof labels and the nontrivial pivot example.
+- Resolve missing Tectonic 9pt symbol resources in abstract and 4.8pt line spill in pivot example, then render and verify.
+- Avoid sans-serif math T (not cached); use ordinary T.
+- Continuing after context update: check cached CMsizes used successfully by v3; then validate mathematics, examples, and package.
+- Force standard cmex10 via amsmath option for missing cmex8. Validate signs for both mutation rules, examples and datum references.
+- Replace stretchy subscript widehat by fixed accents. Check output and cross-reference all formulas.
+- PDF builds in 15 pages without warnings. Before release, audit the selected sign criterion against v3, check all explicit examples and proof dependencies, and check tests from a clean extraction.
+- Audit: v3 specified-order two-test and lambda rules match; check sign orientation cases, product example and inputs in isolation. Ensure no stale assumptions about source game and root clipping.
+- Audit found a useful organization improvement: put the nonzero-adjugate proof next to direct selection, so the local law and deletion sections really are optional. Verify descriptions of research sources and the rank-three independent criterion.
+- Move the real-dual calculation into §3. Explicitly justify nonzero left kernel coordinates by triangular substitution. Improve abstract, example flow and bit-bound statement.
+- Move successful, 15 pp. Fix one title-page line, add regression assertions for negative exponent, all-negative cofactors, example congruence and cutoff, and document the v4 package.
+- Release check: clean PDF after reflow. Bundle original v4 manuscript, its code, checks and the original supplied modules, tests and licence. Test a fresh extraction from an independent directory with no checkout paths.
+- Fresh extraction runs all five command examples and 6/6 supplied tests. Investigate PDF text difference from a stale aux file before signing off. Rerun v4 suite in extracted archive.
+- Verified clean archive: all v4 batches and 6 original regressions pass. PDF diff only blank lines at even-page headers. Check extracted words, zip checksum, count and source files, and ensure v3 / original implementation untouched.
+- DONE: v4 companion, exact reference implementation, tested portable archive; no production solver, v3 or Lean changes. Scope: draft, not a proof audit. Release is main.pdf and laurent-v4.zip.

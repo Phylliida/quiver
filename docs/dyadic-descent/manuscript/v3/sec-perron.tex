@@ -1,0 +1,242 @@
+\section{Choosing a simple basis by balancing slopes}\label{sec:perrongeom}
+Fix a connected wild acyclic quiver $Q_0$ in topological order. Write
+$E_0=I-N^0$ for its Euler matrix, $\chi_0$ for the Euler form,
+$(\ ,\ )_0$ for its symmetrization, and $\Phi,W,\Dl$ for its Coxeter
+matrix, reflection group and real roots. Use the eigenrows of
+Section~\ref{sec:perronfun} to form a one-parameter family
+\[
+ \vphi_u=\ell^+-u\ell^-=u q-p,\qquad u>0 .
+\]
+We want a linear functional positive on the simple roots. There is no
+reason for a given $\vphi_u$ to be positive on the \emph{initial} simple
+roots. We will keep the functional fixed and change the simple basis
+instead. Each change corresponds to reversing a source or sink, so the
+acyclic representative stays in the same mutation class.
+
+\subsection{The numbers we will balance}
+For $q(x)>0$ put $\tau(x)=p(x)/q(x)$. Call this the slope of $x$; it is
+the value of $u$ at which $\vphi_u(x)$ changes sign. The projective
+classes $P_i$ and their Coxeter translates have positive $p$ and $q$.
+By Lemma~\ref{lem:perron}(a),(b), their slopes are
+\[
+ \tau_{j,i}:=\tau(\Phi^jP_i)=\rho^{2j-2}\theta_i,\qquad
+ \theta_i=y^-_i/y^+_i .
+\]
+We call $u>0$ \emph{generic} if $u\ne \tau_{j,i}$ for every $j\in\Z$ and
+$i\in[n]$. The following interval explains why these numbers matter.
+For a projective $P_i$, the corresponding injective is $I_i=-\Phi P_i$.
+Both have positive height precisely in the open interval
+\[
+ \underbrace{\tau(P_i)}_{\vphi_u(P_i)=0}\quad <\quad u\quad <\quad
+ \underbrace{\rho^2\tau(P_i)}_{\vphi_u(I_i)=0} .
+\]
+We will put $u$ inside all these intervals at once. We will then have
+to prove positivity for the \emph{simple} roots as well.
+
+\subsection{Changing one interval at a time}
+We will call the set of functionals strictly positive on a fixed simple
+basis its \emph{chamber}. We look for a chamber containing $\vphi_u$ by
+changing the basis one vertex at a time. Here the term ``exceptional''
+for a basis refers only to its matrix; no representations are needed.
+
+\begin{definition}
+Let $Q$ be an upper labelled acyclic quiver. A basis $\Gamma=(\gamma_1,\dots,\gamma_n)$ of $\Z^n$ is \emph{exceptional of type $Q$} if $(\chi_0(\gamma_a,\gamma_b))_{a,b}=E_Q$. Its \emph{projective classes} $\pi_1,\dots,\pi_n$ form the basis with $\chi_0(\pi_a,\gamma_b)=\delta_{ab}$, and $\theta_\Gamma$ denotes the coordinate map in the basis $\Gamma$.
+\end{definition}
+
+The standard basis is exceptional of type $Q_0$, with projective classes $P_1,\dots,P_n$. If $\Gamma$ is exceptional of type $Q$ and $Q$ is also upper labelled in another order $\tau$, then $(\gamma_{\tau(a)})_a$ is exceptional of type $Q$ relabelled by $\tau$, since entries between vertices that change their relative order vanish in both directions. In particular a sink may be moved to the last position and a source to the first.
+
+\begin{lemma}[rotation]\label{lem:rotation}
+Let $\Gamma$ be exceptional of type $Q$ with projective classes $\pi_a$. Then $n$ is a sink, $\pi_n=\gamma_n$, and
+$\Gamma'=(-\gamma_n,\ s_{\gamma_n}\gamma_1,\ \dots,\ s_{\gamma_n}\gamma_{n-1})$
+is exceptional of type $\mu_n(Q)$ relabelled by $(n,1,\dots,n-1)$, with projective classes $(\Phi^{-1}\pi_n,\pi_1,\dots,\pi_{n-1})$. Symmetrically, $1$ is a source, and $(s_{\gamma_1}\gamma_2,\dots,s_{\gamma_1}\gamma_n,-\gamma_1)$ is exceptional of type $\mu_1(Q)$ relabelled by $(2,\dots,n,1)$, with projective classes $(\pi_2,\dots,\pi_n,\Phi\pi_1)$.
+\end{lemma}
+
+\begin{proof}
+Write $E=E_Q$. Row $n$ of $E$ is $e_n^T$, so $\chi_0(\gamma_n,\gamma_b)=\delta_{nb}$ and $\pi_n=\gamma_n$. For $i<n$, $\ip{\gamma_i}{\gamma_n}_0=E_{in}$, so $s\gamma_i:=s_{\gamma_n}\gamma_i=\gamma_i-E_{in}\gamma_n$. For $i,j<n$, using $\chi_0(\gamma_n,\gamma_j)=0$ and $\chi_0(\gamma_n,\gamma_n)=1$,
+\[
+\chi_0(s\gamma_i,s\gamma_j)=E_{ij}-E_{jn}E_{in}-E_{in}\cdot0+E_{in}E_{jn}=E_{ij}.
+\] Also $\chi_0(-\gamma_n,s\gamma_i)=E_{in}$ and $\chi_0(s\gamma_i,-\gamma_n)=-(E_{in}-E_{in})=0$. So the new Gram matrix is upper unitriangular, with the old entries among $\{1,\dots,n-1\}$ and the entries $E_{in}=-b_{in}$ moved to the row of $n$: this is $E_{\mu_n(Q)}$ in the order $(n,1,\dots,n-1)$, as mutation at a sink only reverses its arrows. For the projective classes, $\chi_0(\pi_i,s\gamma_j)=\delta_{ij}$ and $\chi_0(\pi_i,-\gamma_n)=0$ for $i,j<n$; and by Lemma~\ref{lem:coxeter}(a), $\chi_0(\Phi^{-1}\pi_n,x)=-\chi_0(x,\pi_n)$, which is $0$ for $x=s\gamma_j$ and $1$ for $x=-\gamma_n$. The source operation is the inverse: in the proposed source rotation the new
+last vector is $-\gamma_1$. Reflecting in it again restores every other
+vector, and negating it restores $\gamma_1$. The sink calculation, read
+backwards, gives the stated projectives. Equivalently, the new projective
+at vertex $1$ is $-\gamma_1=\Phi\pi_1$, since $1$ was a source.
+\end{proof}
+
+\begin{lemma}\label{lem:rootcoords}
+Let $\Gamma$ be obtained from the standard basis by rotations and reorderings, exceptional of type $Q$. Then $\theta_\Gamma\Phi\theta_\Gamma^{-1}=\Phi_Q$, $\theta_\Gamma(\Dl)=\Dl_Q$, and each $\pi_a$ is of the form $\Phi^jP_i$ for some $i,j$.
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:coxeter}(b),(c). The coordinate map $\theta_\Gamma$ carries $\ip{\,}{}_0$ to the symmetric form of $Q$, hence $s_\gamma$ ($\gamma\in\Gamma$) to the simple reflections of $Q$. Each step replaces vectors by $\pm s_\gamma\gamma'$ with $\gamma,\gamma'$ in the current basis, and $s_{\pm s_\gamma\gamma'}=s_\gamma s_{\gamma'}s_\gamma$; so by induction every $\gamma\in\Gamma$ is a real root, the reflections $s_\gamma$ ($\gamma\in\Gamma$) generate $W$, and $e_i\in W\cdot\Gamma$ (reverse the steps). Hence $\Dl=W\cdot\Gamma$ and $\theta_\Gamma(\Dl)=W_Q\cdot\{e_a\}=\Dl_Q$. The last claim follows from Lemma~\ref{lem:rotation} by induction.
+\end{proof}
+
+\begin{lemma}[balancing]\label{lem:balance}
+For any generic $u$, rotations and reorderings give an exceptional
+basis of some acyclic type $Q$ whose projectives $\pi_i$ satisfy
+\[
+ \tau(\pi_i)<u<\rho^2 \tau(\pi_i)\qquad\text{for every }i .
+\]
+Moreover $\tau(\pi_i)<\tau(\pi_j)$ on every current arrow $i\to j$.
+\end{lemma}
+\begin{proof}
+Follow vertex names through reorderings. Write $r_i=\tau(\pi_i)$.
+Initially $r_i=\rho^{-2}\theta_i$, so by Theorem~\ref{thm:arrow}
+\[
+               r_i<r_j<\rho^2 r_i\qquad(i\to j).
+\]
+A rotation at a sink $j$ divides $r_j$ by $\rho^2$ and changes no other
+ratio. On the reversed edge we now have
+$r_j/\rho^2<r_i<r_j$, which is exactly the same pair of inequalities
+for the new ratios. A rotation at a source is the inverse operation:
+it multiplies that source's ratio by $\rho^2$ and also preserves the
+inequalities.
+
+As long as some ratio exceeds $u$, choose a maximum. It must occur at
+a sink. Rotate there to divide the ratio by $\rho^2$. Next, as long as
+some ratio is below $u/\rho^2$, choose a minimum. It occurs at a source,
+so rotate there to multiply it by $\rho^2$.
+
+Each label's geometric progression contains exactly one point in
+$(u/\rho^2,u)$, since $u$ is generic. Each move takes one step towards
+that point and changes no other label's ratio. This proves termination.
+The number of moves does not enter the runtime: only the proof, not the
+algorithm, needs to find this basis.
+\end{proof}
+
+\subsection{From the projectives to the simples}
+Write $E_Q=I-N^Q$ in the new topological order. There are two expansions
+of a simple root, one using paths starting at a vertex, the other using
+paths ending there. In the standard basis they are
+\begin{equation}\label{eq:PI}
+ e_k=P_k-\sum_l N^Q_{kl}P_l,\qquad e_k=I_k-\sum_l N^Q_{lk}I_l,
+\end{equation}
+where $P_k,I_k$ refer here to $Q$. These follow from
+$E_Q^{-T}E_Q^T=E_Q^{-1}E_Q=I$. We use one expansion at each end of the
+interval for $u$.
+
+\begin{lemma}[positivity on the simple roots]\label{lem:secpos}
+Let $\Gamma$ be as in Lemma~\ref{lem:rootcoords}, of connected type $Q$ with $n\ge2$ and projective classes $\pi_a$, and assume $\tau(\pi_a)<\tau(\pi_b)$ for every arrow $a\to b$ of $Q$. If $u>0$ satisfies $\tau(\pi_a)<u<\tau(\Phi\pi_a)$ for all $a$, then $\vphi_u(\gamma_a)>0$ for all $a$.
+\end{lemma}
+
+\begin{proof}
+Fix $a$ and vary the parameter, keeping the basis fixed. Write
+$r_b=\tau(\pi_b)$ and $\iota_b=-\Phi\pi_b$. By~\eqref{eq:PI},
+\[
+ \gamma_a=\pi_a-\sum_bN^Q_{ab}\pi_b
+          =\iota_a-\sum_bN^Q_{ba}\iota_b .
+\]
+We can use either expression to evaluate the affine function
+$f(u)=\vphi_u(\gamma_a)$. The corresponding summands have heights
+\[
+ \vphi_u(\pi_b)=q(\pi_b)(u-r_b),\qquad
+ \vphi_u(\iota_b)=q(\Phi\pi_b)(\rho^2r_b-u).
+\]
+The factors involving $q$ are positive by Lemmas~\ref{lem:rootcoords}
+and~\ref{lem:perron}(b). Use the projectives at the left endpoint and
+the injectives at the right:
+\begin{align*}
+ f(r_a)&=\sum_b N^Q_{ab}q(\pi_b)(r_b-r_a)\ge0,\\
+ f(\rho^2r_a)&=\rho^2\sum_b N^Q_{ba}q(\Phi\pi_b)(r_a-r_b)\ge0.
+\end{align*}
+For the first sum the arrows leave $a$; for the second they enter $a$.
+The slopes increase along arrows, so each neighbour contributes strictly
+positively in one of the sums. There is at least one neighbour. Thus the
+straight line joining the two endpoint values is strictly positive in
+the open interval, as required.
+\end{proof}
+
+\begin{theorem}[a chamber of positive heights]\label{thm:slice}
+For every generic $u$ there is an exceptional basis
+$\Gamma=(\gamma_1,\ldots,\gamma_n)$ obtained by rotations and reorderings
+such that $\vphi_u(\gamma_i)>0$ for all $i$. Its type $Q_1$ is a connected
+acyclic quiver obtained from $Q_0$ by mutations at sources and sinks,
+up to relabelling. In particular $\theta_\Gamma(\Dl)=\Dl_{Q_1}$, and
+for every real root $x$ we have
+\[
+ \vphi_u(x)\ne0,\qquad
+ \vphi_u(x)>0\quad\Longleftrightarrow\quad \theta_\Gamma(x)\ge0 .
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:balance} and then Lemma~\ref{lem:secpos}.
+The rotations preserve the underlying graph and give the asserted
+root correspondence by Lemma~\ref{lem:rootcoords}. In the new basis
+every real root has coordinates all of one weak sign by
+Theorem~\ref{thm:kac}. Positivity on the basis detects that sign.
+\end{proof}
+
+\begin{example}[Balancing one slope]\label{ex:balance}
+Return to Example~\ref{ex:three} and take $u=1$. In vertex order the
+slopes are $d^{-5},d^{-3}$, since $\rho=d^2$ and
+$(\theta_1,\theta_2)=(d^{-1},d)$. We want both in $(d^{-4},1)$.
+Only the first slope is too small. Rotate at the source $1$:
+\[
+ \begin{array}{c|c|c}
+ \text{arrows} & \text{slopes at vertices }(1,2)&
+                  \text{simple basis in topological order}\\\hline
+ 1\xrightarrow{3}2 &(d^{-5},d^{-3})&(e_1,e_2)\\
+ 2\xrightarrow{3}1 &(d^{-1},d^{-3})&(3e_1+e_2,-e_1)
+ \end{array}
+\]
+The functional has not changed. On the old basis $\vphi_1=\ell^+-\ell^-$
+had values $(1-d,4(d-1))$, with the first negative. On the new basis
+its values are $(d-1,d-1)$, both positive.
+\end{example}
+
+\subsection{Eventually a single eigenrow determines the signs}
+\begin{corollary}[eventual signs]\label{cor:pervanish}
+Neither $\ell^+$ nor $\ell^-$ vanishes on a real root $x$. As $m$ tends
+to $+\infty$, the signs of $\Phi^m x$ and $\Phi^{-m}x$ eventually equal
+$\sgn\ell^+(x)$ and $-\sgn\ell^-(x)$ respectively.
+\end{corollary}
+\begin{proof}
+Fix \emph{one} generic $u$ and the basis of Theorem~\ref{thm:slice}.
+Such a parameter exists because the excluded set is countable.
+Put $h=\min_i\vphi_u(\gamma_i)>0$. Real roots have nonzero integral
+coordinates of one weak sign in this basis, so the absolute height of
+every real root is at least $h$. For all $m\in\Z$, therefore,
+\[
+ h\le |\vphi_u(\Phi^m x)|
+    =|\rho^m\ell^+(x)-u\rho^{-m}\ell^-(x)| .
+\]
+If the first coefficient vanished, the right side would tend to zero
+as $m\to+\infty$. If the second vanished, it would tend to zero at the
+other end. Thus both terms have nonzero coefficients. At either end one
+term dominates, giving the claimed signs in the new basis. The absolute
+height tends to infinity at both ends.
+
+Why do these signs hold in the original basis? A rotation changes the
+positive half of the root system only on the pair $\pm\gamma$ of the
+simple root being reflected, by Lemma~\ref{lem:simplerefl}. A reordering
+changes no signs. Thus the bases disagree on at most finitely many roots,
+and the two tails eventually avoid that finite set.
+\end{proof}
+
+\subsection{The two-test certificate}\label{sec:twotest}
+The algorithm certifies a wild component with two tests at one order: a sign test on an eigenvector, and a frame produced by the descent.
+
+\begin{definition}[sign test]\label{def:signtest}
+Let $U$ be upper unitriangular and $\lambda$ a real row vector. The \emph{sign test} passes for $(U,\lambda)$ if $\lambda$ has no zero entry and $\StOk(U,\eta\sgn\lambda)$ holds for some $\eta\in\{\pm1\}$, where $(\sgn\lambda)_a=\sgn\lambda(e_a)$.
+\end{definition}
+
+\begin{theorem}[two-test certificate]\label{thm:twotest}
+Let $B$ be a quiver, $\sigma$ an order and $U=U(B,\sigma)$. Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item $V$ is an upper unitriangular matrix with $V_{ab}\le0$ for $a<b$, the quiver $Q=V^T-V$ is connected, and there is a frame $L$ of $(U,Q)$, so that $E_Q=V$;
+\item $c_U$ has a real eigenvalue $\rho>1$ that is its largest real eigenvalue, and the sign test passes for $(U,\lambda_+)$, where $\lambda_+$ is a nonzero left eigenvector of $c_U$ for $\rho$.
+\end{enumerate}
+Then $B$ is mutation equivalent to the acyclic quiver $Q$.
+\end{theorem}
+
+\begin{proof}
+$Q$ is upper labelled because $V$ is obtuse. By Lemma~\ref{lem:frame}(c), $\Phi=\Phi_Q$ has the eigenvalue $\rho>1$, so $Q$ is wild (and its symmetric form is indefinite, Lemma~\ref{lem:psdcox}). The largest real eigenvalue of $\Phi$ is precisely $\rho$, so Theorem~\ref{thm:ringel} and Lemma~\ref{lem:ab} apply: $\ell^+\circ L=a_+\lambda_+$ with $a_+\ne0$.
+
+Let $x_k=Le_k\in\Dl_Q$. Then $\ell^+(x_k)=a_+\lambda_+(e_k)\ne0$.
+By Corollary~\ref{cor:pervanish}, for all sufficiently large $m$ and every $k$,
+$\Phi^m x_k$ has sign $\sgn(a_+)\sgn\lambda_+(e_k)$.
+Let $\eta$ be the sign of the sign test and $g=\eta\sgn(a_+)$. The vectors $r_k=g\,\Phi^mx_k$ are real roots of $Q$ with signs $\eta\sgn\lambda_+(e_k)$, and $\StOk(U,\eta\sgn\lambda_+)$ holds. Lemma~\ref{lem:shift} concludes.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:twotest} uses neither the selection theory of Section~\ref{sec:select} nor the descent's correctness proof: it only needs \emph{some} frame. This is why the \YES{} answers of the algorithm are sound on every input, whatever the outcome of the earlier steps (Section~\ref{sec:decide}). The converse, that a mutation-acyclic wild $B$ has an order where both tests can be passed, is the content of Sections~\ref{sec:select}--\ref{sec:heights}.
+\end{remark}

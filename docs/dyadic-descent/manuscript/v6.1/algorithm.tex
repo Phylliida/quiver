@@ -1,0 +1,127 @@
+\section{The recognition algorithm}\label{sec:algorithm}
+We collect the steps in their order of execution. Connected components
+are treated separately: mutation cannot join them, and by involutivity
+cannot split them. Accept the empty quiver and each acyclic component.
+Every other component must pass the following procedure. Missing choices
+or failed requirements mean rejection. Use the input labels to resolve
+arbitrary choices.
+
+\begin{algorithm}\label{alg:all}
+\leavevmode
+\begin{enumerate}
+\item Compute $M(t)$ by Lemma~\ref{lem:tree}, and put $S=M(1)$. If $S$
+is positive semidefinite, return the answer of Appendix~\ref{app:finite}.
+\item Require that $f=\det M$ be an ordinary monic polynomial of degree
+$n$ with constant term one, and that its largest real zero $\rho$ be
+simple and exceed 1. Take the first column $z$ of $\adj M(\rho)$ and
+require all entries to be nonzero.
+\item Form $U_*$ by \eqref{eq:select}. Topologically sort its nonzero
+off-diagonal positions, directing $ij$ from $i$ to $j$. Check that the
+companion $U$ of the input in this order agrees with $U_*$ in this
+order and that $\det(U+tU\T)=f(t)$.
+\item Compute $K,A,F$ by \eqref{eq:K}--\eqref{eq:rows}. Require every
+entry of $A$ to be nonzero and the signs of $A$ or $-A$ to satisfy
+\eqref{eq:sign}.
+\item Use Algorithm~\ref{alg:sweep} with height row $A+F$. Impose the
+bounds of Proposition~\ref{prop:bound}, with the constants in
+\eqref{eq:constants}. In particular, find $k$ in \eqref{eq:floor} by
+binary search in $1\le k\le2J$, requiring $0\le a-k(b-a)<b-a$.
+Accept if the procedure returns an obtuse basis.
+\end{enumerate}
+\end{algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The positive semidefinite case is proved in Appendix~\ref{app:finite}.
+In the remaining case an affirmative answer gives a frame by reversing
+the exchanges, as explained after Definition~\ref{def:frame}.
+Proposition~\ref{prop:pass} proves soundness. Conversely, on a
+mutation-acyclic input, Theorem~\ref{thm:select} and
+Remark~\ref{rem:first} ensure that the polynomial, kernel and order
+tests succeed and supply a frame. The anchor is legitimate by
+Corollary~\ref{cor:sign}; step 4 is the sign test. By
+Theorem~\ref{thm:sweep} and Proposition~\ref{prop:bound}, none of the
+rejection rules in step 5 can apply.
+
+\emph{Number of operations.} We now drop the assumption that a frame
+exists. The estimate for $K(U)$ in Section~\ref{sec:bounds} uses only
+$U$ and $f$. Consequently all stored heights are algebraic integers
+bounded in every embedding by $T=2nJH$. Every nonzero one has absolute
+value at least $T^{1-n}$. A given label can thus cause at most
+$n\log_2 T$ restarts with its height still positive, and at most one
+more on becoming frozen. In particular the number of sweeps is at most
+\begin{equation}\label{eq:budget}
+          (1+n(1+n\log_2 T))\left(1+\binom n2\right).
+\end{equation}
+This counts an interrupted sweep at the end of each epoch, including a
+possible rejection. Each sweep takes at most $n-1$ crossings. Entries
+of a proposed update have polynomial bit length even before testing
+them: the pairing uses two bounded columns and $G_U$, and the division
+search uses integers of at most $1+\log_2(2J)$ bits.
+
+\emph{Matrices.} The entries in ordinary rational elimination, with
+fractions reduced, have polynomial bit length. After clearing denominators,
+each Schur complement entry is a bordered minor divided by a pivot minor.
+Symmetric elimination computes inertia using a nonzero diagonal pivot or,
+if all diagonal entries vanish, a nonzero off-diagonal pair giving a
+block with one eigenvalue of each sign. For the Laurent matrix compute
+with $t^nM(t)$, shifting its determinant by $n^2$ powers and its
+adjugate by $n(n-1)$. The degrees are $O(n^2)$. Evaluate polynomial
+minors at consecutive integers and interpolate; the determinant bound
+on their values gives polynomial bit length. Expansion also bounds the
+sum of absolute coefficients of $\det M$ by $n!(2+\beta)^n$.
+
+\emph{Comparisons at one root.} For completeness we give an exact
+method which needs neither a factorization of $f$ nor a preliminary
+choice of precision. For $g\in\Q[t]$ let $T_g$ be the signature
+(positive minus negative index) of the trace form
+\[
+          (v,w)\longmapsto\tr(m_{gvw})\quad\text{on }\Q[t]/(f),
+\]
+where $m$ means multiplication. Then
+\[
+             T_g=\sum_{\alpha\in\R:\,f(\alpha)=0}\sgn g(\alpha)
+\]
+with distinct zeros counted once. Indeed the trace is a sum of evaluations
+with multiplicities, by triangularizing multiplication by $t$. Evaluation
+onto the real coordinates and one complex coordinate per nonreal pair
+is surjective by interpolation. Its kernel contributes only zeros.
+Positive multiplicities do not change the signs on the real coordinates.
+On a complex coordinate the form is zero or, after rescaling, the real
+part of complex multiplication, of signature zero. The trace matrix in
+the power basis uses polynomially many powers of the companion matrix,
+all with polynomial-size entries for the degrees used here.
+
+For rational $b$, twice the number of distinct real roots above $b$ is
+$T_1+T_{t-b}$ minus one if $f(b)=0$, with no subtraction otherwise.
+Count at 1, rejecting if the count is zero. Bisect $[1,D+1]$ to find a
+rational $b>1$ with exactly one root above it. No such midpoint can be
+a root, by monicity and the constant term. Move the upper endpoint down
+if the count is zero and the lower one up if the count exceeds one. The monic
+squarefree part of $f$ has integral coefficients, since its coefficients
+are rational algebraic integers. Its discriminant is a nonzero integer
+and each distance between distinct roots is at most $2D$. Hence every
+such distance is at least $(2D)^{-n^2}$, so polynomially many bisections
+suffice. We obtain
+\[
+             \sgn g(\rho)=\tfrac12\left(T_g+T_{(t-b)g}\right).
+\]
+Use $g=f'$ to test simplicity. Subsequent comparisons involve minors
+and integer linear combinations of fixed polynomial rows with coefficients
+of polynomial bit length. This completes the bit-time proof.
+\end{proof}
+
+\begin{remark}\label{rem:perturb}
+We end by returning to the zero in \eqref{eq:heights}. For $Q_5$ the
+row $A+F$ assigns heights $5s,6s$ to $v,w$ in Example~\ref{ex:start},
+where $s=12\rho-4$. The quotient is five. Had we used $A+(1+\varepsilon)F$
+for small $\varepsilon>0$, these heights would instead be
+\[
+ a=5s+(6\rho-10)\varepsilon,\qquad
+ b=6s+(8\rho-12)\varepsilon.
+\]
+Now $5(b-a)-a=4\rho\varepsilon>0$, while $a-4(b-a)>0$. The quotient
+is four. The resulting basis is exactly the one in
+Example~\ref{ex:areas}. Thus the two answers, even though they differ
+by a whole exchange, give acyclic representatives related by one source
+reflection and a relabeling.
+\end{remark}

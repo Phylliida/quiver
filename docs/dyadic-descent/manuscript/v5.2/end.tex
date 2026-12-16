@@ -1,0 +1,118 @@
+\section{Decision and bit complexity}\label{sec:end}
+\begin{algorithm}[decision]\label{alg:decide}
+Treat connected components separately, using $n$ for the current size.
+Require all to succeed; in particular accept the empty input. Break
+choices deterministically, for instance by labels.
+Accept an acyclic component at once. For each remaining component:
+\begin{enumerate}
+\item Compute the tree exponents, $M$ and $S=M(1)$. For positive semidefinite $S$, return the result of the guarded game of Section~\ref{sec:game}.
+\item Require $\det M=f$ to be an ordinary monic polynomial of degree $n$
+with constant one. Require its largest real zero $\rho$ to exist, exceed
+one and be simple. Take the first column of $\adj M(\rho)$ and require
+all its coordinates nonzero. Apply~\eqref{eq:choose} and topologically
+sort the off-diagonal support.
+\item Build $U$ directly from $B$ in that order. Verify
+$\det(U+tU\T)=f(t)$ and the passing test, using the row $A$ of
+Section~\ref{sec:height}. Require $K(U)_{11}\ne0$ and $A c_U=\rho A$.
+\item Compute the single row~\eqref{eq:round}. Run Algorithm~\ref{alg:sweep}
+on $U,w$. Accept precisely if it returns an obtuse matrix.
+\end{enumerate}
+A failed requirement, including an impossible sort, rejects the component.
+\end{algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Mutation cannot join connected components. By involutivity it cannot
+split them either. Proposition~\ref{prop:game} settles the semidefinite branch.
+Any acceptance in the other branch gives a frame in a connected acyclic
+system by Proposition~\ref{prop:sweep}. The checked row and polynomial thus
+give soundness by Lemma~\ref{lem:cert}. Conversely, on a positive instance
+\eqref{eq:real} gives the correct inertia and characteristic polynomial.
+In the indefinite branch Section~\ref{sec:geometry} supplies $\rho$.
+Section~\ref{sec:order} guarantees a nonzero first adjugate column,
+and Proposition~\ref{prop:choice} gives a passing order with a frame.
+Lemma~\ref{lem:rankone} validates the choice of eigenrow. The row is valid
+by Theorem~\ref{thm:single}, so the sweep succeeds.
+
+It remains to justify the algebraic calculations. We give details to
+avoid either an algebraic-number oracle or a unit-cost assumption for
+large integers. In the following, polynomial size means polynomial in
+$n$ and the entry bit length.
+
+\lead{Rational linear algebra.}
+Gaussian elimination over reduced fractions takes polynomial bit time:
+active entries are ratios of bordered minors to the pivot minor by the
+block determinant identity. After clearing denominators, determinant
+expansion bounds their bit lengths polynomially. Symmetric elimination
+also computes inertia: pivot simultaneously on a nonzero diagonal entry,
+or, if there is none, on a nonzero off-diagonal pair giving one sign of
+each kind. The zero remainder gives the nullity. For polynomial matrices
+of polynomial degree and coefficient size, determinant and adjugate
+polynomials follow by evaluation and interpolation at consecutive integers
+through the degree bound, again using determinant expansion. For the
+Laurent matrix first multiply by $t^n$; the determinant and adjugate
+shifts are $n^2$ and $n(n-1)$. All degrees are $O(n^2)$, and at $\rho>1$
+the adjugate shift does not affect signs.
+
+\lead{Exact signs at the largest real zero.}
+Here is a short method even for $f$ with repeated zeros elsewhere.
+For a rational polynomial $g$ form the matrix of
+\[
+ (u,v)\longmapsto \tr(m_{guv})\quad\text{on }\Q[t]/(f),
+\]
+where $m$ denotes multiplication. Its signature (positive minus negative
+index) is the sum of $\sgn g(x)$ over the \emph{distinct} real roots of
+$f$. To compute the trace over $\mathbb C$, triangularize multiplication by
+$t$. Its characteristic polynomial is $f$, so the trace is the sum over
+the roots with multiplicity. Evaluation at distinct roots is onto by
+interpolation. Conjugate-symmetric data have real interpolants. Thus each real point contributes the sign stated. A nonreal conjugate pair gives zero or, in suitable
+coordinates, a positive multiple of $\operatorname{Re}(zw)$ on a complex
+line viewed as a real plane. The latter has one sign of each kind. The
+evaluation kernel contributes zero. The matrices
+are computed from powers of the companion matrix up to polynomial
+exponents, so have polynomial bit size.
+
+Using $g=1$ and $t-q$ counts roots above a rational nonroot $q$.
+At an endpoint root, subtract one from the number of distinct real
+roots before taking the half-sum. Reject when no root exceeds one.
+Bisect above one up to a strict monic root bound, always retaining
+the half that contains the largest root.
+
+\lead{How many bisections?}
+Consider the product of the squared differences over unordered pairs
+of distinct roots. The product is nonzero and integral: it is a symmetric
+polynomial in the roots of the monic squarefree part. That part is
+integral since its coefficients are rational algebraic integers. Each
+factor has polynomial bit upper bound by the root bound. Hence every
+separation is at least two to a negative polynomial power. For instance, with $D$ from Section~\ref{sec:height} every pair is
+separated by at least $(2D)^{-n^2}$. Even before checking the order,
+$D$ bounds the root moduli: the sum of the absolute coefficients of
+$\det M$ is at most $n!(2+\beta)^n$ by expansion. A rational root above
+one is excluded by monicity and the constant term. 
+Choose a rational $q$ below $\rho$ and above every smaller real root.
+The half-sum of signatures for $g$ and $(t-q)g$ gives $\sgn g(\rho)$:
+all smaller real roots contribute opposite signs or two zeros.
+Use $g=f'$ for simplicity. The same method handles all other comparisons,
+including floors by binary search on a polynomial-bit range from
+Section~\ref{sec:height}. This concludes the bit bound.
+\end{proof}
+
+\lead{Decision versus a mutation word.}
+For an example where printing the mutations would take too long, return
+to the directed triangle. The following distance calculation uses the
+rank-three moves of Beineke, Br\"ustle and Hille~\cite[Lemma 2.1]{BBH}.
+For an integer $m\ge1$, the triangle with multiplicities $2,2m,2m+2$
+is exactly $m$ mutations from the acyclic quivers.
+
+Indeed, mutating opposite the largest edge replaces $2m+2$ by
+$2\cdot 2m-(2m+2)=2m-2$. At $m=1$ the edge disappears. Otherwise
+we get the preceding triangle, up to labels. A shortest path cannot
+mutate twice in succession at one vertex. In a cyclic triangle with
+sorted weights $2\le a\le b<c$, changing either smaller edge gives
+$bc-a>c$ or $ac-b>c$ and keeps the triangle cyclic. The new largest
+edge is precisely the one just changed. Without immediate reversal,
+the maximum must now increase again, and so on. No such detour reaches
+an acyclic quiver.
+
+Our running example has $m=5$. In general $m$ can be exponential in
+the input bit length. The polynomial decision algorithm succeeds
+because it can certify a root basis instead of listing mutations.

@@ -1,0 +1,172 @@
+\section{Completeness of the descent on valid inputs}\label{sec:complete}
+
+\subsection{Valid inputs}
+\begin{definition}[valid input]\label{def:valid}
+Let $Q_0$ be an upper labelled acyclic quiver, $E_0=E_{Q_0}$, $C_0=E_0+E_0^T$. An input $(U,w,\mathrm{err})$ of Algorithm~\ref{alg:descent} is \emph{valid} for a pair $(L_0,\psi)$ if
+\begin{enumerate}[label=(V\arabic*)]
+\item $L_0$ is a frame of $(U,Q_0)$;
+\item $\psi$ is a real linear form with $\psi(e_i)>0$ for every $i$ (positive on the simple roots of $Q_0$);
+\item $|w_k-\psi(L_0e_k)|\le\mathrm{err}$ for every $k$;
+\item if $\mathrm{err}\neq0$, then $\psi(x)=0$ for every $x\in\ker C_0$.
+\end{enumerate}
+\end{definition}
+
+By Theorem~\ref{thm:kac}, a real root $r$ of $Q_0$ is positive if and only if $\psi(r)>0$; in particular $\psi(r)\neq0$.
+
+\begin{theorem}[completeness of the descent]\label{thm:dcomplete}
+On a valid input, Algorithm~\ref{alg:descent} never stops with $\mathsf{obstruct}$. If $\mathrm{err}=0$, it returns a matrix $V$. Whenever it returns $V$, there is a permutation $\pi$ of $[n]$ with $V_{ab}=(E_0)_{\pi(a)\pi(b)}$ for all $a,b$; so $Q=V^T-V$ is a relabelling of $Q_0$, and it is connected if and only if $Q_0$ is.
+\end{theorem}
+
+There are three possible obstructions to check. A comparison can fail
+only if the true heights violate a rank-two inequality. A sweep can hit
+a negative contact only if the shorter root fails to have an unobstructed
+route through its neighbours. Finally, a completed pair could recur only
+if certain intervening roots moved past one another. We rule these out in
+turn and then identify the endpoint using positivity of the inverse Euler
+matrix.
+
+ Throughout, $(U,w,\mathrm{err})$ is valid for $(L_0,\psi)$, $\chi_0=\chi_{E_0}$, and $\iota(v)=L_0v$. Then $\chi_U(u,v)=\chi_0(\iota u,\iota v)$. Put $\widehat\psi=\psi\circ\iota$. Thus $\widehat\psi$ acts on input coordinates, while $\psi$ acts on roots of $Q_0$.
+
+\subsection{The valid-frame invariant}
+\begin{lemma}\label{lem:validinv}
+After each successful step on a valid input and initially after D1, each $\iota(T_\ell)$ is a positive real root of $Q_0$, and $|h_\ell-\widehat\psi(T_\ell)|\le e_\ell$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item if $h_x<h_y$ and $h_y-h_x>e_x+e_y$ then $\widehat\psi(T_x)<\widehat\psi(T_y)$, so the shorter label of D2 is shorter for $\psi$;
+\item the vectors $\iota(T_{\ell_1}),\dots,\iota(T_{\ell_n})$ of the labels in slot order are positive real roots of $Q_0$ forming a basis of $\Z^n$, with upper unitriangular Gram matrix $(\chi_0(\iota T_{\ell_a},\iota T_{\ell_b}))_{a,b}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Initially $T_\ell=\sigma_\ell e_\ell$. As $|w_\ell|>\mathrm{err}\ge|w_\ell-\widehat\psi(e_\ell)|$, the numbers $w_\ell$ and $\widehat\psi(e_\ell)$ have the same sign, so $\widehat\psi(T_\ell)=|\widehat\psi(e_\ell)|$ and $|h_\ell-\widehat\psi(T_\ell)|=|w_\ell-\widehat\psi(e_\ell)|\le\mathrm{err}$. By Lemma~\ref{lem:frame}(a), $\iota(T_\ell)=\pm L_0e_\ell$ is a real root, and it is positive because $\widehat\psi(T_\ell)>0$.
+
+We need a forward root calculation, distinct from (I5), which runs in the
+opposite direction. Let $u=\iota(T_x)$ and $v=\iota(T_y)$ be the shorter
+and taller roots just before a positive crossing. An ordinary crossing
+keeps $u$ and replaces $v$ by $\eta s_u(v)$, a real root. For a division
+put $\delta=v-u$ and $r_j=u-j\delta$. Then $r_{-1}=v$, $r_0=u$ and
+$\ip{r_j}{r_{j-1}}_0=2$ because $\delta$ is orthogonal to $u$ and $v$.
+Consequently $r_{j+1}=-s_{r_j}(r_{j-1})$. Induction shows that all $r_j$
+for $j\ge-1$ are real roots. The two proposed outputs are $r_k$ and
+$-r_{k+1}$, so they too are real roots. This calculation applies even
+before the test on the proposed heights. For a swap at contact zero
+neither vector changes.
+
+The true heights obey the same recurrence as the integer heights: $\widehat\psi(T'_x)=p\widehat\psi(T_x)+q\widehat\psi(T_y)$. Hence $|h'_x-\widehat\psi(T'_x)|\le|p|e+|q|f=e'_x$, and similarly for $y$. The crossing did not stop, so $h'>e'$, and therefore $\widehat\psi(T')>0$. Part (a) holds because $\widehat\psi(T_y)-\widehat\psi(T_x)\ge(h_y-f)-(h_x+e)>0$. Part (b) is Lemma~\ref{lem:ghost}(I3),(I4) transported by $\iota$.
+\end{proof}
+
+\subsection{The strict gap}
+\begin{lemma}[strict gap]\label{lem:gap}
+Let $u,v$ be linearly independent positive real roots of $Q_0$ with $c=\ip uv_0>0$, and put $a=\psi(u)$, $b=\psi(v)$. Then $a^2+b^2-c\,ab>0$. In particular $a\neq b$.
+\end{lemma}
+
+\begin{proof}
+For $c=1$, $a^2+b^2-ab=(a-b/2)^2+3b^2/4>0$. Let $c\ge2$, and define $f_j\in\Z^n$ for $j\in\Z$ by $f_0=v$, $f_1=u$ and $f_{j+1}=cf_j-f_{j-1}$. By induction on $|j|$, $\ip{f_j}{f_j}_0=2$ and $\ip{f_j}{f_{j+1}}_0=c$, and $f_{j+1}=-s_{f_j}(f_{j-1})$, $f_{j-1}=-s_{f_j}(f_{j+1})$; so every $f_j$ is a real root. The heights $h_j=\psi(f_j)$ satisfy the same recurrence, so $Q=h_j^2+h_{j+1}^2-ch_jh_{j+1}=h_j^2-h_{j+1}h_{j-1}$ does not depend on $j$. Suppose $Q\le0$. Then $h_{j+1}h_{j-1}\ge h_j^2$, and since $h_0,h_1>0$, induction in both directions gives $h_j>0$ for all $j$: every $f_j$ is a positive root.
+
+Write $f_j=\alpha_jv+\beta_ju$. Then $\beta_0=0$, $\beta_1=1$ and $\beta_{j+1}-\beta_j=(c-2)\beta_j+(\beta_j-\beta_{j-1})$, so $(\beta_j)_{j\ge0}$ is strictly increasing. As $u,v$ are independent, the $f_j$ with $j\ge1$ are pairwise distinct.
+
+The two sequences $j\mapsto s_v(f_j)$ and $j\mapsto-f_{-j}$ satisfy the recurrence, and they agree at $j=0$ ($s_v(v)=-v$) and $j=1$ ($s_v(u)=u-cv=-f_{-1}$). So $s_v(f_j)=-f_{-j}$ is negative for every $j\ge1$: the reflection $s_v\in W$ maps infinitely many positive roots to negative roots. But $s_v=ws_iw^{-1}$ for some $w\in W$ and $i$, a finite product of simple reflections, which contradicts Lemma~\ref{lem:simplerefl}. Hence $Q>0$.
+
+Finally, if $c\ge2$ then $a=b$ would give $a^2(2-c)>0$, which is impossible. If $c=1$, then $v-u=s_u(v)$ is a real root, so $b-a=\psi(v-u)\ne0$.
+\end{proof}
+
+\subsection{Why the shorter endpoint can travel}
+We now use the representation facts of Section~\ref{sec:routefacts} a second time. The direction of a nonzero map is fixed by the ordering; its being injective or surjective is decided by height.
+
+\begin{lemma}[route lemma]\label{lem:route}
+Let $\gamma_1,\dots,\gamma_n$ be positive real roots of $Q_0$ forming a basis, with upper unitriangular Gram matrix $(\chi_0(\gamma_a,\gamma_b))_{a,b}$. Let $i<j$ with $c=\chi_0(\gamma_i,\gamma_j)>0$, and let $i<k<j$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\psi(\gamma_i)<\psi(\gamma_j)$, then $\ip{\gamma_i}{\gamma_k}_0=\chi_0(\gamma_i,\gamma_k)\ge0$.
+\item If $\psi(\gamma_j)<\psi(\gamma_i)$, then $\ip{\gamma_k}{\gamma_j}_0=\chi_0(\gamma_k,\gamma_j)\ge0$.
+\end{enumerate}
+In words: the shorter endpoint of a positive pair has nonnegative contact with every root between them.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:coxeter}(b), $s_{\gamma_1}\cdots s_{\gamma_n}=\Phi_{Q_0}$. By (R2) there is an exceptional sequence $(E_a)$ with $\dim E_a=\gamma_a$. By (R1), $c>0$ gives a nonzero map $f:E_i\to E_j$, and $\Ext^1(E_j,E_i)=0$ because $i<j$. Exceptional modules are indecomposable, so by (R3) $f$ is injective or surjective. If it is injective, $\gamma_i\le\gamma_j$ coordinatewise, so $\psi(\gamma_i)\le\psi(\gamma_j)$; if surjective, $\psi(\gamma_j)\le\psi(\gamma_i)$.
+
+(a) Here $f$ is not surjective, hence injective. By (R4), $\dim\Ext^1(E_i,E_k)\le\dim\Ext^1(E_j,E_k)=0$, as $k<j$. By (R1), $\chi_0(\gamma_i,\gamma_k)=\dim\Hom(E_i,E_k)\ge0$.
+
+(b) Here $f$ is surjective, and $\dim\Ext^1(E_k,E_j)\le\dim\Ext^1(E_k,E_i)=0$ as $i<k$. So $\chi_0(\gamma_k,\gamma_j)=\dim\Hom(E_k,E_j)\ge0$. In both cases the symmetric pairing equals the Euler pairing because the Gram matrix is upper triangular.
+\end{proof}
+
+\subsection{Anatomy of a sweep}
+Fix a sweep of a pair $(x,y)$ returned by D5, with traveller $t$ and goal $g$, so $\{t,g\}=\{x,y\}$. Put $\mathrm{Low}=\{z:\pi(z)<\pi(y)\}$ and $\mathrm{High}=\{z:\pi(z)>\pi(y)\}$; note $x\in\mathrm{Low}$. A label is \emph{intervening} if, at the start of the sweep, its slot lies strictly between the slots of $t$ and $g$.
+
+\begin{lemma}\label{lem:anatomy}
+On a valid input:
+\begin{enumerate}[label=(\arabic*)]
+\item At the start of the sweep, $G_{zz'}\le0$ for all distinct $z,z'\in\mathrm{Low}$.
+\item Every intervening $z\in\mathrm{Low}$ has $G_{tz}=0$ at the start of the sweep.
+\item Up to but not including a bit-losing step, the traveller's ghost vector and the ghost vectors of the labels it has not yet met do not change. At each meeting, including the last, $G_{tz}$ has its value at the start of the sweep, which is $\ge0$. Only labels in $\mathrm{High}$ have a strictly positive crossing with $t$ before it meets $g$, and each of these crossings either loses a bit or changes only the met label. In particular the negative-contact guard in D4 does not fire. The separate guards in D2 will be checked at the end of the proof.
+\item If the sweep is completed, then $t=x$; the only labels whose ghost vectors change belong to $\mathrm{High}\cup\{y\}$; at the end $G_{xy}<0$; and the slot order changes by moving $x$ from its slot to the slot that $y$ occupied, every label in between moving one slot towards the old slot of $x$. No priority changes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A bit-losing step may change both vectors and immediately ends the sweep. A stop in D2 or D3 discards the
+step as in Section~\ref{sec:alg-descent}.
+
+(1) D5 scans labels in increasing priority and $y$ is the first with a partner, so no $z\in\mathrm{Low}$ has a partner: $G_{zz'}\le0$ whenever $\pi(z')<\pi(z)$.
+
+(2) By Lemma~\ref{lem:validinv}, the ghost vectors in slot order satisfy the hypotheses of the route lemma, $t$ is shorter than $g$ for $\psi$, and the contact of $t$ and $g$ is positive. So $G_{tz}\ge0$ for every intervening $z$. If $t=x$, then $G_{xz}\le0$ by (1). If $t=y$ and $G_{yz}>0$, then $z$ is a partner of $y$ strictly nearer to $y$ in slot order than $x$, contradicting the choice in D5.
+
+(3) Induction along the loop of D4. Suppose the claims hold up to the meeting with an intervening label $z$. Then $G_{tz}$ has its initial value, which is $\ge0$. If $z\in\mathrm{Low}$, it is $0$ by (2), and the step is an exchange. Otherwise $z\in\mathrm{High}$, so $\bl(h_z)\ge\bl(h_y)\ge\bl(h_t)$. If the crossing loses no bit, Lemma~\ref{lem:crosstable}(d) says that it changes only the taller label, and that the shorter label has strictly smaller bit length; this must be $t$, so only $z$ changes. Labels not yet met keep their ghost vectors, and so do their contacts with $t$.
+
+(4) The last step of a completed sweep crosses $t$ with $g$ without losing a bit, so by Lemma~\ref{lem:crosstable}(d) the shorter label has strictly smaller bit length than the taller. Since $t$ is shorter and $\pi(x)<\pi(y)$ means $\bl(h_x)\le\bl(h_y)$, we get $t=x$. That crossing is ordinary with $\eta=+1$ and changes only $y$, to $T_y-cT_x$, and sets $G_{xy}=-c<0$. By (3) the other changes concern labels in $\mathrm{High}$. The description of the slot order is the effect of the exchanges in D4, and Lemma~\ref{lem:completedsweep} gives the last claim.
+\end{proof}
+
+\subsection{The guard on repeated pairs}
+A completed sweep leaves its two endpoints adjacent with negative
+contact. How could that contact become positive again? A later subtraction
+from the same goal would have to use a traveller not orthogonal to the
+first one. But the two travellers cannot cross one another, and the new
+one would be left between the old one and the goal. We record that
+barrier even if the contact that first created it disappears.
+
+An \emph{interval} is a maximal stretch of the main loop D6 without interrupted sweeps; during an interval priorities are constant (Lemma~\ref{lem:completedsweep}), and $\mathcal C$ is emptied exactly at its start.
+
+\begin{lemma}[monotone choice]\label{lem:monotone}
+On a valid input, let a completed sweep of $(x,y)$ be followed, in the same interval, by a choice $(x',y')$ in D5. Then $\pi(y')\ge\pi(y)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:anatomy}(4) the sweep did not change the ghost vectors of $\mathrm{Low}(y)=\{z:\pi(z)<\pi(y)\}$, so by Lemma~\ref{lem:anatomy}(1) the labels of $\mathrm{Low}(y)$ are still pairwise obtuse. Each label $z$ with $\pi(z)<\pi(y)$ has all its lower-priority labels in $\mathrm{Low}(y)$, so it has no partner. Induction over the completed sweeps of the interval gives the claim for all later choices.
+\end{proof}
+
+\begin{lemma}[two-sweep lemma]\label{lem:twosweep}
+On a valid input, no pair completes two sweeps in one interval. Hence D6 never stops with $\mathsf{obstruct}$.
+\end{lemma}
+
+\begin{proof}
+Think of each prefix ending at a completed sweep. In that prefix, let $y^*$ be the second label chosen by the most recent completed sweep (if there is none, $\mathcal C=\emptyset$ and there is nothing to show). For labels $x_0,z$ say that $z$ is \emph{between} if its slot lies strictly between the slots of $y^*$ and $x_0$. We show that the following hold after every completed sweep of the interval:
+\begin{enumerate}[label=(\Alph*)]
+\item every pair in $\mathcal C$ has second component of priority at most $\pi(y^*)$, and $\mathrm{Low}(y^*)$ is pairwise obtuse;
+\item for every $(x_0,y^*)\in\mathcal C$: \emph{either} $G_{x_0y^*}<0$ \emph{or} some $x'\in\mathrm{Low}(y^*)$ that is between has $G_{x_0x'}<0$; and every $x'\in\mathrm{Low}(y^*)$ that is between and has $G_{x_0x'}<0$ satisfies $(x',y^*)\in\mathcal C$.
+\end{enumerate}
+
+\emph{Why this suffices.} Let D5 choose $(x_0,y)$ and suppose that its sweep completes. By Lemma~\ref{lem:monotone}, $\pi(y)\ge\pi(y^*)$. If $\pi(y)>\pi(y^*)$, then $(x_0,y)\notin\mathcal C$ by (A). Now let $y=y^*$ and suppose $(x_0,y^*)\in\mathcal C$. The traveller is $x_0$ (Lemma~\ref{lem:anatomy}(4)) and $G_{x_0y^*}>0$ because the pair was chosen, so by (B) some $x'\in\mathrm{Low}(y^*)$ lies strictly between the traveller and the goal and has $G_{x_0x'}<0$. This contradicts Lemma~\ref{lem:anatomy}(2).
+
+\emph{Preservation.} Let a completed sweep of a pair $(x_1,y)\notin\mathcal C$ occur. By Lemma~\ref{lem:anatomy}(4), afterwards $x_1$ occupies the slot adjacent to $y$ and $G_{x_1y}<0$, so (B) holds for the new pair $(x_1,y)$; and $\mathrm{Low}(y)$ is pairwise obtuse by Lemma~\ref{lem:anatomy}(1),(4). If $\pi(y)>\pi(y^*)$, the new $y^*$ is $y$ and (A), (B) hold. Let $y=y^*$ and $(x_0,y^*)\in\mathcal C$ with $x_0\neq x_1$. The ghost vectors of $\mathrm{Low}(y^*)$ do not change, and $T_{y^*}$ becomes $T_{y^*}-cT_{x_1}$, so $G_{x_0y^*}$ becomes $G_{x_0y^*}-cG_{x_0x_1}$, where $G_{x_0x_1}\le0$ by (A). Apart from $x_1$, the relative order of all labels is unchanged.
+\begin{itemize}
+\item If $G_{x_0x_1}=0$, nothing in (B) changes for $x_0$: $x_1$ can neither witness nor violate it.
+\item If $G_{x_0x_1}<0$: before the sweep, $x_1$ was not between, since otherwise (B) would give $(x_1,y^*)\in\mathcal C$; and $x_0$ was not strictly between $x_1$ and $y^*$, since it would then be an intervening label of $\mathrm{Low}$ with nonzero contact with the traveller $x_1$, contrary to Lemma~\ref{lem:anatomy}(2). So $y^*$ lay strictly between $x_1$ and $x_0$. The sweep moves $x_1$ to the old slot of $y^*$ and $y^*$ one slot towards the old slot of $x_1$, while $x_0$ keeps its slot. So afterwards $x_1$ is between, $G_{x_0x_1}<0$, and $(x_1,y^*)\in\mathcal C$: both parts of (B) hold for $x_0$.
+\end{itemize}
+Finally, an interrupted sweep empties $\mathcal C$, and the next interval starts afresh.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dcomplete}}
+\emph{No $\mathsf{obstruct}$.} The negative-contact guard of D4 and the repeated-pair guard of D6 cannot fire by Lemmas~\ref{lem:anatomy}(3) and~\ref{lem:twosweep}. D2 is called only for pairs with positive contact $c=G_{xy}=\ip{\iota T_x}{\iota T_y}_0$, and the ghost vectors are independent. If D2(i) stopped with $\mathsf{obstruct}$, then $e\neq0$ (so $\mathrm{err}\ne0$) and the rows $G_{x\cdot},G_{y\cdot}$ agree. Then $\iota(T_x-T_y)$ is orthogonal under $C_0$ to every $\iota T_z$, and these form a basis, so $\iota(T_x-T_y)\in\ker C_0$ and $\widehat\psi(T_x)=\widehat\psi(T_y)$ by (V4). But comparing the entries in column $x$ gives $c=G_{yx}=G_{xx}=2$, and Lemma~\ref{lem:gap} gives $\widehat\psi(T_x)\ne\widehat\psi(T_y)$.
+
+If D2(ii) stopped with $\mathsf{obstruct}$, put $A=\widehat\psi(T_x)\in[a-e,a+e]$ and $B=\widehat\psi(T_y)\in[b-f,b+f]$ (Lemma~\ref{lem:validinv}); since $a-e,b-f>0$, we get $A^2+B^2\le(a+e)^2+(b+f)^2\le c(a-e)(b-f)\le cAB$, contrary to Lemma~\ref{lem:gap}.
+
+\emph{The case $\mathrm{err}=0$.} Now $h_\ell=\widehat\psi(T_\ell)$ exactly. D1 does not stop, since $\widehat\psi(e_\ell)\ne0$. In D2, $b-a\le0$ would mean $a=b$, and $a^2+b^2\le cab$ is impossible, by Lemma~\ref{lem:gap}. In D3 the forward calculation of Lemma~\ref{lem:validinv} applies before testing the heights. They are $\psi$ of the proposed real roots, hence nonzero, and they are nonnegative by the formulas of Lemma~\ref{lem:crosstable}: $a\bmod(b-a)$ and $(b-a)-a\bmod(b-a)$ for a division, $b-ca>0$ for $\eta=+1$, and $ca-b\ge0$ for $\eta=-1$. So the run never stops with $\mathsf{more}$, and by Theorem~\ref{thm:dfuel} it returns a matrix.
+
+\emph{The endpoint.} Suppose the run returns $V$. Let $R=L_0P$, whose columns are the vectors $\iota(T_{\ell_a})$ in slot order; they are positive real roots, so $R\ge0$, and $\det R=\pm1$. By Theorem~\ref{thm:dsound}, $V=P^TUP=R^TE_0R$, so $E_0^{-1}=RV^{-1}R^T$. Both $V$ and $E_0$ are unitriangular with nonpositive entries off the diagonal, so their inverses are nonnegative with unit diagonal (Section~\ref{sec:roots}). Therefore
+\[
+1=(E_0^{-1})_{ii}=\sum_{k,l}R_{ik}(V^{-1})_{kl}R_{il}\ \ge\ \sum_kR_{ik}^2 .
+\]
+So every row of the integer matrix $R$ has at most one nonzero entry, equal to $1$. As $R$ is invertible, it is a permutation matrix, $Re_a=e_{\pi(a)}$, and $V_{ab}=e_{\pi(a)}^TE_0e_{\pi(b)}$. \qed
+
+\begin{remark}
+The endpoint argument also shows that, on a valid input, the frame $L=P^{-1}$ of Theorem~\ref{thm:dsound} equals $R^{-1}L_0$: the descent recovers the hidden frame $L_0$ up to the relabelling $\pi$. The proof never uses the order of the labels inside a priority class or the tie-breaking rules of D5, except through Lemma~\ref{lem:anatomy}(2).
+\end{remark}

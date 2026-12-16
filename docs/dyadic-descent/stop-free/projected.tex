@@ -1,0 +1,275 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[bookmarks=false,hidelinks]{hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\top}}
+\newcommand{\invT}{^{-\top}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\mathcal V}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\bfseries When small heights stop changing}\par\vspace{4pt}
+{A local polynomial test for on-wall descent}\par
+\smallskip
+\textit{Working supplement to \emph{Recognizing mutation-acyclic quivers by projection to the Coxeter plane}, draft 6.1. Not independently refereed or formalized.}
+\end{center}
+
+\section{Two roots of height zero}
+Consider the triangle whose upper entries are $(12,-10,2)$. In the order selected in draft 6.1, the height row is $(12\rho-4)(0,-6,5)$, where $\rho=3+2\sqrt2$. Ignore the common positive factor for a moment. The first column, of height zero, reflects its two neighbors. We obtain
+\[
+ w=-e_2-12e_1,\qquad v=e_3-10e_1,\qquad e_1,
+\]
+with heights $6,5,0$. The difference $\Delta=w-v$ has height $1$. Division gives $v'=v-5\Delta$, $w'=\Delta-v'$. Now \emph{two} heights are zero.
+
+A lower bound for all heights would be false. Even a bound for nonzero heights is more than we need. Which heights can force a restart? Only those of columns that \emph{change}. The following observation is the main point of this note:
+\begin{quote}
+A sufficiently small column may still move and reflect its neighbors. But if it ever changes, three distinct lines in a two-dimensional space would have to belong to a single basis.
+\end{quote}
+We can test for this obstruction without knowing that basis. In fact we will never compute how small is sufficiently small.
+
+\paragraph{Scope.} Use the notation and results of draft 6.1 through \S6 and its appendices. We replace the size controls in its algorithm, not the selector or the acceptance criterion. Our argument does not use its bound on the coordinates of a hidden frame. It proves polynomial time for a \emph{strengthening} of the previously proposed counter-free algorithm; whether the earlier inverse-Euler prefix tests alone suffice for the same time bound remains open.
+
+\paragraph{One period.} Let $A,F$ be the two rows of draft 6.1, $h=A+F$, $q=|K_{11}|>0$, and $f$ the characteristic polynomial. We use the original scale of $h$ from now on. At the largest real zero $\rho>1$, required to be simple, put
+\begin{equation}\label{mass}
+ \kappa(v)=\frac{A(v)F(v)}q=f'(\rho)R(v,v).
+\end{equation}
+Call $v$ \emph{central} if
+\begin{equation}\label{window}
+ \kappa(v)<0,\qquad \rho^{-1}\le -A(v)/F(v)<\rho .
+\end{equation}
+Each central real root, up to sign, belongs to one and the same Euler-dual basis. Indeed the wall theorem identifies the spacelike roots as the translates $\pm\Phi^k D_i$, with $D_i=E\invT e_i$. One application of $\Phi$ multiplies the wall level by $\rho^2$. The proof of that theorem realizes one representative from each progression in any common period $(u/\rho^2,u]$ as simultaneous duals by source and sink changes. Moving the upper endpoint slightly down gives the left-closed convention in \eqref{window}. Only finitely many wall levels occur locally. A common rescaling of the levels does not matter.
+
+\section{The tests and the time bound}
+Here and below, a valid frame means one as in the indefinite reduction theorem of draft 6.1. We will prove two choices of the constants $L>0$ and $S>0$ in the following test. Both have polynomial-bit algebraic descriptions. Set $r=\rho$, $p=1+r$ and
+\[
+ D=p^2/r,\quad Z=1+D+\dots+D^{n-1},\quad \eps=(r-1)/p.
+\]
+\begin{center}
+\begin{tabular}{c|cc}
+ & $L$ & $S$ \\ \hline
+\rule{0pt}{18pt}Short proof (\S\ref{basic}) & $f'(r)\eps^2/(n^2 r^{2n+2}D Z)$ & $f'(r)/Z$ \\
+\rule{0pt}{16pt}Rank-independent lower bounds (Appendix) & $(r-1)^5/(16r^7)$ & $(r-1)/r$
+\end{tabular}
+\end{center}
+The second choice dispenses with $f'$ and $Z$. No comparison involves an approximate tolerance.
+
+\begin{proposition}[Projection bounds]\label{gap}
+For either row of the table and every real root $v$ in a valid frame,
+\begin{equation}\label{criterion}
+ \kappa(v)\ge L\qquad\text{or}\qquad S\le-\kappa(v)\le p^{n-1}.
+\end{equation}
+For the difference $\Delta$ of two independent real roots of pairing two we have $\kappa(\Delta)\ge L$.
+\end{proposition}
+
+\paragraph{Algorithm.} Use the on-wall sweeps of draft 6.1, with the following changes. Remove the completed-sweep limit, the coordinate check and the maximum quotient. Retain the original rejection conditions on ties, blocked routes, increases and frozen labels. Also reject an ordinary sign reversal if it fails to halve the taller height.
+\begin{enumerate}
+\item Test \eqref{criterion} on the initial columns and every replacement column. Before dividing, require $\kappa(\Delta)\ge L$. Find the quotient by doubling and bisection.
+\item If both inputs of a strict crossing are central, reject if any changed output is central too.
+\end{enumerate}
+Rule 2 uses the two old columns and the new one. There is no list of old roots or selected pairs. The prefix tests may be kept or omitted.
+
+\begin{theorem}\label{main}
+With these rules and the insertion modification below, the algorithm decides mutation-acyclicity in polynomial bit time, including on negative inputs.
+\end{theorem}
+\begin{proof}
+Assume Proposition~\ref{gap}. Rule 2 cannot reject on a valid frame. At a positive pairing $c$, the inputs $v,w$ and the replacement $\pm(w-cv)$ are pairwise nonproportional. The same holds with either changed output in a division since both coefficients are nonzero. These three vectors span a plane, whereas three distinct lines of a basis are independent. Here we mean the plane in the \emph{full lattice}, not the Coxeter plane.
+
+A sign reversal outside division has $c\ge3$. On a valid frame, for heights $a<b$ the weak dihedral inequality $a^2+b^2\ge cab$ gives $b>2a$ and $ca-b\le a^2/b<b/4$. Thus the extra sign test is safe. The frame criterion and endpoint check of draft 6.1 are unchanged.
+
+\paragraph{Within one epoch.} From now on there need not be a valid frame. Every division restarts: both outputs have height at most $b-a<b/2$. A positive crossing without a restart must therefore be an ordinary subtraction. If the two labels $x,y$ have current heights $a\le b$ and recorded heights $r_x,r_y$, then $b-ca>r_y/2\ge b/2$, whence
+\[
+ r_x\le 2a\le 2ca<b\le r_y .
+\]
+This includes a frozen pivot. Only the later priority can change. This is exactly what the barrier argument in draft 6.1 needs. For completeness, for a selected pair of priorities $i<j$, the earlier priorities than $j$ are mutually obtuse. An uninterrupted sweep crosses earlier intermediates only orthogonally, by obtuseness or nearest choice and the rejection of blocked routes. Later intermediates cannot change the traveller. So an uninterrupted sweep sends $i$ past $j$ and changes $j$ but no earlier priority. The selected target priority never decreases within the epoch.
+
+Suppose $i,j$ were the first repeated completed pair. All intervening targets would be $j$. Ignore priorities later than $j$. After the first meeting the pair is adjacent in this projection. A pivot nonorthogonal to $i$ cannot get past $i$. Coming from the other side of $j$ it would be trapped between them until it crossed $j$ again, an earlier repetition. But orthogonal pivots cannot restore the now negative contact of $i,j$. Consequently at most $\binom n2$ sweeps complete without restarting, and there is at most one interrupted sweep. This is a bound, not a test.
+
+\paragraph{Across epochs.} Define, for analysis only,
+\[
+ \mu=\sqrt{qL},\qquad l=(1-1/r)\mu,\qquad W=\max_i |h(e_i)|.
+\]
+Since $L\le S$, each checked column has $|A(v)F(v)|\ge\mu^2$. After orientation a timelike column has height at least $2\mu$. Outside the central period a spacelike column has one absolute coordinate at least $r$ times the other, hence height at least $l$.
+
+If a label of height below $l$ were changed by an ordinary crossing, the pivot and the changed output would both have height below $l$ too. All three vectors would be central, contrary to Rule 2. Neither input of a division can be that small: both heights exceed $h(\Delta)\ge2\mu$. Thus every charge for a restart is to a positive reference height at least $l$. Successive charges on a label at least halve that reference. There are at most
+\begin{equation}\label{epochs}
+ n\big(1+\log_2^+(W/l)\big)
+\end{equation}
+restarts, with $\log^+ z=\max(0,\log z)$ and value zero at zero. No assumption about a hidden frame was used in this count.
+
+\paragraph{Integer sizes.} A timelike column has $|A|+|F|\le W$. For a spacelike one, $\big||A|-|F|\big|\le W$ and $|AF|\le q p^{n-1}$. Thus
+\[
+ \mu\le \max\{|A(v)|,|F(v)|\}\le T:=W+\sqrt{q p^{n-1}}.
+\]
+An accepted ordinary exchange has $c\le 2T/\mu$, by using the larger coordinate of the pivot in $w'=\pm(w-cv)$. This works even when $h(v)=0$. A proposed division has $k\le W/(2\mu)$ by the test on $\Delta$, even if its outputs will fail. This is why that test precedes the search. Doubling and bisection require logarithmically many comparisons.
+
+The logarithms of $1+W,1+T,1+1/\mu,1+1/l$ are polynomial in the input length. Indeed $f$ is monic of degree $n$ with polynomial-bit coefficients. All conjugates of $r$ have polynomial logarithmic size, as do the conjugates of $q,f'(r),r-1$ and entries of $A,F$ by the adjugate formulas. A nonzero algebraic integer has norm of absolute value at least one, giving the corresponding reciprocal bounds. This controls both rows of the table.
+
+There are polynomially many crossings. Each successful one adds at most $O(1+\log(1+T/\mu))$ bits to the maximum integer column width. The Gram entries and a final failed ordinary proposal have polynomial width by the previous columns alone. Every new comparison is an algebraic sign test of polynomial size after clearing positive denominators. This proves the claim for the indefinite branch, using the front end of draft 6.1.
+
+\paragraph{Insertion.} Before each insertion, including after the blocking pivot, require the settled part $H$ to be acyclic and $C=2I-|B_H|$ positive definite. Omit the round counter. Appendix B of draft 6.1 proves these requirements on positive inputs. For all inputs surviving them, source moves preserve $C$. For the row $z$ being inserted, count the nonnegative integral roots $v$ of squared length two for which $zv>0$. Each firing decreases this number by one: the corresponding reflection permutes the positive roots except for its own simple root. Preparatory zero moves preserve the number and clear ancestors. The polynomial root count in that appendix applies. Keep the weight and blocking rules and accept only an acyclic result.
+\end{proof}
+
+\section{Proof of the projection bounds}\label{basic}
+We prove the first row of Proposition~\ref{gap}. In a hidden connected indefinite acyclic system write $E=I-N$, $\Phi=-E^{-1}E\T$, and take positive eigenvectors $\xi,\eta$ of $\Phi$ for $r,1/r$, respectively. Put
+\[
+ a=\eta\T E,\quad b=\xi\T E,\quad g=a\xi>0,\quad c=f'(r)/g.
+\]
+In this section $a,b$ are rows, not heights. We have $\kappa(v)=c(av)(-bv)$. The transported $A,F$ are positive multiples of $a,-b$ up to a common sign. For $D_i=E\invT e_i$,
+\[
+ aD_i=-\eta_i/r,\qquad bD_i=-r\xi_i,\qquad -\kappa(D_i)=c\eta_i\xi_i.
+\]
+Every spacelike real root is a signed translate of such a $D_i$, and $\kappa$ is invariant under $\Phi$.
+
+\paragraph{The vertex weights.} The equations
+\begin{equation}\label{pf}
+ p\eta=(N+rN\T)\eta,\qquad p\xi=(rN+N\T)\xi
+\end{equation}
+give $\eta_j\xi_j\le D\eta_i\xi_i$ for neighbors $i,j$. In order of increasing distance from $i$, the vertex at zero-based position $s$ has distance at most $s$. Hence $g\le\eta\T\xi\le Z\eta_i\xi_i$.
+
+Put $M=E+rE\T$. Since $M=(rI-\Phi)\T E\T$, its adjugate is
+\begin{equation}\label{adj}
+ J=\adj M=c E\invT a\T \xi\T=c\eta\xi\T .
+\end{equation}
+Conjugate $M/p$ diagonally by $\eta$ to get $I-P$ for an irreducible nonnegative stochastic $P$. Each proper principal restriction $P'$ has spectral radius below one: from every retained vertex a path leads out. Thus $\det(I-P')>0$, and $\log\det(I-P')=-\sum_{k\ge1}\tr((P')^k)/k\le0$. In particular $J_{ii}\le p^{n-1}$. This proves both spacelike estimates in the first row.
+
+\begin{lemma}\label{gradient}
+If $a_i>0$ then $a_i\ge\eps r^{-n-1}\eta_i$. If $-b_i>0$ then $-b_i\ge\eps r^{-n}\xi_i$.
+\end{lemma}
+\begin{proof}
+We have $r a_i=\sum_{i\to j}\eta_j-\eta_i$. Each summand is at least $r\eta_i/p$ by \eqref{pf}, counting parallel arrows. Two summands suffice. If there is just one, follow that arrow and continue through vertices of weighted degree two without retracing the same edge. Stop at the first subsequent vertex of other degree. This takes $d\le n$ edges: a whole component of degree two would give a positive semidefinite Laplacian. We allow a return to a starting vertex of higher degree.
+
+Let $u_j$ be the value of $\eta$ at position $j$, multiplied by $r$ once for each step against the orientation so far. Then $u_1-u_0=r a_i>0$, and at internal vertices \eqref{pf} reads
+\[
+ p u_j=r u_{j-1}+u_{j+1}.
+\]
+Define $u_{d+1}$ by this equation at the last vertex: it is the remaining sum of incident contributions in the same units. Successive differences multiply by $r$, so $u_{d+1}-u_d=r^{d+1}a_i>0$. The endpoint is not a leaf. Each of at least two remaining edges contributes at least $r u_d/p$ by \eqref{pf}. Hence $u_{d+1}-u_d\ge\eps u_d\ge\eps\eta_i$. For the other inequality apply the first to the opposite quiver, whose corresponding row is $\xi\T E\T=-b/r$.
+\end{proof}
+
+\paragraph{A chamber for analysis.} Choose the midpoint in $\log u$ of a largest gap between consecutive wall levels, taken modulo $2\log r$. It is at distance at least $(\log r)/n$ from every level. By the wall theorem pass to a simple basis in which
+\[
+ H_u(v)=(av-u\,bv)\sqrt{c/u}
+\]
+is positive on all simples. The transported eigenvectors stay positive: a source or sink change alters just one coordinate and each eigenline still has a positive generator. Thus \eqref{pf} and the preceding bounds still apply.
+
+For each simple $s=e_i$ one has
+\begin{equation}\label{min}
+ H_u(s)\ge \lambda:=\frac{\eps}{nr^{n+1}}\sqrt{f'(r)/Z} .
+\end{equation}
+Indeed, for a timelike simple $a_i,-b_i>0$, so use $H_u(s)\ge2\sqrt{\kappa(s)}$, Lemma~\ref{gradient} and the vertex weights. For a spacelike one let $z=as/bs$. Then
+\begin{equation}\label{sinh}
+ H_u(s)=2\sqrt{-\kappa(s)}\sinh\big(|\log(z/u)|/2\big)
+ \ge\sqrt{f'(r)/Z}\,(\log r)/n .
+\end{equation}
+Here $\log r\ge\eps$. The sign theorem of draft 6.1 excludes zero coordinates on real roots.
+
+\paragraph{What happens to a division difference?} The lower bound \eqref{min} applies in absolute value to every nonzero integral vector of one sign, in particular to every translate of a real root. It also applies to every translate of $\Delta=w-v$ at pairing two. Indeed $v-j\Delta$ is a real root for each integer $j$. Apply a fixed $\Phi^k$, divide by $j$ and let $j\to+\infty$: the union of the positive and negative closed orthants is closed. Thus every translate of $\Delta$ has one sign in every source/sink basis. Neither coordinate $a\Delta,b\Delta$ vanishes, since otherwise $|H_u(\Phi^k\Delta)|$ tends to zero in one time direction. If the coordinates had the same sign, $\Delta$ would have zero height at a positive wall parameter, hence be supported on mutually nonadjacent zero-height sinks in the corresponding basis. That support is positive definite, whereas $(\Delta,\Delta)=0$. Therefore $\kappa(\Delta)>0$.
+
+\paragraph{Balancing.} For a timelike root or this difference choose $k\in\Z$ so $r^k|av|$ and $ur^{-k}|bv|$ have ratio in $[1/r,r]$. The ratio multiplies by $r^2$ at each step. Then
+\[
+ \lambda\le |H_u(\Phi^k v)|\le(\sqrt r+1/\sqrt r)\sqrt{\kappa(v)}=\sqrt{D\kappa(v)} .
+\]
+This gives the first row of the table, completing the short proof.
+
+\paragraph{Back to the triangle.} In the original scale,
+\[
+ \Delta=-2e_1-e_2-e_3,\qquad A(\Delta)=10r-2,\qquad F(\Delta)=2r-2 .
+\]
+The direction in which we divide has two substantial coordinates of the same sign. By contrast $v'$ has coordinates $4r,-4r$ and $e_1$ has $-4r,4r$. The two zero heights come from cancellation. The algorithm needs no exceptional numerical convention for either one.
+
+\paragraph{Implementation.} The companion file \texttt{projected.py} uses the first row by default. The option \texttt{-{}-uniform} selects the second; \texttt{-{}-shadow} additionally tests the inverse-Euler inequalities of the earlier variant. The files \texttt{check\_projected.py} and \texttt{check\_mass.py} exercise the solver and the geometric lemmas separately. These checks are not proofs.
+
+\clearpage
+\appendix
+\section{Lower bounds that do not involve the rank}
+This appendix proves the second row of Proposition~\ref{gap}. Set
+\[
+ t=1-1/r,\qquad d=(r-1)^2/r^3,\qquad C=\eps^2 t^2/r.
+\]
+Keep $M,J,c$ as in \eqref{adj}. Give an individual edge weight $1$ along its arrow and $r$ against it; let $w(P)$ be the product on a walk. Off the diagonal $M$ has the negatives of the sums of these weights.
+
+\begin{lemma}\label{delete}
+Delete a nonempty set of vertices $S$, of which precisely $b$ touch the complement. Then $\det M_{\bar S,\bar S}\ge t^b$.
+\end{lemma}
+\begin{proof}
+Choose a forest leading to $S$, with each outside vertex having one parent closer to $S$. Eliminate children before parents, by Schur complements in the full matrix, stopping at $S$. All pivots are positive and all surviving diagonals nonnegative by the principal minor property. Negative off-diagonal entries can only become more negative. Eliminating a child of pivot $x$ decreases its parent's diagonal by at least $r/x$.
+
+A pivot below one therefore forces its parent's pivot or final diagonal to be below $p-r=1$. No parent has two such children since $2r>p$. Thus the subunit pivots form at most $b$ disjoint chains leading to $S$. Enumerate a chain of length $m$ outwards from $S$, using $x_0=0$ as a lower bound on the parent's final diagonal in $S$. Since $x_j\ge r/(p-x_{j-1})$ for $j\ge1$, induction and cancellation give
+\[
+ x_j\ge\frac{r(r^j-1)}{r^{j+1}-1},\qquad
+ \prod_{j=1}^m x_j\ge\frac{r^m(r-1)}{r^{m+1}-1}>t.
+\]
+The determinant in question is the product of all pivots.
+\end{proof}
+Thus $J_{ii}\ge t$, which gives the spacelike lower bound.
+
+\begin{lemma}\label{path}
+Let $P$ go from $k$ to $l$ along distinct vertices, allowing a return to its starting point only at the end and on a different edge. Suppose each internal vertex has weighted degree two. Then $J_{kl}\ge t^2 w(P)$.
+\end{lemma}
+\begin{proof}
+For distinct endpoints expand the cofactor as the coefficient of a new summand at $(l,k)$ in the determinant. Group terms by the cycle containing this summand. The chain from $k$ to $l$ contributes its path weight, the minus signs cancelling, times the principal determinant on unused vertices. All these terms are positive. In the term of $P$ only the endpoints can touch unused vertices, so apply Lemma~\ref{delete}.
+
+A path of length zero uses $J_{kk}\ge t$. For a closed path of positive length $m$, deleting $k$ isolates the chain of its $m-1$ internal vertices. Its determinant is $1+r+\cdots+r^{m-1}$ by the tridiagonal recurrence. The determinant on unused vertices is at least $t$ since only $k$ can touch them. Acyclicity gives $w(P)\le r^{m-1}$: not every step can oppose the arrows. This includes a cycle made of two parallel edges.
+\end{proof}
+
+\paragraph{Timelike simples.} Suppose $a_i,-b_i>0$. The proof of Lemma~\ref{gradient} gives a path $P_1$ from some $k$ back to $i$ with bivalent internal vertices, such that
+\[
+ a_i\ge\frac{\eps}{r}\frac{\eta_k}{w(P_1)}.
+\]
+Indeed take the empty path for two or more outgoing arrows. Otherwise the proof gave $r^{m+1}a_i\ge\eps u_m$ for the value at the endpoint $k$ of a walk of length $m$. The product of the outward and return weights is $r^m$, proving the assertion. Apply it in the opposite quiver to get a path $P_2$ from $i$ to $l$ in the original convention, with $-b_i\ge\eps\xi_l/w(P_2)$. When both paths are nonempty, $i$ has just one incoming and one outgoing arrow, and the two walks leave it in distinct directions. They join to a path as in Lemma~\ref{path}: degree two forces the continuation, and an internal repetition would give a whole component of degree two. The endpoints may coincide. Thus
+\begin{equation}\label{C}
+ \kappa(e_i)\ge \eps^2 J_{kl}/(r w(P_1)w(P_2))\ge C.
+\end{equation}
+
+\paragraph{Short edges.} In any acyclic orientation put $\theta_i=\eta_i/\xi_i$. Call an arrow $i\to j$ short if $Q=\theta_j/\theta_i<1/(1-d)$. By the arrow inequality in draft 6.1 we have $1<Q<r$ here. We claim that such an edge is single, both endpoints have degree two, and no two short edges leave the same vertex or enter the same vertex.
+
+Write $x=\xi_j/\xi_i$, $y=\eta_j/\eta_i=Qx$. In the two-way flow of that arrow inequality, the total in either direction at $i$ is $G_i=p\eta_i\xi_i$. Across this individual arrow the outgoing amount $F_0=r\eta_i\xi_j$ has opposite amount $QF_0/r$. Every remaining incoming amount is at most $r$ times its outgoing counterpart. Thus
+\[
+ G_i-QF_0/r\le r(G_i-F_0),\qquad x\le(r^2-1)/(r^2-Q).
+\]
+Reversing the flow at $j$ gives the same bound on $1/y$. Since $1-1/Q<d$, both $z=x$ and $z=1/y$ satisfy
+\[
+ 1-\eps/r<\frac{r^2-Q}{Q(r^2-1)}\le z\le\frac{r^2-1}{r^2-Q}<p/r.
+\]
+The remaining sum in the $\xi$ equation at $i$, in units of $\xi_i$, is therefore strictly between zero and $1+\eps=2r/p$. Each further edge contributes at least $r/p$, so there is exactly one. Two short outgoing edges are impossible since each contributes more than $r-\eps>p/2$. In particular the chosen edge has no parallel copy. Apply the same argument to $1/y$ in the $\eta$ equation at $j$.
+
+\paragraph{Short paths.} Suppose $i\to\cdots\to j$ is a nonempty directed path with $\theta_j/\theta_i<1/(1-d)$ and $D_i-D_j$ timelike. We claim
+\begin{equation}\label{chain}
+ \kappa(D_i-D_j)=c(\eta_j-\eta_i)(\xi_i-\xi_j)\ge C.
+\end{equation}
+Both differences are positive, since two negative signs contradict $\theta_j>\theta_i$. Every edge is short as the levels strictly increase. At the internal vertices the consecutive differences of $\eta$ multiply by $r$, and the consecutive drops of $\xi$ by $1/r$. Thus each difference across the path dominates that on the first edge $i\to h$.
+
+Continue beyond $h$ to the first vertex $k$ of degree different from two. The increasing-difference proof of Lemma~\ref{gradient}, starting with $u_1-u_0=\eta_h-\eta_i$, gives
+\[
+ \eta_h-\eta_i\ge\eps\frac{\eta_k}{w(k\rightsquigarrow i)}.
+\]
+In the opposite quiver start with $h\to i$ and continue to the first such vertex $l$. We get $\xi_i-\xi_h\ge\eps\xi_l/w(h\rightsquigarrow l)$. The two traversals in the denominators overlap precisely on $h\to i$, of weight $r$ in the original graph. Their weight product is $r$ times the weight of the path from $k$ to $l$ through that edge. Lemma~\ref{path} now gives \eqref{chain}.
+
+\paragraph{Balancing at the vector itself.} Let $v$ be timelike, either a real root or a division difference. Choose its sign so $av>0$ and $bv<0$. Set $u=-av/bv$. Then $H_u(v)=2\sqrt{\kappa(v)}$. Work in a simple basis where $H_u$ is nonnegative. The integral vector $v$ has nonnegative coordinates there. Consider its support.
+
+A timelike simple in the support contributes at least $2\sqrt C$ by \eqref{C}. A spacelike simple with level outside the interval
+\[
+ \big(u\sqrt{1-d},\ u/\sqrt{1-d}\big)
+\]
+contributes at least $\sqrt t\,d/2$, by the identity in \eqref{sinh} and $-\log(1-d)\ge d$.
+
+Otherwise, all supporting simples are signed duals in one common Euler-dual basis. In that orientation their levels are $\theta_i/r^2$, so any two are within a ratio $1/(1-d)$. The Euler matrix of the duals is $E\invT$; the symmetric pairing of distinct duals counts all directed paths joining their indices. Hence the signs of two supporting duals joined by a directed path must be opposite, since distinct original simples have nonpositive pairings. The sign of $H_u(D_i)$ is the sign of $u-\theta_i/r^2$, so a path between support indices must go from a positive to a negative choice of sign. At most one endpoint can be exactly on the wall.
+
+Every edge of such a path is short. There can be no branching along the path. Two support indices reachable from the same one would lie successively on a directed chain, hence be joined despite having the same sign. The reverse argument excludes two support predecessors. The support in the original simple diagram is therefore a matching, with multiplicity one on each edge.
+
+A nonzero vector supported there cannot be isotropic. For squared length two the support is either a single vertex or one pair with coefficients $1,1$: an edge contributes $x^2-xy+y^2=(x-y)^2+xy$ to half the squared length. The single vertex was assumed spacelike. The pair gives $v=D_i-D_j$ and \eqref{chain} applies. This proves
+\[
+ \kappa(v)\ge\min\{C,td^2/16\}=\frac{(r-1)^5}{16r^7},
+\]
+completing the second proof.
+\end{document}

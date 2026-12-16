@@ -1,0 +1,220 @@
+\section{Recovering the order from the contracting line}\label{s:order}
+How can we use a plane defined by $U$ to find $U$ itself? For all the
+orders that need to be considered, the plane comes from a \emph{single}
+Laurent matrix in vertex labels. Its kernel gives one of the two axes,
+up to a known type of change of coordinates. The signs of that axis
+undo the change.
+
+\subsection{The labelled matrix}
+Ignore multiplicities when discussing trees and cycles. To each arrow
+$i\to j$ assign an exponent $k_{ij}$, counted with a minus sign on
+reverse traversal. Prescribe period (signed sum) $1$ on a chordless
+cycle traversed with all its arrows, $-1$ against them, and $0$ for a
+mixed cycle. An order is \emph{compatible} if its indicators of backward
+arrows have these periods. This is the part of the cyclic-order theory
+of \cite{FN,Ne} that we need; Lemma~\ref{l:cycles} proves the precise
+statement for seed orders.
+
+Choose a spanning tree of the underlying connected graph and set its
+exponents to zero. To determine a nontree exponent, take
+its arrow followed by the tree path back, split at chords recursively,
+and sum the prescribed periods on the pieces with inherited traversal.
+Chords cancel. A cycle of length $m$ yields at most $m-2$ pieces since
+length minus two is additive under a split. This defines $k$ in
+polynomial time even if there is no compatible order. If there is one,
+its indicators can be changed to $k$ by adding $h_i-h_j$ on each arrow:
+choose integer $h$ along the tree to kill its exponents and then the
+periods force the remaining exponents.
+
+With $p=-t$, set the diagonal of $M(t)$ equal to $1+t$ and use
+\[
+ (M_{ij},M_{ji})=(-b p^{k_{ij}},\ b p^{1-k_{ij}})
+              \qquad(i\xrightarrow{b} j).
+\]
+All other entries are zero. This gives $M(-1)=-B$. A change by $h_i-h_j$
+conjugates $M$ by $D_h(t)=\diag(p^{h_i})$. In the indicators of an order
+and listed in that order, the matrix is $U+tU\T$. Therefore with a
+compatible order and frame, up to relabelling,
+\begin{equation}\label{e:label}
+ M(t)=D_h(t)L\T(E+tE\T)L D_h(t)^{-1}.
+\end{equation}
+In particular $S=M(1)$ has the inertia of $G_E$ and
+$f(t)=\det M(t)$ is the characteristic polynomial of $\Phi$.
+
+\subsection{A test on the expanding coordinate}
+Here and below $S$ is indefinite. By Appendix~\ref{s:roots} every
+mutation-acyclic input has a seed order, hence a compatible frame.
+A frame alone is not the seed condition. For $i<j$ test signs $\epsilon_i$ by
+\begin{equation}\label{e:test}
+  \epsilon_i=\epsilon_j\ \Longrightarrow\ U_{ij}\le0,
+  \qquad (\epsilon_i,\epsilon_j)=(-,+)\ \Longrightarrow\ U_{ij}=0.
+\end{equation}
+Call the order \emph{passing} if a left $\rho$-eigenrow of $c_U$ has no
+zero entries and its signs pass \eqref{e:test} after possibly negating
+the whole row. We always require $\rho>1$ simple and largest among real
+zeros for this test.
+
+\begin{lem}\label{l:accept}
+A passing companion with a frame in a connected acyclic system certifies
+mutation-acyclicity.
+\end{lem}
+\begin{proof}
+The hidden symmetric form is indefinite: otherwise the reflections fix
+its radical pointwise and act orthogonally on the positive definite
+quotient, excluding $\rho>1$. The expanding coordinate is a multiple of
+$aL$. By Corollary~\ref{c:sign} a common large exponent $m$ gives the
+prescribed signs to the frame $\pm\Phi^m L$. This is still a frame
+because $\Phi$ is both an Euler isometry and a product of reflections.
+Now use the seed criterion in Appendix~\ref{s:roots}.
+\end{proof}
+
+\begin{lem}\label{l:rotate}
+On a connected mutation-acyclic instance with indefinite $S$, some
+compatible order passes and has a frame.
+\end{lem}
+\begin{proof}
+Start with a seed list of signed roots as in Appendix~\ref{s:roots}: positives before negatives,
+triangular Euler matrix and obtuse within each sign. Keep the labels
+of the input fixed while we change the hidden acyclic quiver at sinks.
+With sink $k$ written last, the old and new Euler forms and the
+reflection $J=s_{e_k}$ are
+\[
+ E=\begin{pmatrix}D&-r\\0&1\end{pmatrix},\quad
+ E'=\begin{pmatrix}D&0\\-r\T&1\end{pmatrix},\quad
+ J=\begin{pmatrix}I&0\\r\T&-1\end{pmatrix},\qquad J\T E'J=E.
+\]
+Thus $J$ carries the contracting vector $\eta$ to a positive contracting
+vector: the new eigenline has a positive generator, and the coordinates
+off $k$ have not changed.
+
+\head{Usually, reflect every column by $J$.}
+The only positive root that changes sign is $e_k$. If present, move it
+first to the end of the positive block. Every later positive column $w$
+satisfies $0\ge\chi_E(e_k,w)=w_k\ge0$, so the move is by commutations.
+The new negative column is obtuse against all the old negatives since
+the old entries $w_k$ for them were nonpositive. This handles every
+case except the presence of $-e_k$.
+
+\head{Exception: $-e_k$ occurs.}
+All other columns $w$ have $w_k=0$: use triangularity on earlier columns
+and $0\ge\chi_E(-e_k,w)=-w_k\ge0$ on later ones. Commute $-e_k$ to the
+end, then put $e_k$ first, leaving the other columns unchanged. The
+symmetric form has not changed in labels, and
+\[
+  \chi_{E'}(w,e_k)=0,\qquad \chi_{E'}(e_k,w)=-r\T w_{\hat k}=-\chi_E(w,-e_k).
+\]
+This is precisely the companion for the input with that label moved
+from last to first. The forward entry is nonpositive for positive $w$.
+Both rules preserve compatibility: commutations involve nonedges, and
+a cyclic shift adds a vertex potential to the indicators. At each step
+the real-root condition is preserved, since $J$ is a reflection and
+$E,E'$ have the same symmetric form.
+
+\head{Why the exceptions stop.}
+Express the contracting vector in the current list. Ordinary steps
+preserve every labelled coefficient. At an exception the other columns
+span the hyperplane $w_k=0$, so only one coefficient changes: the one
+at that label goes from $-\eta_k<0$ to $(J\eta)_k>0$. Each label can
+therefore cause at most one exception.
+
+Reverse the sinks in reverse topological order, repeatedly. Each round
+restores the orientation. From the first round boundary after the last
+exception, let the list be $L$. After $m$ full rounds the columns, tracked
+by label, are those of $\Phi^m L$, since the first sink reflection acts
+first. Their signs eventually agree with those of $a\Phi^mL=\rho^m aL$.
+At this time they are still ordered positives first and obtuse within
+each block. This gives the desired passing order. No bound on this time
+is needed.
+\end{proof}
+
+\subsection{The contracting line chooses the order}
+In the gauge $U+tU\T=U(I-tc_U)$, the right kernel at $\rho$ is the
+contracting line. Compute instead a nonzero $z\in\ker M(\rho)$ in the
+tree gauge. In vertex labels define
+\begin{equation}\label{e:select}
+   J_z=\diag(\sgn z_i),\qquad \boxed{U_*=(J_z S J_z-B)/2.}
+\end{equation}
+\begin{prop}\label{p:choose}
+If a compatible passing order exists, $z$ has no zero coordinate and
+$U_*$ is its companion in labels. On a connected mutation-acyclic input
+with indefinite $S$, any topological sort of the nonzero off-diagonal
+positions of $U_*$ gives a passing order with a frame.
+\end{prop}
+\begin{proof}
+In the passing order choose the sign of the expanding eigenrow $\lambda$
+as in \eqref{e:test}. Then $z_0=U^{-T}\lambda\T$ satisfies
+$U\T z_0=\lambda\T$ and $Uz_0=-\rho\lambda\T$. Commute positives first;
+all necessary swaps are at zero entries. The diagonal blocks are
+obtuse unitriangular, so their inverses are nonnegative by the path
+series. Solve the first equation on the positive block and the second
+on the negative block. Both give strictly positive coordinates. Thus
+$J_z=\pm I$ in this gauge and the formula returns $U$.
+
+Under a gauge change $z$ is multiplied by $D_h(\rho)$ up to scale, and
+$S$ is conjugated by $D_h(1)$. Since $\sgn((-\rho)^k)=(-1)^k$, the
+switches cancel in \eqref{e:select}. This argument required no frame.
+On a positive instance Lemma~\ref{l:rotate} supplies one. A different
+topological sort changes comparisons only at nonedges, so transports
+that frame and preserves the test.
+\end{proof}
+
+\head{A shortcut for computing $z$.}
+On a positive input even the first adjugate column suffices. In a
+compatible seed frame the left kernel of $U+\rho U\T$ is generated by
+$\xi\T L^{-T}$. Its $j$th entry is
+\[
+ e_j\T L^{-1}\xi=\chi_E(LU^{-T}e_j,\xi)=-\rho^{-1} b(LU^{-T}e_j).
+\]
+The vector $LU^{-T}e_j$ is a real root: reflect column $j$ successively
+in columns $j+1,\ldots,n$. The coefficient at each new index $i$ is
+$-\sum_{k<i}U_{ki}v_k$ in terms of earlier coefficients, exactly forward
+substitution in $U\T v=e_j$. Corollary~\ref{c:sign} gives nonvanishing.
+Switches and permutations preserve full support, so no column of the
+rank-one adjugate can vanish.
+
+\begin{ex}[the triangle]\label{x:tri}
+For $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$, take the two
+edges at 1 as tree. Only $2\to3$ has exponent one. Then
+\[
+ M(t)=\begin{pmatrix}1+t&-12&-10t\\-12t&1+t&2t\\-10&2&1+t\end{pmatrix},
+ \quad f(t)=(t+1)(t^2-6t+1).
+\]
+The leading order-two minor of $S$ is negative. At $\rho=3+2\sqrt2$
+the first adjugate column is $((1-\rho)^2,12\rho^2-8\rho,10-14\rho)\T$.
+Its signs are $+,+,-$, giving
+\[
+ U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix},\quad
+ \begin{aligned}
+ A&=(-4\rho,12-16\rho,14\rho-10),\\
+ F&=(4\rho,12-56\rho,46\rho-10).
+ \end{aligned}
+\]
+The signs of $-A$ pass. The first point is $(-1,1)$: our rule looks
+straight along the wall through the anchor. In Section~\ref{s:sweep} this will give us a pivot of height zero.
+\end{ex}
+
+\begin{ex}[a forbidden coincidence]\label{x:fail}
+Set $B=U\T-U$ with
+\[
+ U=\begin{pmatrix}1&-2&-2&2\\0&1&-1&-2\\0&0&1&0\\0&0&0&1\end{pmatrix},
+ \qquad f(t)=(t-1)^2(t^2-7t+1).
+\]
+The displayed order is compatible: the chordless triangles on $123$ and
+$124$ have respectively zero and one backward arrows, the second alone
+being directed. The symmetric matrix is indefinite by its minor on $123$.
+For the larger quadratic root $\rho$ the expanding row
+$(16\rho-2,23\rho-4,1-11\rho,2-10\rho)$ passes with signs $+,+,-,-$.
+Proposition~\ref{p:choose} therefore forces this companion, even without
+a frame. Also $K(U)_{11}=-(\rho+1)(\rho^2-3\rho+1)$
+is negative, so the first projection is spacelike.
+
+Suppose a frame existed. The vectors
+\[
+ v=s_{e_1}e_4,\qquad w=-s_{e_1}e_2,\qquad
+ z=-s_v s_w v=2w-3v=(2,-2,0,-3)\T
+\]
+would represent real roots. Directly $G_U(z-e_1)=0$. The radical is
+fixed by $c_U$, so $p(z)=p(e_1)$. These independent roots have contact
+two, not zero. Theorem~\ref{t:wall} rules this out. By the second part
+of Proposition~\ref{p:choose}, the input is not mutation-acyclic.
+\end{ex}

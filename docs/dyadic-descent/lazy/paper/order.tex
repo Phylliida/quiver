@@ -1,0 +1,112 @@
+\section{The order from a nullvector}\label{sec:order}
+Here $S$ is indefinite. For $U$ at a given order, call it \emph{passing}
+if a left $\rho$-eigenrow of $c_U$ has no zero entries and, up to an
+overall sign, its signs satisfy~\eqref{eq:test}. We will check both
+that $\rho$ is the largest real eigenvalue of $c_U$ and that it is simple.
+
+\begin{lemma}[acceptance criterion]\label{lem:cert}
+Suppose $U$ is passing for its largest real eigenvalue $\rho>1$ and
+has a frame in a connected acyclic system. Then $B$ is mutation-acyclic.
+\end{lemma}
+\begin{proof}
+The hidden $\Phi$ is conjugate to $c_U$. If the hidden symmetric form
+were semidefinite, all reflections would fix its radical pointwise and
+act orthogonally on the quotient, excluding $\rho>1$. Thus the analysis
+of Section~\ref{sec:geometry} applies. Up to scale, the tested row is
+$e^+ L$ by simplicity. By Corollary~\ref{cor:tail}, a common large power
+of $\Phi$ gives all the frame columns the corresponding signs, up to a
+global change. Now use Section~\ref{sec:root}.
+\end{proof}
+
+\subsection{Existence of a passing order with a frame}
+Start on a positive instance with a seed order and a connected acyclic
+representative $Q$. Keep a list of labelled real roots in a positives-first
+order, with the input companion as Euler matrix and nonpositive entries
+within either sign block. We change $Q$, not $B$. At a sink $k$ let
+$R=s_k$ and reverse that sink. With $k$ listed last the old and new Euler
+matrices and the reflection are
+\[
+ E=\begin{pmatrix}F&-r\\0&1\end{pmatrix},\quad
+ E'=\begin{pmatrix}F&0\\-r\T&1\end{pmatrix},\quad
+ R=\begin{pmatrix}I&0\\r\T&-1\end{pmatrix},\qquad R\T E' R=E.
+\]
+In particular $\chi(e_k,w)=w_k$. There are two rules for the list.
+
+\lead{Ordinary.} Unless $-e_k$ occurs, apply $R$ to all columns. If $e_k$
+occurs, first commute it to the end of the positive block: every later
+positive column $w$ has $0\ge\chi(e_k,w)=w_k\ge0$. Only $e_k$ changes
+sign, and the old forward entries against all later negatives were
+$w_k\le0$. These are precisely the additional inequalities needed.
+
+\lead{Exceptional.} If $-e_k$ occurs, every other column $w$ has $w_k=0$.
+For earlier columns use triangularity; for later ones, which are negative,
+use $0\ge\chi(-e_k,w)=-w_k\ge0$. Hence $-e_k$ commutes to the end.
+Put $e_k$ first instead, leaving all other vectors unchanged. They are
+still real roots since the symmetric form did not change. In the new
+form $\chi'(w,e_k)=0$ and
+$\chi'(e_k,w)=-r\T w_{\hat k}=-\chi(w,-e_k)$.
+This is exactly the upper entry for the same input with that label
+moved to the front; it is nonpositive for positive $w$.
+
+These rules preserve compatibility. Commutations involve nonedges,
+and moving the last label to the front changes exponents by a vertex
+potential. Carry the positive eigenvector $c$ at $\rho^{-1}$ by $R$
+in both rules. It remains positive: the new eigenline has a positive
+generator and the other coordinates have not changed. Its expansion
+coefficients in the list, tracked by label, stay fixed in ordinary steps.
+At an exception exactly one changes, from $-c_k<0$ to $(Rc)_k>0$ since
+the others form a basis off $k$. Thus there are at most $n$ exceptions.
+
+Repeat full sink rounds in reverse topological order. Each round restores
+$Q$. After the last exception each full round acts by $\Phi$ on every column:
+the first sink reflection acts first, hence appears on the right in
+$s_1\cdots s_n$. Compare lists by label at the round boundaries.
+By Corollary~\ref{cor:tail} their signs eventually agree with those of
+$e^+L$, giving a passing order with a frame. These rounds are used only
+for existence, never run by the algorithm.
+
+\subsection{Direct selection}
+Compute a nonzero right nullvector $z$ of $M(\rho)$. With $J=\diag(\sgn z_i)$,
+in vertex labels put
+\begin{equation}\label{eq:choose}
+                         \boxed{U_*=(JSJ-B)/2.}
+\end{equation}
+\begin{proposition}\label{prop:choice}
+On a positive instance $z$ has no zero entry. The directed support of
+$U_*$ off the diagonal is acyclic, and any topological ordering gives a
+passing companion with a frame.
+\end{proposition}
+\begin{proof}
+Use the exponents of the compatible passing order just obtained, and
+work in its slots. Take the passing eigenrow $\la$ with its test sign.
+Then $z_0=U^{-T}\la\T$ satisfies
+\[
+                 U\T z_0=\la\T,\qquad Uz_0=-\rho\la\T .
+\]
+Thus it spans the kernel. Commute the positive entries first using
+\eqref{eq:test}. The two diagonal blocks of $U$ are obtuse with
+nonnegative inverses (finite geometric series). Use the first equation
+on the positive block and the second on the negative block: both give
+strictly positive coordinates of $z_0$. Hence $J=\pm I$, and
+\eqref{eq:choose} returns $U$ since $S=U+U\T$ and $B=U\T-U$.
+
+Under a potential change the nullvector becomes $D(\rho)z$ up to scale,
+so $J$ becomes $\pm D(1)J$ and $S$ becomes $D(1)SD(1)$. The changes
+cancel. Thus $U_*$ in vertex labels is independent of the representative.
+Any other topological order changes comparisons only between nonadjacent
+vertices, preserving the sign test and transporting the frame by
+permutation.
+\end{proof}
+
+\lead{Only one adjugate column is needed.}
+At a simple determinant zero the adjugate is nonzero, by differentiation,
+and has rank one. In seed coordinates a left kernel row for $U+\rho U\T$
+is $a\T L^{-T}$. Its $j$th entry is
+$\chi(d_j,a)=-\rho^{-1}e^- d_j$, where $d_j=LU^{-T}e_j$.
+This is nonzero by Corollary~\ref{cor:tail}: $d_j$ is a real root.
+Indeed, start at column $j$ of $L$ and reflect in columns $j+1,\ldots,n$
+in order. At step $i$ the new coefficient at $i$ is
+$x_i=-\sum_{k<i}U_{ki}x_k$ in terms of the preceding coefficients,
+precisely forward substitution in $U\T x=e_j$. Hence the left kernel has no zero coordinates,
+even after a gauge change. Every adjugate column is therefore nonzero
+on a positive instance.

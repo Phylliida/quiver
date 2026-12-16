@@ -1,0 +1,911 @@
+% Reference library
+@st|Speyer–Thomas|Theorem 1.4|1203.0277v1|Acyclic cluster algebras revisited|speyerThomas
+Start with an acyclic quiver on $n$ vertices. An unordered collection of $n$ vectors occurs as the lower columns of a seed precisely under these conditions:
+**Roots.** Each vector is a real root in the initial simple basis.
+**Pairings.** Two distinct vectors of the same sign pair nonpositively.
+**Order.** There is an ordering with all positives before all negatives in which the reflections multiply to the source-first Coxeter product $\Phi$.
+@is|Igusa–Schiffler|Theorem 4.1; §2.2|0901.2590v3|Exceptional sequences and clusters|
+Use the hereditary representation category of an acyclic quiver. Suppose $n$ positive real roots, in a specified order, have reflections whose product equals that of the simple roots in source-first order.
+They are the dimension vectors of the terms of a complete exceptional sequence in that order. The source-first product is the inverse of the Coxeter element in the reference’s convention. Apply the result componentwise if disconnected.
+@signroot|Real-root signs|Speyer–Thomas §5|1203.0277v1|Acyclic cluster algebras revisited|realRoot_nonneg_or_nonpos
+Every real root in the simple basis of the acyclic system has integral coordinates of one sign: all nonnegative or all nonpositive.
+@brt|Buan–Reiten–Thomas|p. 4; Lemma 1.3(d,e)|1005.0276v1|Three kinds of mutation|
+Among distinct exceptional terms, nonzero Hom from $X$ to $Y$ provides a monomorphism or an epimorphism $X\to Y$.
+With $X,Z,Y$ in that order, a mono forces $\operatorname{Ext}^1(X,Z)=0$ when $\operatorname{Ext}^1(Y,Z)=0$; an epi forces $\operatorname{Ext}^1(Z,Y)=0$ when $\operatorname{Ext}^1(Z,X)=0$.
+@nev|Neville|Definition 5.1; Lemmas 4.7, 5.8; proof of Theorem 1.1|2409.17832v2|Mutation-acyclic quivers are totally proper|
+For a seed from an acyclic quiver, $U_t=(C_t^\top G_0 C_t-B_t)/2$ is a unipotent companion of the totally proper cyclic order constructed in §5.
+Orders giving the same companion entry by entry in the original vertex labels are wiggle equivalent. The signed backward-edge sum computes winding by (3.1).
+@fn|Fomin–Neville|Corollary 14.10|2406.03604v3|Cyclically ordered quivers|
+On an induced chordless cycle in a totally proper cyclic order, the winding number is zero for a mixed orientation. It is one for traversal along a directed cycle and minus one for reverse traversal.
+@seven|Seven|Theorems 1.3–1.4; Definition 1.6; Corollary 1.8|1201.4270v5|Cluster algebras and symmetric matrices|
+In a mutation class with an acyclic seed the seed Gram is admissible. Such companions are unique up to simultaneous row/column sign switches, and either signed companion mutation preserves admissibility.
+In our matrix convention the plus rule keeps outgoing entries at $k$, negates incoming ones, and on $i\to k\to j$ replaces $G_{ij}$ by $G_{ij}-G_{ik}G_{kj}$, with the symmetric update. Other entries away from $k$ are unchanged.
+@et|Emiris–Tsigaridas|Theorem 19; Remark 23; Lemma 24|cs/0512072|Computations with one and two real algebraic numbers|
+Univariate integral polynomials admit deterministic real-root isolation with multiplicities and polynomial-size isolating data in polynomial bit time.
+The sign, including zero, of an integral polynomial at a real algebraic number given this way is computable in polynomial bit time. Use degree and coefficient-size bounds covering both polynomials; increase the latter to dominate the degree if needed.
+@tang|Tang|Theorem 1.1 · prior work|https://hexagonmath.org/2611.00163v1|Decidability of mutation-acyclicity|
+Mutation-acyclicity is decidable for skew-symmetrizable matrices.
+This is context for priority and scope; the present proof of a polynomial bound for skew-symmetric inputs does not use that algorithm.
+
+% Foundations
+#base|Quivers & mutation|Definition|§1||MutationAcyclic IsSkew mutate mutateSeq
+Label the $n$ vertices of a finite quiver with no loops or opposite pairs. Write $B=-B^\top$ with $b_{ij}>0$ for $b_{ij}$ arrows $i\to j$. Parallel arrows are allowed. The underlying graph forgets directions and multiplicities.
+**Mutation at $k$.** Negate row and column $k$. For $i,j\ne k$, add the following quantity to $b_{ij}$, using the old entries and $[x]_+=\max(x,0)$:
+$$[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+.$$
+A quiver is **acyclic** if it has no directed cycle. It is **mutation-acyclic** if some finite sequence of mutations, possibly empty, gives an acyclic quiver. These are the YES instances.
+#split|Independent components|Lemma|§8|base|mutationAcyclic_iff_split decideCompD_iff
+Decide connected components independently. The empty matrix and already acyclic components are affirmative.
+> Mutation changes only the component of its pivot because each new arrow comes from a two-step path. The operation is involutive by the signed update, so it cannot disconnect that component either.
+> Restrict a witnessing sequence to each component, or concatenate their witnesses. At most $n$ component calls are needed, none with larger rank or multiplicities.
+#forms|Three forms, one order|Definition|2.1|base|companionAt cartan bil
+Choose a linear order. Write $U$ for the unique upper triangular matrix with ones on its diagonal and $U^\top-U=B$. Thus $U_{ij}=-b_{ij}$ for $i<j$.
+**Obtuse order.** If those upper entries are nonpositive, every arrow points forward. We then write $E=I-N$, where $N_{ij}$ counts arrows $i\to j$, and call $E$ an acyclic Euler matrix.
+**Pairing conventions.** Let $V$ denote either $U$ or $E$. Use columns $v,w$, the Euler pairing $\chi_V(v,w)=v^\top Vw$, and the matrices
+$$G_V=V+V^\top,\qquad B_V=V^\top-V.$$
+The contact $(v,w)=v^\top G_Vw$ is symmetric. The arrow pairing $v^\top B_Vw$ is alternating. Subscripts may be dropped when the basis is clear.
+#root|Reflections & sign changes|Lemma|App. A|forms signroot|IsRealRoot realRoot_reflect
+In the acyclic lattice with pairing matrix $G_E$, simple roots are the coordinate vectors $e_i$. Write $s_v w=w-(v,w)v$ when $(v,v)=2$. Real roots are the images of the $e_i$ under products of the simple reflections $s_{e_j}$.
+Reflection in any real root preserves the real roots, and reverses the signs of only finitely many of them.
+> Each reflection preserves $G$ by expansion. For an isometry $g$ given by a word of simple reflections, $s_{ge_i}=g s_{e_i} g^{-1}$.
+> A simple reflection can change only its own coordinate; by sign coherence a sign reversal requires support there alone, hence the root is $\pm e_i$ by its norm. A finite word reverses only finitely many signs.
+#frame|The frame condition|Definition|2.6|root|IsTransport Frames.IsFrame
+A frame for an ordered $U$ consists of an acyclic Euler matrix $E$ and an integral matrix $L$ of determinant $\pm1$ such that
+$$U=L^\top E L.$$
+Each column of $L$ must be a real root for $E$. Thus a column $v$ in the input lattice has hidden coordinates $Lv$, and all its pairings are preserved. Merely finding a congruence is insufficient.
+#exchange|Adjacent exchanges|Proposition|2.2|forms|Basis.Inv.perform
+If the Euler matrix of a basis is upper unitriangular, so is that of the basis after either adjacent operation $(v,w)\mapsto(s_vw,v)$ or $(w,s_wv)$, or after an individual sign change. The two operations are inverse.
+> Since $\chi(w,v)=0$, the contact $c=(v,w)$ equals $\chi(v,w)$. In the first replacement $\chi(v,w-cv)=c-c=0$; in the second $\chi(v-cw,w)=0$.
+> Reflection preserves squared lengths, exterior zeros persist by linearity, and the signed two-column blocks are unimodular. Applying the other operation undoes the first.
+#slide|Carry a pivot through a block|Lemma|Signed exchanges · local identity|exchange
+Move a pivot $p$ of squared length two from the end of a consecutive block to the front. Keep the pivot vector fixed at each exchange. The effect is
+$$\begin{aligned}&(w_1,\ldots,w_m,p)\\&\longmapsto (p,s_p w_1,\ldots,s_p w_m).\end{aligned}$$
+Other columns do not change. In particular, an orthogonal neighbor can be passed without changing either vector.
+> The adjacent exchange with right pivot sends $(w_m,p)$ to $(p,s_pw_m)$. Repeat to the left. The same pivot passes each term once and never touches that term again.
+> This is the squared-length-two case of the signed braid calculation in the Neville–Thomas draft, “Proper mutations and the signed braid group” (the lemma on runs of adjacent generators). We use the displayed calculation, not a converse from a numerical list to exceptional objects. A real root here must still lie in the Weyl orbit of a simple root.
+#division|Compress a double edge|Lemma|2.4|exchange|kron_string pair_roots
+Let $v,w$ be adjacent basis vectors with $(v,w)=2$, and put $\Delta=w-v$. For $k\ge0$ set
+$$v'=v-k\Delta,\qquad w'=\Delta-v'.$$
+We can put $v'$ in the old slot of $w$ and $w'$ in that of $v$ using $k+1$ signed adjacent exchanges. This is what a single **division** compresses.
+> **The string.** Write $r_j=v-j\Delta$; then $r_{-1}=w$. Since $(\Delta,\Delta)=(v,\Delta)=0$, each consecutive pair has contact two. Hence
+> $$-s_{r_j}r_{j-1}=2r_j-r_{j-1}=r_{j+1}.$$
+> **The slots.** Read the slots in the order initially occupied by $v,w$. After $j$ exchanges they contain $r_j,r_{j-1}$. Negating the first after step $k+1$ gives $-r_{k+1}=w'$ and $r_k=v'$.
+> The same recurrence runs in either direction. Thus for real-root inputs every $r_j$, $j\in\mathbb Z$, is a real root.
+#reverse|Reverse the certificate|Lemma|§2 after 2.6|frame division|reduce_sound cert_connected check_sound
+An obtuse endpoint $E=W^\top U W$ reached by signed exchanges, including divisions, gives a frame $L=W^{-1}$. A connected input gives a connected endpoint.
+> Take the endpoint columns as simple vectors. Undo each exchange: the vectors remain real roots by conjugacy of reflections, also for the expanded divisions. The original vectors then have coordinates $W^{-1}$.
+> **Connectivity.** If the endpoint split orthogonally, all reversed columns would stay in their respective summands; the unimodular list must meet each summand. The Euler pairing across them would remain zero, disconnecting the input.
+#cox|Coxeter identities|Lemma|§3 (3.1–2)|forms|transport_coxeter cox_self tri_factor
+For upper unitriangular $V$, $c=-V^{-1}V^\top=s_{e_1}\cdots s_{e_n}$ preserves $V$, and $\chi(v,w)=-\chi(w,cv)$. Its reciprocal characteristic polynomial is $f(t)=\det(V+tV^\top)=\det(tV+V^\top)$.
+> The equality $Vc=-V^\top$ proves adjunction and isometry. Back substitution in $Vw=-V^\top v$ updates coordinates last to first by exactly the stated reflections.
+> Factoring $V$ from $tV+V^\top$ and transposing proves the determinant identities. A congruence by $L$ takes $c$ to $L^{-1}cL$.
+#exception|An exceptional sequence|Lemma|App. A|is cox root|bil_reflSeq
+A basis of positive real roots with upper unitriangular Euler matrix in the hidden system is an exceptional sequence in dimension vectors. Conversely the positive factors of its Coxeter product in the specified order have zero Euler entries below the diagonal.
+> **Identify the product.** The ordered basis gives an upper unitriangular matrix for the Euler form. In those coordinates the reflection product is its Coxeter matrix. Conjugate back to the simple basis to obtain $\Phi$ and apply Igusa–Schiffler.
+> **Read the Euler entries.** For terms $X,Y$ with dimension columns $x,y$ one has
+> $$\begin{aligned}\chi_E(x,y)&=\dim\operatorname{Hom}(X,Y)\\&\quad-\dim\operatorname{Ext}^1(X,Y).\end{aligned}$$
+> Indeed, map a tuple of vertex maps $f_i:X_i\to Y_i$ to the tuple of arrow defects $Y_\alpha f_i-f_jX_\alpha$ on $\alpha:i\to j$. The domain and target dimensions differ by $x^\top(I-N)y$.
+> The kernel consists of morphisms. To see the cokernel, split an extension at each vertex. Its off-diagonal arrow blocks are arbitrary; changing splittings adds exactly the defects above. This describes extensions and yields the two-term Hom–Ext sequence by taking kernels and cokernels in a short exact sequence.
+> For a later term mapping to an earlier one, both spaces vanish by exceptionality. This gives the zero entries below the diagonal.
+#transfer|Transport of a seed|Lemma|App. A|forms st|seedGram seedOrder
+Start with the extended array $\binom{B_E}{I}$. Mutate only at original vertices, applying the matrix rule also to the extra rows. Denote the current top and bottom blocks by $B$ and $C$, respectively. The bottom columns are the $c$-vectors.
+Then $C$ is unimodular and $B=C^\top B_E C$.
+> At a pivot $k$ use sign coherence of its column to write its sign as $\epsilon$. The lower block changes by $C'=CT$, with
+> $$\begin{aligned}Te_k&=-e_k,\\Te_j&=e_j+[\epsilon b_{kj}]_+e_k\quad (j\ne k).\end{aligned}$$
+> This matrix is unimodular. In $T^\top BT$ the incident entries reverse. The increment off row and column $k$ is
+> $$[\epsilon b_{ki}]_+ b_{kj}+b_{ik}[\epsilon b_{kj}]_+,$$
+> which equals the mutation increment for either sign. Induct from $C=I$.
+#seed|Signed frame criterion|Proposition|2.7|transfer exception frame|seedOrder theoremA
+Mutation-acyclicity is equivalent to the existence of an order with a frame $L$ whose column signs $\epsilon_i$ obey the following two rules for $i<j$:
+$$\begin{aligned}\epsilon_i=\epsilon_j&\implies U_{ij}\le0,\\(\epsilon_i,\epsilon_j)=(-,+)&\implies U_{ij}=0.\end{aligned}$$
+> **From a seed to signs.** Use an acyclic source and the Speyer–Thomas order. Remove signs temporarily: the reflection product is unchanged, so the exceptional-sequence result kills the lower Euler entries. Restoring signs keeps them zero; diagonal one and the skew transport identify the Euler matrix with $U$.
+> **From signs to a seed.** Commute all negative-positive inversions (orthogonal by the requirement). The positive-first list has the Coxeter product, real roots and obtuse same-sign pairs. Speyer–Thomas realizes it as a seed; transport recovers $B$ up to relabelling.
+
+% Coxeter geometry
+#plane|Metric and area|Proposition|3.1|cox|kernel_base kernel_congr
+Let $r=\rho>1$ be a simple largest real zero of $f_V$. Let $P_+$ and $P_-$ be the spectral projections for $r$ and $1/r$, and put $P=P_++P_-$. Its image is the Coxeter plane.
+The rank-one pairing $R(v,w)=-\chi_V(P_+v,w)$ determines both restricted forms:
+$$\begin{aligned}P^\top G_VP&=-(1-r^{-1})(R+R^\top),\\ P^\top B_VP&=(1+r^{-1})(R-R^\top).\end{aligned}$$
+> If $cu=ru$, isometry gives $\chi(u,cw)=r^{-1}\chi(u,w)$. So the functional vanishes on the image of $c-r^{-1}I$, hence on the complementary generalized eigenspaces. Its pairing with the reciprocal line is nonzero by invertibility of $V$.
+> Interchanging the lines gives the reverse statement. Now $R(v,w)=-\chi(P_+v,P_-w)$ and $\chi(P_-w,P_+v)=r^{-1}R(v,w)$ by adjunction. Add and subtract.
+#anchor|Normalize the two rays|Definition|3.3 · (3.3–6)|plane|heightRow kernelPoly heightPoly
+Choose an anchor $e=e_j$ with $R(e,e)\ne0$. Use $\sigma=\operatorname{sgn} R(e,e)$ and define $x,y$ by
+$$Pv=x(v)\,\sigma P_+e+y(v)P_-e.$$
+In these coordinates $R(v,w)=|R(e,e)|x(v)y(w)$. The Coxeter map sends the pair $(x,y)$ to $(rx,r^{-1}y)$.
+Call a projection timelike when $xy>0$ and spacelike when $xy<0$. The normalized height is $x+y$. In particular the anchor has height zero when $\sigma=-1$.
+#rawK|Two rows from one adjugate|Lemma|v2 · direct calculation|cox|kernelPoly eval_kernelPoly
+For an upper unitriangular $V$, take a simple largest real zero $r>1$ of $f(t)=\det(V+tV^\top)$. Write $c=-V^{-1}V^\top$. Define
+$$K=-V^\top\operatorname{adj}(V+rV^\top)V.$$
+Then $K$ has rank one, with $c^\top K=rK$ and $Kc=K/r$. At a unimodular congruence $V'=L^\top V L$ we get $K(V')=L^\top K(V)L$.
+> **One minor suffices.** At a simple determinant zero, some cofactor is nonzero: differentiate the determinant by multilinearity in its columns. The pencil has corank one, so its adjugate has rank one. The same holds for $K$.
+> **Read the two factors.** Since $V+tV^\top=(tI-c)^\top V^\top$, the adjugate product rule gives
+> $$K=-\operatorname{adj}(rI-c)^\top V.$$
+> Write $\operatorname{adj}(rI-c)=u\lambda$, with $u$ a column and $\lambda$ a row. Multiplying by $rI-c$ on each side gives $cu=ru$ and $\lambda c=r\lambda$. Hence $K=-\lambda^\top u^\top V$.
+> The row $u^\top V$ has eigenvalue $1/r$ since $c^\top V c=V$. This proves both identities without choosing a second eigenvector or forming a spectral projector.
+> **Change basis.** For any matrix $M$, the adjugate of $L^\top M L$ is $L^{-1}(\operatorname{adj} M)L^{-\top}$ since $(\det L)^2=1$. The adjugate product rule follows for invertible factors from the inverse formula and then for all matrices by polynomial identity. Substitute in the definition of $K$.
+#geometricK|The same matrix by projection|Lemma|v6.1 · geometric calculation|anchor|kernel_base kernel_congr
+With $V,c,f,r$ as in the plane construction, $K=f'(r)R$ has rank one, obeys $c^\top K=rK$, $Kc=K/r$, and is covariant under unimodular changes of basis. It has the integral polynomial expression
+$$K=-V^\top\operatorname{adj}(V+rV^\top)V.$$
+> At a simple root $\operatorname{adj}(rI-c)=f'(r)P_+$: split off the eigenline and evaluate the cofactor on that summand. The complementary block of $rI-c$ is invertible, with determinant $f'(r)$.
+> Thus $K=-\operatorname{adj}(rI-c)^\top V$ by the definition of $R$. Factor $V+tV^\top=(tI-c)^\top V^\top$ and use $\det V=1$ to obtain the formula.
+> The two eigenvalues and rank follow from the two coordinate functions. Under a basis change the projectors transform by similarity and the Euler form by congruence. This gives the claimed rule for $K$.
+#kernel|Integral spectral rows|Lemma|§3 · computing|:rows|eval_kernelPoly kernel_transport axis_exists
+At the selected order take $V=U$. Use the rank-one matrix
+$$K(V)=-V^\top\operatorname{adj}(V+rV^\top)V.$$
+Choose $j$ with $K_{jj}\ne0$ or reject. For $q=|K_{jj}|$ and $\sigma=\operatorname{sgn}K_{jj}$ set
+$$A=K_{\bullet j}^\top,\quad F=\sigma K_{j\bullet},\quad h=A+F.$$
+The two length-$n$ rows $A,F$ are expanding and contracting, respectively. Their values on a vector determine its mass:
+$$\kappa(v)=v^\top K v=A(v)F(v)/q.$$
+A positive mass is called timelike, a negative mass spacelike. The normalized coordinates are $x=A/q$ and $y=F/q$; we compute with unnormalized rows throughout.
+> **Cross multiplication.** Every two-by-two minor vanishes, so $K_{ij}K_{jk}=K_{jj}K_{ik}$. Equivalently $A^\top F=qK$. The row actions $Ac=rA$ and $Fc=F/r$ follow from those of $K$. Thus $\kappa(cv)=\kappa(v)$.
+> **Exact arithmetic.** The entries of $K$ are evaluations of integer polynomials at an algebraic integer. Neither $q$ nor $f'(r)$ needs to be divided out in any mass comparison: multiply both sides by $q>0$. Whether a genuine input can ever lack such an anchor is settled by the wall argument.
+#positive|Find the crossing|Lemma|4.1 · existence|cox|spectralData_nonempty
+In a connected indefinite acyclic system $E=I-N$, $\Phi=-E^{-1}E^\top$ has largest real eigenvalue $r>1$ with positive eigenvectors $\xi,\eta$ for $r,1/r$. Each eigenspace is a line. Algebraic simplicity is proved separately.
+> **A positive eigenline.** For $t\ge1$ set $H=(tN+N^\top)/(1+t)$. Maximize $s\ge0$ subject to $Hv\ge sv$, $v\ge0$ and $\sum_i v_i=1$. The column sums give a finite upper bound, so compactness gives a maximizer.
+> Connectedness gives $(I+H)^{n-1}>0$ entrywise. Any nonzero slack in the inequality would become strictly positive everywhere after applying this matrix. Rescale and increase $s$, a contradiction. Thus $Hv=sv$ and $v$ is strictly positive.
+> Comparison with $v$ at an extreme coordinate ratio bounds every eigenvalue in modulus by $s$. For another eigenvector at $s$, subtract the largest multiple of $v$ leaving a nonnegative difference. A zero coordinate propagates along edges, so the difference vanishes.
+> **The last crossing.** Repeat the construction for $H^\top$ to get a positive left eigenvector. For any $w>0$ this vector bounds $s$ between the extreme ratios $(Hw)_i/w_i$. Take $w$ to be the positive eigenvector at a fixed parameter to obtain continuity there.
+> At $t=1$, indefiniteness of $2I-N-N^\top$ gives $s>1$. As $t$ grows, $H$ tends to nilpotent $N$, so $s$ tends to zero. At the last crossing $s=1$, the identity
+> $$tE+E^\top=(1+t)(I-H)$$
+> gives the claimed positive nullvectors. A larger real zero would require the spectral radius to return to at least one.
+#flow|Arrow inequality|Lemma|4.2|positive|arrow_ineq tu_arrow
+Write $\theta_i=\eta_i/\xi_i$. For every arrow $i\to j$ one has $\theta_i<\theta_j<r^2\theta_i$.
+> **Attach a flow to each directed traversal.** Put $g_{ij}=\eta_i(rN+N^\top)_{ij}\xi_j$. The eigenvector equations give equal incoming and outgoing totals:
+> $$\sum_jg_{ij}=\sum_jg_{ji}=(1+r)\eta_i\xi_i=:g_i.$$
+> For an arrow $i\to j$ of multiplicity $b$,
+> $$\frac{g_{ji}}{g_{ij}}=\frac{\theta_j}{r\theta_i},\qquad g_{ij}g_{ji}=rb^2\eta_i\xi_i\eta_j\xi_j.$$
+> **Bound the largest ratio.** Let $t$ be the maximum of the ratios in either direction. If $t\ge r$, name the endpoints so $g_{ji}=t g_{ij}$. The other incoming flows at $i$ are at least $1/t$ times the corresponding outgoing flows. Thus
+> $$g_i\ge t g_{ij}+(g_i-g_{ij})/t.$$
+> Apply the same argument at $j$ with all flows reversed. It follows that
+> $$\begin{aligned}(1+t)g_{ij}&\le\min(g_i,g_j),\\rb^2(1+t)^2/t&\le(1+r)^2.\end{aligned}$$
+> **Rule out equality.** Since $b\ge1$ and $t+2+t^{-1}$ increases for $t>1$, equality forces $b=1$, $t=r$ and $g_i=g_j$. Every other incident edge must also attain the extreme ratio, in the opposite sense.
+> Propagating gives single edges with weights $\gamma,r\gamma$ in the two directions, for a common $\gamma=\eta_i\xi_i$. Adding incoming and outgoing totals forces degree two everywhere. Then $G_E$ is the positive semidefinite graph Laplacian, impossible. Hence $t<r$, giving both strict inequalities.
+#simple|Simple Perron root|Proposition|4.1 · simplicity|flow|ellP_yp_pos_comb residue_pos
+For the connected indefinite acyclic model, the largest real zero $r$ of $f_E$ is simple. Put $a=\eta^\top E$, $b=\xi^\top E$; then $a\Phi=ra$, $b\Phi=r^{-1}b$, $g=a\xi>0$.
+> Use the nullvector equations and adjunction. In particular,
+> $$\begin{aligned}(1+r)g&=\xi^\top N\eta-\eta^\top N\xi\\&=\sum_{ij}N_{ij}\xi_i\xi_j(\theta_j-\theta_i)>0.\end{aligned}$$
+> So $\xi$ is not in the image of $\Phi-rI$. As its eigenspace is one-dimensional, a longer Jordan chain is impossible. No bound on subdominant eigenvalues is required here.
+#factor|Normalize the hidden eigenlines|Lemma|v2 · determinant derivative|sink kernel|kernel_transport
+In the connected indefinite acyclic realization, scale the two positive eigenvectors so that
+$$\operatorname{adj}(E+rE^\top)=\eta\xi^\top.$$
+Then with $a=\eta^\top E$ and $b=\xi^\top E$,
+$$a\xi=f'(r),\qquad K(E)=-a^\top b.$$
+In particular $\kappa(v)=(av)(-bv)$ in these coordinates. No diagonal cofactor estimate is required for this normalization.
+> **Determine the sign.** The right and left kernels of $E+rE^\top$ have generators $\eta$ and $\xi^\top$. Write the adjugate as $d\eta\xi^\top$. Differentiating the determinant gives $f'(r)=d\,\xi^\top E^\top\eta=d\,a\xi$ by summing cofactors against the entries of $E^\top$.
+> Both $a\xi$ and $f'(r)$ are positive: use simplicity and the arrow inequality for the former and the largest simple zero of a monic polynomial for the latter. Absorb $d>0$ into $\eta$. Substitution gives the matrix identity.
+> **Coordinate changes.** The adjugate rule preserves the normalization under the source and sink basis changes. The sink calculation identifies the transported positive eigenvectors and the two rows. Thus we may use the same two functionals throughout, without rescaling between chambers.
+#sink|One sink step|Lemma|v2 · basis calculation|simple root|SecFrame.ends
+At a sink $k$, reflect every simple in $e_k$. The new Euler matrix is obtained by reversing the arrows at $k$. Of the left Euler duals $D_i=E^{-\top}e_i$, only $D_k$ changes as a vector in the common lattice, and it becomes $\Phi^{-1}D_k$. A source step is inverse.
+> Number the sink last and write $u$ for the column of incoming weights. The reflection $J$ changes only the last coordinate, to $u^\top x_{\hat k}-x_k$. It has $J^2=I$ and
+> $$E=\begin{pmatrix}D&-u\\0&1\end{pmatrix},\quad J^\top E J=\begin{pmatrix}D&0\\-u^\top&1\end{pmatrix}.$$
+> Thus the two forms describe the same lattice. In particular the reflected simple system has exactly the same real roots: conjugate all generators by $J$ and use that $J$ itself is a Weyl element.
+> For $i\ne k$, $\chi_E(D_i,J e_j)=\delta_{ij}$ since $J$ changes only coordinate $k$. Also $D_k=e_k$. Adjunction gives $\chi_E(\Phi^{-1}D_k,J e_j)=-\chi_E(J e_j,e_k)=\delta_{kj}$ by the displayed block matrix. This identifies the new dual.
+> The transported positive eigenvectors are $J^{-1}\eta,J^{-1}\xi$: each belongs to the new positive line by similarity and keeps the other coordinates. Consequently the same two functionals in the new basis still have the forms $a,b$ for these vectors.
+#clock|Move one clock at a time|Lemma|§4 · (4.3–4)|sink|ev_phiU_tclass exists_section_of_u
+The Euler-dual bases are $D_i=E^{-\top}e_i$ and $I_i=E^{-1}e_i=-\Phi D_i$. For $h_u=a-ub$, the level of $v$ is the positive parameter $u=(av)/(bv)$ at which $h_u(v)=0$, when the ratio exists and is positive.
+The levels of $\Phi^k D_i$ are $r^{2k-2}\theta_i$. By source and sink reflections we can select, simultaneously for all labels $i$, the representative of level $s_i$ satisfying
+$$u/r^2<s_i\le u.$$
+> Directly $aD_i=-\eta_i/r$, $bD_i=-r\xi_i$; the ratio $(av)/(bv)$ gains $r^2$ under $\Phi$.
+> **Change a single level.** A sink step divides the level of the changed dual by $r^2$ and leaves the others alone; a source step multiplies it by $r^2$.
+> **Choose the section.** The arrow inequality persists under each move: dividing a sink maximum by $r^2$ reverses the adjacent comparisons and preserves their strict ratio bounds. Repeatedly lower maxima above $u$, then raise minima at most $u/r^2$. Each move advances a single label toward its unique representative.
+#wall|Wall theorem|Theorem|4.3|clock root|SecFrame.ends axis_chamber cut_section
+Fix $u>0$ and $h_u=a-ub$. Its zero-height real roots are precisely
+$$\{\pm\Phi^kD_i:r^{2k-2}\theta_i=u\}.$$
+In the simple basis with $u/r^2<s_i\le u$ for each clock, $h_u\ge0$ on simples, its zeros are nonadjacent sinks, and $h_{u+\varepsilon}>0$ there for small $\varepsilon>0$.
+> **Test the endpoints.** In the simple basis chosen by the clocks, write $v_i$ for the current simple vectors and $D_i,I_i,N$ for the current duals and arrow matrix. Then
+> $$v_i=D_i-\sum_j N_{ij}D_j=I_i-\sum_j N_{ji}I_j.$$
+> Let $s_i$ be the current level of $D_i$. Using $I_i=-\Phi D_i$, we obtain
+> $$h_{s_i}(v_i)=\sum_j N_{ij}(-bD_j)(s_j-s_i),$$
+> $$h_{r^2s_i}(v_i)=r^2\sum_j N_{ji}(-b\Phi D_j)(s_i-s_j).$$
+> Each incident summand is positive by the arrow inequality. Since no vertex is isolated, at least one endpoint value is positive. Interpolate linearly on $s_i\le u<r^2s_i$: a zero is possible only at the left endpoint, at a sink. Moving slightly to the right makes every value positive.
+> **Identify the zero roots.** Sign coherence forces every zero-height root to be supported on the zero sinks. They are pairwise nonadjacent, so its squared length is twice the sum of the squares of its integral coefficients. It is a single signed simple.
+> Conversely, a translate of level $u$ is the chosen dual at its vertex, which has maximum level and so is a sink. There its dual equals its simple vector.
+#spacelike|Spacelike root lines|Corollary|4.4|wall factor|slice_pset'
+Among real roots, exactly the signed projective translates have spacelike projection. Independent real roots on the same spacelike line have full symmetric pairing zero.
+> In the hidden basis $\kappa(v)=(av)(-bv)$, so negative mass is equivalent to $av$ and $bv$ having the same nonzero sign.
+> A spacelike vector lies on exactly one line $av-u bv=0$ with $u>0$. Apply the wall theorem: the corresponding roots are signed, mutually orthogonal simples up to repetitions of their lines.
+#tails|Read the eventual signs|Corollary|4.5|wall|pq_ne_zero perron_regular'
+For each real root $v$, neither $av$ nor $bv$ vanishes, and $\Phi^k v$ eventually has sign $\operatorname{sgn}(av)$ as $k\to+\infty$.
+> Choose a parameter strictly between walls. In that chamber every nonzero root has absolute height at least the smallest simple height. So $|r^k av-u r^{-k} bv|$ is bounded away from zero for every integer $k$.
+> The two tails exclude vanishing of either coordinate. In the positive tail the first term dominates. A finite basis change reverses only finitely many root signs, and these iterates have unbounded height.
+#completewall|Orient the zero roots|Corollary|4.6|tails factor|axis_exists cut_orients make_slice
+Any independent set of zero-height real roots can be made positive while keeping all strictly positive-height roots positive. In a frame, for each $s>0$ the row $A+sF$ corresponds up to a common sign and a positive factor to $a-ub$ for $u$ a positive multiple of $s$.
+> Reflect at exactly the mutually nonadjacent zero sinks whose sign needs changing. These reflections commute and preserve all simple heights.
+> **Transport the height.** With $U=L^\top E L$, factor the same matrix in two ways:
+> $$A^\top F=qK(U)=q(aL)^\top(-bL).$$
+> The two tails show $K_{jj}=-(aLe_j)(bLe_j)\ne0$ at every label. The factors satisfy $A=d\,aL$, $F=-(q/d)bL$ for a nonzero $d$. Negate $L$ if necessary so $d>0$. Now $A+sF=d(a-ub)L$ with $u=sq/d^2$.
+
+% Ordering
+#test|Expanding sign test|Definition|5.1|seed kernel
+Assume $f_U$ has simple largest real zero $r>1$. The order passes if a row $\lambda$ with $\lambda c_U=r\lambda$ has no zero entries and one of $\lambda,-\lambda$ gives signs satisfying the two signed-frame inequalities.
+One can use the row $A$ computed from the adjugate. The right nullvector used to select the order is a different vector.
+#pass|A frame plus signs suffices|Proposition|5.2|test tails factor|two_test_mutationAcyclic sign_back
+A connected frame and a passing order certify mutation-acyclicity.
+> A semidefinite acyclic realization is impossible here: $c$ fixes the radical of $G$ and acts orthogonally on its positive quotient, excluding $r>1$.
+> In the indefinite realization the test row is proportional to $aL$. One sufficiently large power gives the desired signs simultaneously on all columns of $\Phi^k L$, up to an overall negation. Isometry and root preservation give another frame. Invoke the signed frame criterion.
+#period|Signed winding periods|Definition|§5 · periods|forms|InLambda
+An arrow carries $k=0$ forward in a linear order and $1$ backward. Traversal against an arrow contributes $-k$, not $1-k$. An order is compatible when the sum on each chordless cycle is $+1$ along an oriented cycle, $-1$ against it and $0$ on a mixed cycle. The reverse entry of the Laurent matrix, in contrast, uses exponent $1-k$.
+#published|Use total properness|Lemma|A.1 · via papers|period seed nev fn|neville_fn
+The cyclic closure of the seed order has period $+1$ or $-1$ on each directed chordless cycle, according to traversal, and zero on each mixed chordless cycle.
+> Keep the original labels even after reordering vertices. The seed companion is $(C^\top G_E C-B)/2$, exactly Neville’s $U_t$. Neville’s existence result gives that very matrix in a totally proper cyclic order. The labelled companion criterion identifies the two cyclic orders up to wiggles.
+> Wiggles only swap nonneighbors, and a cyclic shift adds vertex differences, so neither changes any signed period. These periods are the winding numbers, to which the Fomin–Neville criterion applies. Merely knowing that some totally proper order exists would not suffice.
+#marked|Count backward edges|Lemma|A.1 · direct|period seed|cntA_chordless neville_fn
+In every order of a seed as in the signed frame criterion, the signed period around a directed chordless cycle is one along the arrows. A mixed chordless cycle has period zero.
+> Mark arrows with positive seed Gram entry. These are the backward arrows, always from negative to positive, so two consecutive directed edges cannot both be marked.
+> Along $i\to k\to j$ mutation gives $G'_{ij}=G_{ij}-G_{ik}G_{kj}$ by the seed update, which changes only one endpoint.
+> **Triangles.** A directed triangle has exactly one mark. In a mixed triangle with shortcut $i\to j$, its weight grows by the full path product, forcing its mark to be the sum of the two path marks.
+> **Shorten a cycle.** For longer chordless cycles collapse such a path by mutation and omit its middle vertex; the new shortcut has the same mark sum, and no other chord arises.
+> **Alternating cycles.** For alternating cycles mutate at a cycle source first. For a positive column the neighboring columns and pivot undergo one common reflection and the incident marks remain zero; otherwise both marks complement. Reversing the edges preserves their signed difference. The new cycle is mixed with a two-step path. This reduces the length in every case.
+#tree|The Laurent gauge|Lemma|5.3|period|coeff_spec gauge_eq counted_spec coeff_bound
+Trying every order would leave a factorial search. For a connected input compute integer arrow exponents $k$ without guessing an order, with $|k|\le n-2$. Put $M_{ii}(t)=1+t$, use zeros on nonedges, and for each $i\to j$ of weight $b$ set
+$$M_{ij}=-b(-t)^k,\qquad M_{ji}=b(-t)^{1-k}.$$
+For any compatible order, in the original vertex labels,
+$$M(t)=D(t)(U+tU^\top)D(t)^{-1}$$
+with $D_{ii}=(-t)^{d_i}$ for integers $d_i$. The construction takes polynomial time.
+> **Construct.** Set the cochain to zero on a spanning tree. For each nontree edge go along its arrow and return via the tree. Split at any chord and add the two recursively computed periods. Chord contributions cancel.
+> **Count the pieces.** A length-$m$ cycle has at most $m-2$ terminal pieces, since the sum of lengths minus two per piece stays fixed. The binary recursion has at most $2m-5$ calls. Find a chord by testing all nonconsecutive vertex pairs. Repeat for at most $\binom n2$ original edges. This also bounds the absolute exponent, even when the periods are inconsistent.
+> **Verify the gauge.** For a compatible order add vertex differences $d_i-d_j$ to normalize along the tree; periods are unchanged, so the remaining values equal the computed ones. Adding a difference is diagonal conjugation. The recipe and complexity bound still make sense without compatibility.
+#inertia|What the pencil remembers|Corollary|§5; A.2|tree :period cox|seed_label signed_label det_gauge
+Let $M(t)$ be the tree-normalized pencil and $S=M(1)$. On a mutation-acyclic input, $S$ agrees with the seed Gram $G$ up to simultaneous row and column sign switches. It has the inertia of $G_E$.
+Also $M(-1)=-B$, and $f=\det M$ is the acyclic Coxeter polynomial. A chordless cycle has an odd number of positive Gram edges precisely when it is directed.
+> Apply the gauge to the compatible seed order. $D(1)$ consists of signs, and at $-1$ the exponents disappear. Take determinants and use the frame congruence.
+> Backward arrows are exactly the positive Gram edges, so reduce the periods modulo two.
+> Conversely any discrepancies with even parity on every chordless cycle sum to zero mod two on every cycle by splitting; choose signs along the tree to remove them.
+#switch|Recover the companion|Proposition|5.4|tree test|dual_positive tri_agree phase_rule switchS_eq
+If a compatible order passes and $0\ne z\in\ker M(r)$, it has full support. With $J_z=\operatorname{diag}(\operatorname{sgn}z_i)$ the companion in vertex labels must be
+$$U_*=(J_z S J_z-B)/2.$$
+> Choose the sign of the passing eigenrow $\lambda$ that meets the signed inequalities. For this row, put $z_0=U^{-\top}\lambda^\top$. The eigenrow equation gives
+> $$U^\top z_0=\lambda^\top,\qquad Uz_0=-r\lambda^\top.$$
+> Commute negative-positive inversions, which are nonedges. On the initial positive block solve $U^\top z_0=\lambda^\top$ forwards. At each step subtract a sum of nonpositive entries times previously positive coordinates, so the answer is positive.
+> On the final negative block solve $Uz_0=-r\lambda^\top$ backwards for the same reason. These triangular solves use disjoint blocks, and together give $z_0>0$.
+> The simple kernel in the gauge is proportional to $D(r)z_0$. The sign of each diagonal factor equals its sign at one, so $J_z S J_z=U+U^\top$. Subtract $B$.
+#rotate|Sink reversals on a seed|Lemma|5.6 · sink step|:period sink slide|select_exists_lambda_cls
+In a connected indefinite acyclic realization take a positive-first compatible signed seed list. Reverse a sink $k$ of that realization. One can keep the same input quiver and a list of the same kind up to nonedge swaps and a cyclic shift.
+An **exceptional step** means that $-e_k$ occurs in the list. During repeated sink reversals, a given label can cause at most one such step.
+> Use the sink calculation with incoming weights $u$ and $J=s_{e_k}$. The new Euler matrix is $E'=J^\top E J$ and the new contracting column is $J\eta>0$.
+> **Ordinary step.** If $-e_k$ is absent, apply $J$ to every column. Only $e_k$ could change sign. First commute it past later positives $w$: $0\ge\chi_E(e_k,w)=w_k\ge0$. Its pairings with the old negatives are nonpositive by the same formula. Thus the new list satisfies the sign conditions.
+> **Exceptional step.** Otherwise every other $w$ has $w_k=0$, by triangularity for earlier terms and same-sign obtuseness for later ones. Commute $-e_k$ to the end. Slide it to the front as a fixed pivot and then apply the same coordinate change $J$ to the entire list. Each other column is reflected twice, since $s_{-e_k}=J$ and $J^2=I$. The pivot becomes $e_k$.
+> To check the quiver, for each other column $w$ we have
+> $$\chi_{E'}(e_k,w)=-u^\top w_{\hat k}=-\chi_E(w,-e_k).$$
+> Thus the skew entries in persistent labels agree, and the new first term pairs nonpositively with positives. The remaining entries are unchanged. Cyclic shift preserves periods because it adds only vertex differences to the order exponents.
+> **Count exceptions.** Expand $\eta$ in the labelled columns, and $J\eta$ in the new ones. In the ordinary case the coefficients agree. In the exceptional case the other columns have zero $k$th coordinate, so only the pivot coefficient changes, from $-\eta_k$ to $(J\eta)_k>0$. That label cannot be exceptional again.
+#select|A passing order exists|Theorem|5.6|inertia rotate switch tails|order_complete select_exists_lambda_cls
+If the connected input is mutation-acyclic and $S$ is indefinite, then the required spectral root exists. A compatible order passes and admits a frame. Every topological sort of the off-diagonal support of $U_*$ does too.
+> Start with a seed frame. Repeat rounds reversing sinks in reverse topological order, which restores the orientation after each round. After the finitely many exceptions, each whole round applies $\Phi$ by label.
+> The signs eventually equal those of $a\Phi^k L=r^k aL$. Thus the current list passes. The sign rule recovers that companion; another topological sort can differ only on nonedges, preserving compatibility, the frame and the test.
+#opp|First column by reversal|Remark|5.7 · shortcut|select|column_support
+If the input is connected and mutation-acyclic with $S=M(1)$ indefinite, then every entry of $\operatorname{adj}M(r)$ is nonzero.
+> The right kernel has full support by the passing-order theorem, before any particular column is chosen. The opposite quiver is mutation-acyclic because reversal commutes with mutation.
+> Reverse the traversals of the fundamental cycles, keeping the same tree and splits. Exponents on reversed arrows are unchanged, so its pencil is $M(t)^\top$; $S$ and $f$ are unchanged.
+> Apply the same right-kernel result to get left support. At a simple determinant zero the adjugate is nonzero of rank one, with these two kernel lines as column and row spaces.
+#dual|First column by dual roots|Remark|5.7 · direct|select tails|dual_root other_root tri_nonzero column_support
+In the compatible transported system no column of $\operatorname{adj}M(r)$ vanishes. For a passing order each entry in a column is also nonzero.
+> Before gauging, the left kernel is spanned by $\xi^\top L^{-\top}$. Its $j$th component is $\chi_E(LU^{-\top}e_j,\xi)=-r^{-1}b(LU^{-\top}e_j)$.
+> Reflect column $j$ successively in the later columns in increasing order. At step $i$ the coefficient gained is $-\sum_{k<i}U_{ki}v_k$, forward substitution for $U^\top v=e_j$. Hence the argument of $b$ is a real root.
+> Nonvanishing and diagonal conjugation give full left support. Combine with the positive right kernel before gauging and the rank-one adjugate identity.
+#anycol|Allow any nonzero column|Lemma|5.7 · alternative|select
+For the matrix $M(t)$, if the first adjugate column is not required, at most $n$ column attempts suffice to find a nonzero kernel vector at a simple zero.
+> Differentiate the determinant by multilinearity. A zero adjugate would make the derivative zero, contradicting simplicity.
+> Every nonzero column belongs to the kernel. Right support follows on YES instances from the sign rule. This changes the column-selection convention, not the decision problem.
+#twotest|Two tests for the wild case|Corollary|5.2 + 5.6|pass select :column|two_test_iff_U runOrder_complete
+For a connected input with indefinite $S$, once the spectral and support prerequisites and topological sort succeed, mutation-acyclicity is equivalent to the selected order passing and admitting a frame. Failure of a prerequisite is negative.
+> Necessity is the selection theorem and the chosen adjugate-column lemma. Sufficiency uses only the signed frame argument.
+> Compatibility is a tool for completeness, not a condition silently assumed on an arbitrary accepted input.
+
+% Adjacent descent
+#cross|The local crossing rule|Algorithm|§6 · neighbors|division kernel|choose step
+Give label $i$ the vector $e_i$, negating it if its height under $h=A+F$ is negative. A label follows its vector even when its position changes. A label at height zero is frozen: its column must not change.
+**Compare the neighbors.** Negative contact blocks an attempted crossing. At zero contact simply swap positions. At positive contact $c$, call the shorter vector $v$ and the taller $w$, with heights $a\le b$. In a tie require $a=b>0$ and $c=1$, and take the smaller label as $v$.
+**Close double edge.** If $c=2$ and $b<2a$, use $\Delta=w-v$ and compute
+$$\begin{aligned} k&=\left\lfloor\frac{a}{b-a}\right\rfloor,\\ v'&=v-k\Delta,\\ w'&=\Delta-v'.\end{aligned}$$
+**Other positive contacts.** Keep $v$ and replace $w$ by $w-cv$, negating the result only if its height is negative. This negation is called a flip.
+**After the move.** Interchange the labels’ positions. Reject any increase in height or change to a frozen column. Apply the chosen route’s additional tests, including any test required before searching for $k$.
+#packet|A sweep without priorities|Algorithm|Local descent|cross
+If the current basis is not obtuse, choose **any** two labels of positive contact. Call the shorter one the traveller, using the crossing rule in a tie. Move it toward the other endpoint one slot at a time, recomputing the local comparison at each crossing.
+**When to stop.** Stop on reaching and crossing the partner, or as soon as the traveller’s vector changes. It is also legal to stop immediately after any positive-contact crossing. Follow the chosen local checks and reject a blocked attempt. Do not abandon a sweep after swaps alone.
+**A deterministic version.** Choose a positive pair of smallest slot distance, break ties by labels, and stop at the first positive crossing. The polynomial-time version chooses differently, later.
+> A sweep uses at most $n-1$ crossings. If it meets only zero contacts before the endpoint, both endpoint vectors are still the original ones, so the last crossing has positive contact. Consequently every successful sweep includes a strict crossing. “Strict” means positive contact, even when the heights do not drop.
+> The freedom to stop after a strict crossing lets us specify the dyadic strategy separately, without making recorded heights part of the local geometry.
+#sweeps|Dyadic scheduling|Algorithm|Runtime · 6.2|packet|select sweep prior_spec select_spec
+This is the efficiency rule. The basic sweep needs no epoch. Here we want a polynomial bound on the number of moves **between** substantial drops.
+**1. Set priorities.** At the start of an epoch record $r_i=h(X_i)$ for each label $i$ with current column $X_i$. Order labels by the pair $(r_i,i)$. Earlier and later refer to this fixed priority, not slot position.
+**2. Choose the pair.** Take the earliest target $j$ having positive contact with an earlier label. If none exists, return the obtuse basis. Choose its closest eligible earlier partner $i$ in slot distance, breaking ties by label.
+**3. Sweep.** The traveller is the currently shorter of these two labels, using the tie rule. Move that label toward and past the other endpoint, one slot at a time. Recompare the current neighbors before each crossing. A blocked crossing rejects.
+**4. Restart or continue.** After each crossing check for a label with $r_i>0$ and $2h(X_i)\le r_i$. If found, keep the change, interrupt the sweep and return to step 1. If no restart is due, continue toward the partner; on crossing it return to step 2. The priority argument below shows that an intermediate change of traveller cannot occur without a restart on a surviving projected run.
+#gap|Dihedral gap|Lemma|6.6|root|wall_gap strict_gap
+Let independent real roots $v,w$ have positive heights $a,b$ under a nonnegative simple functional and contact $c>0$. Then $a^2+b^2>cab$. For a strictly positive functional there are no ties and the taller positive root dominates the shorter coordinatewise.
+> **Contact one.** The inequality holds immediately and $v-w$ is a real root, since it equals $s_wv$.
+> **Larger contacts.** Put $v_0=w,v_1=v$ and continue in both directions by
+> $$v_{j+1}=cv_j-v_{j-1}.$$
+> Consecutive contacts stay $c$, so each step is a negated reflection. If $h_j$ denotes the height of $v_j$, substitution gives
+> $$h_j^2-h_{j-1}h_{j+1}=a^2+b^2-cab.$$
+> If the right side were nonpositive, two consecutive positive heights would force all heights to be positive, in both directions. Sign coherence would make all these roots positive, yet $s_wv_j=-v_{-j}$ reverses them. They are infinitely many: the coefficients of $v$ in the pair $v,w$ grow strictly for $j\ge0$. A reflection can reverse only finitely many signs.
+> **Ordering.** Equal positive heights now force $c=1$. For a strictly positive functional, equality is impossible because the difference would be a nonzero root of height zero. The strict ordering cannot change in the connected cone of positive functionals. Pass to the limit at each coordinate functional to obtain weak coordinatewise dominance.
+#ties|Resolve ties on the wall|Corollary|6.7|gap completewall spacelike|Atlas.tie Atlas.compare
+At positive contact a tie requires positive height and contact one. Either endpoint can be made shorter by a strictly positive functional in a completion keeping the whole current list positive.
+> Two independent frozen roots are orthogonal. At positive equal heights the dihedral inequality gives $2>c$.
+> At contact one $w-v$ is a height-zero root independent of the current frozen columns by the basis property. Prescribe its sign along with theirs.
+> A small perturbation toward a strictly positive row now orders the two as desired. Strict comparisons require only preserving one inequality.
+#drops|Halving and freezing|Lemma|6.8 · local|gap ties cross|gap_drop close_move change_exists
+On a genuine frame no crossing at nonnegative contact increases a height or changes a frozen vector. Every division and every ordinary sign reversal drops the taller height below half its previous value.
+> A division leaves heights $u=a-k(b-a)$ and $b-a-u$, both at most $b-a<b/2$.
+> A flip outside division needs $c\ge3$ and $a>0$. The gap excludes $1\le b/a\le2$ since $a/b+b/a\le5/2$. Hence $ca-b<a^2/b<b/4$.
+> Ordinary subtraction cannot increase height. At a positive contact a frozen label is the pivot and stays fixed. This explains why counting strict height decreases alone cannot bound the number of crossings.
+#brtbridge|Route by Hom–Ext arrows|Lemma|6.9 · via paper|brt exception ties|route_lemma Atlas.route
+In a positive list with triangular Euler Gram, the shorter endpoint of a positive contact has nonnegative contact with every intervening root. Either endpoint works at equal heights.
+> Choose the completion and a strictly positive auxiliary functional making the intended comparison strict. For the ordered triple $X,Z,Y$ in the exceptional sequence, $\chi(X,Y)>0$ gives nonzero Hom.
+> A mono $X\to Y$ is forced if $X$ is shorter, an epi if $Y$ is shorter.
+> The two implications from Buan–Reiten–Thomas then exclude $\operatorname{Ext}^1(X,Z)$ or $\operatorname{Ext}^1(Z,Y)$ respectively, since the opposite ordered Ext vanishes. Thus the required Euler pairing is nonnegative.
+#monoe|Route by image splitting|Lemma|6.9 · direct|exception ties|route_lemma mono_or_epi Atlas.route
+A traveller with positive contact to its partner cannot encounter a negative intermediate contact in the initial list. This includes either choice in a legal tie.
+> Orient and make the comparison strict as in the tie lemma. Let $X,Z,Y$ be the ordered exceptional terms. Take a nonzero map $f:X\to Y$ and write $J_f$ for the image.
+> **Why one case is forced.** If the kernel is nonzero, $\operatorname{Hom}(J_f,X)=0$ by the scalar endomorphism property of $X$. Apply the hereditary exact sequence to $J_f\subset Y$ and $\operatorname{Ext}^1(Y,X)=0$ to get $\operatorname{Ext}^1(Y/J_f,X)=0$, hence $\operatorname{Ext}^1(Y/J_f,J_f)=0$ by $X\twoheadrightarrow J_f$. Thus $J_f$ splits off $Y$, and equals $Y$. So the map is mono or epi.
+> **Exclude the unwanted Ext.** In the mono case $\operatorname{Ext}^1(Y,Z)=0$ surjects onto $\operatorname{Ext}^1(X,Z)$; in the epi case $\operatorname{Ext}^1(Z,X)=0$ surjects onto $\operatorname{Ext}^1(Z,Y)$. The height comparison determines the case.
+#noreturn|A pair cannot meet again|Lemma|Stationary crossings|cross
+Consider a segment with a distinguished target $y$ and a set of fixed pivot vectors. Their relative order can change only by swapping orthogonal pivots. The target vector can change only on crossing one of these pivots $x$: contact zero swaps slots, contact $c>0$ replaces $y$ by $y-cx$, and negative contact blocks. Ignore labels outside this list.
+Then a pivot and the target cannot meet twice with **either** meeting strict. A meeting means a completed crossing, including a swap.
+> **Choose the shortest offending interval.** Its endpoints are meetings of $x$ with $y$, at least one strict. They must be consecutive meetings of this pair: otherwise shorten toward a strict endpoint.
+> Immediately after the first meeting the contact is negative if it was strict, zero otherwise. Without an intervening strict subtraction by some pivot $z$ nonorthogonal to $x$, it cannot reach the value required at the second meeting. This includes the possibility that the first meeting was only a swap.
+> **Trap the blocker.** The pivot $z$ cannot pass $x$. Immediately after the first meeting and immediately before the last there is no pivot between $x$ and $y$. Thus $z$ must enter and leave that interval by crossing $y$. One such meeting was strict. This is a shorter offending interval, a contradiction.
+#straight|Only a later label changes|Lemma|§6 · priorities|sweeps|Change.priority cross_exists
+In a crossing of positive contact which does not restart, the earlier priority is the fixed pivot. On arbitrary input require a flip to halve the taller height, or impose the explicit limits of the box route. The conclusion on that route is needed only for valid frames.
+> Division always restarts. The half-drop condition rules out a flip. Thus $b-ca>r_y/2\ge b/2$ where $r_y$ is the recorded height of the changed label.
+> For pivot label $x$ and changed label $y$ this gives, even when $a=0$,
+> $$r_x\le2a\le2ca<b\le r_y.$$
+> This uses the restart rule and monotone heights, not any spectral hypothesis.
+#barrier|First-repetition barrier|Lemma|6.4 · combinatorics|straight noreturn|barrier_step guard_valid epoch_ok
+Suppose flips at least halve the taller height and negative attempts reject. Dyadic scheduling gives at most $\binom n2$ completed sweeps without restart per epoch and at most one interrupted sweep. This holds even without a hidden frame.
+> **One target.** For the earliest eligible target $j$, labels earlier than $j$ are mutually obtuse. Write $i$ for its closest eligible earlier partner. A traveller passes intervening earlier labels only orthogonally: if it is $i$, use obtuseness; if it is $j$, use the closest-partner choice. Negative attempts reject.
+> **Refinement of the local rule.** Any remaining intermediate label is later than $j$. Before a restart, the earlier of two labels at a strict crossing is the fixed pivot. Hence the traveller stays fixed through all intermediate steps unless a restart occurs. A restart is after a strict crossing, so stopping there is allowed. At an uninterrupted endpoint $i$ changes $j$, never the other way round.
+> **One stage.** No vector earlier than $j$ changed. The next target cannot be earlier. While $j$ stays the target, erase labels later than $j$ from the ordering. Earlier labels are now fixed pivots. They cross each other only orthogonally, and $j$ changes only at successive strict endpoint crossings. The no-return lemma permits at most one per earlier label.
+> Sum the numbers of earlier labels over all possible targets. This is a count, not a cutoff, on the projected route.
+#valid|Unblocked sweeps|Theorem|6.4|packet drops :route completewall|pick_trip walk_ok sweep_ok
+On a genuine frame in a connected indefinite system, any sweep obeying the local stopping rule can carry out all its requested crossings. It never blocks, fails a tie or changes a frozen column. Extra rejection tests are checked separately.
+> **At the start.** Orient the current independent frozen roots positively in one completion. All remaining columns have positive height, hence are positive roots in this same completion. The route lemma says the intended traveller has nonnegative contact with every intervening column, including for a legal tie.
+> **During the sweep.** Until a stop the traveller’s vector is unchanged, as are all as yet unvisited columns. Each requested contact is therefore still the one just certified. At a positive crossing, use the tie and drop lemmas on the current basis. If the traveller changes, this sweep is over.
+> In the shortest-distance version every earlier intermediate contact of the traveller must be zero, since a positive one would exhibit a closer pair. Only the endpoint needs a strict move. No height priorities enter this argument.
+% Projection tests
+#periodbasis|One period, one basis|Lemma|Short §1|clock spacelike completewall|Free.periods
+Call a vector central if $\kappa(v)<0$ and $r^{-1}\le -A(v)/F(v)<r$. Every central real root is, up to sign, an element of one common Euler-dual basis.
+> Spacelike real roots are signed translates of $D_i$. Their wall levels in the original and observed coordinates differ by one positive scaling. Consecutive levels for a label have ratio $r^2$.
+> The clock construction realizes the representatives of any such half-open period simultaneously. For a left-closed interval shift its upper end slightly down, using local finiteness of the levels. This is a basis of the full lattice, not of the projection plane.
+#three|No three in one period|Lemma|Short §2|periodbasis cross
+Suppose a crossing at positive contact occurs in a genuine frame. The two old vectors and any changed output cannot all be central, meaning $\kappa<0$ with $1/r\le-A/F<r$.
+> The two old vectors are independent because they lie in a basis. An output $\pm(w-cv)$ with $c>0$ has both coefficients nonzero.
+> For a division $k\ge1$, both $(1+k,-k)$ and $(-2-k,1+k)$ also have that property.
+> Thus there would be three different lines in a two-space spanned by members of a single basis, which is impossible. A slot swap alone is not a change of vector.
+#cofactor|A pivot keeps its parent|Lemma|Short §3|factor|Free.cofactor Free.Pivot.cofactor
+Fix a vertex $i$ in the connected indefinite acyclic model. With $p=1+r$ and $M=E+rE^\top$, its diagonal cofactor satisfies
+$$2^{1-n}\le(\operatorname{adj}M)_{ii}\le p^{n-1}.$$
+> **Choose a parent.** Root a spanning tree at $i$. Eliminate the other vertices in an order that removes each child before its parent. The diagonal cofactor is the product of the $n-1$ pivots: the updates away from $i$ are exactly the updates on the matrix with row and column $i$ deleted.
+> **Control each pivot.** A positive right nullvector restricts to the surviving coordinates under Schur elimination. Off-diagonal entries remain nonpositive and can only decrease. The null equation therefore keeps the diagonals nonnegative.
+> The next child $k$ still has an original edge to its parent $j$, so its diagonal $x$ is strictly positive. At this step the parent diagonal loses
+> $$\frac{M_{jk} M_{kj}}{x}\ge \frac{r}{x}.$$
+> Here the entries are those just before elimination. Their product was at least $r$ on the original edge and has not decreased. The parent started at $p=1+r$ and stays nonnegative, so
+> $$1/2<r/p\le x\le p.$$
+> Multiply over the children. An arbitrary elimination order would not guarantee the original edge used in this estimate.
+#dualnorm|Spacelike mass|Lemma|Short §3|cofactor spacelike|Free.space_bounds
+Normalize positive $\eta,\xi$ so $\operatorname{adj} M=\eta\xi^\top$. Then $\kappa(v)=(av)(-bv)$ in the acyclic basis and $-\kappa(D_i)=\eta_i\xi_i$. Thus $2^{1-n}\le -\kappa(v)\le p^{n-1}$ for every spacelike real root.
+> Work in the adjugate normalization. The diagonal entry at $i$ is $\eta_i\xi_i$ in every sink or source basis by covariance.
+> On $D_i$ the two rows give $aD_i=-\eta_i/r$ and $bD_i=-r\xi_i$, so
+> $$-\kappa(D_i)=\eta_i\xi_i=(\operatorname{adj}M)_{ii}.$$
+> The product is invariant under Coxeter translation, because the two factors scale reciprocally.
+> The same normalization survives a unimodular change at a source or sink.
+#gradient|A directional estimate|Lemma|Short §3 · gradient|simple
+In a connected indefinite acyclic system let $p=1+r$, $\epsilon=(r-1)/p$. Then $a_i>0$ implies $a_i\ge\epsilon r^{-n-1}\eta_i$; $-b_i>0$ implies $-b_i\ge\epsilon r^{-n}\xi_i$.
+> The eigenvector equations are
+> $$p\eta=(N+rN^\top)\eta,\qquad p\xi=(rN+N^\top)\xi.$$
+> Thus $ra_i=\sum_{i\to j}\eta_j-\eta_i$ and each outgoing contribution is at least $r\eta_i/p$ counting multiplicities. Two outgoing contributions give $ra_i\ge (2r/p-1)\eta_i=\epsilon\eta_i$, which suffices.
+> **The single outgoing edge.** Otherwise follow the unique outgoing edge through bivalent vertices without backtracking, to a vertex of different degree after $d\le n$ steps. A whole bivalent component would be semidefinite.
+> Scale $\eta$ along this walk by a factor $r$ for each backward traversal so far. Then $u_1-u_0=ra_i$ and
+> $$pu_j=ru_{j-1}+u_{j+1}.$$
+> At the end $u_{d+1}$ denotes the sum of the remaining contributions.
+> **The terminal vertex.** Differences multiply by $r$. A terminal leaf would give a zero remaining sum, contradicting increasing differences. At least two remaining contributions give $r^{d+1}a_i\ge\epsilon u_d\ge\epsilon\eta_i$.
+> **Reverse the orientation.** Apply this to the opposite orientation, where the corresponding row is $-b/r$.
+#iso|The division direction|Lemma|Short §3 · difference|division wall factor
+If independent real roots have contact two, their difference $\Delta$ has $\kappa(\Delta)>0$. Every Coxeter translate has one sign in every source/sink basis.
+> For each fixed translate apply it to $v-j\Delta$ for all integers $j$. Divide by $j$ and pass to the limit in the closed union of the two coordinate orthants. The difference is integral and nonzero.
+> In a wall-free chamber the absolute height of every such translate is at least the smallest simple height, ruling out a missing projected coordinate by the two tails.
+> If the coordinates of $a,b$ had the same sign on the difference, some $h_u$ would vanish there. Then the vector is supported on the zero sinks, where the form is positive definite, contradicting $(\Delta,\Delta)=0$.
+#balance|Balance inside a gap|Lemma|Short §3 · balancing|gradient iso dualnorm
+In the adjugate normalization let $m_*>0$ bound the diagonal products $\eta_i\xi_i$ below in every acyclic basis obtained by source and sink changes.
+For any timelike real root or difference of two independent real roots of contact two,
+$$\kappa(v)\ge\frac{(r-1)^2m_*}{n^2r^{2n+1}(1+r)^4}.$$
+> Choose $u$ so that $\log u$ is the midpoint of a largest gap in log wall levels modulo $2\log r$. Its log-distance to each level is at least $(\log r)/n$.
+> **Estimate each simple.** In the positive chamber there, $H_u=(a-ub)/\sqrt u$ on a timelike simple is at least $2\sqrt\kappa$ by positivity. Apply the directional estimates.
+> For a spacelike simple with level $z$, use
+> $$\begin{aligned}H_u&=2\sqrt{-\kappa}\sinh\bigl(|\log(z/u)|/2\bigr)\\&\ge\sqrt{m_*}\log(r)/n.\end{aligned}$$
+> Thus every simple has height at least $\lambda=\epsilon\sqrt{m_*}/(nr^{n+1})$.
+> **Balance the two coordinates.** Every translate of the vector has one sign, hence absolute height at least $\lambda$.
+> Choose a translate so the magnitudes $r^k|av|$ and $ur^{-k}|bv|$ have ratio in $[1/r,r]$. This is possible since each step multiplies the ratio by $r^2$. Consequently
+> $$\lambda\le |H_u(\Phi^k v)|\le (1+r)\sqrt{\kappa(v)/r}.$$
+> Square and rearrange.
+#onegap|A single chamber for the entire lattice|Lemma|v2 · choose once|current dualnorm tails
+Use the adjugate normalization. Let $m_*=2^{1-n}$, $p=1+r$, and $\epsilon=(r-1)/p$. One parameter $u>0$, independent of the vector to be tested, makes the normalized row $H=(a-ub)/\sqrt u$ satisfy, on every simple in its positive chamber,
+$$H(e_i)\ge d:=\frac{\epsilon\sqrt{m_*}}{n r^{n+1/2}}.$$
+Here $e_i$ means the current simple in that chamber, not the input column. The algorithm does not compute $u$ or $d$.
+> **Leave the walls behind.** In $\log u$ the distinct wall classes form at most $n$ points on a circle of length $2\log r$. Take the midpoint of a largest complementary interval. All wall levels $z$ now satisfy $|\log(z/u)|\ge (\log r)/n$. The wall theorem supplies the positive simple basis at this point.
+> **Spacelike simples.** Write $z=a_i/b_i$. Since $H(e_i)>0$, factoring the two terms gives
+> $$H(e_i)=2\sqrt{-\kappa(e_i)}\sinh\!\left(\tfrac12|\log(z/u)|\right).$$
+> This is at least $\sqrt{m_*}(\log r)/n\ge d$, since $\sinh t\ge t$ for $t\ge0$ and $\log r\ge (r-1)/r\ge\epsilon$.
+> **Timelike simples.** The two summands have the same sign. Positivity forces $a_i>0$ and $-b_i>0$. Thus
+> $$\begin{aligned}H(e_i)&\ge2\sqrt{a_i(-b_i)}\\&\ge 2\epsilon r^{-n-1/2}\sqrt{\eta_i\xi_i}\ge d.\end{aligned}$$
+> The middle inequality uses the current estimate in this very basis. The cofactor bound supplies $\eta_i\xi_i\ge m_*$. Neither coordinate vanishes by the two tails.
+#onesign|One sign for the whole orbit|Lemma|v2 · lattice input|division root cox
+Call a nonzero integral vector **solid** if every Weyl translate has just one sign in the simple coordinates. Real roots are solid. So is the difference $\Delta=w-v$ of distinct real roots of contact two.
+> A Weyl translate of a real root is a real root. For a difference, take any fixed Weyl element $g$. The whole string $g(v-j\Delta)$ consists of real roots for integral $j$. If $g\Delta$ had entries of both signs then $g(v-j\Delta)$ would have both signs for large positive $j$, a contradiction. Nonzero follows from distinctness and invertibility.
+> Both Coxeter powers and the coordinate changes from simple reflections defining a section are Weyl elements. Thus in **any one chosen section**, every $\Phi^k v$ for a solid $v$ has integral coordinates of one sign. This is the only lattice input to the next estimate.
+#orbitbound|Balance the orbit, not the chamber|Lemma|v2 · product estimate|onegap onesign
+For every solid vector $v$ in the hidden acyclic lattice,
+$$|\kappa(v)|\ge\frac{(r-1)^2\,2^{1-n}}{n^2 r^{2n}(1+r)^4}.$$
+> **One inequality for all integers.** Keep the same chamber and the same $H$ throughout. For $x=|av|/\sqrt u$ and $y=\sqrt u\,|bv|$,
+> $$d\le|H(\Phi^k v)|\le r^kx+r^{-k}y.$$
+> The lower inequality uses integrality, one sign and the simple lower bound. The upper one uses only the two eigenrow equations. The two infinite tails exclude $x=0$ and $y=0$.
+> **Choose a single integer.** The ratio $r^{2k}x/y$ advances by $r^2$. Choose $k$ so it lies in $[1/r,r]$. Then
+> $$d^2\le (r^kx+r^{-k}y)^2\le (r+2+1/r)xy.$$
+> Indeed, divide by $xy$ and maximize $t+2+1/t$ on that interval. Since $xy=|\kappa(v)|$, the bound is $rd^2/(1+r)^2$. Substitute $d$ and cancel the extra factor of $r$.
+#onebound|One threshold, both cases|Proposition|v2 · projected solver|orbitbound dualnorm
+Let $p=1+r$ and $\tau=(r-1)/p^{2n+2}$. For every real root $v$ and any distinct real roots $v,w$ of contact two,
+$$\begin{aligned}|\kappa(v)|&\ge\tau^2, &\kappa(v)&\ge -p^{n-1},\\\kappa(w-v)&\ge\tau^2.\end{aligned}$$
+The two thresholds $\lambda_+,\lambda_-$ of the projected algorithm may both be set to $\tau^2$.
+> **Compare constants.** Divide the absolute lower bound by $\tau^2$. The result is
+> $$\frac{2^{1-n}}{n^2}\left(\frac{p^2}{r}\right)^{2n}\ge\frac{2^{1-n}16^n}{n^2}\ge1,$$
+> by $p^2\ge4r$ and $n\le2^n$. The bound applies to roots and division gaps alike.
+> **Fix the sign without a new chamber.** Every root mass is bounded below by $-p^{n-1}$, by the spacelike cofactor estimate. In particular $\kappa(v-j\Delta)$ is bounded below on the integer string. Its quadratic coefficient $\kappa(\Delta)$ cannot be negative. The absolute lower bound excludes zero.
+> This proves exactly the mass tests in the single-threshold algorithm. The argument for their numerical floor differs from the clear-grid proof used in Lean.
+#single|One lower threshold|Proposition|Short §2–3|balance|Free.Bounds
+In a connected indefinite acyclic system let $r>1$ be the largest real Coxeter eigenvalue. Put $p=1+r$ and set
+$$\tau=\frac{r-1}{p^{2n+2}}.$$
+For every real root $v$,
+$$|\kappa(v)|\ge\tau^2,\qquad \kappa(v)\ge-p^{n-1}.$$
+If $v,w$ are independent real roots of contact two then $\kappa(w-v)\ge\tau^2$ as well.
+> Use $m_*=2^{1-n}$ in the balancing lemma. Since $(1+r)^2/r\ge4$, we have
+> $$\frac{(1+r)^{4n}}{r^{2n+1}}\ge4^{2n-1}\ge2^{n-1}n^2.$$
+> Hence the timelike lower bound dominates $\tau^2$.
+> The spacelike estimates follow from the diagonal cofactors and $2^{1-n}>\tau^2$. In the common test notation take $\lambda_+=\lambda_-=\tau^2$.
+#oldmass|Vertex-sum threshold|Proposition|Projection §2–4|balance
+Put $p=1+r$, $\epsilon=(r-1)/p$, $D=p^2/r$, and $Z=1+D+\cdots+D^{n-1}$. Use the separate lower bounds
+$$\lambda_+=\frac{f'(r)\epsilon^2}{n^2 r^{2n+2}D Z},\qquad \lambda_-=\frac{f'(r)}{Z}.$$
+The timelike mass of a real root or division gap is at least $\lambda_+$. A spacelike real root has $\lambda_-\le-\kappa\le p^{n-1}$.
+> The two null equations give $\eta_j\xi_j\le D\eta_i\xi_i$ on adjacent vertices. List all vertices in order of increasing distance from $i$, so the one at index $j$ has distance at most $j$ starting at zero.
+> In adjugate normalization $f'(r)=\eta^\top E\xi\le\eta^\top\xi\le Z\eta_i\xi_i$.
+> Use this $m_*$ in the balancing lemma and retain the upper cofactor bound. This is the original projected variant; it does not require a rank-free estimate.
+#checks|Projected crossing tests|Algorithm|Short §2|:bound three drops
+Take $\lambda_+$ and $\lambda_-\ge \lambda_+$ from the chosen mass bound. With the single threshold both equal $\tau^2$. Here both thresholds are scalars.
+**1. Check the columns.** For every initial and replacement column $v$, require either
+$$\begin{aligned}&\kappa(v)\ge \lambda_+\\&\text{or }\ \lambda_-\le-\kappa(v)\le(1+r)^{n-1}.\end{aligned}$$
+**2. Check the difference first.** Before any quotient search, require $\kappa(w-v)\ge \lambda_+$. Double and then bisect to find the quotient.
+**3. Check the crossing.** Reject a flip unless it at least halves the taller height. When both inputs at positive contact are central, reject any changed output that is also central.
+> For a valid frame, signed exchanges preserve real roots, the projection bounds apply to the difference as well as the roots, and the three-line and half-drop lemmas prove these rejections harmless.
+> The pretest comes before the quotient search, including if its outputs will later fail. There are no prefix tests, iteration caps, or column cutoffs in this route.
+#freeze|Small columns stop changing|Lemma|Short §2 · epochs|checks|central_of_small Charge.lower
+Set $\mu=\sqrt{q\lambda_+}$ and $\ell=(1-1/r)\mu$. Here $q=|K_{jj}|$ is the anchor magnitude and $\lambda_+$ is the positive-mass threshold. On any surviving run, even on a NO instance, a column of height below $\ell$ can move slots or reflect a neighbor, but can never itself change again.
+> **Small implies central.** Every checked column satisfies $|A(v)F(v)|\ge\mu^2$. If the signs agree, its oriented height is at least $2\mu$. If the signs differ but the ratio lies outside $[1/r,r)$, the larger magnitude is at least $r$ times the smaller. It is also at least $\mu$. Thus
+> $$h(v)=\big||A(v)|-|F(v)|\big|\ge (1-1/r)\mu=\ell.$$
+> Hence a column below $\ell$ must be central.
+> **Ordinary crossing.** If the small column changes, the pivot was no taller and the replacement cannot be taller. This would give three central vectors in a strict crossing, which the local test rejects.
+> **Division.** The positive difference has height at least $2\mu$ by its pretest. For a close pair $0<b-a<a<b$, so neither input is small.
+> The proof needs no lower bound on the heights of columns that stay fixed. In particular the algorithm never computes $\ell$.
+#haltfree|Why local descent halts|Theorem|Projected route · no priorities|packet freeze noreturn
+With the projection tests, **every** sequence of the local sweeps terminates, even on a NO input. No priority, threshold for restarting an epoch or hidden frame is assumed. The rule rejecting a nonhalving flip is still a local test.
+> **Eventually heights stop falling.** Suppose a run were infinite. A label can first enter the region $h<\ell$ only once. From then on its vector is fixed. After all such entries that ever occur, every positive height is at least some $\delta>0$: use the minimum of $\ell$ and the finitely many strictly positive fixed heights below $\ell$.
+> An unflipped subtraction by a positive-height pivot decreases total height by at least $\delta$, since positive contacts are integers. A flip or division at least halves the taller height, so decreases the total by at least $\delta/2$. All other heights are nonincreasing. Only finitely many such steps can occur.
+> **Then stationary moves stop too.** On the remaining tail every strict crossing has a frozen pivot and a positive-height target. Two frozen labels can pass one another only orthogonally. For each positive target separately, retain just that target and the frozen labels in their current order, erasing all other positive labels. The erased labels could only swap with this target, not change it. The no-return lemma now allows at most one strict crossing per frozen pivot and target.
+> There are finitely many pairs. Each sweep is finite and includes a strict crossing unless it rejects. The quotient search is finite because a close pair has a strictly positive gap. This rules out an infinite run. The possibly tiny $\delta$ is not a polynomial estimate.
+#epochs|Charge the restarts|Lemma|Short §2 · epochs|freeze barrier|Epochs.bound SweepCount.bound
+Let $W=\max_i|h(e_i)|$ and $\ell=(1-1/r)\sqrt{q\lambda_+}$. Each label is charged at most $1+\log_2^+(W/\ell)$ restarts. Thus the number of epochs is at most $1+n(1+\log_2^+(W/\ell))$ and each needs at most $1+\binom n2$ sweep attempts, including a final rejection or interruption.
+> Charge a restart to one changed label meeting the restart condition. Its positive recorded height is at least $\ell$. Later charges at that label have reference at most half the preceding charged reference. Include the last possible drop to zero or below the floor.
+> If $W=0$ no such charge can occur. Combine with the nonrepetition barrier. No frame is assumed in this counting argument.
+#arithscale|From polynomial values to bit lengths|Lemma|v2 · both verdicts|polydata kernel|Free.initial_scale
+Suppose an ordered trial passes the polynomial checks: $r>1$ is a simple zero of the checked monic degree-$n$ polynomial of constant one. Suppose $q=|K_{jj}|\ne0$. The logarithms of $1+W$, $1+q$, $1+1/q$, $1+r$, $1+1/(r-1)$ are polynomial in the input size, where $W=\max_i|h(e_i)|$.
+> Let $D$ be one plus the coefficient norm of the checked polynomial. Every conjugate of $r$ is a root and has magnitude at most $D$ by comparing its leading term to the rest. The degree and log coefficient norm of the polynomials defining the entries of $K$ are polynomial by the matrix construction.
+> A degree-$m$ integer polynomial $P$ of coefficient norm $C$ has all values at these conjugates bounded by $CD^m$. If $P(r)\ne0$, its field norm is a nonzero integer (take the resultant of the monic minimal polynomial with $P$). Therefore $|P(r)|\ge(CD^m)^{1-n}$. Apply this to the anchor and to $t-1$; bound the height by summing two entries. This needs no hidden frame.
+#widthstep|How much can one step grow?|Lemma|v2 · bit recurrence|cross|Free.post Free.Fees.cross_pay
+Write $B_0\ge1$ for a bound on the absolute input coordinates of all stored columns before the current crossing. If the contact or quotient used in an update has absolute value at most $M\ge1$, the next coordinates have absolute value at most $2(M+2)B_0$.
+> In an ordinary update each new column is an old column or a signed difference with multiplier $c$. In division the two rows of coefficients are $(1+k,-k)$ and $(-2-k,1+k)$. Swaps cost no growth. Therefore each successful update adds at most $O(1+\log M)$ bits per entry.
+> A failed proposal need not have the successful coefficient bound. Before any ordinary change the contact is the bilinear product with $G_U$, hence $|c|\le n^2(2+\beta)B_0^2$. Even that last proposal has width at most three times the old bit bound plus $O(\log(2n(1+\beta)))$. Division probes need the separate pretest estimate; they are not bounded by this last argument.
+#projsize|Bit lengths without a box|Lemma|Short §2 · integer sizes|checks arithscale widthstep
+Let $W=\max_i|h(e_i)|$, $q=|K_{jj}|$ at the anchor, $\mu=\sqrt{q\lambda_+}$ and $\ell=(1-1/r)\mu$. Set $T=W+\sqrt{q(1+r)^{n-1}}$. For an accepted ordinary crossing or a division attempted after its pretest,
+$$c\le 2T/\mu,\qquad k\le W/(2\mu),$$
+respectively. The logarithms of $1+T,1+W,1+1/\mu,1+1/\ell$ are polynomial in input size.
+> **Bound the two coordinates.** For a timelike column $v$, $|A(v)|+|F(v)|\le W$. In the spacelike case the absolute magnitudes differ by at most $W$ and their product is at most $q(1+r)^{n-1}$. The smaller is therefore at most the square root of this upper bound. By the lower mass test, every checked column satisfies
+> $$\mu\le\max(|A(v)|,|F(v)|)\le T.$$
+> **Bound the coefficients.** Apply the larger coordinate of the pivot $v$ to $w'=\pm(w-cv)$. Both $w$ and $w'$ have that coordinate bounded by $T$, giving $c\mu\le2T$. This also covers a frozen pivot. A division difference has height at least $2\mu$ before the quotient is sought, giving the other bound even if the proposal is rejected.
+> **Convert to bits on arbitrary trials.** Use the algebraic size lemma. For the single threshold, the new factors in $1/\mu$ and $1/\ell$ use only powers of $p=1+r$, $r$ and $1/(r-1)$ with exponents $O(n)$. Taking square roots only halves logarithms.
+> For the other thresholds the rank-free expressions have the same property. In the vertex-sum rule $Z$ is a sum of $n$ powers of $p^2/r$; the additional positive factor $f'(r)$ and its reciprocal have the polynomial bit bound by the same norm argument. This step uses a checked simple root, not absolute lower bounds valid only for genuine roots.
+> Apply the one-step width recurrence to the accepted bounds. A rejected ordinary proposal uses its separate transient bound. A doubling search for division never probes past $2(k+1)$ if it stops at the first strict overestimate.
+#bill|Exact sign queries|Lemma|v2 · query sizes|projsize epochs :exact|Free.Fees.propose_cost Free.Fees.jump_cost Free.fees
+On the projected route, one can make every numerical decision by testing the sign of an integer polynomial at the same isolated $r$. Degrees and coefficient widths stay polynomial on arbitrary trials surviving the front-end checks.
+> **Stored state.** The epoch count is polynomial since the scale lemma bounds the logarithms in that count. Each sweep uses at most $n-1$ exchanges. Applying the one-step estimate successively thus gives polynomial bit lengths for the integral columns. A transient failed attempt also has polynomial width.
+> **Avoid iterating polynomial substitutions.** Store the fixed rows $A,F$ as integer polynomials, with their anchor sign chosen once. Re-evaluate them against the current integer columns, rather than re-expressing the spectral root. A sum of $n$ products adds at most $\lceil\log_2 n\rceil$ bits beyond the maximum term width. The row degrees do not increase with time.
+> **Test a projection.** With $p=1+r$, the single-floor comparison is
+> $$p^{4n+4}|A(v)F(v)|\ge q(r-1)^2.$$
+> Resolve the absolute value by a sign query. The upper bound compares $-A(v)F(v)$ with $q p^{n-1}$. The central interval compares $r|A(v)|$ with $|F(v)|$ and $|A(v)|$ with $r|F(v)|$ on opposite signs. This requires no division in the field. Other threshold variants use their displayed rational functions with positive denominators; powers have exponent $O(n)$, and coefficient norms multiply submultiplicatively.
+> **Test a step.** Compare linear combinations of the two height evaluations, including $a-j(b-a)$ for each integer probe $j$. The pretest bounds the final doubled probe even if a later check fails. Swaps, priority comparisons, half-height tests and zero detection require no additional algebraic extension. None of $d,u,\mu,\ell$ is constructed for the stopping rule.
+#projtime|Uncapped bit time|Proposition|Short §2|bill epochs projsize :exact
+The projected descent has polynomial bit cost even on rejected inputs, without a prescribed coordinate, sweep, epoch, precision or quotient bound.
+> Each sweep involves a polynomial-size scan and at most $n-1$ crossings. There are polynomially many restarts and attempts.
+> A doubling search followed by bisection takes logarithmically many probes in the proved quotient bound, including the last rejected proposal. Summing the per-step growth bounds leaves polynomial column widths.
+> All comparisons, including tests on new vectors, reduce to signs of polynomial-size integral expressions at $r$. This argument does not assume existence of a hidden frame.
+#sharp|A sharper operation count|Theorem|Short §2 · single threshold only|single epochs projsize :exact
+For the single-threshold version with both projected coordinates cached, the indefinite descent takes $O(n^7 b_*)$ scalar operations, where
+$$b_*=\lceil\log_2(2n(1+\beta))\rceil.$$
+This counts arithmetic and comparisons at $r$ at unit cost. It is not a bit-time exponent.
+> Let $J_*=1+\log_2(2+T+1/\ell)$. Coefficient sums of $f$ and $K$ are $2^{O(nb_*)}$ by expansion, so $\log r=O(nb_*)$. The shifted polynomial $f(1+t)$ after removing zero factors at the origin bounds $1/(r-1)$ by the reversed root bound.
+> If the initial anchor mass test fails, reject in the initial scan. Otherwise $q\ge\tau^2$, since $q=|\kappa(e_j)|$. It follows that $J_*=O(n(b_*+\log r))=O(n^2 b_*)$. There are $O(nJ_*)$ epochs and $O(n^3J_*)$ sweeps.
+> Cache both projections, update Gram rows and slots in linear work per crossing, and scan in quadratic work per sweep.
+> For division with $d=b-a$, the logarithmic search cost is paid by the drop of $\log_2\max(\ell,h)$ on the taller label, since $d>\ell$, both outputs are at most $d$ and $b/d>2$. Telescope over labels; the last rejection costs $O(J_*)$.
+> The total is $O(n^5J_*)=O(n^7 b_*)$. This counts scalar work only.
+
+% Stronger mass bounds
+#delete|Subunit pivot chains|Lemma|Rank-free · deletion|cofactor
+Put $t=(r-1)/r$. If $b$ vertices of a nonempty deletion set touch the complement, its complementary principal determinant of $M=E+rE^\top$ is at least $t^b$.
+> Root a forest at the deleted vertices. Eliminate children first, leaving the roots. A pivot $x$ below one forces its parent's final diagonal or pivot below one by a drop at least $r/x$. No vertex has two such children since $2r>1+r$.
+> The subunit pivots are disjoint chains leading to at most $b$ roots. Number a chain outward with lower boundary $x_0=0$. Then $x_j\ge r/(1+r-x_{j-1})\ge r(r^j-1)/(r^{j+1}-1)$ inductively.
+> The product up to $m$ is at least $r^m(r-1)/(r^{m+1}-1)>t$. Other pivots contribute at least one.
+#pathminor|A path in a cofactor|Lemma|Rank-free · path|delete dualnorm
+Give steps weight one along the arrows and $r$ against them. Put $M=E+rE^\top$ and $t=(r-1)/r$. A simple path $P:k\rightsquigarrow j$ with bivalent interior satisfies $\operatorname{adj}(M)_{kj}\ge t^2 w(P)$, allowing a return on a different edge to $k$.
+> For different endpoints group the determinant terms containing a new entry at $(j,k)$ by its cycle. Removing that entry leaves a path with positive weight times the principal determinant on unused vertices; the signs cancel.
+> Only the ends of this path meet the unused set. Apply deletion.
+> For a closed path of length $m$, removing $k$ isolates a chain of determinant $1+r+\cdots+r^{m-1}$ by the tridiagonal recurrence. The unused part contributes at least $t$, while acyclicity gives $w(P)\le r^{m-1}$. The empty path uses the diagonal bound.
+#corridor|Two gradient corridors|Lemma|Rank-free · simples|pathminor gradient
+For a timelike simple with $a_i,-b_i>0$, $\kappa(e_i)\ge C$, where $C=\epsilon^2 t^2/r$ and $\epsilon=(r-1)/(r+1)$.
+> In the gradient proof retain the terminal value. On a corridor from the first branching vertex $k$ back to $i$, $a_i\ge(\epsilon/r)\eta_k/w(P_1)$: forward and return weights multiply to $r^{|P_1|}$. With multiple outgoing arrows use the empty corridor.
+> The reverse argument gives $-b_i\ge\epsilon\xi_l/w(P_2)$ on a corridor $i\rightsquigarrow l$.
+> If both corridors are nonempty, $i$ has one arrow each way. The bivalent interiors force their concatenation to be simple or closed as above. Multiply the two inequalities and use $\eta_k\xi_l=\operatorname{adj}(M)_{kl}$ and the path bound.
+#shortedge|Very close wall levels|Lemma|Rank-free · short edges|flow
+Let $d=(r-1)^2/r^3$. An arrow $i\to j$ with $Q=\theta_j/\theta_i<1/(1-d)$ is single, with bivalent endpoints. Two such edges cannot both leave or both enter one vertex.
+> Put $x=\xi_j/\xi_i$, $y=\eta_j/\eta_i=Qx$. We have $1<Q<r$. On the chosen edge the outflow $F_0=r\eta_i\xi_j$ has reverse $QF_0/r$. Bound the remaining reverse flows by $r$ times the forward flows. Balance gives $G_i-QF_0/r\le r(G_i-F_0)$, $G_i=(1+r)\eta_i\xi_i$.
+> At the opposite end reverse the roles. For $z=x,1/y$, this gives the pair of bounds
+> $$\begin{aligned}1-\epsilon/r&<\frac{r^2-Q}{Q(r^2-1)}\le z,\\z&\le\frac{r^2-1}{r^2-Q}<\frac{1+r}{r}.\end{aligned}$$
+> The remaining weighted sum at each end lies strictly between zero and $2r/(1+r)$ with each contribution at least $r/(1+r)$. There is exactly one other edge.
+> Two short outgoing contributions would each exceed $r-\epsilon>(1+r)/2$; reverse for incoming.
+#shortpath|A timelike difference|Lemma|Rank-free · short paths|shortedge corridor
+Put $d=(r-1)^2/r^3$ and $C=\epsilon^2((r-1)/r)^2/r$, with $\epsilon=(r-1)/(r+1)$. On a directed nonempty path from $i$ to $j$ with $\theta_j/\theta_i<1/(1-d)$, a timelike $D_i-D_j$ satisfies $\kappa(D_i-D_j)\ge C$.
+> Its projected mass is $(\eta_j-\eta_i)(\xi_i-\xi_j)$ and both differences must be positive by the ratio ordering. The edges are short, so successive forward differences of $\eta$ scale by $r$ and drops of $\xi$ by $1/r$. Bound each total by its first difference from below.
+> Extend that first edge outward in each direction to branching endpoints $k,l$ as in the corridor proof. The differences dominate $\epsilon\eta_k/w(k\rightsquigarrow i)$ and $\epsilon\xi_l/w(h\rightsquigarrow l)$ where $h$ follows $i$.
+> The denominators double-count the step $h\to i$ of weight $r$. The path cofactor estimate yields $C$.
+#uniform|Rank-free lower bounds|Proposition|Rank-free · balancing|shortpath iso dualnorm
+Use the lower bounds
+$$\lambda_-=\frac{r-1}{r},\qquad \lambda_+=\frac{(r-1)^5}{16r^7}$$
+for the magnitude of spacelike mass and the positive mass of timelike roots and division differences respectively. Only the upper bound $(1+r)^{n-1}$ retains a rank dependence.
+> Deletion gives the spacelike floor. Orient a timelike vector with $av>0>bv$ and take $u=-(av)/(bv)$, giving $H_u(v)=2\sqrt\kappa$. In the nonnegative chamber the vector is nonnegative.
+> **An immediate lower bound.** A timelike simple contributes at least $2\sqrt C$; a spacelike one outside $(u\sqrt{1-d},u/\sqrt{1-d})$ contributes at least $d\sqrt t/2$ because at level $z$ its height is $2\sqrt{-\kappa}\sinh(|\log(z/u)|/2)$ and $-\log(1-d)\ge d$.
+> **The remaining support.** Otherwise the support consists of signed duals in a common period. The Euler form on duals is $E^{-\top}$; full contacts count directed paths up to signs. Related support vertices must have opposite signs, positive first since their levels increase.
+> By the short-edge lemma no such path branches, so two support successors would be comparable despite equal sign. Similarly for predecessors. This makes the support a multiplicity-one matching.
+> **Use the squared length.** It has no isotropic vector, and half squared norm one permits only a singleton or an edge with coefficients $(1,1)$. The former is spacelike, the latter is the short-path difference. Thus $\kappa\ge\min(C,td^2/16)=\lambda_+$.
+
+% Coordinate box
+#prefix|A common completion|Lemma|6.5|completewall cross
+On a valid frame, consider a finite history during which heights stay nonnegative and frozen columns do not change. A single completion makes every historical column a positive root. A division counts as one operation, not as the expanded string of exchanges.
+> Every zero encountered remains in the last basis; hence the zeros are independent. Orient them together.
+> Every other historical vector had strictly positive height and is automatically positive there. This is stronger than orienting the list at the current step.
+#decrease|Monotonicity in a chart|Lemma|6.8 · coordinates|prefix drops gap|Chart.history flip_mass mass_order
+In the common completion, coordinates of each label do not increase. For the box it suffices that their sum does not increase.
+> Subtraction uses nonnegative columns.
+> For a flip, $w'=cv-w$ is strictly shorter and has contact $c^2-2\ge2$ with $w$. A small positive tilt preserves the strict inequality, so use coordinate dominance from the gap lemma.
+> For division, $\Delta=v'+w'$, $v=v'+k\Delta$ and $w=v'+(k+1)\Delta$. All vectors on the right are nonnegative in the same completion.
+#areas|Two supporting areas|Lemma|7.1|completewall|section_rays supporting
+For $X=AL^{-1},Y=FL^{-1}$ in the simple basis just to the right of the height, write $p_k=(X_k,Y_k)$. There are $Y_i>0>Y_j$ with $Y_i\ge|X_i|, X_j\ge|Y_j|$ and
+$$d_k=\det(p_k,p_i)+\det(p_j,p_k)>0$$
+for every $k$. Here $\det((a,b),(c,d))=ad-bc$.
+> Each row annihilates a strictly positive eigenvector, and neither has a zero entry. Hence each row takes both signs. Choose the global sign with $X+sY>0$ just above one.
+> The positivity interval has endpoints $s_-=\max_{Y_k>0}(-X_k/Y_k)$ and $s_+=\min_{Y_k<0}(-X_k/Y_k)$, with $0<s_-\le1<s_+$. Choose indices attaining them.
+> The two summands are $Y_i(X_k+s_-Y_k)$ and $|Y_j|(X_k+s_+Y_k)$. Both are nonnegative, and a nonzero point cannot be on both boundary lines.
+#envelope|Uniform kernel envelope|Lemma|7.3 · matrices|polydata kernel|base_bounds pencil_bound envelope
+Put $D=(2n(1+\beta))^{2n}$ and $H=D^{5n}$. For an order with a frame in a connected indefinite system, the hidden Euler matrix has entries bounded by $D$; all conjugates of entries of $K(E)$ and $K(U)$ are bounded by $H$.
+> The coefficient sum of $f$ is at most $n!(2+\beta)^n$ by expansion for $U$, so the monic root bound gives $D$.
+> Write $E=I-N$ in topological order. Expanding $\Phi=-(I+N+\cdots)(I-N^\top)$ gives $\sum N_{ij}^2\le n+\operatorname{tr}\Phi=n-[t^{n-1}]f$.
+> For either Euler matrix the adjugate expression is bounded by $n^2D^2(n-1)!(2D^2)^{n-1}\le H$.
+#hidden|Hidden column masses|Lemma|7.3 · areas|areas envelope|mixed_pair area_mass strict_mass
+Choose the simple basis in which $X+sY>0$ just to the right of $s=1$, with $X=AL^{-1}$ and $Y=FL^{-1}$. In this baseline chamber each column $w$ of $L$ has $\|w\|_1\le M_0=4^nH^{3n}$.
+> We have $C=X^\top Y=qK(E)$ by covariance, hence integral algebraic entries bounded by $H^2$ in all embeddings. A nonzero algebraic integer bounded by $T$ there has magnitude at least $T^{1-n}$.
+> The supporting indices give $Y_i^2\ge |C_{ii}|$ and $X_j^2\ge|C_{jj}|$. Divide $C_{ki}$ and $C_{jk}$ by these supports to bound $X,Y$ by $H^{n+1}$ at the real embedding.
+> Now $d_k\ge(4H^2)^{1-n}$ and $d^\top L=(Y_i-Y_j)A-(X_i-X_j)F$ has magnitude at most $4H^{n+2}$ entrywise.
+> Since $w$ has one sign there is no cancellation. Divide to obtain $M_0$. The Lean route instead bounds unscaled mixed products first.
+#box|Coordinate & quotient box|Proposition|7.3|hidden decrease|row_compare anchored_atlas boxed quotient_bound
+Use $D=(2n(1+\beta))^{2n}$, $H=D^{5n}$ and $M_0=4^nH^{3n}$. Set $M_1=(1+nD)M_0$ and $J=D(1+\beta)^{n-1}M_1^2$. On a valid frame all stored entries in the original coordinates are bounded by $J$ and all division quotients by $2J$.
+> Moving to any completion changes only chosen pairwise nonadjacent sinks, each negated coordinate receiving a weighted sum from unchanged neighbors. This gives the one-norm bound $M_1$ on new frame columns.
+> For that frame $L'$, $(L')^{-1}=U^{-1}(L')^\top E'$. Counting increasing paths gives row sums of $|U^{-1}|$ at most $(1+\beta)^{n-1}$, hence inverse entries at most $(1+\beta)^{n-1}M_1D$.
+> Use history monotonicity in the endpoint completion for the other $M_1$.
+> Finally $v-v'=k\Delta$ with $\Delta$ nonzero integral bounds $k$ by $2J$.
+#guardtime|Budget on boxed states|Proposition|§8 · number of operations|box barrier drops widthstep :exact|boxed_window sweepLimit_poly proposal directC_bit_bound
+Reject if a column entry exceeds $J$ in absolute value. Use binary search through $2J$ for a division, verifying the remainder. Allow at most $\binom n2$ completed sweeps per epoch plus one interrupted sweep.
+With $T=2nJH$, use the epoch limit
+$$1+n\bigl(1+n\lceil\log_2 T\rceil\bigr).$$
+One may reject on exceeding this limit. On any trial, even a rejected one, all intermediate bit lengths are polynomial.
+> The $K(U)$ bound uses only the input and the checked polynomial, not a frame. Stored heights in every embedding are at most $T=2nJH$. Nonzero heights have magnitude at least $T^{1-n}$.
+> Each label can cause at most $n\log_2 T$ positive halving restarts and one final drop to zero. On valid frames the barrier ensures no premature rejection. On all inputs each epoch permits $1+\binom n2$ attempts.
+> The proposed unboxed step combines bounded old columns using a bilinear contact or a bounded quotient. Thus even failed proposals have polynomial bit length. Exact sign tests complete the bit bound.
+
+% Prefix-only detour
+#shadow|Inverse-Euler shadows|Lemma|Prefix §3|valid prefix
+**Prefix rule.** At the start of each epoch sort labels by height. Take each initial segment with $m\ge2$ and a positive height. In physical order let $E$ be the restricted Euler matrix, $h$ the restricted height row, and put
+$$\begin{aligned}P&=E^{-1},\\b&=m-\operatorname{tr}(PE^\top),\\J&=hPh^\top.\end{aligned}$$
+Require $b\ge0$. Put $w=\lfloor\sqrt b\rfloor(1+\lfloor\sqrt b\rfloor)^{m-2}$ and require
+$$0<J\le \sum_i h_i^2+w\sum_{i<j}h_ih_j.$$
+These tests hold on valid frames. In the prefix-only algorithm they replace the projected tests. Keep the nonhalving-flip rejection and find the division quotient by doubling and bisection.
+> **Gather the prefix.** Move the selected terms together by keeping them fixed as pivots and orienting the other roots positively.
+> Use a strictly positive auxiliary sum of simple coordinates to reduce just this sublist. The route lemma provides a first adjacent positive contact after orthogonal swaps, and reflection with sign correction strictly lowers the positive integer total by the gap.
+> **Change basis.** At the obtuse endpoint write $E=C^\top(I-N)C$, $h=dC$. Reversing the exchanges makes each old column a root with positive auxiliary height, so $C\ge0$ and $d\ge0$.
+> **Count paths.** Now $b=\operatorname{tr}((I-N)^{-1}N^\top)\ge\sum N_{ij}^2$. Increasing paths give the entry bound $w$ for the off-diagonal inverse.
+> A nonzero determinant monomial of $C$ matches each coordinate of $d$ to a dominating one of $h$. Apply the inverse to $d$.
+#qualitative|Why prefixes halt|Theorem|Prefix §3|shadow barrier
+With the prefix checks at epoch starts, nonhalving flips rejected, and no box, an infinite run is impossible. This alone is not a polynomial estimate.
+> Infinitely many epochs would force at least one label to stay positive while tending to zero. Collect all labels tending to zero, including frozen labels. They eventually form a prefix below the others by a factor greater than two.
+> Across this gap the smaller column remains fixed and no close division can cross it. The integral span of the prefix then stops changing. Simultaneous congruence preserves $b,J$, contradicting the positive fixed energy and the upper bound tending to zero.
+> A singleton stays fixed up to sign. If all labels are in the prefix no separation is needed.
+#normal|Normalize frozen crossings|Lemma|Prefix growth §2|cross
+On a segment with fixed frozen set, let $R$ bound the starting log sizes and all initial conjugate log sizes. If all positive heights stay above $2^{-T}$, raw log sizes are at most $\operatorname{poly}(n)(R+T)$.
+> Normalize each positive column by reflecting in the frozen suffix in physical order, nearest first. Stationary crossings cancel in this convention; frozen swaps commute. Two adjacent positive columns have the same suffix isometry, so the actual block acts on their normalized representatives.
+> Let $M$ be the maximum normalized one-norm divided by height. Write $R_{\rm step}$ for the product of old positive heights divided by the new product. Subtraction costs $2R_{\rm step}-1\le R_{\rm step}^2$, a flip $2R_{\rm step}+1\le R_{\rm step}^3$ by halving.
+> For division let $d=b-a$, $u=a-kd$ and $t=\min(u,d-u)>0$: the output norms are at most $7Ma^2/d$, $R_{\rm step}\ge a^2/(dt)$ and $R_{\rm step}\ge4$. Thus $M'\le MR_{\rm step}^3$.
+> Telescope and undo at most $n$ frozen reflections at both ends. A step creating a zero is handled separately by a field-norm lower bound on its nonzero input difference.
+#moving|A moving small lattice|Lemma|Threshold §1|cross
+For each $0<t\le1$, the integer span of the columns of height below $t$ only grows. It has a basis with minors bounded by $2^{O(n(L+T))}$ for $T=-\log_2 t$ and initial conjugate and entry log bound $L\ge\log_2(2+n)$.
+> Maintain small generators and lifts of the other columns modulo them.
+> When both outputs are small, simply annex any old large lifts by unimodularity.
+> With one small input and a remaining large output the small pivot stays fixed and the large lift need only change sign.
+> Otherwise for two large inputs use the actual block on lifts.
+> **Bound the minors.** Normalize all auxiliary columns by $\max(t,h_i)$. For a ratio $r$ of old to new products of scales, minors using both changed columns grow by at most $r$. With one selected, ordinary and flip multipliers are at most $r^3$ or $(5/2)r$ at a new entry into the small set.
+> For a close division with a large output, both new scales are at most $d=b-a$; each numerator is at most $5ab/d$ and $5r\le r^4$ since $r>2$.
+> The empty minor is one. Telescope $\sum\log_2r\le n(L+T)$ with at most $n$ entry factors, starting from normalized minors at most $2^{nT}$.
+#levels|Descend distinct levels|Lemma|Threshold §§2–3|moving shadow polydata
+Fix $0<t\le1$ and $T=-\log_2t$. At any epoch start passing the prefix test, among the columns of height below $t$, if some height is positive the largest is at least $2^{-Cn^2(L+T)}$ for an absolute $C$.
+> Call the bounded small-lattice basis $Y$. Here $L$ bounds the original log sizes and $T=-\log_2 t$. It is related to the actual subset by a unimodular transformation. In $E=Y^\top UY$ the determinant is one, not necessarily triangularity.
+> Cauchy–Binet twice bounds all minors by $O(n(L+T))$ bits. Thus $b$, all conjugates of $J$ and the inverse are bounded accordingly.
+> The field norm gives $J\ge2^{-O(n^2(L+T))}$ and $\log(2+w)=O(n^2(L+T))$. Apply the passed prefix inequality (or the singleton square).
+> Start at $t=1$, then take the largest positive height strictly below the previous threshold. At most $n$ distinct levels give $T_{j+1}\le Cn^2(L+T_j)$.
+#fpt|Fixed-rank bit time|Proposition|Threshold §4|levels normal barrier :exact
+The original prefix-only algorithm admits the working estimate $(n+2)^{O(n)}\operatorname{poly}(1+s)$ for $s$ input weight bits. This is **not** a uniform polynomial in rank.
+> At passed starts every positive height exceeds or equals $2^{-b_{\rm floor}}$ with $b_{\rm floor}=(1+Cn^2)^nL$. Charge each halving at most $1+L+b_{\rm floor}$ times per label.
+> Before an interruption take the within-epoch floor $2^{-b_{\rm floor}-1}$. Apply the fixed-frozen-set estimate across all epochs with that set.
+> At a boundary step an algebraic norm bounds the quotient from the old log size, including an unsuccessful last test.
+> At most $n$ new freezes multiply log sizes by polynomial factors, still within the stated rank dependence. Use the exact comparison algorithm for the remaining bit cost.
+#oldfpt|Two-threshold induction|Proposition|Prefix growth §§3–4|shadow normal barrier :exact
+Older alternative: the same prefix-only solver has a fixed-rank bit bound with factor $(n+2)^{O(2^n)}$.
+> Let $R$ bound the starting log sizes on a segment with fixed frozen set. Suppose at most $k$ positives are below $t=2^{-T}$ at its last passed start. Prove a log floor $C_k(R+T)$ for positive heights.
+> For $k=0$ use monotonicity. If fewer than $k$ fall below $t/4$, use $k-1$. Otherwise exactly $k$ do, with all others at least $t$.
+> **First use of induction.** At their first simultaneous entry below $t/4$, apply $k-1$ up to the preceding start, the normalization bound until the interrupt and a one-step algebraic norm across it. The resulting size is $\operatorname{poly}(n)C_{k-1}(R+T)$.
+> Thereafter the separated small span is fixed. Invariant positive energy and its upper test floor the largest member of the group.
+> **Second use of induction.** Use that new floor as threshold for a second $k-1$ call on the entire segment.
+> This gives $C_k\le\operatorname{poly}(n)C_{k-1}^2$. At most $n$ freeze boundaries give the stated dependence. The moving-lattice route avoids the square.
+
+% Semidefinite branch
+#psdbridge|Semidefinite entry by parity|Lemma|Insertion · direct entrance|tree seven
+Let the input be connected, and set $S=M(1)$ by the tree construction. **On a YES input**, $S$ is an admissible symmetric companion. It can be followed along every mutation by admissible companions congruent over the integers. At a mutation at $k$, only the $k$th coordinate of a fixed radical vector can change in the new basis.
+> **Use only the parities.** Seven supplies an admissible companion on a YES input. Switch its signs to make all tree edges negative. Modulo two the number of positive edges on the fundamental cycle of a nontree edge is exactly the parity of the tree exponent: split at chords, which are counted twice, and use admissibility on each chordless piece. The edge is positive just when its exponent is odd. This identifies the switched companion with $S$ without finding a vertex order.
+> **One mutation.** In any current basis $v_i$ with Gram $G$, negate $v_k$ and replace each outgoing neighbor $v_j$ by $v_j-G_{kj}v_k$, leaving other terms alone. This unimodular basis change preserves pairings of two outgoing neighbors (a common reflection), negates incoming entries at $k$ and keeps outgoing entries at $k$.
+> The cross term for $i\to k\to j$ becomes $G_{ij}-G_{ik}G_{kj}$. Thus this is Seven’s plus rule, which preserves admissibility on this orbit. All nonpivot coordinates of a fixed vector are unchanged. No condition is imposed on companions at an unverified NO input.
+#seedbridge|Semidefinite entry via seeds|Lemma|Insertion · shared entrance|inertia transfer
+Alternatively, on a YES input follow the seed Gram up to switches. Its initial signs agree with $S$ up to switches, the form stays congruent, and mutation can change only the pivot coefficient of a fixed radical vector in seed coordinates.
+> The first assertion is the inertia and parity result. In the seed basis update, each nonpivot vector changes by a multiple of the pivot and the pivot negates. Thus all coefficients except the pivot coefficient are fixed. Additional sign switches may change signs but not the zero pattern.
+> This route uses the seed results shared with the indefinite branch, but no spectral line or descent estimate.
+#reserve|Reserve a deletion|Lemma|B.3 · deletions|:entry|reserved RadAt.transfer
+For a connected YES input with $S\succeq0$, every mutation has weights at most two. Some vertex has positive definite deletion. In the moving companion, definiteness of a deletion persists until the deleted vertex is mutated.
+> **Follow the form.** The companion from the entrance lemma stays PSD by congruence. Its two-vertex principal minors bound every weight by two. Connectivity persists because mutation cannot create an edge between components and is involutive.
+> **Control the radical.** Follow a witnessing mutation path to an acyclic quiver. Its chordless cycles are mixed, so switch its companion to make every edge negative: normalize on a tree, then apply even parity to each fundamental cycle by chord splitting. For this connected obtuse Gram, replacing a nullvector by its absolute value keeps it null. A zero coordinate propagates along all edges. Thus a nonzero nullvector has full support there and the radical has dimension at most one.
+> **Return to the input.** Corank is invariant. If the form is nonsingular every deletion is definite. In corank one this is true exactly at a nonzero coordinate of a radical generator: a nullvector of a deletion extends by zero to one of the full PSD form. A positive diagonal cofactor detects such a vertex. Only a mutation at that vertex can change whether its coordinate vanishes.
+#insertion|Insert at a sink|Algorithm|B.1|reserve|extC FreeGame.extendC
+**Reserve a vertex.** Choose $v$ for which deleting row and column $v$ of $S$ gives a positive definite matrix. Reject if there is none. Begin with $H=\varnothing$. Insert the other vertices in label order, then $v$.
+**Insert $d$.** For $i\in H$ let $z_i=b_{di}$. If all $z_i\le0$, add $d$ as a sink of the settled part. Otherwise seek $i$ with $z_i>0$ whose strict ancestors in $H$ all have $z=0$. An ancestor here is another vertex with a directed path to $i$ inside $H$.
+**Fire one round.** Mutate strict ancestors at sources of $H$ until none remain, then mutate $i$ itself. These are mutations of the whole quiver. Recompute the row and repeat. Reject a failed source search or any weight above two, including in the input.
+**If blocked.** If a positive entry exists but no endpoint is eligible, reject except on the insertion of $v$. There, take the first $p$ with $z_p>0$, replace $H$ by the complement of $p$ and try inserting $p$. No second retry is allowed. Accept only an acyclic output.
+#mixedcycle|A mixed cycle is null|Lemma|B.3 · support|reserve|blocking_radical
+Every mixed chordless cycle on this YES branch supports a nullvector with precisely that support. All such cycles have the same support; every one contains the reservation.
+> Parity allows switches making its edges negative. The sum of its coordinate vectors has squared length at most zero, hence zero.
+> In a PSD form it lies in the radical. Undo the switches.
+> Corank at most one fixes the support. A cycle avoiding the reservation would live in a positive definite deletion.
+#definite|The settled subsystem|Lemma|B.3 · restriction|insertion mixedcycle|cartan_restrict_pd FreeGame.pre_iff
+Before each ordinary insertion on a valid input, $H$ is acyclic and $C=2I-|B_H|$ is positive definite. The same implication holds for any acyclic $H$ contained in a definite deletion.
+> A completed insertion adds a sink, and source moves simply reverse incident arrows in $H$.
+> Its chordless cycles are mixed. Thus the restricted admissible Gram can be switched to all negative edges by the parity rule, giving $C$. Positive definiteness follows from the reserved deletion.
+#rootcount|Count the firings|Lemma|B.3 · rounds|definite|posCount_le source_game_count
+When $C$ is positive definite an insertion uses at most $n^3$ positive rounds and at most $|H|$ mutations per round.
+> **Define the potential.** Let $\Sigma$ be the nonnegative integral columns with $x^\top Cx=2$. This set is finite by positive definiteness. Every integral vector of that length has one sign: nonempty positive and negative parts would each have even norm at least two, with nonpositive mutual pairing.
+> Count $x\in\Sigma$ satisfying $zx>0$, where $z$ is the row of the vertex being inserted.
+> **Change under a firing.** At an eligible source $k$ the matrix $C$ stays fixed. The new row equals $zs_k$, since
+> $$z'_k=-z_k,\qquad z'_j=z_j+z_k|b_{kj}|\quad(j\ne k).$$
+> Here $s_k(x)=x-(e_k^\top Cx)e_k$. This simple reflection permutes $\Sigma\setminus\{e_k\}$ and sends $e_k$ to $-e_k$. Thus a positive firing lowers the count by one. Zero moves preserve it and remove strict ancestors without adding any. Clearing the ancestors and firing at the endpoint takes at most $|H|$ mutations.
+> **Bound the initial count.** Distinct members of $\Sigma$ pair by $-1,0,1$ by strict Cauchy–Schwarz and integrality. For each $y\in\Sigma$ use the polynomial
+> $$p_y(x)=(x,y)^3-(x,y).$$
+> It vanishes on the other members and equals six at $y$. These polynomials are independent. Counting cubic and linear monomials gives $|\Sigma|\le(|H|+1)^3\le n^3$.
+#block|First block forces a pivot|Lemma|B.3 · first block|mixedcycle insertion|intermediate_noblock final_block
+A block on a valid input can first occur only at the final reservation. Exactly one endpoint $p$ has $z_p>0$, and the complement of $p$ is then acyclic and definite.
+> For each positive endpoint choose a shortest path from an ancestor with nonzero entry. Interior entries are zero, and a chord would shorten the path. Closing via $d$ gives a mixed chordless cycle with both arrows entering the endpoint.
+> Before the final insertion this misses the reservation, impossible.
+> Choose a positive endpoint with no positive ancestor; the other end of its path is negative. The cycle thus has just one positive endpoint. Every other such endpoint would lie on the same support.
+> Removing $p$ now makes $d$ a sink and deletes a nonzero radical coordinate, as required.
+#pivotstart|Normalize the last row|Lemma|B.3 · retry|block|pivot_admissible
+At the change of reservation, one may use the companion with negative edges off $p$ and $G_{pj}=b_{pj}$.
+> Any directed chordless cycle passes through $p$ by acyclicity of its complement, so has one positive edge in this convention.
+> Every mixed chordless cycle has the blocking support and $p$ is its sink; it has no positive edge. Thus the convention is admissible and sign-equivalent to the current companion by parity (normalize both on the same spanning tree).
+#pivots|Keep the convention|Lemma|B.3 · via Seven|pivotstart seven|pivot_noblock
+During the retry on a YES input, $G_{pj}=b_{pj}$ and all edges away from $p$ stay negative. A second block is impossible.
+> Use the plus companion mutation. The pivot $k$ is a source off $p$ with $b_{pk}\ge0$. It negates $G_{pk}$ and adds $b_{pk}|b_{kj}|$ to $G_{pj}$, matching the inserted row; off $p$ the edge entries stay negative.
+> Seven applies along the YES orbit only.
+> A second block would yield a shortest path from a negative ancestor to a positive endpoint with zeros inside. Its mixed cycle through $p$ has exactly one positive edge, contradicting admissibility.
+#pivotd|Keep it by switching|Lemma|B.3 · direct|pivotstart transfer|pivot_noblock
+Throughout the retry, the companion can be chosen with $G_{pj}=b_{pj}$ and all edges away from $p$ negative. This rules out a second block without the companion mutation theorem.
+> For outgoing edges at $k$ negative in the companion, negate the pivot column and add $[b_{kj}]_+$ copies to each other column. Its Gram is sign-equivalent to the next seed Gram: switch incoming neighbors to normalize the star first, which commutes with the indicated additions.
+> For the actual seed update normalize its unchanged neighbors likewise; the updated neighbors already have negative entries by the seed order.
+> The normalized stars agree, so the intervening switches are constant there.
+> With incident entries negative, switching between incoming and outgoing updates changes only the sign at $k$: between opposite types both subtract the product of weights. Thus the calculation gives an admissible Gram.
+> In the retry this preserves the claimed row and negative complement.
+> Another block creates a mixed cycle with precisely one positive edge, impossible.
+#gamefree|Insertion without a cap|Proposition|Short §2 · insertion|rootcount :pivot|FreeGame.game_iff FreeGame.game_cost
+Test acyclicity and positive definiteness of the settled Cartan system before each insertion, including the retry. On the semidefinite branch this decides the problem in polynomial bit time without a round limit.
+> The checks hold on YES inputs, including after the forced change of reservation, and a second block is impossible.
+> Acceptance gives a mutation witness on any input.
+> Even on a NO input that passes the tests, the settled Cartan matrix stays fixed through source moves and the root count bounds the number of positive moves.
+> Only $n+1$ insertions are possible. All arithmetic after the initial weight guard is small, with polynomial-size Schur elimination at each preflight.
+#gamebox|Insertion with a budget|Proposition|B.3 · guarded|rootcount :pivot|extC_complete game_sound cost_extC_le
+Enforce at most $n^3$ positive rounds per insertion, weight at most two, acyclicity of the settled subsystem and at most one retry. This decides the semidefinite case with at most $(n+1)n^4$ mutations.
+> On YES inputs the definite-deletion, pivot and counting arguments show that the guards never reject.
+> On every input the explicit round bound controls time. Each round uses at most $n$ mutations and a polynomial scan. Every affirmative run produces a mutation sequence to an acyclic matrix.
+
+% Assembly
+#polydata|Construct the pencil exactly|Lemma|§8 · matrices|tree|detP_eval adjP_eval characteristic berk_span det_span adj_span
+The determinant, the required adjugate column, and all post-order polynomial rows can be formed in polynomial bit time on arbitrary connected input, independently of a successful frame.
+> Multiply the Laurent matrix by $t^n$. Degrees of determinant and minors become $O(n^2)$; remove shifts $n^2$ for the determinant and $n(n-1)$ for cofactors.
+> Evaluate the polynomial minors at enough consecutive integers and interpolate: the entries have polynomial bit length there and determinant expansion gives polynomial-size values.
+> Rational elimination with reduced fractions has bordered-minor ratios, including when computing inertia. Alternatively use coefficient-list Berkowitz as in the formal development.
+> Check monicity, degree and constant one for $f$; require agreement with the polynomial recomputed at the selected order. The coefficient norm of $\det M$ is at most $n!(2+\beta)^n$ by expansion.
+#etrule|Exact comparison interface|Lemma|§8 · via paper|et polydata
+All comparisons of polynomial-size expressions at the chosen root can be made in polynomial bit time.
+> Isolate the real zeros of the checked integer polynomial with multiplicities. Select the largest, verify simplicity and $r>1$, and use its isolating representation to evaluate signs including zero.
+> Clear denominators of known positive sign, or multiply by their squares when nonzero.
+> The application must still bound the number, degrees and bit lengths of arguments on unsuccessful runs. The citation is not a complexity bound for the entire algorithm.
+#signature|Trace signatures instead|Lemma|§8 · direct proof|polydata
+For checked monic $f$ with constant one, sign tests at its largest simple real zero $r>1$ are polynomial even without factoring $f$.
+> For a test polynomial $g$, write $m_x$ for multiplication by $x$ in the quotient. In $\mathbb Q[t]/(f)$ take the signature $T_g$ of the trace form $(v,w)\mapsto\operatorname{tr}(m_{gvw})$. Triangularize multiplication by $t$: each distinct root contributes its evaluation with multiplicity.
+> Interpolation separates the real coordinates and complex pairs; nilpotents are radical, conjugate pairs contribute zero signature. Hence $T_g=\sum_{\alpha\text{ real}}\operatorname{sgn}g(\alpha)$ over distinct roots.
+> **Isolate the last root.** Twice the count above $b$ is $T_1+T_{t-b}-[f(b)=0]$. If there are no roots above one, reject. Otherwise start at one and bisect up to a monic root bound plus one until exactly one root is above a rational $b>1$. No midpoint above one is a root by the rational root theorem.
+> The squarefree part is integral; its nonzero discriminant and bounded roots give separation at least $(2D)^{-n^2}$ for root bound $D$. Thus polynomially many tests suffice.
+> **Evaluate the sign.** Use
+> $$2\operatorname{sgn}g(r)=T_g+T_{(t-b)g}.$$
+> In particular $g=f'$ tests simplicity.
+> Trace matrices use polynomially many powers of a companion matrix; reduced elimination computes signatures with polynomial bit lengths.
+#procedure|One connected trial|Algorithm|8.1 · adapted|inertia twotest packet :safety
+**1. Scope.** Accept acyclic components immediately. For a connected remaining component compute $S=M(1)$ from the tree signs. This trial treats only the indefinite case. If $S$ is positive semidefinite, use the separate insertion theorem instead.
+**2. Find the spectral root.** Require $f=\det M(t)$ to be an ordinary monic polynomial of degree $n$ with constant one. Find its largest real root $r$, require $r>1$ and $f'(r)\ne0$, and select a nonzero column $z$ of $\operatorname{adj}M(r)$ by the chosen rule. Check every $z_i\ne0$.
+**3. Recover the order.** Form
+$$\begin{aligned}J_z&=\operatorname{diag}(\operatorname{sgn}z_i),\\ U_*&=(J_z S J_z-B)/2.\end{aligned}$$
+Topologically sort the directed nonzero off-diagonal positions of $U_*$. Require the input companion $U$ in that order to agree with $U_*$ after reindexing and check $\det(U+tU^\top)=f(t)$.
+**4. Check the signs.** Compute $K(U)$ and the rows $A,F$ at an anchor with $K_{jj}\ne0$. Require full support of $A$ and the signed-frame inequalities for $A$ or $-A$.
+**5. Recover the frame.** Orient by $h=A+F$ and use local sweeps with the selected tests. On the projected route, picking a nearest pair already suffices for a decision. The running-time argument specifies a more efficient ordering. For a prefix or box route use its specified schedule and budgets where required. Accept only an obtuse endpoint. A missing choice or failed requirement means rejection. Use the fixed vertex labels to resolve arbitrary choices.
+> The first test uses a kernel of the Laurent pencil to recover an order. The second uses the expanding eigenrow to test signs. Neither replaces the frame check.
+> In the reduction, retain the original columns and the physical permutation so the final Euler form is an actual congruence. The local rules prove what happens if the trial stops. Termination and the cost of the chosen policy have separate arguments.
+#yes|Acceptance is sound|Proposition|§8 · forward|reverse pass|indefinite_sound runOrder_sound
+On a connected input, take any order for which the spectral and sign tests pass. A sequence of signed exchanges reaching an obtuse endpoint then suffices for acceptance, regardless of how the order or exchanges were chosen.
+> Reverse the logged operations, expanding a division only for the proof, to get a frame for the input companion in the accepted order. It is connected because the input was connected.
+> The independently checked spectral and sign conditions convert the frame into a seed certificate. No entry-size estimate or completeness of the selector is used here.
+#must|No rejection on YES|Proposition|§8 · converse|procedure valid|indefinite_complete reduce_complete
+On a mutation-acyclic connected input in the indefinite branch, no local crossing or structural test of the chosen route rejects. Exhaustion of an explicit budget, if used, is excluded separately in its counting argument.
+> Selection supplies a compatible passing order with a genuine frame. The anchor exists, the determinant agrees and each sweep follows its legal route.
+> Every additional test is necessary on such a frame by the policy-specific safety lemma. This rules out structural rejection on every finite prefix. Neither the number of sweeps nor a particular priority order was used.
+#correct|Indefinite recognition|Theorem|§8 · correctness|yes must|Free.components_iff Free.realGeometry Free.iff_of_geometry Free.RealGeometry
+For the connected indefinite branch, every finite answer by success or structural rejection is correct. This is partial correctness: termination, and sufficiency of any artificial budget, are separate obligations.
+> Necessity of a YES verdict uses the no-rejection theorem and the obtuse stopping condition.
+> Sufficiency uses the reversed exchanges and the sign criterion. On the projected route we prove termination next without first asking how fast the procedure is.
+#recognize|Recognition without epochs|Theorem|Projected branch · decision|correct haltfree
+For a connected component with indefinite $S$ and the specified local rules, the projection-tested algorithm decides mutation-acyclicity without dyadic scheduling. For instance, use the closest pair and stop after one strict crossing.
+> **Finite answers.** An accepting trace reverses to a frame; a genuine input passes selection and cannot be rejected by a legal local sweep or its projection checks. These are the two directions of indefinite recognition.
+> **An answer is returned.** The all-input halting lemma supplies termination. Its proof gives no useful uniform bit bound on the number of positive subtractions. We introduce epochs only when asking for that stronger conclusion.
+#runtime|Cost on every input|Proposition|§8 · complexity|:cost :exact
+With dyadic scheduling, the ordering, exact comparisons and indefinite reduction have the selected route’s worst-case cost guarantee on both answers.
+> On projected and prefix trials, the priority argument shows that the scheduled sweeps obey the local rule. For the box route this is needed only on genuine frames: extra limits bound all other runs. The tree calculation and polynomial matrices take polynomial time, including early failure.
+> Exact comparisons have polynomial cost in the sizes of their arguments.
+> Apply the selected reduction estimate, which controls probes and rejected proposals without supposing a hidden acyclic realization. Only the prefix-only routes have a rank-dependent rather than uniform polynomial conclusion.
+#finite|Semidefinite recognition|Proposition|B.3|:game tree
+For a connected component with positive semidefinite $S=M(1)$, the insertion game decides mutation-acyclicity in polynomial bit time. A missing definite deletion is a rejection. There is no spectral root to isolate and no descent to schedule.
+> **YES inputs.** The parity or seed entrance supplies the compatible PSD forms throughout the mutation class. Reserve a definite deletion, insert, and use the forced retry if necessary. The selected game lemma rules out rejection on this branch.
+> **Arbitrary inputs.** A success gives an actual mutation witness. The game lemma bounds the rounds, including a possible retry. For the structural version a failing preflight simply rejects.
+> **Matrix cost.** For a symmetric integer matrix test positive definiteness by eliminating positive diagonal pivots. For semidefiniteness, reject a negative diagonal or a zero diagonal with a nonzero off-diagonal entry in its row (use the two-by-two minor). Otherwise discard the zero row and column or eliminate a positive pivot. Completing the square justifies the recursion.
+> With reduced fractions each remaining entry is a ratio of two original minors: border the principal block already eliminated by its row and column, and divide its determinant by that of the block. Determinant expansion bounds their bit lengths by $O(n\log(2n(1+\beta)))$. Only the tree signs at $t=1$ are needed to construct $S$. No characteristic polynomial is required.
+#main|Polynomial recognition|Theorem|1.1|:verdict runtime finite split|Free.iff_of_geometry
+Given a skew-symmetric integer matrix $B$ of order $n$, decide whether some sequence of quiver mutations makes its directed graph acyclic. Put $\beta=\max_{ij}|b_{ij}|$ (zero for the empty graph).
+There is a deterministic algorithm with bit complexity polynomial in
+$$n\quad\text{and}\quad\log(2+\beta).$$
+> **Split the input.** Mutations act independently on connected components. Accept acyclic components, including isolated vertices.
+> **Recognize each remaining component.** Form $S=M(1)$ from the tree-normalized Laurent matrix. If $S$ is positive semidefinite, insert vertices by the source game. Otherwise recover an order from the Coxeter eigenline, check its signs and use adjacent exchanges to recover an obtuse basis.
+> **Combine the guarantees.** Both branches accept exactly the mutation-acyclic components. On the projected route only labels still able to change need a height floor. Dyadic priorities turn this fact into a polynomial count. The selected bounds cover both answers and there are at most $n$ components. The decision procedure need not print the mutation sequence.
+#rankmain|Fixed-rank recognition|Theorem|Threshold · scope|correct runtime finite split
+The prefix-only route proves time $(n+2)^{O(n)}\operatorname{poly}(1+s)$ with $s$ the bit length of the largest input weight. This route does **not** prove a uniform polynomial in $n$.
+> The same frame and insertion arguments decide both branches. Use the moving-lattice estimate on each indefinite component; the other costs are polynomial.
+> A polynomial factor in rank is absorbed by the displayed rank dependence.
+#oldmain|Earlier fixed-rank result|Theorem|Prefix · scope|correct runtime finite split
+Using only prefix tests and the two-threshold induction gives $(n+2)^{O(2^n)}\operatorname{poly}(1+s)$ bit time, not a uniform polynomial.
+> Apply the same two branches, using the earlier two-threshold induction for the indefinite computation.
+> Its larger rank factor is not incurred by the moving-lattice proof.
+
+% Examples & context
+#qm|Why not print mutations?|Example|§1 · triangle|base
+For the cyclic triangle $Q_m$ with weights $2,2m,2m+2$ and $m\ge1$ the exact mutation distance to acyclicity is $m$.
+> Mutate opposite the largest edge. The changed weight is $2m-2$, giving $Q_{m-1}$ up to labels or opening the triangle at one.
+> For $2\le a\le b<c$ changing a smaller weight gives $bc-a$ or $ac-b$, both larger than $c$.
+> A nonbacktracking detour must keep increasing that maximum.
+> Thus no shorter walk exists. The binary input can be exponentially shorter than any printed witness.
+#qcalc|Divide once in Qₘ|Example|2.3, 2.5, 2.8|qm division seed
+In the order with upper arrow entries $(2m+2,-2m,2)$, start with heights $(0,-m-1,m)$. Two stationary exchanges and a division recover the double-arrow chain.
+> **Orient the initial columns.** For $Q_m$, the order $1,2,3$ gives
+> $$U_m=\begin{pmatrix}1&-2m-2&2m\\0&1&-2\\0&0&1\end{pmatrix}.$$
+> Negate $e_2$ and pass $e_1$ to the right across both other labels. This leaves $w,v,e_1$, where
+> $$w=-2(m+1)e_1-e_2,\quad v=-2me_1+e_3.$$
+> **Divide.** The pair has heights $m+1,m$ and contact two. Its difference has height one. Use quotient $m$ and remainder zero. The columns $v',w',e_1$ form
+> $$W_m=\begin{pmatrix}0&-2&1\\m&-m-1&0\\m+1&-m-2&0\end{pmatrix}.$$
+> At $m=1$ this algebraic division is optional; the strict crossing rule first subtracts.
+> **Check the endpoint.** Direct multiplication gives
+> $$E=W_m^\top U_m W_m=\begin{pmatrix}1&-2&0\\0&1&-2\\0&0&1\end{pmatrix}.$$
+> This is the double-arrow chain. The signs $+,-,+$ of $W_m^{-1}$ fail the signed-frame inequalities. But $-\Phi W_m^{-1}$ has signs $+,+,-$, which pass.
+#qplane|Why the first column works|Remark|3.2, 3.4|qm kernel plane
+In dimension three the projected arrow form equals the original arrow form. On the triangle $Q_m$ the anchor at vertex one yields heights proportional to $(0,-m-1,m)$.
+> The remaining eigenvalue is $-1$, whose line is in the radical of $B_V=-V(I+c)$.
+> On the triangle $f=(t+1)(t^2-6t+1)$, $r=3+2\sqrt2$ and $K_{11}=-4r$.
+> Since the anchor sign is negative, the height column is $(K-K^\top)e_1$. Substitution in the three-by-three adjugate, reducing $r^2$ to $6r-1$, gives
+> $$(A+F)^\top=(12r-4)(0,-m-1,m)^\top.$$
+> The direction is half the first arrow column. This numerical calculation needs no projector. The area identity explains the direction without computing those minors.
+#qfive|The selected triangle|Example|5.5, 6.3|qcalc qplane switch sweeps
+For $Q_5$ the switches are $(+,+,-)$, the order is $1,2,3$ and the quotient is five.
+> Take the star at vertex 1 as tree. The remaining exponent is one. The first adjugate column at $r$ has entries $(1-r)^2,12r^2-8r,10-14r$.
+> Switching vertex 3 recovers the companion.
+> Priorities $1,3,2$ send the zero through two terms, followed by division of 5 by 1. The slots end in order $3,2,1$, of heights $0,1,0$ in the initial units.
+> In the unnormalized rows $A,F$ the difference $\Delta=(-2,-1,-1)^\top$ has values $(10r-2,2r-2)$, a timelike pair even though both final ends have zero height. Divide both entries by $q=4r$ for the normalized coordinates $x,y$.
+#fail|Signs do not suffice|Example|5.8|twotest spacelike
+Let $(b_{12},b_{13},b_{14},b_{23},b_{24},b_{34})=(2,2,-2,1,2,0)$. The expanding row passes, but the selected order has no frame. In particular this quiver is not mutation-acyclic.
+> The chordless triangle periods are zero and one, and the leading three-by-three symmetric minor is negative. With $f=(t-1)^2(t^2-7t+1)$ and larger quadratic root $r$, the row $(16r-2,23r-4,1-11r,2-10r)$ passes.
+> In a frame $v=s_{e_1}e_4$, $w=-s_{e_1}e_2$ and $z=-s_vs_wv=2w-3v=(2,-2,0,-3)^\top$ are real roots.
+> Yet $G_U(z-e_1)=0$.
+> The radical is fixed by $c_U$, so $z$ projects like $e_1$, a spacelike point since $K_{11}=-(r+1)(r^2-3r+1)<0$.
+> They are independent and pair by two, violating the wall theorem. The selection rule forces this very companion on a YES input.
+#twins|Two zeros are possible|Example|5.9, 6.1|qfive ties fail
+The two chain ends can have identical projection up to sign and still be independent. In a tie a new zero can be created, not merely moved.
+> In the chain basis the unnormalized rows $A,F$ are $(4r,6r-2,-4r)$ and $(-4r,6r-2,4r)$.
+> Negating the first end gives the same projection as the last. Their actual pairing is zero, unlike the obstruction of Example 5.8.
+> Locally, when $j$ is a zero-height sink with a single edge $i\to j$, $e_i$ and $e_i+e_j$ tie at contact one. Subtraction creates $\pm e_j$, according to the pivot.
+#perturb|Five versus four|Remark|7.2, 8.2|twins areas
+For $Q_5$ replacing $A+F$ by $A+(1+\varepsilon)F$ for small positive $\varepsilon$ changes the quotient from five to four.
+> Write $s=12r-4$. The two heights are $a=5s+(6r-10)\varepsilon$ and $b=6s+(8r-12)\varepsilon$.
+> Thus $5(b-a)-a=4r\varepsilon>0$ and $a-4(b-a)>0$.
+> The two resulting acyclic representatives differ by a source reflection and relabelling.
+> Reflect at the first chain vertex and exchange the first two slots. Then $X=(14r-2,-4r,-4r)$ and $Y=(-2r-2,4r,4r)$.
+> The area interval is $(1,r)$ and the two-area functional is $4r(12r-4)(1,1,1)$.
+#pivotex|A necessary retry|Example|B.2|block
+Take unit arrows $1\to3,1\to4,3\to2,2\to4,4\to3$. A single change of reservation matters.
+> With the first three edges as tree the leading minors are $2,4,4,0$. Reserve 4. Insert 3 by mutating at 2.
+> Start 4 with row $(-1,1,0)$; another mutation at 2 returns to the original quiver. The row $(-1,-1,1)$ is blocked.
+> Reserve 3, whose row on $1,2,4$ is $(-1,1,-1)$. Mutation at 2 yields $(-1,-1,0)$, completing the game.
+
+% Lean geometry alternative
+#current|Follow a small excess|Lemma|Free.Gradient|sink|Free.Current.gradient Free.gradients
+For the matrix $C$ of currents set $p=1+r$, $\epsilon=(r-1)/p$ and
+$$C_{ij}=(N+rN^\top)_{ij}\eta_j/\eta_i.$$
+A partial row sum $1+g>1$ satisfies $g\ge\epsilon r^{-n}$. Thus in every acyclic orientation reached by source and sink moves,
+$$\begin{aligned}a_i>0&\implies a_i\ge\epsilon r^{-n-1}\eta_i,\\-b_i>0&\implies -b_i\ge\epsilon r^{-n}\xi_i.\end{aligned}$$
+> **Follow an excess smaller than $\epsilon$.** Row sums are $p$ by the eigenvector equation. On an edge of weight $m$, $C_{ij}C_{ji}=rm^2$, so each nonzero term is at least $r/p$. A partial sum $1+g<1+\epsilon=2r/p$ consists of just one term, on a weight-one edge (a heavier edge contributes at least $4r/p$).
+> If that edge goes from the present row $i$ to $j$, then $C_{ji}=r/(1+g)>p/2$. At $j$ the sum excluding the return edge is
+> $$p-\frac{r}{1+g}=1+g',\qquad g'=\frac{rg}{1+g}.$$
+> **Why the process stops.** We have $g<g'\le rg$ because $g<\epsilon<r-1$. An arrival row cannot recur: on arrival its unique entry above $p/2$ would have to be the same, and that fixes the arriving excess. This contradicts strict increase. After at most $n$ arrivals the excess is at least $\epsilon$; trace the factor $r$ back.
+> **Apply the estimate twice.** The outgoing sum of row $i$ is $(N\eta)_i/\eta_i=1+ra_i/\eta_i$. On reversing all arrows, use $\xi$ instead and $(N^\top\xi)_i/\xi_i=1-b_i/\xi_i$. These are exactly the two implications.
+#cleargrid|A clear point near any ratio|Lemma|Free.GoodHeight|current dualnorm|Free.near_grid Free.simple_lower
+Put $s=\epsilon/(4n+2)$ and $D_0=s^2 2^{1-n}/r^{2n+1}$. For every $t>0$ some $u\in[t/r,tr]$ is at log-distance at least $s$ from every wall. In the positive chamber there, each simple has normalized height $H_u=(a-ub)/\sqrt u$ at least $\sqrt{D_0}$, in adjugate normalization.
+> Take $2n+1$ equally spaced log points in one half-open period starting at $tr$ and going down. Each of the at most $n$ wall classes rules out at most one point since $\epsilon\le\log r$.
+> For a spacelike simple of level $z$, substitute $z=(av)/(bv)$ and use the diagonal cofactor floor:
+> $$H_u(v)=2\sqrt{-\kappa(v)}\sinh\bigl(|\log(z/u)|/2\bigr).$$
+> Since $|\log(z/u)|\ge s$, this is at least $s\,2^{(1-n)/2}$.
+> For a timelike simple use the two directional inequalities, the lower bound on $\eta_i\xi_i$ and the arithmetic-geometric mean. The section change preserves the acyclic eigenvector equations. This construction is confined to the proof.
+#solid|Roots and differences together|Lemma|Free.Solid|onesign cleargrid|Free.Solid Free.solid_root Free.solid_diff Free.Solid.height Free.Solid.floor
+Call a nonzero integral vector solid if every Weyl translate has one sign. Real roots and differences of distinct real roots of contact two are solid. Every solid $v$ satisfies $(1+r)^2|\kappa(v)|\ge rD_0$.
+> Use the one-sign lemma for the lattice assertion. Unlike the one-chamber proof, this variant will vary the chamber while keeping the vector fixed.
+> In a clear chamber a solid vector has absolute height at least one nonzero simple contribution.
+> Write $a_0=|av|, b_0=|bv|$. At the clear point the triangle inequality gives
+> $$D_0u\le(a_0+ub_0)^2.$$
+> Choosing $t$ arbitrarily small or large shows neither coordinate is zero.
+> Take $t=a_0/b_0$; then $a_0/(ub_0)\in[1/r,r]$. Expanding $(ra_0-ub_0)(rub_0-a_0)\ge0$ gives the conclusion.
+#grid|Uniform proof for both signs|Proposition|Free.Correct|solid periodbasis|Free.threshold Free.diff_nonneg Free.bounds Free.realGeometry Free.components_iff
+For the projected algorithm with one threshold, both $\lambda_+$ and $\lambda_-$ equal $\tau^2$, where
+$$\tau=\frac{r-1}{(1+r)^{2n+2}}.$$
+Every real root $v$ satisfies $|\kappa(v)|\ge\tau^2$ and $\kappa(v)\ge-(1+r)^{n-1}$. For distinct real roots of contact two, $\kappa(w-v)\ge\tau^2$. No individual choice of translate is needed. This is the route used to discharge the geometric hypothesis of the formal uncapped recognition theorem.
+> For $n\ge2$, $2^{n-1}(4n+2)^2\le16^n$ by induction. Combine this with $4r\le(1+r)^2$ to get $(1+r)^2\tau^2\le rD_0$.
+> Every real root has signed mass at least $-(1+r)^{n-1}$ by the spacelike bound. The quadratic $m\mapsto\kappa(v-m\Delta)$ is therefore bounded below on all nonnegative integers; its leading coefficient $\kappa(\Delta)$ cannot be negative.
+> Since a division difference is solid, its absolute lower bound now gives the required positive lower bound.
+> Together with the one-period exclusion this supplies both fields of the geometric premise, independently of the cost estimate.

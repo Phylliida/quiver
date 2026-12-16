@@ -1,0 +1,294 @@
+# Formalizing cap-free descent
+
+User wants Lean for the projection variant, including polynomial time, reflected in the manuscript. Start with an audit and split the work between the projection inequalities, local dynamics on arbitrary input, and costed solver. No hidden fuel, no relabeling of the guarded result. Keep earlier releases intact.
+
+- Plane/ProjectionBudget is the abstract counting lemma; direct and directC are guarded. Check available exact/cost machinery and design an unbounded evaluator whose proof-only bounds are erased.
+- Plan actual polynomial scalar tests, no hidden coordinate guards. Inspect PF, K, transport, direct costs and wall code. Independent verification via leaf files.
+- Inspect reuse for unguarded termination proof, algebraic sign cost, within-epoch indexed histories.
+- First executable block: unbounded exponential search then binary search using the proven floor oracle; exact equivalence when bounded algorithm would not reject, trial-width and probe-cost theorem. Use erased recursion by actual floor. No budget input.
+- elicitiditis handles FreeGame. Implement doubling on exponents until first unsuccessful test, recursion measure relies solely on erased existence. Cost by number of bytes of mathematical quotient via cost_floorSearchC_le\x27.
+- Double by probing exponent i until first false, then use known interval [1,2^i]. Prove correct and ≤(2*size+1) probes; eliminate generic proof-only upper from code by Nat.find. Test by lean.
+- First compile only cost arithmetic fix; add single capless API spec and proof of floor value and bounded probe bill.
+- Fix order of Nat.succ_mul. Plan next: verified, costed exact projection checks on real root with unconditional guard certification (negative trials). Inspect existing query semantics when no spectral model.
+- Free.Double compiles. Audit certification of sgnR on NO inputs; rootCert only proves some root. Need largest real root and uniform query semantics before running any well-founded loop.
+- Key hazard: Exact.rootTest uses absolute dominance? Need certify derivative positivity at bracket upper on NO or replace sign query with universally certified largest real root. Review code carefully.
+- Plan: from rootCert signed endpoints perform sign bisection f(t)>0. Uniform cut via inf of upper endpoints, IVT. On valid frame old proof certifies strictly positive derivative there and old spectral ρ is in bracket. Use generalized signOf_spec. Check details.
+- New approach: enforce consistency by one-time Taylor coefs nonneg at a root via f(b+X) rational endpoint above it + Liouville. Alternative: use standard IVT signs in the certified bracket, establish common root via compact interval nestedness and transport via positive proof. Inspect compact lemmas and exact tests.
+- Better: for arbitrary inputs with rootCert, take largest real root; rootTest upper b must exceed it (Taylor). Guard extra sign-change at each requested precision OR new initial certification via solving root via sign bisection from rootCert. Choose signed bisection. Reuse signOf theorem generalized by proof-local script.
+- Insight: strengthen rootCert depth to common polynomial precision for Taylor shifts at the upper endpoint b, require rootTest b. For arbitrary transported or rejected inputs choose IVT root r∈(a,b); any negative coefficient of f(r+X) contradicts Liouville since coefficients at b positive. Then rootTest iff m>r unconditionally; no change to any sign query or its cost ledger needed.
+- Chosen approach: signed bisection, root intersection on all inputs; on frames strengthen RootCert proof to f(x)<0 for all x between extrapolated a and ρ via old MVT, imply exact bisection. Reuse sign precision rounds(n,S,p) independent of initial narrower bracket.
+- Bracket only bis_succ rw error; refactor signOf approximation from ExactOracle to separate accuracy proof from oracle. Use eigenvector of IVT root to meet Liouville hypotheses.
+- Bracket compiles. Use explicit signed bracket sign evaluator with old accuracy estimate generalized. Prove universal oracle, cost and exact-height. For identification on a valid frame, reuse Lipschitz estimates in rootCert_complete via independent isolation lemma.
+- Free.Oracle compiles. Prove positive order by Signed.common + negative on left and positive on right. Isolate via smaller derivative argument, no duplicate completeness proof.
+- Identify any common root with transported ρ, since bracket cannot contain another root by derivative Lipschitz. Use symmetric Rolle between roots (simpler, no derivative positivity).
+- Fix definitional equality heartbeat blowup by isolating numerical lemma from sd with explicit hypotheses and reflProd unfolded after specialization.
+- Namespace clash (φ phase vs Coxeter); resolve explicit Dyadic.phiU.
+- Root.agrees and transported_root compile. Next proof-local algebraic sign → actual projection checks and division. Build integer polynomial description, semantic equivalences and verify projection scaling.
+- Implement projected oracle as a pure parser plus costed sign layer; first algebraic data A,F values with evaluators. Classifier returns bad/gap/central yes via sign conditions. Explicitly separate the fixed signed root input from arbitrary execution.
+- Implement projection rule: exact polynomial lower and upper tests by branch-free sign, absPoly; height oracle signU. Prove equality to point.checked, central and positive gap. Keep raw computational inputs explicit.
+- Fix dependent if rewrites in absPoly. Add polynomial span bounds for every sign and cost derivation; reuse execution on correct and incorrect trials.
+- Checks.lean compiles; now implement costed verdictC and askC with same raw value and polynomial charge in n,s,w. Include actual query arguments (8 signs) and loop count.
+- Bill compiles. Design function-level cap-free while loop via general advance state containing reference/current basis, exact selector. Bound by lexicographic progress energy and unreachable history length (proof erased). Need complete/sound of individual iterations via logical invariant.
+- Use history-free state (reference, current) and proof-only distance to first repetition via shortest remaining slack over all compatible barrier histories: ℤ? Nat.find. Prove strict decrease of combined energy and slack even on NO instances. Independently usable by final well-founded driver.
+- Design proof-erased scheduler: assign b minimum unused history slots over all compatible barrier histories. Any finished sweep extends even a maximizing history; no runtime list. Sum with capped potential using threshold levels only in proofs. Define execution via subtype verified decrease.
+- Progress compiles. Driver as erased Acc transition recursion, charge current step exactly once. Derive whole bit/scalar budget from any maintained invariant and local charge incl rejection/terminal checks.
+- Loop.lean initial structural recursion on Acc failed (brecOn eliminates to Prop). Use Acc.rec or well-founded recursion on subtype with accessibility. Check live repo.
+- Fix driver via well-founded relation on subtype (Stage with erased Acc proof); make recursive s binder explicit in Descent.terminates.
+- Driver compiles via WF on subtype. Check all new files together with Lake and #print axioms before next integration. No repository files outside stop-free/, Plane/Free/ changed by this work.
+- Joint lake build passed for 8 Free files; 15 #print axioms checks only standard Lean axioms (Descent.* none). FreeGame.main reported compiled; asked collaborator re geometry. Plan: use old proofs on positive frames via pointwise simulation of old sweep, implement negative-input progression using Travel and priority selection. Need reliable separation of execution path and proof-only bounds.
+- Investigate arbitrary-input sweep proof and exact guards. Need ensure no hidden changes beyond Python rule.
+- For arbitrary inputs use exact Travelling lemma derived from successful positive step: an uninterrupted subtraction forces earlier pivot via Active. Combine with minimal-priority Pick to keep traveller fixed and route, proving no runtime extra guards needed.
+- FreeGeom remains here. Implement costed Engine with two query functions and erased linearity. Separate profile safety (correct on arbitrary input) from geometric completeness (never rejects on valid). Use sign checks for q d >0 and q(x-d)>=0 before division; redundant by shorter. Need semantic choice and step.
+- Engine: combine Device (sign and verdict with erased linearity), certified safe doubling on gap guards, compile the post-crossing rules including nonhalving flips. Define walk, sweep and step functions costed. Projection spans kept separate from local tests.
+- Recursive walk section parameter e implicit, remove dot notation. Collaborator reports FreeGame.Check successful, no UnitAlgo game fuels on its oneGameC dependency path.
+- Engine compiles. Define Model independent of YES geometry (sign, checked small central, positive gap floor). Parse shorter + proposed moves and post-checks, deriving unconditional local action properties and scale.
+- Local short_ok split_ifs closes impossible case automatically. Compose Proposal and Accepted into Crossed relation; successful strict moves change y only above scale and jumps change x only above scale, yielding restart witness.
+- Local compiles. Derive Crossing invariant from Kept + Active; capture unchanged small heights, strict rank/remaining traveller property on completed steps and reset lower bound δ without knowledge of coordinate sizes.
+- Explicit case split on adjacency/legal conjunction before match in cross_ok.
+- Exchange compiles. Sweep successful implies Travel for arbitrary trials. Derive force from Pick and positivity as needed, instead of route lemma. Use travel.pas at end to recover orthogonality from successful contacts.
+- March final orth goal already unfolded, finish. Define invariant StageSafe and concrete termination, cost multiplier from sweep bound only, then instantiate with actual d.signedRoot semantics.
+- March compiles. Assemble exact terminating reduction: initial column verdicts and proof-erased Model, trigger `loop` via Descent.terminates and upper level chosen by Archimedean proof. No level computation in code. Prove certificate soundness.
+- Use pow_unbounded_of_one_lt lemma, turn Active vacuity into separate helper, swap le add associativity.
+- Reduce compiles: concrete on-wall sweep and whole run terminate on any admitted spectral data. Next instantiate device, spectral signs and Laurent selector, compose with FreeGame over all components. Reuse old signed-column trial sign beyond guard? inspect.
+- SignU all reconstructed sign test rows on cached data. Use proof-irrelevant agreement with `data U` to avoid recomputing characteristic polynomial and adjugate. Meter parameters only affect tick count. Need components infrastructure names.
+- Reuse orderC & find, branch, component splitter exactly; plan charge parameter record for polynomial assembly.
+- Implement Trial with cached build and cached interval as explicit `Pack` proof of numeric data. Sign gate for all, theorem recovers old anchor test only after valid frame certificate. Dependency cost parameters purely ledgers.
+- Remove dependent rewrite of table by passing table as explicit unitri U through helper. Check connected component gluing lemma.
+- Replace subtype equality with plain dependent scan_congr via equality recursor.
+- Trial soundness compiles. Assemble driver with proven FreeGame and arbitrary meter (strategy independent of charges); test top-level results on triangles incl. known large quotient.
+- Driver needs Laurent.classify qualification. Add sanity tests and axiom checks for local transitions and all-input soundness. Test meter is intentionally not a complexity claim.
+- Driver integrates `FreeGame.oneGameC` and reduction. Direct lean probe: 12 #guard tests pass and 15 declarations incl `Free.sound` use standard axioms. Next joint Lake validation and inspect geometry, select least costly proof route.
+- First joint build timed out at 110s; inspect last built targets, rerun with caches.
+- Rest of build passed through Driver; repeat only Check from cache.
+
+## Milestone: cap-free execution + YES soundness
+- `lake build QuiverMutation.Plane.Free.Check` succeeded (8895 jobs), 12 #guards incl triangle family through m=100 and two negative rank-four tests; 15 standard-only axioms prints. Imports FreeGame.Main. All in Free/ (1962 lines so far). `components bill n B` accepts any tariff supplying three charge values per component. These are not yet connected to concrete bit envelopes. `Free.sound` proves YES implies MutationAcyclic on skew input independently of charges, and the well-founded definition is total. `Meter` and the applicable charge proofs must not be confused with the final bit theorem.
+- Next: positive completeness assuming projection inequalities for arbitrary reachable valid bases, isolate exact remaining geometry contract. Then geometry and bit ledgers. Do not change the older solver or manuscript releases.
+- Plan `Guards`: all current columns satisfy mass inequality, all close gaps pass, XY moves have no third central. Use change_exists for positive sweeps and transport via exact q, eliminating old upper guard in the runtime. Inspect endpoint proof and geometric interfaces.
+- Isolate missing geometry in purely mathematical fields (`Admissible`). Goal: conditional completeness without any new axioms, not to be reported as full. Reuse original transport laws only as lemmas on YES inputs.
+- Positive proof via old positive algebraic Change; simulation is only a proof. Use unbounded divideC_val via finite max of actual costs; direct guard derivation with no-third-line premiss for integer combos with nonzero coefficients.
+- Allow passes. Adapt Advance/Walk local proofs in fresh leaf, using action matches and projected checks; proof side only.
+- Allow compiles. Correct zero edge variable shadow in Pass; prepare connection to real frame geometry.
+- Critical interface correction: lines must require the third combination is itself a reachable column; arbitrary nonroot integer combinations can be central. Revise before export.
+- Restrict Admissible.lines to replacement columns with a Reach witness, and test the nonzero coefficients directly via crossT_x/y.
+- Pass compiles. Define Geometry directly in acyclic coordinates (signed projections and all-period central implication), reduce to Admissible via action on roots and kernel_transport. Use Ctx to avoid instance search on valid rows.
+- Set mass sd v = -residue*p*q. Central equivalence creates `Period sd u` for positive u=|p(anchor)|/|q(anchor)|. Require no three central independent integer combinations, all real roots, and pair-two difference positive. Prove transport below.
+- ev_eq_sum_simple already evaluates basis. simp only with dependent if. Check period algebra.
+- Period lemma remaining goal reduce mul_zero. Derive Admissible from geometry only through mass_eq/period_eq.
+- Switch orientation of additive inequality. Implement completeness pipeline conditioned solely on RealGeometry.
+- Geometry bridge compiles. Conditional theorem `iff_of_geometry` only; no new axioms and not an unconditional iff.
+- Resolve beta reduction of decideCompD_iff tail via change; final joint build of conditional target.
+
+## Conditional correctness milestone
+- `lake build QuiverMutation.Plane.Free.Conditional` passed (8898 jobs). `Free.iff_of_geometry` (standard axioms only) proves both directions for every skew matrix GIVEN `RealGeometry`. This is not a full iff yet. `Allow`, `Pass`, `Geometry`, `Conditional` are independent downstream leaves from executable `Driver`. The remaining mathematical input is `Bounds sd` (real-root projection floor and negative ceiling, and positive difference floor for distinct contact-two real roots) and `Periods sd` (three-line obstruction at every period), in acyclic coordinates. The third item in `lines` must be a real root, not an arbitrary integral linear combination. `mass_eq` and `period_eq` formally transport both through the anchor and the frame.
+- Next unfinished tasks: (1) prove `Periods` from existing section cuts/projective dual coordinates; (2) prove `Bounds` from cofactor and directional estimates in `short.tex`; (3) prove all-input coordinate growth for Kept actual histories (not Reach in general), bit charges, and provide concrete tariff. `Valid` currently uses Reach only; for bit costs strengthen invariant using spent weight/slot count. (4) Update paper after the full theorem. Collaborator has finished FreeGame, geometry stays on this side. No new axioms, no git commits in this slice.
+- User asks to finish. Begin Periods via section coordinates.
+- Inspect Section, transjective and regular split. Aim common coordinate functional proof.
+- Periods: use strict Cut at r*u, dual tests by frame simples.
+- Prove Periods and factor out transjective dichotomy.
+- Fix sign inversion with congrArg Neg.neg; inspect existing matrices.
+- Periods compiles. Explore universal weighted-coordinate estimate for simple heights. Inspect spectral formulas.
+- Inspect Section ends for gradient shortcut. Seek direct estimate by degree-two iteration over finite vertex set.
+- Gradient idea: ratio g=(weighted value at neighbour - value)/value grows strictly while small, by g_next=r*g/(1+g), outgoing normalized second contribution at most 1+eps. Hence at most n small steps. Cofactors first: weighted diagonal dominance plus reverse elimination via adjugate pivot.
+- Cofactor shortcut: scale by positive null vector. Remove weighted extra edges by multi-affinity. Determinant nonnegative by continuity/diagonal dominance or expand all rows via multilinearity; pure row choices det 0/1 via path to root.
+- Eliminate with full matrix H (Schur complement extended by identity) times I with pivot row replaced. Build order by connected insertions; inductive pointwise invariant using erase set, null-vector scaling.
+- Prove one-pivot identity using rank-one row/column updates; grow active set from root.
+- Correct scoped matrix notation in Schur and consolidate induction.
+- Good.next proof. Prove cofactor bound growing sets from singleton along any edge by contradiction maximal set.
+- Pivot cofactor compiles. Transport via adjugate rank-one using identity Eᵀ adj(M) E = residue p q. Simplify contractions with eig equations or direct adj_coxeter.
+- Use transpose pencil to connect adj_coxeter with M; positive nullvector by eigEq. Establish spacelike bounds.
+- Fix transpose and sign conventions; check for lemma giving separated grid in prior axis files.
+- Inspect goods and use for all-direction lower estimate.
+- Use existing Grid and log to avoid new separation proof; cosh bound for spacelike.
+- Space_bounds compiles. Plan choose good grid around vector balance parameter, no translates; for difference sign use quadratic in k on ±Kronecker strings. Need TF.heights.
+- Gradient: work with normalized directed contributions c_ij. If a positive outgoing excess g is < eps then the unique contributing edge has c=1+g. Opposite c_ji=r/(1+g), so all remaining contributions sum to 1+rg/(1+g). If still small, another vertex with strictly larger unique excess. Strict descent in finite set of possible values.
+- Count distinct arrival vertices: if g<eps, arrival has incoming reverse contribution r/(1+g)>(1+r)/2 unique. No assumptions on departure degree.
+- Correct gradient binder syntax.
+- Gradient compiled via unique arrival. Section equations from gamma and gamma prime; apply to p and q. Use squared scale L=(1/2)^(n-1) * (eps/(4n+2))^2 / r^(2n+1); enough for n>=2 by 16^n >= 2^(n-1)(4n+2)^2.
+- Correct casts and r inverse. Verify section gradients.
+- Use direct inverse cancellation rather than iff lemma.
+- SectionFlow sign corrected; next normalized chamber bound. Need TF.heights and Gstar and grid imports.
+- Implement calibrated height lower bound and sign-uniform roots/diffs. Spacelike min via existing TF.heights and strict good grid. Non-spacelike via normalized gradient.
+- GoodHeight one syntax issue. Verify then solid-vector transfer.
+- GoodHeight.compiles. Solid transfer: integer sign consistency via a single sufficiently long Kronecker step, then lower estimate on any sign vector via one nonzero coordinate.
+- Fix two tactic issues in Solid. Numeric comparison condition 2^(n-1)*(4n+2)^2 ≤16^n. Quadratic lower for Δ by extrapolation.
+- Solid compiles. Prove comparison with actual threshold by induction and Δ sign via lower bounded quadratic.
+- Threshold multiply proof by (r-1)^2 then ring; audit.
+- Normalize nested powers via pow_mul; begin audit of full iff.
+## Unconditional correctness
+`components_iff` and `realGeometry` in Free/Correct.lean pass individual build and print only standard axioms. Periods, Schur, Cofactors, Gradient, SectionFlow, GoodHeight, Solid, Correct form the new chain. Differences vs short.tex: strictly increasing small excess g ↦ rg/(1+g) counted by unique arrival vertices; good grid chosen around each vector's own balance point, same proof for roots and division differences; sign of division mass by leading coefficient of quadratic mass along Kronecker strings. Joint build in foreground (jobs disabled).
+- Lake joint Correct + Check passed (8907 jobs); standard axioms audit. Proceed to bit costs; inspect exact and wrapper APIs.
+- Need bounds on r-1, q via norm estimates exact algebraic, obtain 2^k bound divided by scale. Check bit interfaces.
+- Plan power envelope (root,anchor,1/(r-1),1/q,rows) via Liouville and Span forms; review Exact lemmas.
+- Implement spectral width via liouville_t. Read exact statements.
+- Define Env axis bound H=2^d. r+1, q, coords ≤H and 1/q,1/(r-1)≤H via Xval. Then δ lower by power H^(2n+6).
+- Reuse width lemma or prove real LP eval upper via list induction.
+- Use existing algebraic_window to get 1 ≤ |value|*2^(n*xBits), uniform 2^xBits upper.
+- Define Limit k: h(start)≤2^kδ, every surviving contact c≤2^(k+2) via |A|,|F|≤2^(k+1)δ and max≥δ. Use algebraic_window for row bounds.
+- Fix exponent normalization and casts, inspect c.
+- Explicit pow_add indices in scale_bound.
+- Scale compiled. Prove step multiplier on accepted ordinary moves via clipped coordinates. Use k+2 and δ.*
+- Multiplier compiles. Implement division cost and proposal bound with room=2^w (proof only). Check contact symmetry.
+- Cost authorization widths w for old frames, 6w+4 for rejected proposal; accepted grow k+4. Separate adaptive division.
+- Inspect coercions in doubling bound and simplify mapped options.
+- Fix floor by floor_le, push casts. Cost x/y replacement.
+- Use exact_mod_cast for floor conversion.
+- Tariff through proposal compiles. Bound widths after cross and walk; use new weight ledger.
+- Growth post bound compiles; fix pure branches.
+- Growth compiled: cross_pay, walk_pay bound all queries even failed. Strengthen invariant width + (weight+1) n(k+4) ≤ w; no runtime test.
+- ReductionCost only remaining error constructor Outcome.more; inspect gate costs.
+- ReductionCost now passes individually. Instantiate fees and bill assembly next.
+- Explicit charges: bracket and sign via exactBlock; dense algebra block incl query formation; sign budget and traversal. Write TrialCost.
+- TrialCost compiles. Combine same component induction, cap-free game branch. Derive coefficient and degree once with Grade.
+- FullCost compiled independently. Generate graded expressions using Bit.Grade and check by rfl.
+- First Polynomial timed out. Inspect syntax/trace before splitting graded equality.
+- Test degree eval separately from equality.
+- Qualify Bit.Grade.normExp in graded definitions.
+- Degree 210 for one component, ×n across splits. Finish ≤Z^(211+212). Standard-axioms audit.
+## Cap-free polynomial theorem
+`Free.projectedC_iff`, `projectedC_cost`, `projected_in_P` in Free/Polynomial.lean passed `probe` and standard-axioms audit. All skew inputs, including disconnected NO trials. X=n+s+3 (s=maxAbs.size). Cost in weighted tick ledger ≤coefficient·X^211 ≤X^423. No claim of optimized cached runtime or instruction bound. Scale → Multiplier → Tariff → Growth → ReductionCost → TrialCost → FullCost → Polynomial. Joint build next.
+- Joint build Polynomial + Check success (8915 jobs), audited seven milestones including final. Compare manuscript and short note to identify sections to replace.
+- Plan a verification section in cap-free supplement short.tex (keep all earlier editions intact). Inspect scope and compare signs/costs.
+- Identify cached TeX and exact audit commands; keep earlier v6.1 and historical short releases separate.
+- Audit meter computations on direct projectedC. Work on original verification appendix; inspect links and edge cases.
+- Scope: new version under manuscript, earlier releases unchanged. Check algorithm consistency and dependency labels before writing.
+- Keep historical draft 6.1 and short note intact. Prepare an original, independently typeset manuscript section on verification with the cap-free rule, explicit all-input bit ledger, and how Lean differs from the prototype.
+- Add local audit target with actual concrete meter and checked outputs, not unitMeter. No external dependencies.
+- Audit target passed (8915 jobs, 9 declarations with standard axioms, six actual projectedC verdicts plus positive charge). Draft original section for cap-free manuscript.
+- Fix unavailable italic monotype and clarify bracket left endpoint. Check addendum layout.
+- Balance three pages with section breaks. Add a file map to the proof and state difference of a valuation check vs universal theorem.
+## Delivered state
+`lake build QuiverMutation.Plane.Free.Audit` success (8915 jobs). `Free.Audit` uses the actual tariff, six verdicts and a cost sanity check, and prints nine axiom lists, all standard. `Free.Check` separately retains the original 12 unit-charge regressions. A three-page verification addendum is in `../manuscript/cap-free/main.pdf` relative to this journal; `verification.tex` is the insert and `main.tex` its wrapper. Tectonic cached build clean. The older v6.1 and short.pdf remain historical, including their older descriptions of Lean status. Read the new addendum for current scope. No implication that the optimized scalar estimates or the separate Python code are Lean-verified. No git commit.
+## User followup: n^7 s. Compare arithmetic and bit models and tighten log n with the triangular path bound, then work towards verified estimates.
+- Key: B_* instead of s arises only with log rho=O(nB_*). Bound r≤nβ(β+1)^(n−1) via triangular backsubstitution. Need small k on *every* certified bracket, incl r−1 via translated char. Explore stronger local bit proof.
+- Strong simplification: control r−1 using algebraic_window with S=2^O(ns), p(t)=t−1 only. q lower via abs Kjj at anchor. K upper via pencil_bound at D=2^O(ns). Search for tight matrix row bound.
+- Target for model: actual looping `Device.go` under unit probe costs with same signs, per-crossing O(n) blocks, prove all divisional probes via dyadic heights. Need anchor lower + tight width first.
+- Plan sharp. D=2^((n+1)(s+2)), root, p≤D. Liouville on r−1≥D^(-4n); K≤D^(5n), τ≥D^(-8n), μ≥τ² at anchor, δ≥D^(-21n), k=27n*(n+1)*(s+2).
+- Implement SharpScale. Parameterize L = n (s+3)+1. D=2^L dominates r+1, 2n, entries. Prove δ lower without height assumption on non-anchors.
+- Fix cast coercions and explicit indices on skinny inequalities.
+- SharpScale compiles. Amortize with energy on current heights: jump of m bits costs ≤ one plus drop at taller label. Last failure uses k+1. Implement scalar meter, every q=1, mark=9, dense step n+1.
+- Debit.lean use lt_size_self for positive size.
+- Debit passed. Build direct bound on metered q/mark (one and nine) for proposal and exchange.
+- Fix simp normalization of jump sizes, eliminated option variable.
+- ScalarMove compiled. Telescoping across actual walk, selection, final reject and loop next.
+- Correct nbSlot namespace; fold j in step transfer.
+- Zeta reduce let-bound bills before rw. Normalize e.sg.
+- Split second bind in Device.go and normalize successor comparison on weights.
+- ScalarLoop through rate_cost passed. Prove scalarized reweight leaves Device.go, all decisions and reduction invariant, then sharp explicit envelope.
+- Prove loop lockstep by Acc.induction with equation theorem and equality on transitions.
+- Preserve .more/.more branch via try; direct induction.
+- ScalarValue compiles; go/loop and returned matrix unchanged. Assemble explicit O(n^7 s) for all component descents, counting selector separately. Check inductive interface.
+- Explicit polynomial bound via expanding at n=1+m,s=0+t and comparing coefficients. Include O(n³) initialization and terminal reconstruction.
+- ScalarSeven.compiles, direct ≤20000 n^7(s+1) on any entered exact trial. Plan sum across all components with functional equality to projectedC and explicit separation between bit and arithmetic claims.
+- Inspect driver to connect scalar charge to each descent in the actual component sequence.
+- Check whether whole front end fits same *arithmetic* target constructively; find simple independent proof from manuscript.
+- Extend descent meter through splitting; isolate projection cost, no pretending front end or PSD game cost zero. For bit-meter nonattainment, exhibit fixed-rank skew family and actual quadratic charge.
+- Paper path to O(n^7(s+1)) ordinary rational arithmetic incl front end: exact interpolation shifted Laurent, trace forms then O(n^4(s+1)) bisections; evaluate once at dyadic root and update without rounding. Lean count across components as descent-only plus bit-meter lower bound.
+- ScalarParts use Dyadic namespace; rank norm inequality b^7 ≤ b (b+c)^6.
+- Case split explicitly on the gate verdict for the trial specification.
+- Component traversal proved. Add audit/verdict test and prove fixed-rank lower on original split charge.
+- All seven new modules compile separately; starting joint build with both audits. Check exact implementation conventions for statement of algorithmic result.
+- Check audit log and preservation of adaptive doubling; record precise paper proof. Simpler sign separation uses only D = 2^L and degree O(n), no Mahler estimate.
+- Verify lake build status before typesetting.
+- Launch both audits in foreground (background disabled).
+- Joint ScalarAudit+Audit 8923 success; all six new declarations standard axioms, triangle charge 303. Paper: M≤R^(4n)3^n(1+4NR)^(n+1), exact evaluation via a single rational point with V^{-n} separation, trace forms for selector.
+- First manuscript build requires upright transpose; adjust line breaks; check proof for any dependence on coefficients or precision.
+- Review layout of §4 and signs. Fix monospaced names; clarify one bisection phase, expressions, terminal unsuccessful proposal, and cost of forming constants.
+- Final edits: avoid overlong typewriter tokens, indicate arithmetic proof is for alternate implementation. Verify text rendering and tests.
+## n⁷(s+1) — delivered
+`lake build QuiverMutation.Plane.Free.ScalarAudit QuiverMutation.Plane.Free.Audit` passed (8923 jobs). Eight new files SharpScale, Debit, ScalarMove, ScalarLoop, ScalarValue, ScalarSeven, ScalarParts, ScalarAudit. Sum over all actual indefinite descents ≤20000 n^7 ((maxAbs B).size+1), same verdict and same matrix even on failed trials. Scalar signs and projection checks, not the old bit charge; `bit_meter_not_linear` shows the old split charge alone precludes it. Standard Lean axioms audit of all six scalar milestones. `manuscript/cap-free/main.pdf` now 8 pages, no TeX warnings; pp.4–5 show the sharp scale and amortization. Pages 6–8 give a separate paper proof of O(n^7(s+1)) rational ops for a whole implementation with a trace-form selector and one certified dyadic evaluation point. Not a formal bound on that implementation, bit operations, runtime of Python or Lean native execution. No source changes to older releases.
+## After the art break: full n^7 S rational theorem. Inspect exact machinery, proof and charge layers to scope implementation.
+- Strategy search: reuse rootTest from Dyadic under pole dominance only for YES. Need explicit cheap front-end arithmetic algorithm. Compare rounded cert and signs.
+- Inspect accepted-step and release lemmas. Aim for all-input width O(n^3 S) in a product potential, then cached dyadic signs with sharp query lengths.
+- Assess replacing one linear height comparison oracle for bounded inputs via simulation, with out-of-range extension proof only. Need injection through descent. 
+- Explore use of one common sign sampler for all queries; inspect quadratic gate list degrees.
+- Need uniform sim certificate for actual run without testing coordinates. Read bracket/query cost and representation; plan universal replacement lemma.
+- New growth potential: weight high columns by h/δ, small columns by 1/L where L≥4R·N. Their contribution then costs 1/N per step; a first fall supplies the factor L automatically through the telescoping product. Can simplify further using sum-h loss when u≥1 and geometric credit κ.
+- Plan: high score L*h/δ, low score 1. Bound |entry| ≤ (time+1) score (∏(ceiling/score_i))^4. Tiny pivot coefficient ≤ 4R, time+1 ≤ L/(4R). Per crossing prove via ratio of one affected score (any of the two in jump). Sentinel device with zero discrepancy costs to reuse Fees for exact agreement.
+- Implement one product W=∏ weights, wt=1 or L*h/δ. Fold even t into scaling: keep budget on t*W^-5. Division needs only loss factor F≥2 from y, a≤F, both outputs pay their own; no decomposition.
+- Loss comparison via erase multiplication; fix monotonicity syntax. Next scale action.
+- Common factor bound now applied to ordinary and both jump coefficients. Tiny target must be unchanged unless height ≥δ.
+- MassLedger compiles. Prove per-entry crossing estimate for all proposals via absolute-value triangle, height inequalities and loss.
+- Finish LedgerMove estimate with explicit casts. Then lift to invariant under arbitrary passing exchanges.
+- LedgerMove compiles. Combine action estimates; work directly with arbitrary device and use existing jump proof with unit repricing only when needed.
+- LedgerStep: one cast mismatch on natural quotient; make height defeq explicit.
+- LedgerStep compiled. Clock upper via 1+(1+n(k+1))(1+n²)n ≤ (n+1)^4(k+1)*2. Telescope to FrameWidth then Fees for sharp queries.
+- LedgerFrame fix with nonnegative coefficients by explicit polynomial slack.
+- Make clock inequality explicit by an identity with nonnegative remainder.
+- Nat.le.intro has implicit slack. Confirm account.
+- Clock+mass compile; now zero-cost trace theorem for any bad-probe indicator via Fees with C=D=0. Reuse actual recursion and nontrivial guard tests.
+- Add LedgerRun: zero miss theorem using explicit account timestamps and shrinking weight; no changes to solver.
+- Simplify ℕ cost ≤ 0 via Nat.le_zero and reduce match.
+- Normalize .succ before product comparison. Next sharpen spectral limit and implement sampler.
+- LedgerRun compiled. Plan dyadic sample: exponents gWidth=extent and degree d separate, X=2^(gWidth+a*d), depth=a+d+3+n*(gWidth+a*d). Precision proof directly invokes algebraic-integer norm lemma.
+- Implement rational point, common cutoff and exactness at all short, bounded-norm integer polynomials. Horner depth independent of query.
+- Fix list-polynomial alias and local power rewrites.
+- Cast row bounds explicitly. Check simultaneous exactness.
+- OnePoint exact_sign compiled, incl polynomials evaluating to zero. Next specialize to all 9 verdict queries. Separate length/magnitude via two audit fees or conjunction.
+- Use Short signs by combining coefficient bounds with separate length lemma for kernel and classify subexpressions. For selector, one Taylor bracket ONLY where needed on YES; no need to compute NO Laurent signs faithfully if certify gate remains sound.
+- SampleChecks compiles first time. Generating sharp negative mass ceiling, discrepancy instrument and exact zero-miss theorem for all admitted spectral runs.
+- Use actual comparison sign cost disagreement (not vector cutoffs). Establish no misses for the uncapped trajectory.
+- Qualify Ledger.width; explicit companion for certificate.
+- Fix sharpK ≥ s via explicit positive rank. Check one_sample dependencies, then bound exact cost by expansion.
+- Analyze executable refinement: rational values paired with projection tables for height queries. Review Laurent determinant degree/norm, actual root tests, and game critical costs.
+- Determine Laurent polynomial growth bound for queries (degree separate from magnitude); optimize selector by limiting Taylor computation to genuine candidate n-degree determinants.
+- Laurent: use degree-sensitive Berkowitz support proof (slot n-k), interpolation with scalar determinants O(n⁴) at O(n²) integer sites, n+1 matrices. Inspect polynomial multiplication and scalar cost APIs.
+- Inspect LP.mul nil behavior. Need weighted degree length, interpolation and cost model for exact scalar selector.
+- New simplification: at each evaluation site use scalar Berkowitz, recover coefficients by forward differences or synthetic division. Need length bound on berkP list (trailing zeros). Plan direct induction: length k ≤ (n-k+1)·w with leading slot k=n needing finer guard if q[k] empty.
+- Prove exact determinant support bound respecting LP.mul nonempty × empty = padded zeros. k=n+1 special. Next audited scalar root bisection count.
+- Determinant support fix. Plan use exact Lean formal block model with a determinant evaluation/interpolation implementation witness and length from padding. Need not conflate with primitive counts for slow Lean reference.
+- Lagrange on detLen+1 integer sites: cubic per interpolation fits n^7. Use ℚ lists for coefficients, all signs even NO handled by recovering exact padding. Inspect interpolation APIs.
+- Implement exact length interpreter for padding-sensitive Laurent bisection. No arbitrary choices on invalid inputs; recover every coefficient with identical padding.
+- Length interpreter: expose both prodL occurrences after rw. Check Lagrange APIs.
+- Require explicit both length occurrences: productL induction via numerical identity.
+- Explicitly split x and y by cases to avoid omega failing on max.
+- Resume: simp already removes the max in the padding proof; discharge two commutativity goals with omega. Verify the module and record the state.
+- Padding now compiles individually. Verify joint build and audit new key declarations to make current milestone reproducible.
+
+### Checkpoint: common rational sample and Laurent lengths
+- Joint Lake build of `QuiverMutation.Plane.Free.OneSample` and `QuiverMutation.Plane.Free.Padding` passed (8,930 jobs). `/tmp/qp1530/ledger-joint.log`; `/tmp/qp1530/check-ledger.lean` reports standard axioms only for `Sample.one_sample`, `Arithmetic.adj_len` and `Arithmetic.padding_spec`.
+- `MassLedger`, `LedgerMove`, `LedgerStep`, `LedgerFrame`, `LedgerRun`: one product on the whole run, bounding coordinates using weights 1 below δ and a*h above, paying for the small frozen pivots by a clock factor. `OnePoint`, `SampleChecks`, `OneSample`: every queried sign agrees with the one rational sample, including true zero tests and failed proposals. Audit costs count *disagreements* with reference values, not time. Still need an executable cached arithmetic realization and proof of its cost; `one_sample` alone does NOT swap in the rational device or count its implementation.
+- `DetSupport` and `Padding` prove O(n²) Laurent determinant/adjugate list lengths and the exact length-only interpreter (including trailing zeros). Next steps: executable integer-site evaluation and rational interpolation with padding, selector and game costs, cached descent simulation, integration. Earlier end-to-end polynomial bit meter and descent-only n⁷(s+1) account are distinct. Do not claim the full sharp arithmetic theorem yet.
+- Continuing full arithmetic theorem. Check current repo/env, interpolation and selector. Preserve earlier results.
+- Plan selector: discard Taylor coefficients above n only if verified zero; reject nonzero suffix via subsequent matchesP. Each cofactor gets same bracket as reference using actual list length. Implement interpolation.
+- Interpolation compiles up to casts. Use Prepare.table, explicit binders and LP coefficients.
+- Interpolate.rebuild_eq compiles. Need precise rounds using separated w,d. Read sign gate cost, actual loops.
+- Implement degree-sensitive round and shift bounds, prove selector compatibility incl high terms via polynomial match.
+- Build exact rational Taylor/bracket routines, length-based costs. Test trimmed determinant equivalence via coeff_shift_real. Nonzero tail implies gate rejects.
+- Repair parser ambiguity on vertical bars, array casts, and constant lower bound.
+- Fix missing closing abs bar. Test branch for tail trim.
+- Implement buffered padding and selector charge. Handling high terms: prove agrees under tail check, otherwise final gate impossible.
+- Selector proven via reconstruction, growing bisection at most quartic. Next reusable bidegree account in (rank, width), and gate.
+- Need runnable rational descent state sharing Gram, affine projections. Inspect Basis operations and tests; maintain nonsymmetric Euler instead of symmetric if needed.
+- Plan efficient worklist reverse reachability: two arrays seen and processed, n rounds scanning O(n) each. Replace slow ancSet in find and clear for cubic rounds. Inspect hypotheses and costs.
+- Ancestor closure: scan array flags in frontier, at most n vertices processed. Bound actual operations using one dense block per processed vertex.
+- Fix find?_some implicit arguments and termination by match goal.
+- Compile frontier; implement cubic game rounds, history erased at run time via proof of existence of hidden output lists or compressed history as reversed list.
+- Implement faster clear/fire: bounded scans of H and flags; each step recomputes strict ancestors by worklist once, smaller tests have equality lemmas.
+- Dependent match: split explicitly, match reference by earlier_eq, annotate termination arguments.
+- Split the reference match after both guard branches; keep proof-only recursion by shrinking ancestor count.
+- Bind M in recursion explicitly (section variable otherwise fixed).
+- Close impossible Option.none branches with noConfusion, and simplify guard equalities.
+- Replace fragile duplicate renaming by direct substitution after contradiction.
+- Explicit bullet cases for the two matches in both guard branches.
+- GameStep compiled. Execute same marker-increasing recursion with exact frontier selection, sharp charges. Pre uses Schur value alone and compact table prepaid block.
+- Qualify Plane.good vs FreeGame.good, UnitAlgo.checkC; pre nested booleans.
+- Fix implicit trace history for fire_eq and trivial equality.
+- Rewrite outcome only in reference computation. Generate upper game cost by transferring through optimized checked implementation.
+- GameRounds compiled: uncapped runtime playFast simulates checked and pays at most n³+1 cubic rounds. Lift through all insertions and retry using existing skeleton.
+- Force cases on identical matched values for game semantic proof.
+- Retry proof definitional. Compile. Plan certified prelude with concrete bisection & tables, no old sign wrapper in runtime code.
+- GameAll compiled. Implement concrete optimized prelude returning the same Start, paying for actual adaptive gate signs (n+1 queries); compute one point from resulting bracket.
+- New prelude: same Pack and Start, no re-bisecting in loop. Certified common sample passed as subtype parameter. Timings charged by rational block sizes.
+- Inspect ArithmeticGate setup simplification and proof of check_val.
+- Replace dsimp with simp for propositional equalities. Use extensional uniqueness for accepted Start using the frm field and equality of signers.
+- check_val: split only by outer conditions (nested ifs in both branches); signer uniqueness for successful case.
+- ArithmeticGate compiled individually. Plan efficient cached descent by zero-audit simulation of uncapped division, using history erased proofs.
+- Design simulation: reconcile two references (audit and flat) via zero-cost agreement theorem. Use executable compressed basis, Gram, projections, and height comparison, prove per-block value/bill. Inspect final output and floor code.
+- Use ternary relation: audit value/cost, unit-price reference (flat), efficient sampled output. Prove bind simulation under zero audit. Inspect supporting facts.
+- Launch joint dependency verification (gate/game). Check reusable list-polynomial lemmas for rational projections, norm exponents and scalar machinery.
+- Gate compiled. Build rational cache: split height evaluator and precomputed verdict constants; zero alarms imply rational verdict. Verify `Costed` projections.
+- RationalPair module: evaluation, linearity and zero-alarm implication for height and mark. No real values in evaluator.
+- Repair cast parameter and unfold polynomial constants in classifier proof.
+- RationalPair compiled. Implement bind-compatible relation and reusable uncapped search refinement: both sampled and flat have the same charge, using the zero-alarm reference run.
+- ReplayCharge compiled (dup, div_sim). Update pair and Gram by applying elementary row combinations independently in both arguments. Build canonical cache lemma for subsequent simulation.

@@ -1,0 +1,82 @@
+\section{A pencil before an order}\label{sec:laurent}
+Consider a connected input. Attach an integer $k_{ij}$ to each arrow
+$i\to j$ of the underlying simple graph, counting it negatively on reverse
+traversal. Prescribe the sum around each chordless cycle: $1$ if the
+traversal follows all arrows, $-1$ if it opposes all arrows, $0$ otherwise.
+An order prescribes its own exponents: one on backward arrows and zero
+on forward arrows. Call the order compatible if its sums agree.
+
+\begin{lemma}\label{lem:wind}
+Every seed order is compatible.
+\end{lemma}
+\begin{proof}
+Here is the signed cycle argument, related to the companion signs
+of~\cite{Se}. In vertex labels put $G=L\T(E+E\T)L$. On an arrow $i\to j$
+we have $|G_{ij}|=b_{ij}$, and $G_{ij}>0$ exactly on backward arrows.
+Such an arrow goes from a negative to a positive column. Thus in any
+path $i\to v\to j$ at most one arrow is backward, and
+\eqref{eq:seed} gives $G'_{ij}=G_{ij}-G_{iv}G_{vj}$ on mutation at $v$.
+Indeed if $c_v$ is positive, $G_{vj}=-b_{vj}$ and only $c_j$ of the two
+endpoints changes; for negative $c_v$ use $G_{iv}=-b_{iv}$.
+
+A directed triangle must therefore have just one backward arrow. For a
+triangle with shortcut $i\to j$, the new edge weight is the sum of the
+old weight and the path product. Hence $G_{ij}$ and $-G_{iv}G_{vj}$ have
+the same sign: the shortcut indicator is the sum of the path indicators.
+For a longer chordless cycle containing the path, mutation creates the
+shortcut with this same sum, so we shorten the cycle while preserving
+its period and whether it is directed. The shorter cycle is chordless
+since $v$ had no other neighbours on the cycle. This gives induction on
+length, simultaneously at all seeds.
+
+If the cycle is alternating, first mutate at one of its sources. No other
+cycle edge changes. If its column is positive, both incident indicators
+stay zero (all three columns are reflected together); otherwise both are
+complemented. Their traversal signs also reverse, so the old contribution
+$a-b$ becomes $-(1-a)+(1-b)=a-b$. The cycle is still mixed but now has a directed two-step
+path, reducing to the preceding case.
+\end{proof}
+
+\lead{Construction.}
+Set $k$ to zero on a spanning tree. For every other arrow follow it
+and return through the tree. Split this cycle recursively along chords,
+retaining both pieces with the inherited traversals. Set the exponent
+on the arrow to the sum of the prescribed values on the final pieces.
+Each chord cancels. A cycle of length $m$ gives at most $m-2$ pieces,
+since length minus two is additive under cutting. Thus even on a negative
+instance this is polynomial work with $|k_{ij}|\le n$.
+
+If a compatible order exists, its exponents and the computed ones differ
+by a change of the form $k'_{ij}=k_{ij}+h_i-h_j$. Indeed normalize the
+order exponents to zero on the tree by solving for $h$ along it. Its
+remaining entries must then equal the computed sums. We need no such
+consistency promise on negative instances.
+
+Set $p=-t$. With one pair of entries per arrow of multiplicity $b$, put
+\begin{equation}\label{eq:pencil}
+ M_{ii}(t)=1+t,\qquad(M_{ij},M_{ji})=(-bp^{k_{ij}},bp^{1-k_{ij}})
+                                  \quad(i\xrightarrow{b}j).
+\end{equation}
+Missing edges give zeros. Changing $k$ by the potential $h$ conjugates
+$M$ by $D=\diag(p^{h_i})$. In an order's own exponents, listed in that
+order, $M=U+tU\T$. Hence for positive instances, up to permutation,
+\begin{equation}\label{eq:real}
+ M=D L\T(E+tE\T)L D^{-1},\qquad f(t)=\det M(t)=\det(tI-\Phi).
+\end{equation}
+For the determinant transpose the pencil and factor out $E$. In particular
+$S=M(1)$ differs from the seed Gram matrix $G$ by vertex signs and has
+the inertia of $E+E\T$. On any chordless cycle the number of positive
+off-diagonal edge entries of $S$ is odd precisely for a directed cycle.
+This parity determines the signs up to vertex switches: the discrepancy
+between two assignments has even sum on all cycles by chord splitting,
+so integrate it modulo two on a tree.
+
+\begin{example}\label{ex:tri}
+For $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$ use the tree
+at $1$. Only $2\to3$ gets exponent one. We obtain
+\[
+ M=\begin{pmatrix}1+t&-12&-10t\\-12t&1+t&2t\\-10&2&1+t\end{pmatrix},
+ \qquad f(t)=(t+1)(t^2-6t+1).
+\]
+We will continue this example after constructing the order and the heights.
+\end{example}

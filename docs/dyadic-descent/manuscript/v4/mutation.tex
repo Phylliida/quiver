@@ -1,0 +1,106 @@
+\section{A local mutation rule}\label{sec:mutation}
+There is a short way to update the Laurent matrix without cutting cycles
+again. The rule explains why the deletion polynomials in the next section
+are attached to individual vertices rather than just to a quiver as a whole.
+
+Use a gauge with all exponents on the edges incident to the vertex $v$
+equal to zero. This is possible by prescribing $h$ at $v$ and its
+neighbours in~\eqref{eq:pot}; a tree rooted at $v$ obtained by breadth-first
+search does it automatically. Define two matrices $A_+,A_-$ by their
+action on coordinate vectors:
+\[
+ A_\pm e_v=-e_v,\qquad
+ A_\pm e_j=e_j+[\pm b_{vj}]_+e_v\quad (j\ne v),
+ \qquad [x]_+=\max(x,0).
+\]
+Thus $A_+$ adds the pivot to outgoing neighbours, with multiplicity,
+and $A_-$ does so to incoming neighbours. Both square to the identity.
+
+\begin{theorem}[mutation in the normalized gauge]\label{thm:mutation}
+On a mutation-acyclic quiver let $M$ be normalized at $v$ as above. Both
+\[
+                  M_+=A_+\trp M A_+,\qquad M_-=A_-\trp M A_-
+\]
+represent the Laurent matrix for $\mu_v B$, up to gauge. More precisely,
+$M_+=D_vM_-D_v^{-1}$, where $D_v$ has $p=-t$ at $v$ and ones elsewhere.
+In $M_+$ the new outgoing exponents at $v$ are one, the new incoming
+exponents zero. The rule interchanges these values in $M_-$.
+\end{theorem}
+
+\begin{proof}
+First compute both matrices in the normalized gauge. Write $i\to v\to j$
+with weights $a,b$. In the $(i,j)$ and $(j,i)$ entries both products add
+$-ab$ and $abp$, respectively. Between two outgoing neighbours the
+correction in the plus product is $bb'(-1+p+1-p)=0$; the minus product
+leaves them alone. The same cancellation applies to two incoming
+neighbours in the minus product. All other entries away from $v$ are
+unchanged. To see the incident entries explicitly, the following pairs
+are in the order (entry along the \emph{new} arrow, opposite entry):
+\[
+\begin{array}{c|cc}
+ &v\to i&j\to v\\ \hline
+ M_+&(-ap,a)&(-b,bp)\\
+ M_-&(-a,ap)&(-bp,b)
+\end{array}
+\]
+The diagonal at $v$ stays $1-p$. This proves the claimed conjugation.
+It remains to check that one of the products has the right periods.
+
+For this, work temporarily in the actual seed wrap gauge. Choose the
+plus sign if $c_v$ is positive, the minus sign otherwise. The seed
+change in Section~\ref{sec:seed} is exactly $L'=L A_\pm$. For every
+neighbour changed by the chosen matrix the incident exponent is zero:
+an arrow going backward must start negative and end positive. Thus a
+diagonal gauge normalizing the star of $v$ has equal entries at $v$
+and at all changed neighbours. It commutes with both the chosen update
+and its transpose. It suffices to check the update in the seed gauge.
+
+On $i\to v\to j$ write $r=\eta_{iv},s=\eta_{vj}$. We have $s=0$ in the
+plus case and $r=0$ in the minus case. In both cases the two corrections
+are now
+\[
+                      -ab p^{r+s},\qquad ab p^{1-r-s} .
+\]
+If the old edge $i\to j$ exists, its exponent is $r+s$ by the mixed
+triangle period. If $j\to i$ exists, its exponent is $1-r-s$ by the
+directed triangle period. Thus each correction adds to a term of the
+same power, including when the old edge disappears or reverses. The
+updated entries are of the shape~\eqref{eq:Laurent} with exponents zero
+or one on surviving edges. The same holds at the pivot: the exponents
+on $v\to i,j\to v$ are $(1-r,0)$ in the plus case and $(0,1-s)$ in the
+minus case, by direct substitution. These incident formulas also apply
+when only one neighbour is present.
+
+At $t=1$ the product is the symmetric Gram matrix of $L'$. Among the
+two possible exponents this specialization identifies the correct one:
+on an arrow its entry is positive exactly for exponent one. Thus the
+product has the wrap exponents of the new seed order. Returning to the
+normalized gauge proves the theorem for the chosen sign, and the first
+calculation gives it for the other sign too.
+\end{proof}
+
+\begin{corollary}[what stays fixed]\label{cor:unchanged}
+Mutation at $v$ preserves the determinant and every principal determinant
+whose index set contains $v$. In particular, it preserves the polynomial
+obtained by deleting any one label $j\ne v$. In the displayed gauges it
+also preserves the entire submatrix of $\adj M$ off $v$.
+\end{corollary}
+\begin{proof}
+For any set containing $v$ the same congruence works after restriction,
+since only row $v$ of $A_\pm$ differs from the identity. The restricted
+matrix still has determinant $-1$. Over $\Q(t)$ the matrix $M$ is
+invertible by~\eqref{eq:realization}. Hence
+\[
+             \adj M_\pm=A_\pm(\adj M)A_\pm\trp ,
+\]
+and rows other than $v$ of the outer factor are coordinate rows. The
+identity holds as a Laurent polynomial, even at singular specializations
+with $t\ne0$. In a newly chosen gauge the off-diagonal adjugate entries
+can acquire powers of $p$; the principal minors do not.
+\end{proof}
+
+This proof distinguishes an identity in the Laurent variable from a
+calculation at $t=1$. Without the triangle periods, two powers in a
+single entry could have the same sign at $1$ but fail to cancel as
+Laurent monomials. The local rule is asserted on the positive class,
+not as a mutation rule for an arbitrary assignment of exponents.

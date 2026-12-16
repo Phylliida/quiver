@@ -1,0 +1,126 @@
+\section{Introduction}\label{sec:intro}
+
+Consider a directed triangle with arrow multiplicities $12,2,10$ in cyclic
+order. Can a sequence of quiver mutations remove the cycle? What if the
+three multiplicities are $2,2,2$? In the second case mutation at any
+vertex just reverses the cycle. In the first, mutation opposite the side
+of multiplicity $12$ replaces it by a side of multiplicity $2\cdot10-12=8$.
+Continuing to reduce the largest side eventually breaks the cycle. Already
+for the family $2k+2,2,2k$, this procedure can take order $k$ steps on
+an input of length $O(\log k)$. Indeed, as long as $k>1$, mutating opposite $2k+2$ gives
+$2(2k)-(2k+2)=2k-2$, leaving the same family with $k-1$ up to
+labelling. At $k=1$ the opposite side vanishes. We want a method that
+also works in higher rank and does not pay once for each such step.
+
+Our aim is to decide existence without first finding a word. The input is a quiver without loops or oriented two-cycles. We
+encode it by the matrix $B$ whose entry $b_{ij}$ counts arrows from $i$
+to $j$ minus arrows in the reverse direction. An acyclic representative
+is a quiver with no directed cycle, obtained by finitely many mutations
+as defined in Section~\ref{sec:quivers}.
+
+\begin{maintheorem}
+There is a deterministic algorithm which, given an integral skew-symmetric
+$n\times n$ matrix $B$ in binary, decides whether its quiver has an acyclic
+representative. Its running time in bit operations is polynomial in $n$
+and $1+\log_2(1+\max_{i,j}|b_{ij}|)$ (take the empty maximum to be zero). In particular, mutation-acyclicity
+of quivers belongs to $\mathsf P$.
+\end{maintheorem}
+
+Tang~\cite[Thm.~1.1]{Ta} established decidability in the more general
+skew-symmetrizable setting. The contribution here is a polynomial bit
+bound for a different algorithm in the skew-symmetric case. The algorithm does not
+bound the length of a mutation word leading to an acyclic representative
+or decide equivalence for two unrestricted quivers.
+
+\subsection{What the algorithm reconstructs}
+The starting point is a triangular matrix. Place the vertices of $B$ in
+some order, use ones on the diagonal, and copy $-B$ in that order above
+the diagonal. Call the result $U$. In a topological order of an acyclic
+quiver this is the familiar Euler matrix. For a cyclic quiver, choosing
+the wrong order can lose precisely the information we want.
+
+Imagine that $B$ has an acyclic representative $Q$ with Euler matrix $E$.
+For suitable orders, the columns of a hidden integral basis $L$ are real
+roots of $Q$ and
+\[
+                         U=L^TEL.
+\]
+We call this a \emph{frame}. The identity relates the Coxeter matrices
+$-U^{-1}U^T$ and $-E^{-1}E^T$ by conjugacy. But finding a congruence of
+integer forms is not the algorithm: we need the root condition and a
+further test on signs. Together they let us recover the hypotheses of
+Speyer--Thomas's characterization of $c$-vectors~\cite[Thm.~1.4]{ST}.
+Theorem~\ref{thm:twotest} makes this argument precise. In particular,
+the verification of an affirmative answer does not presuppose that the
+order selection was correct.
+
+How might we find the unknown basis? In the input coordinates we start
+with the standard coordinate vectors and try to turn them into the
+simple roots of $Q$, expressed in those same coordinates. This is the
+inverse change of basis. A linear functional positive on the hidden simple
+roots would tell us which of two roots to shorten. A positive pairing
+then suggests a reflection, much as comparing two positive integers
+suggests which one to reduce in Euclid's algorithm. The restriction to
+neighbouring slots preserves triangularity. A sweep brings the two
+chosen roots together, and the key combinatorial point is that completed
+sweeps cannot reuse a pair before some height loses a binary digit.
+Section~\ref{sec:descent} gives the algorithm and the triangle calculation;
+Section~\ref{sec:complete} proves why a valid input cannot get stuck.
+
+\subsection{Where to get the order and heights}
+There are three obstacles to using this idea. First, an arbitrary input
+might have no hidden basis. Thus we impose guards and prove termination
+and soundness without any hidden-quiver hypothesis. Second, there are
+$n!$ possible orders. We use winding numbers, in the sense of
+Fomin--Neville~\cite[\S2]{FN}, to reach one class of orders. The signs of a
+single eigenvector then determine the relative order of the endpoints
+of every edge. Third, in the case where the symmetric form of $Q$ is
+indefinite, the natural heights are algebraic, not integral. We use the
+two reciprocal real eigenvalues detected in Section~\ref{sec:spectral}.
+Their eigenrows define a family of linear functionals. As its parameter
+varies, the appropriate simple system changes by source and sink mutations.
+This flexibility lets us choose a height row using $U$ alone.
+
+Section~\ref{sec:perrongeom} proves the statement about simple systems;
+Section~\ref{sec:select} proves the order rule. Section~\ref{sec:heights}
+proves that rounding eventually gives an integer functional positive on
+an entire simple system, not merely on the input roots. When the symmetric
+form is positive semidefinite, the spectral construction is unavailable.
+Section~\ref{sec:finite} handles this case by adjoining one vertex at a
+time. The full algorithm is stated in Section~\ref{sec:decide} and its bit
+complexity proved in Section~\ref{sec:complexity}.
+
+\paragraph{Reading guide.}
+For the integer algorithm alone, read the conventions in
+Section~\ref{sec:companions}, then Sections~\ref{sec:descent}
+and~\ref{sec:complete}. For the logic of the decision procedure, start
+with Algorithm~\ref{alg:decide} and the proof following it. The proof
+uses standard theorems on real roots, exceptional sequences and cluster
+algebras, stated at the points of use. It does not require the project
+notes, code or formalization. Appendix~\ref{app:example} follows one input
+through the tests. Appendix~\ref{app:lean} describes the relation with
+the formalization.
+
+\subsection{Keeping track of the two coordinate systems}
+Here are the main matrices at a glance. The distinction between a
+representation in a basis and a change of basis matters: a real root
+condition travels in only one direction under a general frame.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning \\\midrule
+$B$, $\sigma$ & Input matrix and a list of its vertices \\
+$U$ & Triangular companion in list order, $U^T-U=B^\sigma$ \\
+$Q$, $E_Q$ & Acyclic quiver in topological order and its Euler matrix \\
+$S_U$, $C_Q$ & Symmetric forms $U+U^T$ and $E_Q+E_Q^T$ \\
+$c_U$, $\Phi_Q$ & Coxeter matrices $-U^{-1}U^T$ and $-E_Q^{-1}E_Q^T$ \\
+$L$ & From input coordinates to simple coordinates of $Q$ \\
+$P$ & Current ordered columns in input coordinates during descent \\
+$V$ & Euler matrix $P^TUP$ at a successful endpoint \\\bottomrule
+\end{tabular}
+\end{center}
+On a positive instance we analyze the run using $L$, but the algorithm
+knows neither $L$ nor $Q$. The output basis $P$ then has the property
+that $LP$ is a permutation matrix. Conversely, even on a trial for which
+no such $L$ was given, a successful output yields the frame $P^{-1}$
+relative to the new acyclic quiver $V^T-V$. These are different uses of
+the change-of-basis calculation.

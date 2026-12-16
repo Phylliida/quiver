@@ -1,0 +1,54 @@
+\section{Proof of Theorem~\ref{main}}\label{finish}
+
+In the semidefinite case the result is Theorem~\ref{psdthm}. Suppose now that the indefinite test accepts. By Theorem~\ref{redtheorem} we have a frame. Step (2) of Algorithm~\ref{test} certifies that the order is admissible, so Theorem~\ref{ordertheorem}(a) applies. Conversely, if the input is mutation-acyclic, identity~\eqref{characteristic}, Proposition~\ref{spec}, and Theorem~\ref{ordertheorem}(b) justify step (1). Theorem~\ref{roundthm} justifies step (2) and supplies~\eqref{good} for step (3). Thus the reduction succeeds.
+
+It remains to account for the bit cost of finding the order and calculating the integer row. We give details since, for example, a small numerical error in the direction in Example~\ref{ex:row} can change a quotient. In what follows ``polynomial'' refers to $n$ and $\log(2+\beta)$.
+
+\begin{lemma}\label{signcost}
+Let $f$ be a monic integral polynomial of degree $n$ with constant term one. The following tasks take polynomial time in the degrees and coefficient bit lengths involved:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item decide whether $f$ has a real zero greater than one;
+\item if so, determine the sign of $g(\rho)$ at its largest real zero $\rho$, for a given integral polynomial $g$.
+\end{enumerate}
+The other zeros of $f$ need not be simple.
+\end{lemma}
+\begin{proof}
+On the vector space $\Q[t]/(f)$ form the symmetric bilinear form
+\[
+           (u,v)\longmapsto\tr(m_{guv}),
+\]
+where $m_a$ denotes multiplication by $a$. Denote its signature (positive index minus negative index) by $s(g)$. We claim that
+\begin{equation}\label{sig}
+             s(g)=\sum_{\substack{x\in\R\\ f(x)=0}}\sgn g(x),
+\end{equation}
+counting each real zero just once. Indeed multiplication by $t$ has characteristic polynomial $f$. Triangularizing over $\mathbb C$ shows that the trace is a sum of evaluations, each weighted by the multiplicity of the zero. By interpolation the evaluations at the distinct zeros are independent, subject over $\R$ only to conjugate symmetry. The kernel of evaluation contributes zero. At a real zero the multiplicity does not affect the sign. A conjugate pair gives either a zero form or a form equivalent to $\operatorname{Re}(uv)$ on $\mathbb C$ over $\R$, with one positive and one negative square. This proves~\eqref{sig}.
+
+In particular, for rational $q$ the number of distinct real roots above $q$ is
+\[
+           \tfrac12\big(s(1)+s(t-q)-\delta_q\big).
+\]
+Here $\delta_q$ is one if $f(q)=0$ and zero otherwise. Use $q=1$, then bisect between $1$ and a strict upper root bound to separate the largest root. No rational $q>1$ is a root, by the assumptions on $f$. Once $q$ separates $\rho$ from the smaller real zeros, the answer to (ii) is
+\[
+                 \sgn g(\rho)=\tfrac12\big(s(g)+s((t-q)g)\big).
+\]
+
+To bound the number of bisections let $D_0$ bound the moduli of all roots, for instance one plus the largest absolute coefficient. Discard repeated factors of $f$, keeping each irreducible factor once and monic. The resulting polynomial has integer coefficients by Gauss's lemma. Its discriminant is a nonzero integer. The absolute value of this integer is $\prod_{i<j}|z_i-z_j|^2$, where the $z_i$ are the distinct zeros. Each distance is at most $2D_0$. Thus every distance is at least $(2D_0)^{-n^2}$. This gives a polynomial number of bisections, with polynomial bit lengths.
+
+Finally, the matrix of the trace form uses only powers of the companion matrix through degree $\deg g+2n-2$, so has polynomial bit size. Compute its signature by symmetric elimination, pivoting on a nonzero diagonal if possible and otherwise on a nonzero off-diagonal pair with zero diagonal (one sign of each kind). Stop at a zero matrix. All rational elimination here takes polynomial bit time: after clearing denominators each active entry is a bordered minor divided by the pivot minor, by the block determinant formula. The determinant expansion bounds the bit lengths of these minors.
+\end{proof}
+
+For $M(t)$ from~\eqref{M}, multiply by $t^n$ first. Its entries now have degree at most $2n+1$. In the determinant and adjugate this introduces factors $t^{n^2}$ and $t^{n(n-1)}$, respectively. All relevant polynomials have degree $O(n^2)$ and polynomial coefficient bit length by expansion. They can be computed by evaluation at consecutive integers and interpolation. The same elimination bounds apply. In particular we can test whether the Laurent determinant is a polynomial of the required kind. The inertia of $S$ is computed by the same symmetric elimination as above.
+
+Apply Lemma~\ref{signcost} with $g=f'$ to check simplicity at $\rho$, and with the appropriate cofactors to compute $J$. A positive power of $\rho$ does not affect these signs. The remaining tests in step (2) are also signs or equalities of polynomial values. For the floors in~\eqref{w} use integer binary search with the bound $3R^2H+1$ of \secf{rounding}. Thus the computation of $w$ costs polynomial bit time, and Theorem~\ref{redtheorem} gives the same bound for the rest of the algorithm. This completes the proof of Theorem~\ref{main}.
+
+\begin{remark}
+By Proposition~\ref{dist}, the mutation distance of $Q_m$ tends to infinity although the polynomial~\eqref{triM} stays fixed. In the hand calculation of Example~\ref{ex:hand} one can replace $5$ by an arbitrary $m\ge2$. Use $w=(1,-4m-3,4m-1)$. After the two interchanges, the two heights to be compared are $2m-1$ and $2m+1$. One division with remainder,
+\[
+                         2m-1=(m-1)\cdot 2+1,
+\]
+replaces $m$ elementary exchanges. The resulting matrix of columns is
+\[
+ P_m=\m{-2&0&1\\m-1&-m&0\\m&-m-1&0},\qquad -\Phi P_m^{-1}=L_m.
+\]
+This gives a direct connection between the distance calculation in \secf{intro} and the certificate~\eqref{cert1}. It does not identify individual exchanges with quiver mutations.
+\end{remark}

@@ -1,0 +1,222 @@
+\section{The lines containing roots}\label{sec:walls}
+Throughout this section $E=I-N$ is the Euler matrix of a connected
+acyclic quiver and $G_E$ is indefinite. Put $\Phi=-E^{-1}E\T$. We will
+work in the simple coordinates of $E$, even though the algorithm is not
+given these coordinates.
+
+\begin{proposition}\label{prop:pos}
+The largest real eigenvalue $\rho$ of $\Phi$ is simple and greater
+than 1. The eigenlines of $\rho$ and $\rho^{-1}$ contain strictly
+positive vectors $\xi$ and $\eta$, respectively.
+\end{proposition}
+The main point for our purposes is the following additional assertion.
+\begin{lemma}[arrow inequality]\label{lem:arrows}
+Set $\theta_i=\eta_i/\xi_i$. For every arrow $i\to j$ we have
+\begin{equation}\label{eq:edge}
+                 \theta_i<\theta_j<\rho^2\theta_i.
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof of Proposition~\ref{prop:pos} and Lemma~\ref{lem:arrows}]
+Consider $H(t)=(tN+N\T)/(1+t)$, $t\ge1$. We include the elementary
+positivity argument. For $H=H(t)$ maximize $r$ subject to $Hv\ge rv$
+on the closed simplex $v\ge0$, $\sum v_i=1$. The maximum exists by
+compactness and the column sum bound. Since $(I+H)^{n-1}$ is strictly
+positive, any slack would give strict inequality everywhere after
+applying this matrix, contrary to maximality. Applying it to a maximizer
+also yields a strictly positive eigenvector. Comparison at a largest
+absolute coordinate ratio shows that every eigenvalue has modulus
+at most $r$. For a real eigenvector with eigenvalue $r$, equality
+propagates to all neighbors with the same signed ratio. The eigenspace
+is therefore a line. The transpose argument gives a positive left
+eigenvector. Pairing with it shows that $r$ lies between the extreme
+values of $(Hw)_i/w_i$ for any $w>0$. Taking for $w$ a positive
+eigenvector at a fixed parameter proves continuity there.
+
+At $t=1$, $r>1$ since $G_E=2(I-H(1))$ is indefinite. At infinity
+$r\to0$ since $H(t)\to N$ and $N$ is nilpotent. Let $\rho$ be the last
+value of $t$ for which $r=1$. Then $\rho E+E\T$ has positive right
+and left nullvectors $\xi,\eta\T$. They give the two asserted
+eigenvectors. For $t>\rho$ the determinant cannot vanish. It remains to prove simplicity; for this we first establish \eqref{eq:edge}.
+
+For adjacent vertices $i,j$ distribute a quantity $g_{ij}$ from $i$ to
+$j$, in \emph{both} directions, as follows:
+\[
+ g_{ij}=\eta_i(\rho N+N\T)_{ij}\xi_j,\qquad
+ \sum_j g_{ij}=\sum_j g_{ji}=(1+\rho)\eta_i\xi_i=:g_i.
+\]
+On an arrow $i\to j$ of multiplicity $b$,
+\[
+ \frac{g_{ji}}{g_{ij}}=\frac{\theta_j}{\rho\theta_i},\qquad
+ g_{ij}g_{ji}=\rho b^2\eta_i\xi_i\eta_j\xi_j.
+\]
+Thus it suffices to show that the largest ratio $\tau$ of opposite
+flows, taken in either direction, is less than $\rho$.
+
+Suppose $g_{ji}=\tau g_{ij}$ with $\tau\ge\rho$, interchanging $i,j$
+if necessary. Balance at $i$ gives
+$g_i\ge\tau g_{ij}+(g_i-g_{ij})/\tau$. Apply the same argument at $j$
+with all flows reversed. We obtain
+\[
+ (1+\tau)g_{ij}\le\min(g_i,g_j),\qquad
+ \rho b^2(1+\tau)^2/\tau\le(1+\rho)^2.
+\]
+Since $b\ge1$ and $t+2+t^{-1}$ increases for $t>1$, equality holds
+throughout: $\tau=\rho$, $b=1$ and $g_i=g_j$. Every other incident
+edge must attain the extreme ratio in the opposite sense. Propagating
+these equalities shows that $\eta_i\xi_i$ is constant, say $\gamma$,
+and every edge carries $\gamma$ one way and $\rho\gamma$ the other.
+Adding incoming and outgoing totals now gives degree two at every
+vertex. But $G_E$ would then be a graph Laplacian, a contradiction.
+
+Finally, $a=\eta\T E$ and $b=\xi\T E$ are left eigenvectors for
+$\rho$ and $\rho^{-1}$. We have
+\[
+ a\xi=\frac{\xi\T N\eta-\eta\T N\xi}{1+\rho}
+     =\frac{\sum_{ij}N_{ij}\xi_i\xi_j(\theta_j-\theta_i)}{1+\rho}>0.
+\]
+In particular $\xi$ is not in the image of $\Phi-\rho I$. This proves
+simplicity.
+\end{proof}
+
+\subsection{Varying the height}
+We have $P_+v=\xi(av)/(a\xi)$, so that
+\[
+                   R_E(v,w)=\frac{(av)(-bw)}{a\xi}.
+\]
+Consequently we can use $a,-b$ as the two coordinate functions. Up to
+positive rescaling, the linear functionals under consideration are
+\begin{equation}\label{eq:hu}
+                   h_u=a-ub,\qquad u>0.
+\end{equation}
+A value of $u$ for which some real root has height zero will be called
+a \emph{wall}. To locate the walls, introduce the two Euler-dual bases
+\[
+ D_i=E^{-T}e_i,\qquad I_i=E^{-1}e_i=-\Phi D_i.
+\]
+Indeed $\chi_E(D_i,v)=\chi_E(v,I_i)=v_i$. Direct calculation gives
+$aD_i=-\rho^{-1}\eta_i$ and $bD_i=-\rho\xi_i$. The ratio
+$r(v)=av/bv$ therefore satisfies
+\begin{equation}\label{eq:levels}
+              r(\Phi^k D_i)=\rho^{2k-2}\theta_i\qquad(k\in\Z).
+\end{equation}
+
+\begin{theorem}[wall theorem]\label{thm:wall}
+The walls are precisely the numbers \eqref{eq:levels}. The real roots
+of height zero at $u$ are
+\[
+       \{\,\pm\Phi^kD_i:\ \rho^{2k-2}\theta_i=u\,\}.
+\]
+For each $u>0$ there is a simple basis obtained by reflections at sources
+and sinks in which $h_u$ is nonnegative and $h_{u+\varepsilon}$ is
+strictly positive for all sufficiently small $\varepsilon>0$. In this
+basis the roots in the displayed set are, up to sign, distinct simple
+roots at pairwise nonadjacent sinks.
+\end{theorem}
+
+One can picture the construction on a logarithmic scale. For each
+vertex we have a doubly infinite arithmetic progression of step 1.
+Choose its unique representative in a half-open interval of length 1
+(Figure~\ref{fig:window}). The issue is whether these choices can all be
+made by changes of simple basis.
+\begin{figure}[ht]
+\centering\includegraphics[width=.9\linewidth]{window.pdf}
+\caption{The numbers $\log_{\rho^2}(r_i/u)$ for three vertices. The
+selected representatives lie in $(-1,0]$. A point at 0 gives a
+zero-height simple root.}\label{fig:window}
+\end{figure}
+
+\begin{proof}
+In a current acyclic basis reflect all the simple vectors at a sink $i$.
+The vector at $i$ is negated; a vector at $j\ne i$ gains $N_{ji}$
+copies of it, with $N$ denoting the current arrow matrix and the added
+vector taken before negation. Substitution in $\chi_E$ shows that the
+new matrix is obtained by reversing the arrows at $i$. The symmetric
+form is unchanged in vertex labels. The inverse operation is a source
+reflection.
+
+Only $D_i$ changes among the first duals, regarded as vectors in the
+original lattice. At a sink $D_i$ is the simple vector there. Its
+replacement is $\Phi^{-1}D_i$, since
+$\chi_E(\Phi^{-1}D_i,w)=-\chi_E(w,D_i)$ takes the requisite values on
+the new basis. Thus a sink move divides $r_i=r(D_i)$ by $\rho^2$;
+a source move multiplies it by $\rho^2$.
+
+Initially $r_i<r_j<\rho^2r_i$ on every arrow $i\to j$, by
+Lemma~\ref{lem:arrows}. The update just described preserves these
+inequalities with the new orientation. A maximum is thus a sink, and a
+minimum a source. Lower successive maxima greater than $u$. Then raise
+successive minima at most $u/\rho^2$. Each move advances the affected
+label one step toward the unique choice satisfying
+\begin{equation}\label{eq:window}
+                         r_i\le u<\rho^2r_i .
+\end{equation}
+This proves that all the choices can be made simultaneously.
+
+Let $v_i$ be the resulting simple vectors, and use the current duals
+and arrow matrix in the identities
+\[
+ v_i=D_i-\sum_jN_{ij}D_j=I_i-\sum_jN_{ji}I_j.
+\]
+At the two endpoints of the interval in \eqref{eq:window} these give
+\begin{align*}
+ h_{r_i}(v_i)&=\sum_j N_{ij}(-bD_j)(r_j-r_i),\\
+ h_{\rho^2r_i}(v_i)&=\rho^2\sum_j N_{ji}(-b\Phi D_j)(r_i-r_j).
+\end{align*}
+All terms indexed by incident arrows are positive, since $b$ is
+negative on the duals and their translates. At least one endpoint value
+is positive. By linearity the height is positive in the interior. It
+vanishes at $u$ exactly when $r_i=u$ and $i$ is a sink. In fact any
+vertex at $r_i=u$ is necessarily a sink.
+
+Since the symmetric form in vertex labels is unchanged, the new
+basis is obtained by a product of the original simple reflections.
+A real root therefore still has one sign in this basis. To have height zero
+it must therefore be supported on these sinks. Its squared length is
+twice the sum of the squares of its integral coordinates there, so it
+is a single signed simple root. Conversely, if \eqref{eq:levels} equals
+$u$, the chosen dual at $i$ is exactly $\Phi^k D_i$ and is the sink
+simple vector. This proves all assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:zeros}
+A real root has spacelike projection if and only if it is of the form
+$\pm\Phi^kD_i$. Independent real roots projecting to the same spacelike
+line are orthogonal for the full symmetric form.
+\end{corollary}
+\begin{proof}
+Such a line is the kernel of exactly one of the functionals
+\eqref{eq:hu} on the plane. Apply Theorem~\ref{thm:wall}.
+\end{proof}
+
+\begin{corollary}\label{cor:sign}
+Neither $av$ nor $bv$ vanishes on a real root $v$. For all sufficiently
+large $k$, the sign of the root $\Phi^k v$ equals $\sgn(av)$.
+\end{corollary}
+\begin{proof}
+Choose $u$ strictly between successive walls. In the simple basis of the
+theorem every root has absolute height at least the smallest simple
+height. Hence $|\rho^k av-u\rho^{-k}bv|$ is bounded away from zero for
+all $k\in\Z$. Taking $k$ to $+\infty$ and $-\infty$ in turn rules out either vanishing. As $k\to+\infty$
+the sign of the expression inside the absolute value stabilizes and
+its absolute value tends to infinity. Changing the simple basis by a
+finite sequence of reflections changes the signs of only finitely many
+roots: a simple reflection changes only one coordinate and hence can
+reverse only its own simple root and its negative.
+\end{proof}
+
+\begin{corollary}\label{cor:completion}
+Among independent real roots of height zero we may prescribe the sign
+of each one, keeping positive all real roots of strictly positive height.
+\end{corollary}
+\begin{proof}
+Reflect the basis of Theorem~\ref{thm:wall} at the sinks where a sign
+change is required. The reflections commute and leave all simple heights
+unchanged. Each reverses the signs of just its own pair of roots.
+\end{proof}
+We call any basis obtained in this manner a \emph{completion} at $u$.
+When $U=L\T E L$, equation \eqref{eq:xy} shows that $xL^{-1},yL^{-1}$
+are multiples of $a,-b$ with multipliers of the same sign. We may
+replace $L$ by $-L$ to make both positive. Thus $x+s y$ corresponds to
+$h_u$ with $u$ a positive multiple of $s$. In particular the preceding
+results apply to \eqref{eq:h}. Corollary~\ref{cor:sign} justifies using
+any column of the input basis as anchor.

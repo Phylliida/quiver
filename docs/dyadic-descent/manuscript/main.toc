@@ -1,0 +1,66 @@
+\contentsline {section}{\tocsection {}{1}{Introduction}}{1}{section.1}%
+\contentsline {subsection}{\tocsubsection {}{1.1}{What the algorithm reconstructs}}{2}{subsection.1.1}%
+\contentsline {subsection}{\tocsubsection {}{1.2}{Where to get the order and heights}}{2}{subsection.1.2}%
+\contentsline {paragraph}{\tocparagraph {}{}{Reading guide.}}{3}{section*.2}%
+\contentsline {subsection}{\tocsubsection {}{1.3}{Keeping track of the two coordinate systems}}{3}{subsection.1.3}%
+\contentsline {section}{\tocsection {}{2}{Preliminaries}}{3}{section.2}%
+\contentsline {subsection}{\tocsubsection {}{2.1}{Quivers and mutation}}{3}{subsection.2.1}%
+\contentsline {subsection}{\tocsubsection {}{2.2}{Companions, Euler forms and Coxeter matrices}}{4}{subsection.2.2}%
+\contentsline {subsection}{\tocsubsection {}{2.3}{Real roots}}{5}{subsection.2.3}%
+\contentsline {subsection}{\tocsubsection {}{2.4}{A dictionary for exceptional sequences}}{6}{subsection.2.4}%
+\contentsline {subsection}{\tocsubsection {}{2.5}{Seeds, $c$-vectors and the Speyer--Thomas theorem}}{7}{subsection.2.5}%
+\contentsline {subsection}{\tocsubsection {}{2.6}{Certificates}}{8}{subsection.2.6}%
+\contentsline {section}{\tocsection {}{3}{Perron data, frames, and the two-test certificate}}{9}{section.3}%
+\contentsline {subsection}{\tocsubsection {}{3.1}{Wild quivers}}{9}{subsection.3.1}%
+\contentsline {subsection}{\tocsubsection {}{3.2}{The arrow inequality}}{9}{subsection.3.2}%
+\contentsline {subsection}{\tocsubsection {}{3.3}{Perron functionals}}{10}{subsection.3.3}%
+\contentsline {subsection}{\tocsubsection {}{3.4}{Frames}}{11}{subsection.3.4}%
+\contentsline {subsection}{\tocsubsection {}{3.5}{The two-test certificate}}{12}{subsection.3.5}%
+\contentsline {section}{\tocsection {}{4}{The dyadic descent}}{13}{section.4}%
+\contentsline {subsection}{\tocsubsection {}{4.1}{The idea}}{13}{subsection.4.1}%
+\contentsline {subsection}{\tocsubsection {}{4.2}{The algorithm}}{13}{subsection.4.2}%
+\contentsline {subsection}{\tocsubsection {}{4.3}{Integer facts on every input}}{15}{subsection.4.3}%
+\contentsline {subsection}{\tocsubsection {}{4.4}{Soundness on every input}}{16}{subsection.4.4}%
+\contentsline {subsection}{\tocsubsection {}{4.5}{Termination on every input}}{17}{subsection.4.5}%
+\contentsline {section}{\tocsection {}{5}{Completeness of the descent on valid inputs}}{18}{section.5}%
+\contentsline {subsection}{\tocsubsection {}{5.1}{Valid inputs}}{18}{subsection.5.1}%
+\contentsline {subsection}{\tocsubsection {}{5.2}{The valid-frame invariant}}{18}{subsection.5.2}%
+\contentsline {subsection}{\tocsubsection {}{5.3}{The strict gap}}{19}{subsection.5.3}%
+\contentsline {subsection}{\tocsubsection {}{5.4}{Why the shorter endpoint can travel}}{19}{subsection.5.4}%
+\contentsline {subsection}{\tocsubsection {}{5.5}{Anatomy of a sweep}}{20}{subsection.5.5}%
+\contentsline {subsection}{\tocsubsection {}{5.6}{The guard on repeated pairs}}{20}{subsection.5.6}%
+\contentsline {subsection}{\tocsubsection {}{5.7}{Proof of Theorem\nonbreakingspace \ref {thm:dcomplete}}}{22}{subsection.5.7}%
+\contentsline {section}{\tocsection {}{6}{Perron geometry of a wild acyclic quiver}}{22}{section.6}%
+\contentsline {subsection}{\tocsubsection {}{6.1}{Exceptional bases, rotations and sections}}{23}{subsection.6.1}%
+\contentsline {subsection}{\tocsubsection {}{6.2}{Slice chambers}}{24}{subsection.6.2}%
+\contentsline {section}{\tocsection {}{7}{Selecting the order}}{25}{section.7}%
+\contentsline {subsection}{\tocsubsection {}{7.1}{Duals of $c$-vectors}}{25}{subsection.7.1}%
+\contentsline {subsection}{\tocsubsection {}{7.2}{The Coxeter shift of seeds}}{26}{subsection.7.2}%
+\contentsline {subsection}{\tocsubsection {}{7.3}{Sign-passing orders}}{27}{subsection.7.3}%
+\contentsline {subsection}{\tocsubsection {}{7.4}{Winding numbers and the flip invariant}}{28}{subsection.7.4}%
+\contentsline {subsection}{\tocsubsection {}{7.5}{Finding an order in $\Lambda (B)$}}{30}{subsection.7.5}%
+\contentsline {section}{\tocsection {}{8}{Heights}}{31}{section.8}%
+\contentsline {subsection}{\tocsubsection {}{8.1}{The height row}}{31}{subsection.8.1}%
+\contentsline {subsection}{\tocsubsection {}{8.2}{The integer heights}}{32}{subsection.8.2}%
+\contentsline {subsection}{\tocsubsection {}{8.3}{The final precision}}{32}{subsection.8.3}%
+\contentsline {subsection}{\tocsubsection {}{8.4}{Proof of Theorem\nonbreakingspace \ref {thm:cap}}}{33}{subsection.8.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{1. Sizes and multiplicities.}}{33}{section*.3}%
+\contentsline {paragraph}{\tocparagraph {}{}{2. Choosing an auxiliary parameter.}}{34}{section*.4}%
+\contentsline {paragraph}{\tocparagraph {}{}{3. A ratio independent of eigenvector scales.}}{34}{section*.5}%
+\contentsline {paragraph}{\tocparagraph {}{}{4. Returning to the desired basis.}}{34}{section*.6}%
+\contentsline {paragraph}{\tocparagraph {}{}{5. Separation at the actual parameter.}}{35}{section*.7}%
+\contentsline {paragraph}{\tocparagraph {}{}{6. Checking the exponent.}}{35}{section*.8}%
+\contentsline {section}{\tocsection {}{9}{Finite and affine type}}{36}{section.9}%
+\contentsline {subsection}{\tocsubsection {}{9.1}{Companions}}{36}{subsection.9.1}%
+\contentsline {subsection}{\tocsubsection {}{9.2}{The source game}}{37}{subsection.9.2}%
+\contentsline {subsection}{\tocsubsection {}{9.3}{The algorithm}}{38}{subsection.9.3}%
+\contentsline {section}{\tocsection {}{10}{The decision procedure}}{40}{section.10}%
+\contentsline {section}{\tocsection {}{11}{Bit complexity}}{41}{section.11}%
+\contentsline {subsection}{\tocsubsection {}{11.1}{Graph work and the integer descent}}{42}{subsection.11.1}%
+\contentsline {subsection}{\tocsubsection {}{11.2}{Polynomial arithmetic}}{42}{subsection.11.2}%
+\contentsline {subsection}{\tocsubsection {}{11.3}{Exact roots and signs}}{43}{subsection.11.3}%
+\contentsline {subsection}{\tocsubsection {}{11.4}{Computing the height row on arbitrary trials}}{44}{subsection.11.4}%
+\contentsline {section}{\tocsection {Appendix}{A}{Worked examples of the decision procedure}}{45}{appendix.A}%
+\contentsline {subsection}{\tocsubsection {}{}{A sign pass followed by rejection}}{46}{section*.9}%
+\contentsline {section}{\tocsection {Appendix}{B}{Guide to the formalization}}{47}{appendix.B}%
+\contentsline {section}{\tocsection {Appendix}{}{References}}{47}{section*.10}%

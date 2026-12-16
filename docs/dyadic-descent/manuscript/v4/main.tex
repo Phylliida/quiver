@@ -1,0 +1,130 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor}
+\definecolor{blueblack}{RGB}{9,70,96}
+\usepackage[colorlinks,linkcolor=blueblack,citecolor=blueblack,urlcolor=blueblack]{hyperref}
+\linespread{1.08}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=.26em,topsep=.45em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\la}{\lambda}
+\newcommand{\kk}{\kappa}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\trp}{^{T}}
+\newcommand{\yes}{\textsc{yes}}
+\newcommand{\no}{\textsc{no}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\corank}{corank}
+\DeclareMathOperator{\bl}{bl}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{blueblack}{\textbf{#1}}\quad}
+\title[A Laurent matrix for quivers]{A Laurent matrix for quivers:\\ choosing the order in dyadic descent}
+\author{Quiver mutation project \textperiodcentered\ Laurent draft (v4)}
+\date{December 2026}
+\thanks{AI-assisted research draft, not refereed. The new arguments and implementation have not been formalized. The earlier dyadic manuscript is cited as \cite{D}.}
+\begin{document}
+\begin{abstract}
+How can we choose a triangular companion of a mutation-acyclic quiver
+without first ordering its vertices? We construct a Laurent matrix
+whose value at minus one is the negative of the quiver matrix. At one,
+it identifies a last vertex for the finite and affine algorithm. In wild
+type, a nullvector at the largest real zero of the determinant determines
+the entire triangular companion in vertex coordinates. We prove a local mutation
+formula and show why a vertex deletion can either raise or lower the
+largest real Coxeter root, but cannot leave it unchanged in connected
+wild type. We give an exact polynomial-time implementation of the new
+steps and specify how to use them with the earlier dyadic descent.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}\tableofcontents
+
+\section{Which side of the diagonal?}\label{sec:problem}
+Write $b_{ij}>0$ for $b_{ij}$ arrows $i\to j$, with $b_{ji}=-b_{ij}$.
+Our input is the resulting integral skew matrix $B$. A mutation at $v$
+reverses the arrows at $v$, adds one arrow $i\to j$ for each old path
+$i\to v\to j$, counting multiplicities, and cancels opposite pairs.
+Is a quiver with no directed cycle reachable by such operations?
+
+Here is the choice facing the dyadic algorithm. For each arrow
+$i\xrightarrow{b}j$ we have to place either $-b$ at $(i,j)$ or $b$
+at $(j,i)$, leaving the other place empty. Put ones on the diagonal.
+The support of the chosen off-diagonal entries must admit a topological
+order. In this order the result is upper unitriangular. But there are
+many such choices, and only some are useful for recovering an acyclic
+quiver. The point of this paper is to make the choice \emph{before}
+sorting the vertices.
+
+This replaces the preliminary order in the wild case and the search over
+last vertices in the finite and affine cases of~\cite{D}.
+
+\newpage
+\lead{A triangle.}
+Take $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$.
+In a directed cycle there must be a return to an earlier position.
+Record one return, on $2\to3$ for now. The following matrix will
+remember that decision:
+\begin{equation}\label{eq:tri}
+ M(t)=\begin{pmatrix}1+t&-12&-10t\\-12t&1+t&2t\\-10&2&1+t\end{pmatrix}.
+\end{equation}
+For an ordinary arrow the two entries are $-b,-bt$, read first along
+the arrow and then against it. For the return they are $bt,b$.
+Notice that $M(-1)=-B$. Here we can do the whole selection by hand:
+\[
+ \det M(t)=(t+1)(t^2-6t+1),\qquad
+ \adj M(t)\,e_1=\begin{pmatrix}(t-1)^2\\12t^2-8t\\10-14t\end{pmatrix}.
+\]
+At $\rho=3+2\sqrt2$ this column is in the kernel. Its signs are
+$+,+,-$. Put $J=\diag(1,1,-1)$. Then
+\begin{equation}\label{eq:pick}
+ U_* = \frac{J M(1) J-B}{2}
+     = \begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix}.
+\end{equation}
+The return has moved from $2\to3$ to $3\to1$. We have not mutated
+anything. The signs have decided where each entry belongs.
+
+\lead{What this does and does not decide.}
+The triangle has an acyclic representative. In general a computation
+like~\eqref{eq:pick} proposes a companion; it does not certify a positive
+answer. For that we still need the tests on roots and signs in the earlier
+manuscript~\cite{D}. In the other branch, we require an actual sequence
+of mutations to end acyclically. We give both interfaces in
+Section~\ref{sec:decision}. Readers interested only in the algorithm can
+skip Sections~\ref{sec:mutation} and~\ref{sec:geometry}.
+
+The starting points are the winding numbers and Alexander polynomial of
+Fomin and Neville~\cite{FN}, Neville's work on mutation-acyclic quivers~\cite{Ne},
+and the two-test criterion of~\cite{D}. We use the Coxeter sign convention:
+if $\Delta(t)=\det(tU-U\trp)$, our polynomial is $(-1)^n\Delta(-t)$.
+We do not claim a new invariant merely from taking this determinant.
+The extra information we use is in its \emph{labelled matrix}, in particular
+in a column of the adjugate and in individual principal minors.
+
+\input{matrix}
+\input{selection}
+\input{mutation}
+\input{geometry}
+\input{decision}
+\input{calculation}
+\begin{thebibliography}{BBH}
+\bibitem[BBH]{BBH} A.~Beineke, T.~Br\"ustle and L.~Hille, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, \href{https://arxiv.org/abs/math/0612213}{arXiv:math/0612213}.
+\bibitem[D]{D} Quiver mutation project, \emph{Mutation-acyclicity in polynomial time: dyadic descent on exceptional bases}, research manuscript v3, December 2026. Local path \textit{docs/dyadic-descent/manuscript/v3/}. Numbering refers to that version.
+\bibitem[FN]{FN} S.~Fomin and S.~Neville, \emph{Cyclically ordered quivers}, \href{https://arxiv.org/abs/2406.03604}{arXiv:2406.03604}.
+\bibitem[Ne]{Ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, \href{https://arxiv.org/abs/2409.17832}{arXiv:2409.17832}.
+\bibitem[Se]{Se} A.~Seven, \emph{Cluster algebras and symmetric matrices}, \href{https://arxiv.org/abs/1201.4270}{arXiv:1201.4270}.
+\bibitem[ST]{ST} D.~E.~Speyer and H.~Thomas, \emph{Acyclic cluster algebras revisited}, \href{https://arxiv.org/abs/1203.0277}{arXiv:1203.0277}.
+\end{thebibliography}
+\end{document}

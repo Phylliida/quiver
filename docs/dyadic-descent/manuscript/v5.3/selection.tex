@@ -1,0 +1,100 @@
+\section{The choice of an ordering}\label{order}
+
+In this section call an order \emph{admissible} if $c_U$ has a simple largest real eigenvalue $\rho>1$ and a left $\rho$-eigenvector with nonzero entries whose signs satisfy~\eqref{signs}. Multiplying the eigenvector by $-1$ is allowed. Compatibility, defined in \secf{pencil}, is a different condition: it involves only the orientation of the arrows and not their multiplicities.
+
+\begin{theorem}\label{ordertheorem}
+Let $B$ be connected and let $S$ be indefinite.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If some admissible order gives a companion with a frame, then $B$ is mutation-acyclic.
+\item If $B$ is mutation-acyclic, step~\textup{(1)} of Algorithm~\ref{test} gives an admissible order whose companion has a frame. Any topological ordering in that step works.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of part (a)]
+Write $U=L\T E L$ for the given frame. The acyclic quiver is connected by Remark~\ref{connected}. Its form $E+E\T$ is indefinite: otherwise the reflections would act trivially on the radical and orthogonally on the positive definite quotient, precluding an eigenvalue $\rho>1$ of their product. By $Lc_U=\Phi L$, the row tested for admissibility is proportional to $\lambda_+L$. Corollary~\ref{tail} now applies simultaneously to the finitely many columns of $L$. For large $r$ one of $\Phi^r L$ and $-\Phi^r L$ is a frame with the required signs. Apply Proposition~\ref{certprop}.
+\end{proof}
+
+To recover a compatible admissible order, it suffices to recover the comparison of the two endpoints of each edge. The following calculation explains the appearance of $J$ in~\eqref{select}.
+
+\begin{lemma}\label{kernel}
+If an order is compatible and admissible, then its companion, written in vertex labels, is given by~\eqref{select} with \emph{any} nonzero $z\in\ker M(\rho)$. No coordinate of $z$ vanishes.
+\end{lemma}
+\begin{proof}
+Use initially the integers $0,1$ of the order itself, so $M(t)=U+tU\T$. Let $a$ be a left eigenvector with the prescribed signs. Put $z_0=U\iT a\T$. We have
+\begin{equation}\label{z0}
+                  U\T z_0=a\T,\qquad Uz_0=-\rho a\T.
+\end{equation}
+Thus $z_0$ spans the kernel. By~\eqref{signs} we may interchange neighboring minus and plus signs until all plus signs come first. These interchanges are across zero entries, so the matrix is still upper triangular. Each of its two diagonal blocks is obtuse and has an entrywise nonnegative inverse with diagonal one, by the finite geometric series. On the positive block the first equation in~\eqref{z0} involves only that block. On the negative block the second equation has the same advantage. Both right sides are now positive, so $z_0>0$ throughout. Now $J=\pm I$, and~\eqref{select} returns $U$.
+
+By Proposition~\ref{recoverM} it remains to check the effect of~\eqref{switch}. It takes $z_0$ to $D_h(\rho)z_0$. Since $\rho>0$, the signs of the diagonal entries of $D_h(\rho)$ are exactly the entries of $D_h(1)$. Hence $J$ becomes $\pm D_h(1)$ and $S$ becomes $D_h(1)(U+U\T)D_h(1)$. The two changes cancel in $JSJ$.
+\end{proof}
+
+Why should a compatible admissible order exist? By Proposition~\ref{certprop} and Lemma~\ref{wind} we have a compatible order with a frame having the required signs. Those signs concern the present roots. Admissibility concerns their \emph{eventual} signs. The argument below addresses this discrepancy.
+
+\begin{lemma}\label{exist}
+If $B$ is mutation-acyclic, there is a compatible admissible order with a frame.
+\end{lemma}
+\begin{proof}
+Choose an acyclic representative $Q$ and start with a seed order for $B$. Its frame is a list of roots, the positive ones followed by the negative ones, such that the entries within each of the two diagonal blocks of $U$ are nonpositive off the diagonal. By Corollary~\ref{inertia}, $Q$ satisfies the assumptions of \secf{geometry}.
+
+We perform successive reversals at sinks of $Q$. We keep $B$ fixed. At each reversal we modify the list, keeping the properties just stated and compatibility. Label its columns by the vertices of $B$; these labels have no connection with the vertices of $Q$.
+
+Let $k$ be the sink being reversed, and use a topological ordering of $Q$ ending at $k$. The old and new Euler matrices (in the same labels) and the reflection $R=s_k$ are
+\[
+ E=\m{E_0&-r\\0&1},\qquad E'=\m{E_0&0\\-r\T&1},\qquad
+ R=\m{I&0\\r\T&-1}.
+\]
+Thus $R\T E'R=E$, and $\ang{e_k}{v}=v_k$. There are two cases.
+
+\smallskip\noindent\emph{Case 1. The list does not contain $-e_k$.}
+Apply $R$ to the list. The only possible change of sign is at $e_k$. If present, place $e_k$ last among the positives before applying $R$. Indeed every positive $v$ to its right satisfies $0\ge\ang{e_k}{v}=v_k\ge0$, so all these moves are interchanges across zeros. The new negative root has nonpositive forward entries against the old negative block because those entries were $v_k\le0$.
+
+\smallskip\noindent\emph{Case 2. The list contains $-e_k$.}
+Every other column $v$ has $v_k=0$. For earlier columns this follows from triangularity, and for later columns from $0\ge\ang{-e_k}{v}=-v_k\ge0$. Move $-e_k$ to the end across the later columns, then replace this last column by $e_k$ \emph{at the beginning} of the list. Leave all other vectors unchanged. The symmetric form has not changed, so they are still real roots. On vectors with $k$th coordinate zero, the two Euler forms agree. Moreover
+\[
+       \ang{v}{e_k}_{E'}=0,\qquad
+       \ang{e_k}{v}_{E'}=-r\T v_{\hat k}=-\ang{v}{-e_k}_E.
+\]
+Here $v_{\hat k}$ omits coordinate $k$. The minus sign is exactly what is required on moving the last vertex of $B$ to the front. If $v$ is positive then $-r\T v_{\hat k}\le0$.
+
+Both rules preserve compatibility. Interchanging two nonneighbors has no effect on the integers of the arrows. Moving the last vertex to the front changes these integers by a vertex difference as in~\eqref{switch}.
+
+\smallskip\noindent\emph{How often can Case 2 occur?}
+Carry along the positive vector $\eta$ of~\eqref{xi}, replacing it by $R\eta$ in \emph{both} cases. The new vector is positive: it lies on the new positive eigenline and all its coordinates other than $k$ are unchanged. Consider the expansion of $\eta$ in the current list. In Case 1 its coefficients, indexed by the permanent labels, do not change. In Case 2 only one coefficient changes, since all columns but $-e_k$ form a basis on the other coordinates. The change at its label is
+\[
+                          -\eta_k\quad\longmapsto\quad(R\eta)_k.
+\]
+It is a change from negative to positive. Each label can therefore be used in Case 2 at most once.
+
+Now reverse sinks repeatedly in reverse topological order. Each full round restores $Q$. Start at the beginning of a round after the last occurrence of Case 2 and denote the frame there by $L$. Each further full round acts on the columns by $s_1\cdots s_n=\Phi$, apart from reordering. After $m$ rounds the signs, read by label, eventually agree with the signs of $\lambda_+L$ by Corollary~\ref{tail}. These are also the signs of $\lambda_+\Phi^m L=\rho^m\lambda_+L$. In their present order the columns still have the two prescribed sign blocks. Permuting the entries of $\lambda_+\Phi^mL$ in the same way gives a left $\rho$-eigenvector by the intertwining identity for frames. This proves admissibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ordertheorem}(b)]
+Take the order in Lemma~\ref{exist}. Lemma~\ref{kernel} determines its companion. Two topological orderings of its off-diagonal support can differ only on pairs with zero contact, so both the sign condition and the frame are carried along by the permutation. The sink reversals used to prove existence are never performed by the algorithm.
+
+\smallskip We still need to verify that the \emph{first} adjugate column works. If a determinant has a simple zero, differentiation shows that some cofactor is nonzero. Thus the adjugate there has rank one. We claim that a left nullvector has no zero entries; this suffices, and also shows that any adjugate column works. By~\eqref{switch} we may work with $U+\rho U\T$. By~\eqref{pencilidentity} the vector $\xi\T L\iT$ spans its left kernel. For $d_j=LU\iT e_j$ we have
+\[
+               e_j\T L^{-1}\xi=\ang{d_j}{\xi}=-\rho^{-1}\lambda_- d_j.
+\]
+The vector $d_j$ is a real root. Indeed, reflect column $j$ of $L$ successively in columns $j+1,\ldots,n$. In the $L$ basis the coefficient created at step $i$ is $x_i=-\sum_{k<i}U_{ki}x_k$, precisely the substitution solving $U\T x=e_j$. The assertion follows from Corollary~\ref{tail}.
+\end{proof}
+
+\begin{example}[An admissible order without a frame]\label{no}
+Take
+\[
+ U=\m{1&-2&-2&2\\0&1&-1&-2\\0&0&1&0\\0&0&0&1},\qquad B=U\T-U.
+\]
+The two chordless cycles, on $1,2,3$ and $1,2,4$, are mixed and directed, respectively. The displayed order is compatible. The principal minor on $1,2,3$ of $U+U\T$ is negative. We have
+\[
+ \det(U+tU\T)=(t-1)^2(t^2-7t+1).
+\]
+For the larger root $\rho$ of the quadratic factor, a left $\rho$-eigenvector of $c_U$ is $(16\rho-2,23\rho-4,1-11\rho,2-10\rho)$. The signs $+,+,-,-$ satisfy~\eqref{signs}.
+
+To see the obstruction, use the reflections for $U$ and put
+\[
+ x=s_1e_4,\qquad y=-s_1e_2,\qquad z=-s_xs_yx=2y-3x=(2,-2,0,-3)\T.
+\]
+Direct calculation gives $(U+U\T)(z-e_1)=0$. In a frame, $z,e_1$ would give independent real roots of contact two differing by a vector in the radical. Every reflection fixes the radical pointwise, so $\Phi$ fixes it and both eigenrows~\eqref{rows} vanish on it. Choose a basis and a positive form as in Proposition~\ref{chamber}. Our two roots have equal nonzero heights; negating both if necessary makes them positive. This contradicts Lemma~\ref{gap}.
+
+This rules out a frame for $U$. Could there be a better order? No: Lemma~\ref{kernel} forces~\eqref{select} to return the displayed $U$, while Theorem~\ref{ordertheorem}(b) would supply it with a frame if $B$ were mutation-acyclic.
+\end{example}

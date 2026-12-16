@@ -1,0 +1,126 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xcolor}
+\definecolor{ink}{RGB}{4,76,100}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=*,itemsep=.2em,topsep=.45em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{T}}
+\newcommand{\pa}[2]{(#1,#2)}
+\newcommand{\la}{\lambda}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textcolor{ink}{\textbf{#1}}\quad}
+\title[Mutation-acyclicity in polynomial time]{Mutation-acyclicity in polynomial time\\via a Laurent matrix and integer descent}
+\author{Quiver mutation project \textperiodcentered\ short proof draft (v5)}
+\thanks{AI-assisted research draft. Not refereed. The argument and the new algorithm have not been formally verified.}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A quiver may admit a sequence of mutations to an acyclic quiver even when
+it has directed cycles. We give a deterministic polynomial bit algorithm
+for deciding this property. One Laurent matrix supplies a symmetric form,
+a triangular order, and a family of height functions. In the indefinite
+case a bound on the number of walls per period lets us choose a single
+integer height row, even when its unperturbed direction lies on a wall.
+The algorithm then performs adjacent reflections, using division to compress
+a long run at a double edge. We prove the bound for rejected inputs as
+well as accepted ones.
+\end{abstract}
+\maketitle
+\section{The problem and the algorithm}\label{sec:intro}
+For a skew-symmetric integer matrix $B=(b_{ij})$, draw $b_{ij}$ arrows
+$i\to j$ when $b_{ij}>0$. Mutation at $k$ negates its row and column and
+changes every other entry by
+\[
+                [b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+,
+                 \qquad [x]_+=\max(x,0).
+\]
+We ask whether finitely many mutations can remove all directed cycles.
+Call such inputs \emph{mutation-acyclic}, or positive instances.
+
+\begin{theorem}\label{thm:main}
+Mutation-acyclicity of an $n$-vertex quiver is decidable in time polynomial
+in $n$ and the maximum binary length of an entry of $B$.
+\end{theorem}
+
+Tang~\cite[Theorem 1.1]{Ta} proved decidability for skew-symmetrizable
+matrices. We restrict to skew-symmetric matrices and address bit complexity.
+No bound on the length of a shortest successful mutation sequence is needed.
+The starting point is the theory of cyclic orders and triangular companions
+of Fomin--Neville~\cite{FN} and Neville~\cite{Ne}. Here we determine a useful
+triangular companion \emph{before} constructing a linear order.
+
+\lead{The three calculations.}
+First attach an exponent to each arrow by adding signed cycle counts.
+The resulting Laurent matrix $M(t)$ has $M(-1)=-B$. Its value at $1$
+selects a branch. In the semidefinite branch we actually mutate to an
+acyclic quiver. In the other branch we use two calculations at the largest
+real determinant zero $\rho>1$:
+\begin{itemize}
+\item A nullvector of $M(\rho)$ tells us how to order the vertices. We
+get an upper unitriangular matrix $U$ and test one eigenrow.
+\item In this order the pencil is $U+tU\T$ after diagonal conjugation.
+A column and a row of $-U\T\adj(U+\rho U\T)U$ give the heights for a
+reduction of $U$ to an upper unitriangular matrix $V$ with nonpositive
+entries above the diagonal.
+\end{itemize}
+The reduction must use particular changes of basis. Mere integral congruence
+does not serve as our acceptance test. The allowed changes ensure that
+the initial vectors become real roots in the system defined by $V$.
+
+\lead{Why one row?}
+Think of the height direction as a point on a circle. The unknown simple
+basis is constant on arcs between at most $n$ marked points. Some arc
+is long. We can bound the entries of its basis using the adjugate,
+without knowing where the arc is. A trip around the circle changes the
+basis at most $n$ times, so a size bound also holds just to the right of
+a fixed starting point. This makes it possible to round \emph{once},
+before doing any descent. Example~\ref{ex:wall} illustrates the difference
+between starting at a marked point and just after it.
+
+\lead{Dependencies.}
+Section~\ref{sec:root} states the representation-theoretic inputs.
+Sections~\ref{sec:laurent}--\ref{sec:game} construct the pencil and settle
+the semidefinite case. Sections~\ref{sec:geometry}--\ref{sec:height}
+choose the order and the integer heights. Section~\ref{sec:sweep} proves
+the descent bound. Section~\ref{sec:end} assembles the algorithm, including
+exact arithmetic. We include the arguments needed from the earlier project
+drafts; none is used as a premise.
+
+\input{roots}
+\input{laurent}
+\input{game}
+\input{plane}
+\input{order}
+\input{height}
+\input{sweep}
+\input{end}
+\begin{thebibliography}{IS}
+\bibitem[FN]{FN} S.~Fomin and S.~Neville, \emph{Cyclically ordered quivers}, \href{https://arxiv.org/abs/2406.03604}{arXiv:2406.03604}.
+\bibitem[IS]{IS} K.~Igusa and R.~Schiffler, \emph{Exceptional sequences and clusters}, \href{https://arxiv.org/abs/0901.2590v3}{arXiv:0901.2590v3}.
+\bibitem[Ne]{Ne} S.~Neville, \emph{Mutation-acyclic quivers are totally proper}, \href{https://arxiv.org/abs/2409.17832}{arXiv:2409.17832}.
+\bibitem[Se]{Se} A.~I.~Seven, \emph{Cluster algebras and symmetric matrices}, \href{https://arxiv.org/abs/1201.4270}{arXiv:1201.4270}.
+\bibitem[ST]{ST} D.~E.~Speyer and H.~Thomas, \emph{Acyclic cluster algebras revisited}, \href{https://arxiv.org/abs/1203.0277v1}{arXiv:1203.0277v1}.
+\bibitem[Ta]{Ta} Q.~Tang, \emph{Decidability of mutation-acyclicity}, \href{https://hexagonmath.org/2611.00163v1}{Hexagon:2611.00163v1}.
+\end{thebibliography}
+\end{document}

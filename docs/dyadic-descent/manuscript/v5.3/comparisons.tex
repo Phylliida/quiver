@@ -1,0 +1,57 @@
+\section{An alternative to rounding}\label{lazy}
+
+In Example~\ref{ex:row}, two decisions depended on the term of degree one in $\epsilon$: the initial sign at label $1$ and the quotient in the division. In both cases the quantity to be tested was $0+4\rho\epsilon$. This suggests keeping both coefficients and taking $\epsilon$ infinitesimal.
+
+\begin{definition}
+For a column $v$ put
+\begin{equation}\label{lexheight}
+                \mathcal H(v)=\big((A+F)v,Fv\big)\in\Q(\rho)^2.
+\end{equation}
+Compare these pairs lexicographically. Thus a comparison gives the result obtained using $A+(1+\epsilon)F$ for all sufficiently small $\epsilon>0$.
+\end{definition}
+
+\begin{proposition}
+In Algorithm~\ref{test} one may replace the calculation of $w$ and the integer reduction by the procedure below, without changing either the answer or the polynomial bit-time conclusion.
+\end{proposition}
+
+Use Algorithm~\ref{sweep} with the heights~\eqref{lexheight}, including for priorities and the rule for ending a round. Make the following modifications.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item At positive contact $c$ require distinct heights $a<b$. In place of the quadratic inequality in~\eqref{strict} require $b-ca\ne0$. Keep the positivity tests. If $b-ca<0$, require the new height of the taller label to be less than $b/2$.
+\item In~\eqref{division} find an integer $k>0$ with
+\begin{equation}\label{divisiontest}
+                         0<a-kd<d,\qquad d=b-a.
+\end{equation}
+Use doubling and binary search. Reject a zero remainder or an out-of-range quotient. In particular, if the first coordinate of $d$ is zero and that of $a$ is positive, no such integer exists.
+\item Put $C=16n\cdot 10n^2(n+3)\operatorname{bitlength}(2n(1+\beta))$. Require $c,k<2^C$ for the positive contacts and quotients used. Permit at most $n(4C+1)$ restarts and no repeated pair of endpoints for completed sweeps in a round. Reject on violation of any of these requirements.
+\end{enumerate}
+
+\begin{proof}
+Successful reduction still proves the existence of a frame, since~\eqref{division} remains a composition of signed exchanges for any positive $k$. We prove that the additional tests do not exclude a mutation-acyclic input.
+
+Use $L_0$ from Theorem~\ref{roundthm}. In its simple basis both the integer height $w$ and the ordered pair~\eqref{lexheight} are strictly positive on the simples. Thus they give the same sign to every real root. Moreover for two independent positive real roots of positive contact they agree on which one is shorter. Indeed, the difference of the heights cannot vanish anywhere in the convex cone of strictly positive linear forms, by Lemma~\ref{gap}. Apply this observation to $w$ and to $A+(1+\epsilon)F$ with $\epsilon>0$ sufficiently small, in the same coordinates.
+
+At an ordinary exchange the sign of $b-ca$ is tested on a reflected root. At contact two the quantities $a-jd$ are the heights of the real roots $r_j$ in Lemma~\ref{crosslemma}. Hence an integer-height quotient satisfying~\eqref{divisiontest} satisfies both strict comparisons also for pairs. The decision whether to divide is likewise a comparison with zero on a reflected root. The strict halving inequalities follow by applying Lemma~\ref{crosslemma} at all sufficiently small positive $\epsilon$.
+
+The two procedures need not choose the same pairs to cross. What we have proved is that along any finite sequence chosen by the pair procedure, all local moves are legal for the integer heights as well. In particular those integer heights never increase. The proof of Lemma~\ref{barrier} applies to the pair procedure: after the local estimates, it uses only comparisons, addition, and multiplication by integers. Equivalently, on any finite prefix of comparisons we can use one sufficiently small $\epsilon>0$.
+
+It remains to bound the number of halvings; for this purpose positivity of the pairs alone is not enough. Put $W=\max(2,\|w\|_\infty)\le T^{12n+2}$. The integer-height bounds give $c\le1+W$, $k\le W$. Every current positive root has coordinate sum at most $W$ in the chosen simple basis, since all simple integer heights are at least one. For a current height $(u,v)$, we claim that
+\begin{equation}\label{active}
+ 2^{-C}\le\begin{cases}u&u>0,\\v&u=0\end{cases}\le WT^5\le2^C.
+\end{equation}
+Indeed the simple heights are the pairs $(x_i,y_i)$ in the proof of Theorem~\ref{roundthm}. Their entries have modulus at most $T^5$, and each nonzero one has modulus at least $T^{-5(n-1)}$. In the first coordinates there is no cancellation. If the first coordinate vanishes, only simple roots having zero first coordinate and strictly positive second coordinate occur. This proves~\eqref{active}, since $C\ge16n\log_2 T$.
+
+A fixed label can pay for at most $2C$ halvings while its first coordinate stays positive, one change to zero, and then at most $2C$ halvings of the second coordinate. This gives the restart bound.
+
+On arbitrary inputs the explicit cutoffs bound the number of operations and the bit lengths of the integer multipliers. Reduce the polynomials representing the two initial rows modulo the monic $f$. Each subsequent update of a column or of its two height polynomials combines at most two old entries with integer coefficients of polynomial bit length. Degrees do not increase. Each division needs $O(C)$ sign queries, handled by Lemma~\ref{signcost}. The total bit cost is polynomial.
+\end{proof}
+
+\begin{remark}[Implementation]
+One can use $U+tU\T=(tI-c_U)\T U\T$ to obtain
+$K(U)=-\adj(\rho I-c_U)\T U$. In particular $A$ is the negative first row of $\adj(\rho I-c_U)$.
+
+Maintain a rational isolating interval for $\rho$. Whenever a comparison asks for the sign of $g(\rho)$, evaluate $g$ on this interval. If the enclosure contains zero, test exact equality first, for example by Lemma~\ref{signcost}. If $g(\rho)\ne0$, continue bisecting until the sign is determined. The norm argument of \secf{rounding} bounds each nonzero value away from zero by $2^{-p}$ for some polynomial $p$, since all its conjugates have polynomial bit upper bounds. For $g(t)=\sum_j a_jt^j$ on $[u,v]\subset(1,\infty)$, termwise evaluation gives an enclosure of width at most
+\[
+                      (v-u)\sum_{j\ge1}j|a_j|v^{j-1}.
+\]
+The sum has polynomial bit length, so polynomially many bisections suffice. Only the interval is refined. The comparison resumes with exactly the same columns, heights as polynomials, and priority order.
+\end{remark}

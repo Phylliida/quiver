@@ -1,0 +1,122 @@
+\section{Checking the precision cutoff}\label{app:bounds}
+We prove Lemma~\ref{lem:width} and finish Theorem~\ref{thm:cap}.
+Recall $n\ge3$, $D=n(1+\beta)\ge2n$ and $T=D^{n^2}$. The point of the
+estimates is to control the products in Lemma~\ref{lem:mixed} without
+knowing the change of basis. We will need just two elementary facts.
+
+\paragraph{Lower bounds from upper bounds.}
+For an algebraic integer $x\ne0$ in a number field $K$, the product of
+$|\sigma x|$ over the embeddings $\sigma:K\hookrightarrow\mathbb C$
+is a nonzero integer in absolute value. If the upper bounds are $B_\sigma$
+with product $P$, and $B$ is the bound at the chosen real embedding, then
+\begin{equation}\label{eq:normlower}
+                   |x|\ge B/P .
+\end{equation}
+Indeed $1\le |x|P/B$. We use this in $K=\Q(\rho)$ until the final step.
+
+\paragraph{A product bound for the conjugates of the eigenvalue.}
+Let $K=\Q(\rho)$. For embeddings $\sigma:K\hookrightarrow\mathbb C$
+let $R_\sigma=\max(1,|\sigma\rho|)$. Then
+\begin{equation}\label{mahler}
+ \prod_\sigma R_\sigma\le D^n .
+\end{equation}
+Indeed these conjugates are among the roots of the monic
+$f(X)=\det(XU+U^T)$. The product of $\max(1,|z|)$ over its roots is at
+most $\max_{|w|=1}|f(w)|$, by the elementary Mahler measure inequality.
+For clarity, average $\log|f(w)|$ on circles $|w|=r>1$ avoiding the roots.
+Each factor $w-z$ contributes $\log\max(r,|z|)$ by expanding the logarithm
+of $1-z/w$ or $1-w/z$ in powers of the smaller ratio and taking real parts.
+Bound the average by the log of the maximum and let $r\downarrow1$.
+For $|w|=1$ every entry of $wU+U^T$ has modulus at most $1+\beta$, so
+the determinant expansion suffices. In particular $\rho\le D^n$.
+
+\subsection{Bounds for the input and hidden matrices}
+To see the entry bounds explicitly, write $U=I+N$. The finite series
+$I-N+N^2-\cdots$ shows that $|(U^{-1})_{ij}|$ for $i<j$ is at most
+$\beta(1+\beta)^{j-i-1}$: include each intermediate index or omit it
+in an increasing path. This gives absolute row sums at most
+$(1+\beta)^{n-1}$. Thus $\tr(-U^{-1}U^T)\le n(1+\beta)^n$. The same trace for $-E^{-1}E^T$ is at least
+$-n+\sum_{i<j}E_{ij}^2$, by the nonnegative path expansion for $E^{-1}$.
+Hence $\max|E_{ij}|\le D^{n/2}$, since $n+n(1+\beta)^n\le D^n$.
+
+\subsection{Two applications of cofactor expansion}
+Recall $Z^T=E^T\adj(\rho E+E^T)E$ and $C=A_- U^{-1}A_+^T$.
+Define
+\[
+  B_\sigma=D^n R_\sigma^{n-1},\qquad
+  F_\sigma=D^{n+1+n(n+1)/2}R_\sigma^{n-1}.
+\]
+Here are the bounds we use. The last column bounds the product of the
+middle column over all embeddings, using~\eqref{mahler} and $[K:\Q]\le n$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Quantity & At $\sigma$ & Product bound \\\midrule
+Entries of $\lambda_\pm$ & $B_\sigma$ & $D^{2n^2-n}$\\
+$C$ & $D^{n+1}B_\sigma^4$ & $D^{9n^2-3n}\le T^9$\\
+Entries of $Z$, and $f'(\rho)$ & $F_\sigma$ & $T^{(n+5)/2}$\\\bottomrule
+\end{tabular}
+\end{center}
+All quantities in the first column are algebraic integers. In the two
+rows $A_\pm$ the absolute values used for normalization are just choices
+of sign in the given real embedding. Once made, these signs are fixed.
+
+For the first row of the table, factor $U^{-1}$ out of each pencil and
+use $\det U=1$:
+\[
+ \adj(\rho I-c_U)=\adj(\rho U+U^T)U,\qquad
+ \rho^{n-1}\adj(\rho^{-1}I-c_U)=\adj(U+\rho U^T)U.
+\]
+For a base matrix whose entries are at most $b$ in absolute value,
+each cofactor of either pencil has modulus at most
+$(n-1)!(2bR_\sigma)^{n-1}$. The final multiplication costs a factor
+$nb$. Apply this with $b=1+\beta$ and use $2^{n-1}n!\le n^n$,
+which follows by induction from $(1+1/n)^n\ge2$.
+Since $R_\sigma\le D^n$, each $B_\sigma\le T$. Thus the entries of
+$A_\pm$ have modulus at most $T^2$ at every embedding. In particular,
+$\|v(s)\|_\infty\le4T^2$ for $0<s<3$.
+
+For the second row, each entry of $A_\pm$ is bounded by $B_\sigma^2$.
+The sum of absolute values of entries of $U^{-1}$ is at most
+$n(1+\beta)^{n-1}\le D^{n+1}$. For the last row use the same cofactor
+estimate, now with $b=D^{n/2}$, and multiply by $(nb)^2$ instead of $nb$.
+This also covers the sum $f'(\rho)=\tr(\adj(\rho E+E^T)E)$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:width}]
+Let $F$ denote $F_\sigma$ at the chosen embedding. By~\eqref{eq:normlower},
+$|C|\ge T^{-9}$ and $|Z_{ii}|\ge F/T^{(n+5)/2}$. Since $|f'(\rho)|\le F$,
+Lemma~\ref{lem:mixed} gives
+\[
+              |X_iY_i|\ge T^{-9-(n+5)/2}\ge T^{-n/2-12}.
+\]
+For finite positive endpoints the difference $Z_{ij}-Z_{ji}$ in
+Section~\ref{sec:capproof} is nonzero and bounded at $\sigma$ by
+$2F_\sigma$. Dividing its lower bound by $|Z_{ij}|\le F$ gives
+\[
+       1-l/r\ge 2^{1-n} T^{-(n+5)/2}\ge D^{-n}T^{-(n+5)/2}=\omega .
+\]
+This proves the remaining assertions.
+\end{proof}
+
+\subsection{The supplied parameter}
+Only this last estimate uses $t=2^{1/(n+1)}$. Put $d=n(n+1)$, except
+that for $n=3$ put $d=8$: a reciprocal cubic has the factor $z+1$.
+Thus $[\Q(\rho,t):\Q]\le d$. In that field each conjugate of $t$ has
+modulus less than two, so each entry of $v(t)$ is bounded by $3T^2$
+at every embedding. By Lemma~\ref{lem:margin} and the argument following
+it, the integral columns $g_i$ have entries bounded by $G=T^{3n/4+12}$.
+The positive algebraic integers $v(t)g_i$ therefore satisfy
+\[
+     v(t)g_i\ge(3nGT^2)^{1-d} .
+\]
+We may take $\bar R=3T^2(3nGT^2)^{d-1}$. Since $3n\le T^{1/2}$,
+\[
+    G\bar R\le (3nGT^2)^d\le D^{n^2 d(3n/4+29/2)} .
+\]
+For $n=3$ the exponent is $1206$, less than the unrounded cutoff
+$1437.75$. For $n\ge4$ subtract this exponent from the unrounded
+expression for $\mathrm e(n)$ and divide by $n^3$. The result is
+\[
+     n^3/2+3n^2/4-31n/4-43/4,
+\]
+positive at four and increasing thereafter. The cutoff rounds up. This
+completes the proof of Theorem~\ref{thm:cap}.\qed

@@ -1,0 +1,459 @@
+\section{The dyadic descent}\label{sec:descent}
+
+Given $U$ and an integer row $w$, the descent tries to find an obtuse
+Euler Gram matrix by changing basis. Whenever it returns a matrix,
+it also proves that a frame exists (Theorem~\ref{thm:dsound}). We will
+separately prove that the descent succeeds with the right data
+(Theorem~\ref{thm:dcomplete}).
+
+\subsection{The idea}\label{sec:idea}
+Imagine a frame $L$ for an acyclic $Q$. Write $g_i=L^{-1}e_i$, so that
+the $g_i$ are the hidden simple roots in input coordinates. Our aim is
+to recover them. The columns $Le_i$ are real roots. By
+Theorem~\ref{thm:kac}, exactly one of $e_i,-e_i$ is a nonnegative
+integer combination of the $g_j$. A linear functional positive on all
+$g_j$ tells us which sign to choose. For this explanation, suppose we
+have such a functional and that $w$ gives its values exactly.
+
+Take adjacent vectors $u,v$ of heights $0<a<b$ and positive contact $c$.
+Up to a sign, replace the taller by its reflection in the shorter:
+\[
+         v\longmapsto \pm(v-cu),\qquad b\longmapsto |b-ca| .
+\]
+The sign makes the new height positive. On the inputs of
+Section~\ref{sec:complete}, the strict gap in Lemma~\ref{lem:gap} implies
+$|b-ca|<b$; the new height is nonzero since a real root cannot have height zero. Exchange the slots at the same time. For instance if $u$
+was first, then $\chi_U(v,u)=0$ and $\chi_U(u,v)=c$. The new entry
+below the diagonal is $\pm\chi_U(u,v-cu)=0$. This is the reason for
+using adjacent vectors: entries involving a third vector cannot move
+across the diagonal.
+
+If $H$ is the maximum initial integer height, let $Z$ denote its binary
+length (at least one). Three features make the procedure polynomial in
+$n$ and $Z$.
+\begin{itemize}
+\item \emph{Division.} At contact $2$ with $b<2a$ the subtraction can repeat exponentially often; it is replaced by one Euclidean division.
+\item \emph{Dyadic priorities.} Labels are ranked by the binary length of their heights. Between two \emph{bit losses} (a height dropping below a power of two) the ranking is frozen, and a pair of labels can complete at most one sweep (Lemma~\ref{lem:twosweep}). There are at most $nZ$ bit losses.
+\item \emph{Sweeps.} A positive pair need not be adjacent. The shorter endpoint travels to the other one through the intervening slots, and the route lemma (Lemma~\ref{lem:route}) guarantees that it never meets a negative contact.
+\end{itemize}
+In practice $w$ can instead be a rounded approximation. Keeping error
+bounds lets us try low precision first and ask for more when needed.
+
+\subsection{What changes during a sweep?}
+Each vector has a permanent name (a \emph{label}) and a place in a list
+(a \emph{slot}). Moving a label changes its slot. Reflecting a vector
+changes the vector attached to its label. The algorithm stores the list,
+the heights and the pairings, rather than storing all the vectors.
+For instance, the triangle calculation has the following two states.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & labels in slot order & heights in label order & positive pairs\\\midrule
+Before & $1,2,3$ & $1,13,11$ & $\{2,3\}$\\
+After  & $1,3,2$ & $1,1,1$ & none\\\bottomrule
+\end{tabular}
+\end{center}
+
+A sweep chooses a positive pair. The shorter member travels through
+neighbouring slots towards the other one. Contact zero lets it pass
+without changing either vector. At positive contact we shorten the taller
+member of the adjacent pair. We start a new search as soon as a binary
+length drops, even if the traveller has not reached its destination.
+
+Why use binary lengths rather than heights to choose a pair? Consider
+heights $8,11,13$ and $16$. Reducing $13$ to $9$ changes the order by
+height, but it cannot change the order by binary length.
+Both values lie in $[8,16)$. Thus we can reason about many sweeps at a
+time with a single fixed priority order. The \emph{actual comparison}
+at a crossing still uses heights, not priorities.
+
+\begin{example}[One traveller, two crossings]\label{ex:walk}
+Here is a small run where the destination is \emph{not} the next slot.
+Use the following companion and exact illustrative row:
+\[
+ U=\begin{pmatrix}1&0&-3&1\\0&1&-1&0\\0&0&1&-3\\0&0&0&1\end{pmatrix},
+ \qquad w=(1,5,32,-11).
+\]
+After negating the fourth unit vector the only positive contact is
+$G_{34}=3$. Label $4$ travels left to $3$. The reflected vector $e_3-3(-e_4)$ has negative height,
+so we flip its sign. The new vector of label $3$ is $3(-e_4)-e_3$. Its height is $33-32=1$, so the sweep ends in a bit
+loss. The new contacts of $3$ with labels $1,2,4$ are $0,1,3$.
+In particular $3$ and $4$ still have positive contact.
+
+\emph{Which pair is next?} In increasing priority the labels are now
+$1,3,2,4$, since their heights in that order are $1,1,5,11$.
+The first two have contact zero. When we reach $2$ in this scan,
+its only positive partner among the labels already scanned is $3$.
+So $3$ aims for $2$, even though $4$ is closer to $3$ in the list.
+
+\begin{center}
+\begingroup\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(361,143)
+\put(0,133){\makebox(96,0)[l]{Slots, left to right}}
+\put(156,133){\makebox(95,0)[l]{Heights by label}}
+\put(264,133){\makebox(90,0)[l]{Next operation}}
+\put(0,124){\rule{358pt}{.45pt}}
+\multiput(7,110)(0,-33){4}{\makebox(0,0){$1$}}
+\put(43,110){\makebox(0,0){$2$}}
+\put(79,110){\makebox(0,0){$3$}}
+\put(115,110){\makebox(0,0){$4$}}
+\put(43,77){\makebox(0,0){$2$}}
+\put(79,77){\makebox(0,0){$4$}}
+\put(115,77){\makebox(0,0){\trav{3}}}
+\put(43,44){\makebox(0,0){$2$}}
+\put(79,44){\makebox(0,0){\trav{3}}}
+\put(115,44){\makebox(0,0){$4$}}
+\put(43,11){\makebox(0,0){\trav{3}}}
+\put(79,11){\makebox(0,0){$2$}}
+\put(115,11){\makebox(0,0){$4$}}
+\color{black!52}
+\multiput(7,103)(0,-33){3}{\rule[-19pt]{.45pt}{19pt}}
+\multiput(43,103)(0,-33){2}{\rule[-19pt]{.45pt}{19pt}}
+\put(115,37){\rule[-19pt]{.45pt}{19pt}}
+\put(97,94){\wire{-26.565}{40.25}{.55}}
+\put(97,94){\wire{26.565}{40.25}{.55}}
+\put(97,61){\wire{-26.565}{40.25}{.55}}
+\put(61,28){\wire{-26.565}{40.25}{.55}}
+\color{ink}
+\put(97,61){\wire{26.565}{40.25}{1.25}}
+\put(61,28){\wire{26.565}{40.25}{1.25}}
+\color{black}
+\put(156,110){\makebox(0,0)[l]{$(1,5,32,11)$}}
+\put(156,77){\makebox(0,0)[l]{$(1,5,1,11)$}}
+\put(156,44){\makebox(0,0)[l]{$(1,5,1,8)$}}
+\put(156,11){\makebox(0,0)[l]{$(1,4,1,8)$}}
+\put(264,110){\makebox(0,0)[l]{Flip; restart}}
+\put(264,77){\makebox(0,0)[l]{Cross $4$}}
+\put(264,44){\makebox(0,0)[l]{Cross $2$}}
+\put(264,11){\makebox(0,0)[l]{Stop}}
+\end{picture}
+\endgroup
+\end{center}
+
+Follow the heavy line. Label $3$ of height one first crosses $4$ at
+contact three. This changes $11$ to $8$ without losing a bit. The
+traveller has not changed, so its contact with $2$ is still one.
+Crossing $2$ changes $5$ to $4$, again with no bit loss. To check the
+contact between the two labels left behind, note that $G_{42}$ first
+changes from $0$ to $0-3\cdot1=-3$; the second subtraction changes it
+to $-3-1\cdot(-3)=0$. The final slot order gives
+\[
+ V=\begin{pmatrix}1&0&0&-1\\0&1&-1&-3\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+
+\emph{Where does the restart rule matter?} Try $w=(1,5,29,-10)$ instead.
+The flip still gives height one. Now crossing $4$ changes $10$ to $7$:
+the traveller has not reached $2$, but we must end the sweep. A fresh
+scan chooses the same pair, now adjacent. There is no repeated-pair
+obstruction: the earlier sweep was interrupted, not completed.
+\end{example}
+
+\paragraph{Three orders, three jobs.}
+The \emph{priority} order chooses the pair. Heights tell us which end
+moves. The \emph{slot} order gives the path between them. In particular,
+we do not sort the slots by height.
+
+\paragraph{How to read the specification.}
+D1 sets up the state. The loop is D6: it calls the pair selector D5 and
+the sweep D4. A sweep calls D2 to choose the traveller and D3 to cross
+positive neighbours. D7 reads off the output. On a first reading one
+can put all error bounds equal to zero. The nonzero bounds let a trial
+stop before it draws a conclusion from an uncertain comparison.
+
+\subsection{The algorithm}\label{sec:alg-descent}
+For an integer $m$ let $\bl(m)$ be the number of binary digits of $|m|$ (so $\bl(m)=\lfloor\log_2|m|\rfloor+1$ for $m\neq0$ and we take $\bl(0)=1$).
+The descent is used for $n\ge1$ only. The state consists of
+\begin{itemize}
+\item an \emph{order}: a bijection between the \emph{labels} $1,\dots,n$, which are permanent, and the \emph{slots} $1,\dots,n$; $\mathrm{pos}(\ell)$ is the slot of label $\ell$;
+\item integer \emph{heights} $h_\ell$ and integer \emph{error bounds} $e_\ell\ge0$;
+\item a symmetric integer matrix $G=(G_{ij})$ indexed by labels, the \emph{contacts}.
+\end{itemize}
+The \emph{priority} of a label is $\pi(\ell)=(\bl(h_\ell),\ell)$, compared lexicographically; it is a total order on labels. A run ends in one of three outcomes: a matrix $V$, $\mathsf{more}$ (more precision needed) or $\mathsf{obstruct}$ (a violation of a necessary condition for validity).
+
+\begin{algorithm}[\textsc{DyadicDescent}$(U,w,\mathrm{err})$]\label{alg:descent}
+Input: an upper unitriangular $U\in\Z^{n\times n}$, a row $w\in\Z^n$, and $\mathrm{err}\in\N$.
+\begin{enumerate}[label=\textbf{D\arabic*.},leftmargin=3em]
+\item \emph{Initialize.} Order $=$ identity, $h_\ell=|w_\ell|$, $e_\ell=\mathrm{err}$. If $\min_\ell h_\ell\le\mathrm{err}$, stop with $\mathsf{more}$. Put $\sigma_\ell=\sgn w_\ell$ and $G_{ij}=\sigma_i\sigma_j(U+U^T)_{ij}$.
+\item \emph{Shorter endpoint} of a pair $i\neq j$. Let $x,y$ be $i,j$ sorted by height (keep the given order on a tie), $a=h_x$, $b=h_y$, $e=e_x$, $f=e_y$, $c=G_{xy}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $b-a\le e+f$: stop with $\mathsf{obstruct}$ if $e\neq0$ and the rows $G_{x\cdot}$, $G_{y\cdot}$ are equal; otherwise stop with $\mathsf{more}$.
+\item If $a^2+b^2\le c\,ab$: stop with $\mathsf{obstruct}$ if $(a+e)^2+(b+f)^2\le c(a-e)(b-f)$; otherwise stop with $\mathsf{more}$.
+\item Otherwise $x$ is the \emph{shorter} and $y$ the \emph{taller} label.
+\end{enumerate}
+\item \emph{Crossing} of a pair with $G_{ij}>0$. Run D2 on this pair. Use its local names $x,y,a,b,c,e,f$.
+Choose the coefficients and the new mutual contact $\gamma$ as follows:
+\begin{itemize}
+\item \emph{Division.} If $c=2$ and $b<2a$, put $k=\lfloor a/(b-a)\rfloor$ and take
+\[
+       (p,q,r,s)=(k+1,-k,-k-2,k+1),\qquad \gamma=-2.
+\]
+\item \emph{Ordinary.} Otherwise put $\eta=+1$ if $b>ca$, $-1$ if not, and take
+\[
+       (p,q,r,s)=(1,0,-\eta c,\eta),\qquad \gamma=-\eta c.
+\]
+\end{itemize}
+The same two-by-two matrix updates the heights and the contacts with
+any third label $z$. Its absolute values propagate the error bounds:
+\[
+ A=\begin{pmatrix}p&q\\r&s\end{pmatrix},\quad
+ \binom{h_x'}{h_y'}=A\binom{a}{b},\qquad
+ \binom{e_x'}{e_y'}=|A|\binom{e}{f} .
+\]
+Here $|A|$ denotes entrywise absolute value. If $h_x'\le e_x'$ or
+$h_y'\le e_y'$, stop with $\mathsf{more}$. Otherwise set
+\[
+ \binom{G'_{xz}}{G'_{yz}}=A\binom{G_{xz}}{G_{yz}}\quad(z\notin\{x,y\}),
+ \qquad G'_{xy}=\gamma .
+\]
+Keep symmetry, and leave the diagonal and all other data unchanged.
+Use old values on the right throughout.
+The crossing \emph{loses a bit} if $\bl(h_x\vphantom{y}^\prime)<\bl(a)$ or $\bl(h_y^\prime)<\bl(b)$.
+\item \emph{Sweep} of a pair $(x,y)$. Let $t$ be the shorter and $g$ the
+taller label of the pair (D2). The label $t$ is the \emph{traveller}.
+Record the current slot of $g$ as the destination. Until $t$ reaches it:
+\begin{enumerate}[label=(\roman*)]
+\item Let $z$ be the label in the next slot towards the destination.
+If $G_{tz}<0$, stop with $\mathsf{obstruct}$.
+\item Exchange the slots of $t$ and $z$. If $G_{tz}>0$, also perform D3
+on these two labels. End the sweep immediately on a bit loss, even at
+the destination; this is an \emph{interrupted} sweep.
+\end{enumerate}
+A sweep that reaches the destination without a bit loss is \emph{completed}.
+\item \emph{Next pair.} Scan the labels in increasing priority. The partners
+of $y$ are those $x$ with $\pi(x)<\pi(y)$ and $G_{xy}>0$. Stop at the
+first $y$ with a partner. Choose its partner $x$ nearest in slot distance,
+breaking ties by lower priority. Return $(x,y)$, or none if the scan
+finds no such $y$.
+\item \emph{Main loop.} Start with $\mathcal C=\emptyset$. While D5
+returns a pair $(x,y)$, sweep it by D4.
+\begin{itemize}
+\item If interrupted, clear $\mathcal C$ and restart the scan.
+\item If completed, stop with $\mathsf{obstruct}$ if $(x,y)\in\mathcal C$.
+Otherwise add $(x,y)$ to $\mathcal C$ and restart the scan.
+\end{itemize}
+\item \emph{Output.} Return $V$ with $V_{ab}=G_{\ell_a\ell_b}$ for $a<b$, $V_{aa}=1$ and $V_{ab}=0$ for $a>b$, where $\ell_a$ is the label in slot $a$.
+\end{enumerate}
+\end{algorithm}
+
+A \emph{state} means the data after successful initialization or after
+a whole successful step. The exchange and crossing at a positive contact
+are one step: D3 calls D2 on the adjacent labels before using the
+coefficients. A stop partway through a step discards its temporary data.
+For the set $\mathcal C$ we inspect states only at loop boundaries.
+
+D5 returns none exactly when $G_{ij}\le0$ for all $i\ne j$, so the output $V$ is \emph{obtuse}: $V_{ab}\le0$ for $a<b$.
+
+\begin{remark}
+A stop with $\mathsf{more}$ says that this trial has not decided the
+question. In contrast, $\mathsf{obstruct}$ rules out the hypothesis of
+Definition~\ref{def:valid} for this input. It does not rule out every
+conceivable choice of order and heights. Only after justifying our
+choices will we be able to use this stop to reject a quiver. The entry $\mathrm{err}=0$ means that $w$ is exact; the algorithm of Section~\ref{sec:decide} uses $\mathrm{err}\in\{0,1\}$.
+\end{remark}
+
+\begin{example}\label{ex:triangle}
+Let $B$ be the oriented triangle $1\xrightarrow{12}2\xrightarrow{2}3\xrightarrow{10}1$ at the order $(1,2,3)$, so
+\[
+U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix},
+\]
+and take the illustrative row $w=(1,13,-11)$ from
+Section~\ref{sec:preview}, with $\mathrm{err}=0$. Then $h=(1,13,11)$ and $G_{12}=-12$, $G_{13}=-10$, $G_{23}=2$. The priorities are $(1,1)<(4,2)<(4,3)$, so D5 returns $(2,3)$.
+\emph{The priority order and the height order disagree.} In D2 label $3$ is shorter ($a=11$, $b=13$, $c=2$, gap $121+169-286=4>0$). The traveller $3$ moves one slot left past label $2$. They cross
+by division, with $k=\lfloor11/2\rfloor=5$. The two input columns below
+list the heights and the contacts with label $1$, in the order $(3,2)$:
+\[
+ \begin{pmatrix}6&-5\\-7&6\end{pmatrix}
+ \begin{pmatrix}11&-10\\13&-12\end{pmatrix}
+ =\begin{pmatrix}1&0\\1&-2\end{pmatrix}.
+\]
+Both heights lose bits, and the mutual contact becomes $-2$. Now no contact is positive, and in slot order $(1,3,2)$ the output is
+\[
+V=\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&1\end{pmatrix},
+\]
+whose quiver has two double arrows from the sources (slots $1$ and $2$) to the sink (slot $3$). For each $k\ge1$, the weights $(2k+2,2,2k)$ and heights $(1,2k+3,-2k-1)$ give the same computation with $k$ in place of $5$: one division replaces $k+1$ reflections, although $k$ can be exponential
+in the input size. To see the count, put $u=-e_3$, $v=e_2$, set $\delta=v-u$ and $r_j=u-j\delta$.
+Starting at $r_{-1}=v$, $r_0=u$, each raw step reflects the taller in
+the shorter and chooses the positive sign. The unnormalized next root is
+$r_{j-1}-2r_j=-r_{j+1}$. The heights of $r_j$ are $2k+1-2j$, so the
+process uses $r_1,\ldots,r_k,-r_{k+1}$ and ends with both heights one.
+\end{example}
+
+\subsection{Integer facts on every input}\label{sec:intfacts}
+Every crossing is reached only after D2 succeeded. So in D3 we have $0\le e<a$ and $0\le f<b$ (heights exceed their error bounds by D1 and D3), $a<b$ (from $b-a>e+f\ge0$), $c\ge1$, and the \emph{integer gap}
+\begin{equation}\label{eq:intgap}
+a^2+b^2>c\,ab .
+\end{equation}
+
+\begin{lemma}[crossing table]\label{lem:crosstable}
+Suppose a crossing in D3 does not stop, and let $a',b'$ be the new heights of $x,y$.
+\begin{enumerate}[label=(\alph*)]
+\item Division: $a'=a\bmod(b-a)<a$ and $b'=(b-a)-a'<b/2$. A division always loses a bit.
+\item Ordinary with $\eta=-1$: $c\ge3$, $b>2a$, $a'=a$ and $b'=ca-b<a/2<b/4$. It loses a bit.
+\item Ordinary with $\eta=+1$: $a'=a$ and $b'=b-ca<b$. If it loses no bit, then $\bl(a)<\bl(b)$.
+\item Hence heights never increase, and a crossing that loses no bit is an ordinary step with $\eta=+1$ and $\bl(h_x)<\bl(h_y)$, which changes only the label $y$ and no bit length.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) From $b<2a$, $b-a<a$, so $k\ge1$ and $a'=a-k(b-a)=a\bmod(b-a)<b-a<a$. Also $b'=ra+sb=(k+1)b-(k+2)a=(b-a)-a'\le b-a<b/2$, and a positive number below $b/2$ has fewer binary digits than $b$.
+
+(b) In the ordinary case $\eta=-1$ means $b\le ca$. If $c=1$ this contradicts $a<b$. If $c=2$, the step is not a division, so $b\ge2a$, hence $b=2a$ and $b'=0\le f$, and D3 stopped. So $c\ge3$. If $b\le2a$, then $a^2+b^2-cab\le(b-a)^2-ab\le a^2-ab<0$, contradicting~\eqref{eq:intgap}; so $b>2a$. By~\eqref{eq:intgap}, $b'b=cab-b^2<a^2$, so $b'<a^2/b<a/2<b/4$.
+
+(c) $0<b'=b-ca<b$. Let $2^j\le b<2^{j+1}$. If no bit is lost, $b'\ge2^j$, so $ca=b-b'<2^j$ and $\bl(a)\le j<\bl(b)$.
+
+(d) collects (a)--(c). In case (c) without bit loss, $(p,q)=(1,0)$, so $h_x$, $e_x$ and the contacts of $x$ with labels other than $y$ do not change.
+\end{proof}
+
+\begin{lemma}\label{lem:completedsweep}
+A completed sweep changes no bit length and hence no priority. An interrupted sweep strictly decreases $\sum_\ell\bl(h_\ell)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:crosstable}(d) each crossing of a completed sweep keeps all bit lengths, and slot exchanges do not touch heights. A bit-losing crossing lowers at least one bit length and raises none.
+\end{proof}
+
+\subsection{Why a division preserves real roots}\label{sec:dsound}
+The program stores heights and contacts. To explain why this is enough,
+imagine also writing down the vector at each label. We call these
+unrecorded columns the \emph{ghost vectors}. The proof must follow them
+in both directions:
+\begin{itemize}
+\item For completeness, start with a frame and follow the new vectors
+forward. They must remain real roots in the hidden quiver.
+\item For soundness, start from the output. The original vectors must
+be real roots in the new basis, even if no frame was given.
+\end{itemize}
+The same elementary operation accounts for both claims.
+
+\begin{lemma}[a reversible exchange]\label{lem:exchange}
+Suppose the current ordered basis has upper unitriangular Euler Gram
+matrix. For adjacent columns $u,v$ in either order, choose $u$ as pivot.
+Keep $u$, replace $v$ by $v'=\eta s_u(v)$ for $\eta=\pm1$, and exchange
+their positions. Then the new basis has upper unitriangular Euler Gram
+matrix. Its two columns have contact $-\eta\ip uv_U$. The operation is
+reversible by another exchange of this kind.
+\end{lemma}
+\begin{proof}
+Write $c=\ip uv_U$ and $\chi=\chi_U$. If the initial order is $(u,v)$,
+then $\chi(u,v)=c$, so $\chi(u,v')=\eta(c-c)=0$. This is the entry
+below the diagonal in $(v',u)$. If the initial order is $(v,u)$, use
+$\chi(v',u)=\eta(\chi(v,u)-c)=0$ instead. The diagonal remains one by
+reflection invariance of the symmetric form. The zeros involving a third
+column persist because it is on the same side of both columns.
+
+The pivot is fixed and $s_u(u)=-u$, so $\ip u{v'}_U=-\eta c$ and
+$\eta s_u(v')=v$. Equivalently the determinant of this integral change
+of basis is $-\eta$.
+\end{proof}
+
+In particular, a plain exchange at contact zero uses $\eta=1$.
+An ordinary crossing is already in the form of Lemma~\ref{lem:exchange}.
+What about the large coefficients of a division?
+
+\begin{lemma}[expanding the division]\label{lem:expand}
+At contact two a division with quotient $k$ is a product of $k+1$
+reversible exchanges on two slots. This is a statement about vectors
+in slot order, not about intermediate labels or error tests.
+\end{lemma}
+\begin{proof}
+Let $u$ be the shorter vector and $v$ the taller. Put $d=v-u$ and
+$r_j=u-jd$. Since $d$ is orthogonal to both columns, each successive
+pair has contact two. In particular
+\[
+ r_{-1}=v,\qquad r_0=u,\qquad
+                -s_{r_j}(r_{j-1})=2r_j-r_{j-1}=r_{j+1}.
+\]
+Start with $(u,v)$. Use the first column as pivot each time, choosing
+$\eta=-1$ for $k$ exchanges and $+1$ for the last:
+\[
+ (r_0,r_{-1})\longrightarrow(r_1,r_0)\longrightarrow\cdots
+ \longrightarrow(r_k,r_{k-1})\longrightarrow(-r_{k+1},r_k).
+\]
+These are the two columns prescribed by D3, in the prescribed order:
+$u'=r_k=(k+1)u-kv$ and $v'=-r_{k+1}=(k+1)v-(k+2)u$, with the slots
+exchanged. For the other initial order reverse each displayed pair and
+use the second slot as pivot. The final contact is $-2$.
+\end{proof}
+
+\subsection{Soundness on every input}
+Attach $T_i=\sigma_i e_i$ to label $i$ at initialization. Here $e_i$ is
+an input unit vector; the error bounds in D1--D3 are scalars. At a crossing
+update the two vectors in label order by the same matrix as in D3:
+\[
+        T'_x=pT_x+qT_y,\qquad T'_y=rT_x+sT_y .
+\]
+Let $P$ list the current vectors in \emph{slot} order, not label order.
+
+\begin{lemma}[ghost invariant]\label{lem:ghost}
+After initialization and after each successful step:
+\begin{enumerate}[label=(I\arabic*)]
+\item $G_{ij}=\ip{T_i}{T_j}_U$ for every pair of labels;
+\item $h_i=w T_i$;
+\item $P^TUP$ is upper unitriangular;
+\item $\det P=\pm1$;
+\item $P(\Dl_{P^TUP})=\Dl_U$. In particular $P^{-1}e_i$ is a real root
+of $P^TUP$ and every $T_i$ is a real root of $U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At initialization $P$ is a diagonal sign matrix. D1 gives (I1)--(I4),
+and changing signs affects neither the generating reflections nor the
+set of roots up to sign.
+
+By Lemmas~\ref{lem:exchange} and~\ref{lem:expand}, every update of the
+ordered vectors is a sequence of reversible exchanges. This proves
+(I3) and (I4). The lemmas give the new mutual contact. For contacts
+with a third vector and for heights, the program is simply evaluating
+linear forms on the updated columns. Thus (I1) and (I2) follow, without
+carrying out any intermediate exchanges in a division.
+
+For (I5), fix the original coordinates throughout. Starting with the
+signed unit vectors, each exchange produces real roots from real roots
+by reflection and negation. Also, starting with the current columns,
+we can recover every original unit vector by the inverse operations.
+These two assertions hold in the \emph{same} symmetric form. In the
+current basis its matrix is $P^T(U+U^T)P$. Transporting the reflection
+words by $P$ and $P^{-1}$ (Lemma~\ref{lem:transport}) gives the two
+inclusions in (I5).
+\end{proof}
+
+\begin{theorem}[soundness of the descent]\label{thm:dsound}
+Let $U$ be upper unitriangular, and suppose Algorithm~\ref{alg:descent} returns $V$. Then $V$ is upper unitriangular and obtuse, and $L=P^{-1}$ satisfies $L\in GL_n(\Z)$, $L^TVL=U$, and $Le_k\in\Dl_V$ for every $k$. Equivalently, with $Q=V^T-V$ (an upper labelled acyclic quiver with $E_Q=V$), $L$ is a frame of $(U,Q)$.
+\end{theorem}
+
+\begin{proof}
+At the end $G_{ij}\le0$ for $i\neq j$. By (I1) and (I3), $P^TUP$ is upper unitriangular and its symmetrization is $P^TS_UP$, whose entries in slot order are the contacts; so the strict upper triangle of $P^TUP$ is that of the contact matrix in slot order, that is, $P^TUP=V$. Then $L^TVL=U$, and (I4), (I5) give the rest.
+\end{proof}
+
+\subsection{Termination on every input}\label{sec:dfuel}
+Let $H=\max_\ell|w_\ell|$, $Z=\bl(H)$ and $K=\binom n2$.
+
+\begin{lemma}\label{lem:completedset}
+At each loop boundary, $h_\ell>e_\ell\ge0$ and $h_\ell\le|w_\ell|$ for all $\ell$, and $\mathcal C$ is a set of pairs $(x,y)$ with $\pi(x)<\pi(y)$ for the current priorities. In particular $|\mathcal C|\le K$.
+\end{lemma}
+
+\begin{proof}
+The inequalities follow from D1, D3 and Lemma~\ref{lem:crosstable}(d). A pair enters $\mathcal C$ only after a completed sweep, for which $\pi(x)<\pi(y)$ held when D5 chose it; by Lemma~\ref{lem:completedsweep} the sweep changed no priority, and priorities change only at bit losses, after which $\mathcal C$ is emptied. Since $\pi$ is injective, at most $K$ ordered pairs have $\pi(x)<\pi(y)$.
+\end{proof}
+
+\begin{theorem}[termination]\label{thm:dfuel}
+On every input, Algorithm~\ref{alg:descent} performs at most $(1+n(Z-1))(K+1)$ sweeps, each with at most $n-1$ slot exchanges. It uses $O(n^5Z)$ arithmetic operations on integers.
+\end{theorem}
+
+\begin{proof}
+Group the sweeps by the vector of binary lengths. There are at most
+$n(Z-1)$ bit-losing steps, since each length starts at most $Z$ and
+stays at least one. Thus there are at most $1+n(Z-1)$ consecutive
+groups, counting a bit-losing sweep as the last sweep of its group.
+
+Within a group the priorities at the start of each sweep are fixed.
+Each completion that continues the run adds a new pair to $\mathcal C$.
+There are at most $K$ such pairs, and at most one further sweep ends
+the group by losing a bit or stopping the run. This proves the bound,
+including a possible final, unfinished sweep. Each sweep visits at most
+$n-1$ neighbours. A crossing costs $O(n)$ arithmetic operations; finding
+the next pair by D5 costs $O(n^2)$ comparisons. Multiplying gives the
+claimed arithmetic count.
+\end{proof}
+
+Section~\ref{sec:complexity} bounds the sizes of the integers involved.

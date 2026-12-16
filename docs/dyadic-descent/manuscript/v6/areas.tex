@@ -1,0 +1,137 @@
+\section{Two rays bound an unseen basis}\label{s:area}
+An exact comparison is useful only if its cost stays under control.
+The difficulty is that the cut in Section~\ref{s:plane} can give
+height zero to several simple roots. Even if the height of a
+column stays bounded, large coefficients on those roots might be
+invisible. We will estimate column lengths by a different positive
+functional, used only in the proof. It is the sum of two areas.
+
+\subsection{A planar observation}
+Write $X,Y$ for two real rows, and $p_k=(X_k,Y_k)$. Suppose neither row
+has a zero entry, both take both signs, and $X+sY$ is strictly positive
+for $s$ just above 1. Put
+\[
+ C=X\T Y,\qquad \Omega=C-C\T,\qquad \Omega_{kl}=\det(p_k,p_l).
+\]
+\begin{lem}[two rays]\label{l:rays}
+There are indices $i,j$ with $Y_i>0>Y_j$ such that
+\[
+ d=\Omega(e_i-e_j)>0,\qquad Y_i^2\ge |C_{ii}|,\qquad X_j^2\ge |C_{jj}|.
+\]
+\end{lem}
+\begin{proof}
+Turn the line $x+s y=0$ in each direction until it hits a point. More
+precisely, the interval of strict positivity has endpoints
+\[
+ \ell=\max_{Y_k>0}\frac{-X_k}{Y_k},\qquad
+ r=\min_{Y_k<0}\frac{-X_k}{Y_k}.
+\]
+Let $i$ and $j$ attain these extrema. Then $0<\ell\le1<r$, where
+$\ell>0$ follows from the existence of a negative $X_k$. In particular
+$|X_i|=\ell Y_i\le Y_i$ and $X_j=r|Y_j|>|Y_j|$, proving the last two
+bounds. For the first, observe that
+\begin{equation}\label{e:areas}
+ d_k=\det(p_k,p_i)+\det(p_j,p_k)
+     =Y_i(X_k+\ell Y_k)+|Y_j|(X_k+rY_k).
+\end{equation}
+Both terms are nonnegative and they cannot vanish together.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.90\linewidth]{areas.pdf}\\[-1mm]
+\parbox{.90\linewidth}{The shaded parallelograms measure the two terms in \eqref{e:areas}. On a boundary ray one area disappears;
+the other still measures the root. The dashed line is the original cut.}
+\end{center}
+
+\subsection{From areas to a size test}
+Return to a passing order with a frame, using the hidden basis just to
+the right of the cut. We write $E,L$ for this reoriented system and its
+frame. The values on its simple roots, all at one common scale, are
+\[
+ X=AL^{-1},\qquad Y=FL^{-1}.
+\]
+They meet the hypotheses of Lemma~\ref{l:rays}: use
+Corollary~\ref{c:sign} for nonvanishing, and note that each eigenrow
+annihilates a strictly positive eigenvector at the other eigenvalue.
+There is a reason to use areas rather than estimate $X$ and $Y$
+separately. Transport of $R$ and \eqref{e:units} give
+\begin{equation}\label{e:mixed}
+ \boxed{\quad X\T Y=qK(E).\quad}
+\end{equation}
+Indeed $A\T F=qK(U)$ and $K(U)=L\T K(E)L$. No entries of the unknown
+frame occur on the right of \eqref{e:mixed}.
+
+\head{Explicit bounds.}
+Let $n$ be the component size, $\beta=\max |b_{ij}|$ and define
+\[
+ \begin{gathered}
+ D=(2n(1+\beta))^{2n},\qquad H=D^{5n},\qquad M_0=4^n H^{3n},\\
+ M_1=(1+nD)M_0,\qquad J=D(1+\beta)^{n-1}M_1^2 .
+ \end{gathered}
+\]
+These overestimates are chosen for short proofs. Their bit lengths are
+polynomial. We use $\size{V}$ for the maximum absolute entry.
+
+\begin{prop}[column bound]\label{p:box}
+In the basis to the right of the cut, $\|Le_i\|_1\le M_0$ for every $i$.
+In \emph{any} completion, writing $L'$ for the transformed frame,
+\[
+ \|L'e_i\|_1\le M_1,\qquad \|L'v\|_1\le M_1\ \Longrightarrow\ \size v\le J.
+\]
+\end{prop}
+\begin{proof}
+The conjugates of $\rho$ have modulus at most $D$ by determinant
+expansion for $U+tU\T$ and the monic root bound. The hidden $E=I-N$
+also satisfies $\size E\le D$. Indeed the path expansion of $E^{-1}$ gives
+\[
+ \sum_{ij}N_{ij}^2\le n+\tr(c_E)=n-[t^{n-1}]f,
+\]
+by taking the trace of $-(I+N+\cdots+N^{n-1})(I-N\T)$. The sum of
+absolute coefficients of $f$ is at most $n!(2+\beta)^n$.
+
+For either $V=E$ or $U$, \eqref{e:K} gives algebraic integers bounded
+in every embedding by $n^2 D^2(n-1)!(2D^2)^{n-1}\le H$. Recall that a
+nonzero algebraic integer in $\QQ(\rho)$ bounded by $W\ge1$ in every
+embedding has absolute value at least $W^{1-n}$: its norm is a nonzero
+integer. Apply this first to $C_{ii},C_{jj}$, bounded by $H^2$ by
+\eqref{e:mixed}. Lemma~\ref{l:rays} gives $Y_i,X_j\ge H^{1-n}$.
+Dividing $C_{ki}=X_kY_i$ and $C_{jk}=X_jY_k$ by these two known lower
+bounds yields $\size X,\size Y\le H^{n+1}$ at the chosen real place.
+
+Next $d_k>0$ is bounded in every embedding by $4H^2$, so
+$d_k\ge(4H^2)^{1-n}$. At the same time
+\[
+ d\T L=(Y_i-Y_j)A-(X_i-X_j)F,\qquad \size{d\T L}\le4H^{n+2}.
+\]
+All coordinates of a real root have one weak sign. Thus for any column
+$w$ of $L$ there is no cancellation in $d\T w$, and
+\[
+ \|w\|_1\le 4H^{n+2}(4H^2)^{n-1}=M_0.
+\]
+The passage to a completion reflects at independent sinks. Each changed
+coordinate is negated and receives a sum of neighbouring coordinates
+weighted by arrow counts, all at most $D$. None of the donors change.
+Thus the absolute column sums of $L'$ are bounded by $M_1$. For the
+corresponding reorientation $E'$ we still have $\size{E'}\le D$.
+Now $(L')^{-1}=U^{-1}(L')\T E'$. The absolute row sums of $U^{-1}$ are
+bounded by $(1+\beta)^{n-1}$: count increasing paths from a fixed vertex
+by choosing their remaining vertices. Thus
+$\size{(L')^{-1}}\le (1+\beta)^{n-1} M_1 D$, which proves the claim.
+\end{proof}
+
+\begin{ex}[two leaves, one point]\label{x:leaves}
+In the triangle, the acyclic system to the right of the cut has two arrows from
+its first vertex to each of the other two. In that system the readings
+at scale $q=4\rho$ are
+\[
+ X=(14\rho-2,-4\rho,-4\rho),\qquad Y=(-2\rho-2,4\rho,4\rho).
+\]
+The two leaves give the very same point $(-4\rho,4\rho)$ and have
+contact zero, as Theorem~\ref{t:wall} requires. The interval is $(1,\rho)$.
+Taking $i=2,j=1$ gives
+\[
+              d=4\rho(12\rho-4)(1,1,1)\T.
+\]
+Thus the ordinary sum of coordinates is recovered, up to scale, from
+two areas even though the original height vanishes on both leaves.
+\end{ex}

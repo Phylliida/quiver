@@ -1,0 +1,213 @@
+\section{Which roots can lie on a wall?}\label{s:hidden}
+We work in a connected acyclic system with $E=I-N$, $G_E$ indefinite
+and $\Phi=c_E$. These are coordinates for the proof; the algorithm need
+not know $E$. Our aim is to show that a cut of the plane by a line of
+negative slope distinguishes positive from negative roots, provided we
+use the right simple basis. We also ask what happens on the line itself.
+
+\subsection{Two positive eigenvectors}
+\begin{prop}\label{p:flow}
+The largest real zero $\rho$ of $\det(tE+E\T)$ is simple and exceeds
+one. There exist $\xi,\eta>0$ with $\Phi\xi=\rho\xi$ and
+$\Phi\eta=\rho^{-1}\eta$. Along every arrow $i\to j$ the ratios
+$\theta_i=\eta_i/\xi_i$ satisfy
+\begin{equation}\label{e:edge}
+                 \theta_i<\theta_j<\rho^2\theta_i.
+\end{equation}
+\end{prop}
+\begin{proof}
+For $t\ge1$ consider $H(t)=(tN+N\T)/(1+t)$. Its largest eigenvalue
+in modulus is attained by a positive eigenvalue with a positive vector.
+Here is the short argument. Maximize $r$ with $Hv\ge rv$ on the closed
+nonnegative unit simplex; compactness and the column sums give a maximum.
+The matrix $(I+H)^{n-1}$ is strictly positive by connectivity. Applying it
+rules out any slack, since slack everywhere would allow an increase of
+$r$. It also gives a positive maximizer after normalization. Compare
+absolute coordinates of an eigenvector to this maximizer at a largest
+ratio to obtain the modulus bound. For an eigenvector at $r$, equality
+propagates to all neighbours with the same ratio and sign, giving a
+single real eigenline. Apply this also to the transpose. The extremal
+ratios of the image of a fixed positive vector to itself bound $r$, by
+pairing with the positive left vector. Applying these bounds to the maximizer at any
+fixed parameter proves continuity there.
+
+At $1$ this eigenvalue exceeds one by indefiniteness. It tends to zero
+because the limiting matrix $N$ is nilpotent. At the last crossing
+$\rho$ of one, $\rho E+E\T=(1+\rho)(I-H(\rho))$ has a positive right
+nullvector $\xi$ and a positive left nullvector $\eta\T$. These give
+the required eigenvectors. Beyond that crossing the determinant cannot
+vanish.
+
+\head{The arrow inequality.}
+Send flow $g_{ij}=\eta_i(\rho N+N\T)_{ij}\xi_j$ in both directions of
+each edge. Incoming and outgoing totals at $i$ both equal
+$g_i=(1+\rho)\eta_i\xi_i$. On an arrow of multiplicity $b$,
+\[
+ \frac{g_{ji}}{g_{ij}}=\frac{\theta_j}{\rho\theta_i},\qquad
+ g_{ij}g_{ji}=\rho b^2\eta_i\xi_i\eta_j\xi_j.
+\]
+We need the largest ratio $\tau$ of opposite flows, taken in either
+direction, to be less than $\rho$. Suppose $g_{ji}=\tau g_{ij}$ with
+$\tau\ge\rho$, now allowing the indices in either order. Balance gives
+$g_i\ge\tau g_{ij}+(g_i-g_{ij})/\tau$. Reversing the flows at $j$ gives
+the analogous estimate. Thus $(1+\tau)g_{ij}\le\min(g_i,g_j)$, so
+\[
+            \rho b^2(1+\tau)^2/\tau\le(1+\rho)^2 .
+\]
+Since $b\ge1$ and $t+2+1/t$ increases for $t>1$, all these bounds are
+equalities. The edge has weight one, $\tau=\rho$ and $g_i=g_j$.
+Every other incident edge realizes the same maximum ratio in the other
+sense, or the balance estimate would have slack. Propagation gives
+unit weights and $\eta_i\xi_i=\gamma$ independent of $i$. Each edge
+carries $\gamma$ and $\rho\gamma$ in its two directions. Adding the
+incoming and outgoing totals forces degree two everywhere. But then
+$G_E$ is a graph Laplacian, contrary to indefiniteness.
+
+\head{Simplicity.}
+The rows $a=\eta\T E$ and $b=\xi\T E$ are left eigenrows at
+$\rho,\rho^{-1}$, respectively. The eigenvector equations give
+\[
+ a\xi=\frac{\xi\T N\eta-\eta\T N\xi}{1+\rho}
+ =\frac{\sum_{ij}N_{ij}\xi_i\xi_j(\theta_j-\theta_i)}{1+\rho}>0.
+\]
+Thus $\xi$ cannot lie in the image of $\Phi-\rho I$. Since its eigenspace
+is a line, this proves simplicity.
+\end{proof}
+
+\subsection{A cut and its simple system}
+Keep $a=\eta\T E$, $b=\xi\T E$. Use the plane coordinates $(a,-b)$
+for now. They have the required relative sign: $a\xi>0$ and
+$b\eta=-\rho a\xi<0$. More precisely,
+\[
+ R_E(v,w)=\frac{(av)(-bw)}{a\xi}.
+\]
+This follows by writing $P_+v=\xi(av)/(a\xi)$ in the definition of $R$.
+Accordingly every height in our positive cone is, up to scale,
+$h_u=a-ub$ with $u>0$.
+
+To decide which roots have height zero, start with the duals
+\[
+ D_i=E^{-T}e_i,\qquad I_i=E^{-1}e_i=-\Phi D_i.
+\]
+They read coordinate $i$ by $\chi_E(D_i,\cdot)$ and
+$\chi_E(\cdot,I_i)$, respectively. On $v=\Phi^m D_i$ both $av,bv$
+are negative: $aD_i=-\rho^{-1}\eta_i$ and $bD_i=-\rho\xi_i$. Write
+$r(v)=av/bv$. The \emph{walls} are the numbers
+\begin{equation}\label{e:walls}
+        r(\Phi^mD_i)=\rho^{2m-2}\theta_i\qquad (m\in\ZZ).
+\end{equation}
+Geometrically the wall at $u$ is the line $x+u y=0$ in the
+coordinates $(a,-b)$. Changing the parameter by $\rho^2$ just changes the view by one Coxeter
+step: $h_{\rho^2u}\Phi=\rho h_u$.
+
+\begin{thm}[wall theorem]\label{t:wall}
+For every $u>0$ there is a simple basis obtained by source and sink
+reflections in which $h_u$ is nonnegative and $h_{u+\epsilon}$ is
+strictly positive for all sufficiently small $\epsilon>0$.
+In this basis the real roots of height zero for $h_u$ are, up to sign,
+exactly the simple roots at sinks whose current first dual has ratio $u$.
+In particular:
+\begin{enumerate}
+\item A real root has spacelike projection exactly when it is
+$\pm\Phi^mD_i$ for some $m,i$.
+\item Independent real roots projecting to the same spacelike line are
+orthogonal in the full symmetric form.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+At a sink $k$ reflect the whole simple basis in its $k$th vector. In
+current coordinates this sends $e_k$ to $-e_k$ and $e_j$ to
+$e_j+N_{jk}e_k$ for $j\ne k$. The Euler matrix in the new basis is
+that of the quiver with the arrows at $k$ reversed, by substitution.
+The symmetric matrix is unchanged in vertex labels. These moves
+preserve the real root system, and the inverse move is a source reflection.
+
+Only one first dual changes. Indeed the sink dual is the sink vector
+itself, and the new dual is $\Phi^{-1}D_k$, using $D_k$ now for the
+current dual as a vector in the original lattice. The identity
+$\chi_E(\Phi^{-1}D_k,w)=-\chi_E(w,D_k)$ gives one on the new sink-label
+vector and zero on every other new vector. A source move therefore
+multiplies the affected dual by $\Phi$.
+
+\head{Put every ratio in the same window.}
+For the current duals let $r_i=r(D_i)$. Along arrows we have
+$r_i<r_j<\rho^2r_i$ initially by \eqref{e:edge}, and the rule persists
+when we divide a sink ratio or multiply a source ratio by $\rho^2$.
+Lower maxima while they exceed $u$, then raise minima while $\rho^2$
+times the minimum is at most $u$. Maxima are sinks and minima are
+sources. Each move takes one label one step closer to the unique level
+of its geometric progression satisfying
+\[
+                       r_i\le u<\rho^2r_i.
+\]
+Thus the moves end. This half-open convention chooses the basis on the
+right of $u$.
+
+\head{Read the endpoints.}
+Let $v_i$ be the resulting simple vectors. Using $N$ for the new arrow
+matrix, inversion of the two dual bases gives
+\[
+ v_i=D_i-\sum_j N_{ij}D_j=I_i-\sum_j N_{ji}I_j,\qquad I_i=-\Phi D_i.
+\]
+Hence
+\[
+ \begin{aligned}
+ h_{r_i}v_i&=\sum_j N_{ij}(-bD_j)(r_j-r_i),\\
+ h_{\rho^2r_i}v_i&=\rho^2\sum_j N_{ji}(-b\Phi D_j)(r_i-r_j).
+ \end{aligned}
+\]
+Each summand on an incident arrow is strictly positive. At least one
+endpoint value is positive, so the affine function is positive between
+the endpoints. At $u$ it can vanish only at a lower endpoint and only
+at a sink, where $v_i=D_i$. This also proves the converse there.
+
+Sinks are pairwise nonadjacent. By the real-root sign property
+(Appendix~\ref{s:roots}), a real root of zero height must be supported on
+these sinks. Its squared length is twice the sum of the squares of its
+integral coefficients there. It is therefore a single signed sink root.
+Finally a spacelike point has a unique zero $u>0$ of $h_u$. Conversely
+each $\pm\Phi^mD_i$ occurs at its level in \eqref{e:walls} by the
+window rule:
+a label at $u$ is necessarily a sink. This proves both assertions.
+\end{proof}
+
+\begin{cor}\label{c:sign}
+No real root projects to an axis. For each real root $v$, the common sign of the nonzero
+coordinates of $\Phi^m v$ for all sufficiently large $m$ is $\sgn(av)$.
+\end{cor}
+\begin{proof}
+Choose one parameter strictly between walls. In its simple basis every
+real root has absolute height at least the smallest simple height.
+Thus $|\rho^m av-u\rho^{-m}bv|$ is bounded away from zero for all
+integers $m$. The two tails rule out $av=0$ and $bv=0$. As $m$ tends
+to positive infinity the sign is eventually that of $av$, and the
+absolute height tends to infinity. The original basis disagrees in sign
+on only finitely many roots, since each reflection in a simple root
+changes the sign only of that pair of roots.
+\end{proof}
+
+\head{Back to the observable plane.}
+For a frame $L$, the axes in \eqref{e:units} are well defined by the
+corollary. Since $R_U(v,w)=R_E(Lv,Lw)$, the rows $xL^{-1},yL^{-1}$
+are multiples of $a,-b$ with the same sign of multiplier. Absorb a
+common minus sign in $L$. Increasing $s$ in $x+s y$ now increases $u$
+in $a-ub$. Use the basis to the right of the parameter for $s=1$,
+transforming $E,L$ accordingly. In this basis \eqref{e:reading} is
+nonnegative on the simples, and $x+s y$ is strictly positive for $s$
+just above one. A spacelike anchor has become a signed simple root.
+In particular, a zero is not an error in the spectral computation.
+We do not need to compute this change of hidden coordinates.
+
+\begin{cor}[choosing signs on the wall]\label{c:completion}
+In the basis just constructed let $Z$ be the zero-height simples.
+For any independent set of real roots on the wall one can make all of
+them positive while keeping every real root of positive height positive.
+\end{cor}
+\begin{proof}
+Each prescribed root is up to sign a different member of $Z$. Reflect
+the basis at each that has the wrong sign. These are nonadjacent sinks,
+so the operations commute. Each reverses the sign of just its own pair
+of simple roots. Moreover the height of every simple vector is unchanged:
+we are adding multiples of vectors of height zero. The new Euler matrix
+is still acyclic. We call such a choice a \emph{completion} of the cut.
+\end{proof}

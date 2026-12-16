@@ -1,0 +1,168 @@
+\section{The semidefinite branch}\label{sec:game}
+In the construction~\eqref{eq:pencil} for the two triangles of Section~\ref{sec:intro}, switching the
+sign at the tree centre gives diagonal two and all off-diagonal entries
+equal to the common multiplicity. The single-arrow triangle gives a definite
+form, but the doubled one gives a rank-one form. Both are semidefinite:
+the inertia test selects a procedure, not a verdict.
+
+\begin{proposition}[semidefinite branch]\label{prop:game}
+On a connected input with $S=M(1)$ positive semidefinite, the guarded
+extension game below ends acyclically exactly on mutation-acyclic inputs.
+There are at most $n+1$ insertions, each with at most $n^3$ rounds.
+\end{proposition}
+
+\begin{proof}
+We reserve one vertex for the end. Its deletion makes all earlier
+systems definite. A block on the last insertion may force us to change
+the reserved vertex; a parity argument rules out a second block.
+The game accepts only by exhibiting mutations that end acyclically.
+We prove success on positive instances, where the seed facts and
+Lemma~\ref{lem:wind} apply at every step.
+All entries of the quiver then have absolute value at most two, by the
+two-by-two principal minors.
+
+\lead{Where to finish.}
+For a positive instance, $S$ has nullity at most one. Indeed by
+\eqref{eq:real} it suffices to see this for $E+E\T$, with nonpositive
+off-diagonal entries. Taking absolute values of a nullvector cannot
+increase its quadratic form, so the resulting vector still has norm zero
+and lies in the radical. A zero
+coordinate then forces all its neighbours to vanish. By connectivity
+a nonzero nullvector has full support in these acyclic coordinates,
+which implies the dimension bound.
+
+Let $S_{\hat v}$ denote the principal submatrix omitting vertex $v$.
+Choose $v$ with $\det S_{\hat v}>0$. In the definite case any $v$ works.
+In corank one take a nonzero coordinate of a generator of the radical.
+A nullvector of the deletion would extend by zero to a vector of zero
+quadratic form, and so would contradict the choice of coordinate. The property persists under mutations away from
+$v$: by~\eqref{eq:seed}, the coordinates of a fixed vector in the seed
+basis change only at the mutated index. At $t=1$ a gauge change alters only signs. In particular all restrictions off $v$ stay definite: a nullvector on a restriction,
+extended by zero, would have zero quadratic form and therefore would
+lie in the full radical.
+
+Every mixed (not directed) chordless cycle supports a nullvector with
+exactly that support. Indeed its edge signs can all be made negative
+by switches, by the parity rule. The vector of ones on the cycle and
+zeros elsewhere then has quadratic form at most zero. Undo the switches.
+Thus all such cycles contain $v$ and, if present, have the same support.
+
+\lead{The extension game.}
+Insert vertices in label order except for $v$, which comes last. Suppose
+$H$ is the acyclic part already inserted. To insert $d$, write
+$z_i=b_{di}$ for $i\in H$. Our aim is $z\le0$, making $d$ a sink in the
+enlarged part. Mutations act on the whole quiver.
+\begin{enumerate}
+\item Stop when $z\le0$. Otherwise choose $i$ with $z_i>0$ all of whose
+strict ancestors in $H$ have entry zero. Report a block when no such $i$ exists.
+\item Clear these ancestors by repeatedly mutating at one of them that
+is a source of $H$. Then mutate at $i$ and start a new round.
+\end{enumerate}
+Here ancestors reach $i$ along nonempty directed paths. A source among the ancestors exists: trace incoming arrows backwards
+from an ancestor until the path stops. Each clearing makes that source
+a sink and creates no new ancestors. Mutating a source
+$k$ of $H$ with $z_k\ge0$ reverses its incident arrows in $H$ and gives
+\[
+ z'_k=-z_k,\qquad z'_j=z_j+z_k|b_{kj}|\quad (j\in H\setminus\{k\}).
+\]
+The part on $H$ remains acyclic. In case of a block on the last insertion,
+change the distinguished vertex once: take any $p$ with $z_p>0$ and
+run the game with $d=p$ and $H$ its complement. No other block is allowed.
+
+\lead{Round bound.}
+Whenever the restriction to $H$ is definite, so is the matrix $C_H$
+with diagonal two and off-diagonal $-|b_{ij}|$ on $H$: all chordless
+cycles there are mixed, so these signs are obtainable by switches.
+The matrix $C_H$ stays fixed during this insertion. Let $\Sigma$ be its nonnegative integral
+vectors of squared length two. Every integral vector of that length has
+one weak sign: its positive and negative parts have nonpositive mutual
+pairing, and every nonzero integral part has even norm squared at least
+two. Hence $s_k$ permutes $\Sigma\setminus\{e_k\}$ and negates $e_k$.
+The displayed row update is $z'=z s_k$. Clearing leaves $z$ unchanged,
+and the final mutation of a round decreases $\#\{x\in\Sigma:zx>0\}$ by one.
+Distinct members of $\Sigma$ pair to $-1,0,1$ by strict Cauchy--Schwarz.
+Thus the polynomials $x\mapsto (x,y)^3-(x,y)$ for $y\in\Sigma$ are
+independent by evaluation on $\Sigma$. There are at most $(|H|+1)^3$
+of them, by counting monomials of degree at most three.
+
+\lead{What a block means.}
+For each positive $p$ in a block, take a shortest path to $p$ from a
+strict ancestor with nonzero row entry. The path has no chord and all
+internal entries are zero. Closing via $d$ gives a mixed chordless cycle:
+the last path edge and $d\to p$ both point into $p$. Before the last
+insertion such a cycle would avoid $v$, which is impossible. In a last
+block choose a positive $p$ with no positive ancestor. The starting
+entry of the path is negative. Thus on this cycle $p$ is the only
+vertex with positive row entry. Indeed the interior entries vanish,
+the first entry is negative, and the closing vertex $d=v$ has no entry.
+Each other vertex with positive row entry would yield another such
+mixed cycle (use any nearest nonzero ancestor). Its support must be
+the same by the one-dimensional radical. The first cycle contains no
+second positive entry, so $p$ is unique. Deleting $p$ now makes $v$ a
+sink. Thus the complement of $p$ is acyclic. Its restriction is definite
+because the common nullvector is nonzero at $p$.
+
+\lead{Why the second game cannot block.}
+We need a sign rule for the full quiver, since a source off $p$ may
+still have an incoming arrow from $p$. We work directly at $t=1$, where diagonal
+changes of gauge are just switches of signs. In any switched companion $G$ for which all
+outgoing edges at $k$ have negative entries, the operation
+\begin{equation}\label{eq:out}
+ A e_k=-e_k,\qquad A e_j=e_j+[b_{kj}]_+e_k\quad(j\ne k)
+\end{equation}
+gives a switched companion $A\T G A$ of the mutated quiver.
+To verify this, first switch all entries at $k$ negative. These extra
+switches, on incoming neighbours only, commute with $A$. In the seed change~\eqref{eq:seed}, all neighbours
+receiving a multiple of the pivot column are already on negative edges
+by the seed order. We therefore switch only the other neighbours to
+reach the same normalization. These switches commute with the seed update.
+It remains to compare the incoming and outgoing updates when all entries
+at $k$ are negative. Away from $k$ they give identical entries: subtract
+$|b_{ik}b_{kj}|$ between an incoming and an outgoing neighbour and leave
+the rest alone. At $k$ they give opposite signs on every incident edge.
+Thus they differ just by switching $k$, as claimed.
+
+At the start of the pivot game take the symmetric companion with
+$G_{pj}=b_{pj}$ and all other off-diagonal entries $-|b_{ij}|$.
+We check the cycle parities. A directed chordless cycle must
+go through $p$ and contributes one positive entry. A mixed one must have
+the support of the blocking cycle, on which $p$ is a sink, so contributes
+none. Thus this is a switched companion. Every mutation of the game
+is at a source $k$ off $p$ with $b_{pk}\ge0$. Hence all outgoing entries
+at $k$ are negative. Equation~\eqref{eq:out} preserves the prescribed
+form: it negates $G_{pk}$, adds $b_{pk}|b_{kj}|$ to $G_{pj}$ for $j\ne k,p$,
+and leaves the restriction off $p$ unchanged.
+
+Suppose the second game blocks. Choose a positive endpoint $j$ with no positive ancestor. A shortest
+path to $j$ from a nonzero ancestor $i$ would have $b_{pi}<0$, interior
+entries zero and $b_{pj}>0$. Closing via $p$ gives a chordless mixed
+cycle: both final arrows point into $j$. All path entries in $G$ are
+negative, and the two incident entries at $p$ have opposite signs. Thus
+this mixed cycle has just one positive edge, contradicting parity.
+
+\lead{Stopping rules on arbitrary inputs.}
+Reject for a missing deletion vertex, an entry of modulus above two,
+a failed precondition or a forbidden block. Enforce the limit of
+$(|H|+1)^3\le n^3$ rounds in each game, counting only rounds that
+fire a positive entry. Reject a cyclic final answer. There are at most $n+1$ games; clearing takes at most $n$ source
+mutations per round. These guards make the procedure polynomial and,
+as shown above, never lose a positive instance.
+\end{proof}
+
+\begin{example}[a change of pivot]\label{ex:pivot}
+Take the arrows $1\to3$, $1\to4$, $3\to2$, $2\to4$ and $4\to3$,
+each of weight one. With the first three edges as tree we have
+\[
+ S=\begin{pmatrix}2&0&-1&-1\\0&2&-1&1\\-1&-1&2&-1\\-1&1&-1&2\end{pmatrix}.
+\]
+The leading principal minors are $2,4,4,0$. Reserve vertex 4.
+Inserting 3 fires vertex 2. Inserting 4 now has row $(-1,1,0)$ on
+$1,2,3$ and fires 2 again. The original quiver returns, with row
+$(-1,-1,1)$. The sole positive entry is at 3, blocked by $1\to3$.
+The cycle $1\to3\leftarrow4\leftarrow1$ is mixed.
+
+Reserve 3 instead. On $1,2,4$ the row is $(-1,1,-1)$ and 2 is a
+source. Firing it gives $(-1,-1,0)$, so 3 is a sink and we are done.
+The first two mutations cancel; the game finds an acyclic quiver,
+not necessarily by a shortest path.
+\end{example}

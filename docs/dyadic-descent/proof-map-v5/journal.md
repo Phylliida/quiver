@@ -1,0 +1,2 @@
+# V5, 2026-12-15. Separate, publication-oriented edition. Incorporate the Laplacian and the whole Taylor predictor / independent certification / one-sample arithmetic argument from simplifications/TAYLOR.md. Preserve earlier routes and frozen Lean snapshot, distinguish open questions. Validate mathematical dependencies, exact checks, saved plans and standalone browser UI.
+- Plan dependency splice: offer one matrix vs original proof and rational vs previous cost routes. Inspect active card edges, case controls and invariants for clean graph closure.

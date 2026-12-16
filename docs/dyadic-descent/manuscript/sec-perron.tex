@@ -1,0 +1,111 @@
+\section{Perron geometry of a wild acyclic quiver}\label{sec:perrongeom}
+
+Throughout this section $Q_0$ is a connected, wild, upper labelled acyclic quiver with matrix $B^0$, $E_0=E_{Q_0}=1-N^0$ (so $N^0_{kl}=b^0_{kl}\ge0$ for $k<l$), $\chi_0$, $\ip{\,}{}_0$, $\Phi$, $W$, $\Dl$, and $\rho,y^\pm,\ell^\pm,p,q$ are as in Section~\ref{sec:perronfun}. This section describes the chambers of the linear forms
+\[
+\vphi_u=u\,q-p\qquad(u>0).
+\]
+The heights used by the algorithm are, after the transport of Section~\ref{sec:heights}, positive multiples of such forms up to a common sign. The main result, Theorem~\ref{thm:slice}, identifies the real roots positive for a generic $\vphi_u$ as those in the cone of the simple roots of an acyclic quiver obtained from $Q_0$ by reflections at sinks and sources. This is what makes the descent's inputs valid. The proofs are elementary: they use Theorem~\ref{thm:ringel} and Kac's theorem, but no representation theory.
+
+Put $\theta_i=y^-_i/y^+_i$ and $t(x)=p(x)/q(x)$ when $q(x)\neq0$. The classes $\Phi^jP_i$ ($j\in\Z$, $i\in[n]$) are the \emph{transjective classes}; by Lemma~\ref{lem:perron}(a),(b), $q(\Phi^jP_i)>0$ and
+\[
+t_{j,i}:=t(\Phi^jP_i)=\rho^{2j-2}\theta_i .
+\]
+We also use $I_k=-\Phi P_k=E_0^{-1}e_k$ and the identities
+\begin{equation}\label{eq:PI}
+e_k=P_k-\textstyle\sum_lN^0_{kl}P_l,\qquad e_k=I_k-\sum_lN^0_{lk}I_l,
+\end{equation}
+which are column $k$ of $E_0^T$, resp.\ column $k$ of $E_0$, applied to $E_0^{-T}$, resp.\ $E_0^{-1}$.
+
+Thus Theorem~\ref{thm:arrow} gives the interlacing
+\[
+ t_{j,k}<t_{j,l}<t_{j+1,k}\qquad (k\to l,\ j\in\Z).
+\]
+
+\subsection{Exceptional bases, rotations and sections}
+\begin{definition}
+Let $Q$ be an upper labelled acyclic quiver. A basis $\Gamma=(\gamma_1,\dots,\gamma_n)$ of $\Z^n$ is \emph{exceptional of type $Q$} if $(\chi_0(\gamma_a,\gamma_b))_{a,b}=E_Q$. Its \emph{projective classes} $\pi_1,\dots,\pi_n$ form the basis with $\chi_0(\pi_a,\gamma_b)=\delta_{ab}$, and $\theta_\Gamma$ denotes the coordinate map in the basis $\Gamma$.
+\end{definition}
+
+The standard basis is exceptional of type $Q_0$, with projective classes $P_1,\dots,P_n$. If $\Gamma$ is exceptional of type $Q$ and $Q$ is also upper labelled in another order $\tau$, then $(\gamma_{\tau(a)})_a$ is exceptional of type $Q$ relabelled by $\tau$, since entries between vertices that change their relative order vanish in both directions. In particular a sink may be moved to the last position and a source to the first.
+
+\begin{lemma}[rotation]\label{lem:rotation}
+Let $\Gamma$ be exceptional of type $Q$ with projective classes $\pi_a$. Then $n$ is a sink, $\pi_n=\gamma_n$, and
+$\Gamma'=(-\gamma_n,\ s_{\gamma_n}\gamma_1,\ \dots,\ s_{\gamma_n}\gamma_{n-1})$
+is exceptional of type $\mu_n(Q)$ relabelled by $(n,1,\dots,n-1)$, with projective classes $(\Phi^{-1}\pi_n,\pi_1,\dots,\pi_{n-1})$. Symmetrically, $1$ is a source, and $(s_{\gamma_1}\gamma_2,\dots,s_{\gamma_1}\gamma_n,-\gamma_1)$ is exceptional of type $\mu_1(Q)$ relabelled by $(2,\dots,n,1)$, with projective classes $(\pi_2,\dots,\pi_n,\Phi\pi_1)$.
+\end{lemma}
+
+\begin{proof}
+Write $E=E_Q$. Row $n$ of $E$ is $e_n^T$, so $\chi_0(\gamma_n,\gamma_b)=\delta_{nb}$ and $\pi_n=\gamma_n$. For $i<n$, $\ip{\gamma_i}{\gamma_n}_0=E_{in}$, so $s\gamma_i:=s_{\gamma_n}\gamma_i=\gamma_i-E_{in}\gamma_n$. For $i,j<n$, using $\chi_0(\gamma_n,\gamma_j)=0$ and $\chi_0(\gamma_n,\gamma_n)=1$,
+\[
+\chi_0(s\gamma_i,s\gamma_j)=E_{ij}-E_{jn}E_{in}-E_{in}\cdot0+E_{in}E_{jn}=E_{ij}.
+\] Also $\chi_0(-\gamma_n,s\gamma_i)=E_{in}$ and $\chi_0(s\gamma_i,-\gamma_n)=-(E_{in}-E_{in})=0$. So the new Gram matrix is upper unitriangular, with the old entries among $\{1,\dots,n-1\}$ and the entries $E_{in}=-b_{in}$ moved to the row of $n$: this is $E_{\mu_n(Q)}$ in the order $(n,1,\dots,n-1)$, as mutation at a sink only reverses its arrows. For the projective classes, $\chi_0(\pi_i,s\gamma_j)=\delta_{ij}$ and $\chi_0(\pi_i,-\gamma_n)=0$ for $i,j<n$; and by Lemma~\ref{lem:coxeter}(a), $\chi_0(\Phi^{-1}\pi_n,x)=-\chi_0(x,\pi_n)$, which is $0$ for $x=s\gamma_j$ and $1$ for $x=-\gamma_n$. The source operation is the inverse: in the proposed source rotation the new
+last vector is $-\gamma_1$. Reflecting in it again restores every other
+vector, and negating it restores $\gamma_1$. The sink calculation, read
+backwards, gives the stated projectives. Equivalently, the new projective
+at vertex $1$ is $-\gamma_1=\Phi\pi_1$, since $1$ was a source.
+\end{proof}
+
+\begin{lemma}\label{lem:rootcoords}
+Let $\Gamma$ be obtained from the standard basis by rotations and reorderings, exceptional of type $Q$. Then $\theta_\Gamma\Phi\theta_\Gamma^{-1}=\Phi_Q$, $\theta_\Gamma(\Dl)=\Dl_Q$, and each $\pi_a$ is a transjective class.
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:coxeter}(b),(c). The coordinate map $\theta_\Gamma$ carries $\ip{\,}{}_0$ to the symmetric form of $Q$, hence $s_\gamma$ ($\gamma\in\Gamma$) to the simple reflections of $Q$. Each step replaces vectors by $\pm s_\gamma\gamma'$ with $\gamma,\gamma'$ in the current basis, and $s_{\pm s_\gamma\gamma'}=s_\gamma s_{\gamma'}s_\gamma$; so by induction every $\gamma\in\Gamma$ is a real root, the reflections $s_\gamma$ ($\gamma\in\Gamma$) generate $W$, and $e_i\in W\cdot\Gamma$ (reverse the steps). Hence $\Dl=W\cdot\Gamma$ and $\theta_\Gamma(\Dl)=W_Q\cdot\{e_a\}=\Dl_Q$. The last claim follows from Lemma~\ref{lem:rotation} by induction.
+\end{proof}
+
+A function $\kappa:[n]\to\Z$ is \emph{admissible} if $\kappa_l-\kappa_k\in\{-1,0\}$ for every arrow $k\to l$ of $Q_0$. Let $Q_\kappa$ be the quiver with the edges and multiplicities of $Q_0$, in which an arrow $k\to l$ of $Q_0$ is kept if $\kappa_l=\kappa_k$ and reversed if $\kappa_l=\kappa_k-1$. Then $Q_\kappa$ is acyclic, because $v\mapsto n\kappa_v+v$ increases along its arrows.
+
+\begin{lemma}[sections]\label{lem:sections}
+For every admissible $\kappa$ there is a basis $\Gamma^\kappa$, obtained from the standard basis by rotations and reorderings, exceptional of type $Q_\kappa$ (in a topological order), whose projective class at vertex $i$ is $\Phi^{\kappa_i-1}P_i$.
+\end{lemma}
+
+\begin{proof}
+Induction on $\sum_i|\kappa_i-1|$; for $\kappa\equiv1$ take the standard basis. Suppose some $\kappa_i>1$. Let $d=\max\kappa$ and $J=\{v:\kappa_v=d\}$. Every edge between $J$ and its complement points into $J$ in $Q_\kappa$: an arrow $i\to j$ of $Q_0$ with $i\in J$, $j\notin J$ has $\kappa_j=d-1$ and is reversed, and an arrow $j\to i$ of $Q_0$ with $j\notin J$, $i\in J$ would force $\kappa_i\le\kappa_j<d$. So a sink $v$ of the full subquiver on $J$ is a sink of $Q_\kappa$. Let $\kappa'$ agree with $\kappa$ except $\kappa'_v=d-1$; it is admissible, and $Q_{\kappa'}=\mu_v(Q_\kappa)$. Apply the induction hypothesis to $\kappa'$, move the source $v$ of $Q_{\kappa'}$ to the front and apply the inverse rotation of Lemma~\ref{lem:rotation}; the result has type $Q_\kappa$, projective class $\Phi\cdot\Phi^{\kappa'_v-1}P_v$ at $v$, and the others unchanged.
+
+If no index exceeds one but some index is smaller, let $J$ instead be
+the vertices of minimum index. Every boundary edge points out of $J$
+in $Q_\kappa$. Choose a source of $J$ and raise its index by one. Equal
+indices on outgoing arrows of $Q_0$ now differ by one; the indices on
+incoming arrows, previously differing by one, now agree. Thus the new
+section is admissible and our source has become a sink. Apply induction
+there and use the sink rotation to lower the index again.
+\end{proof}
+
+\subsection{Slice chambers}
+For each vertex, imagine a list of walls $t_{j,i}$ along the positive
+real axis. The section at $u$ takes the projective class just to the left
+of $u$ on each list. We want positivity on the \emph{simple} classes,
+not only on these projectives. The next lemma proves it by using two
+different expansions of the same simple vector, one at each end of a
+wall interval.
+\begin{lemma}[positivity on a section]\label{lem:secpos}
+Let $\Gamma$ be as in Lemma~\ref{lem:rootcoords}, of connected type $Q$ with $n\ge2$ and projective classes $\pi_a$, and assume $t(\pi_a)<t(\pi_b)$ for every arrow $a\to b$ of $Q$. If $u>0$ satisfies $t(\pi_a)<u<t(\Phi\pi_a)$ for all $a$, then $\vphi_u(\gamma_a)>0$ for all $a$.
+\end{lemma}
+
+\begin{proof}
+Write $E_Q=1-N^Q$. Applying~\eqref{eq:PI} to $Q$ in the coordinates $\theta_\Gamma$ gives $\gamma_a=\pi_a-\sum_bN^Q_{ab}\pi_b$ and $\gamma_a=\iota_a-\sum_bN^Q_{ba}\iota_b$ with $\iota_a=-\Phi\pi_a$. As $\pi_b$ is transjective, $q(\pi_b)>0$, and $\vphi_u(\pi_b)=q(\pi_b)(u-t(\pi_b))$, $\vphi_u(\iota_b)=q(\Phi\pi_b)(t(\Phi\pi_b)-u)$. The function $f(u)=\vphi_u(\gamma_a)$ is affine. At $u=t(\pi_a)$ the first identity gives $f=\sum_bN^Q_{ab}q(\pi_b)(t(\pi_b)-t(\pi_a))\ge0$, and at $u=t(\Phi\pi_a)$ the second gives $f=\sum_bN^Q_{ba}q(\Phi\pi_b)\rho^2(t(\pi_a)-t(\pi_b))\ge0$, by the hypothesis on arrows. Since $a$ has a neighbour, one of the two sums has a positive term. As $t(\pi_a)<t(\Phi\pi_a)=\rho^2t(\pi_a)$, $f>0$ strictly between them.
+\end{proof}
+
+We call $u>0$ \emph{generic} if $u\neq t_{j,i}$ for all $j\in\Z$, $i\in[n]$.
+
+\begin{theorem}[slice chambers]\label{thm:slice}
+Let $u>0$ be generic, let $\kappa_i$ be the least $j$ with $t_{j,i}>u$, and $\Gamma=\Gamma^\kappa$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\vphi_u(\gamma_a)>0$ for all $a$;
+\item every real root $x$ has $\vphi_u(x)\ne0$, and $\vphi_u(x)>0$ if and only if $\theta_\Gamma(x)\ge0$;
+\item $\Gamma$ is exceptional of type $Q_\kappa$, a connected acyclic quiver obtained from $Q_0$ by mutations at sinks and sources, and $\theta_\Gamma(\Dl)=\Dl_{Q_\kappa}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:arrow}, for an arrow $k\to l$ of $Q_0$, $t_{\kappa_k,l}>t_{\kappa_k,k}>u$ and $t_{\kappa_k-2,l}<t_{\kappa_k-1,k}<u$, so $\kappa_l\in\{\kappa_k-1,\kappa_k\}$: $\kappa$ is admissible. The projective classes $\pi_i=\Phi^{\kappa_i-1}P_i$ satisfy $t(\pi_i)<u<t(\Phi\pi_i)$. An arrow $k\to l$ of $Q_\kappa$ with $\kappa_l=\kappa_k$ has $t(\pi_k)=t_{\kappa_k-1,k}<t_{\kappa_k-1,l}=t(\pi_l)$, and an arrow $l\to k$ of $Q_\kappa$ (from $k\to l$ in $Q_0$ with $\kappa_l=\kappa_k-1$) has $t(\pi_l)=t_{\kappa_k-2,l}<t_{\kappa_k-1,k}=t(\pi_k)$, both by Theorem~\ref{thm:arrow}. The quiver $Q_\kappa$ has the underlying graph of $Q_0$, so it is connected, and $n\ge2$ as $Q_0$ is wild. Lemma~\ref{lem:secpos} gives (a). Part (c) is Lemmas~\ref{lem:sections} and~\ref{lem:rootcoords}. For (b): $\theta_\Gamma(x)\in\Dl_{Q_\kappa}$ is nonnegative or nonpositive by Theorem~\ref{thm:kac}, so $x$ is $\pm$ a nonzero nonnegative combination of $\Gamma$, and (a) gives the sign of $\vphi_u(x)$.
+\end{proof}
+
+\begin{corollary}\label{cor:pervanish}
+$\ell^+(x)\neq0$ and $\ell^-(x)\neq0$ for every real root $x$ of $Q_0$.
+\end{corollary}
+
+\begin{proof}
+Choose a generic $u$ (the $t_{j,i}$ are countably many) and let $h=\min_a\vphi_u(\gamma_a)>0$ for the basis $\Gamma$ of Theorem~\ref{thm:slice}. Every real root is $\pm$ a nonzero $\N$-combination of $\Gamma$, so $|\vphi_u(y)|\ge h$ for every $y\in\Dl$. For $x\in\Dl$ and $m\in\Z$, $\Phi^mx\in\Dl$, so $|u\rho^{-m}q(x)-\rho^mp(x)|=|\vphi_u(\Phi^mx)|\ge h$ by Lemma~\ref{lem:perron}(a). If $p(x)=0$ the left side tends to $0$ as $m\to+\infty$, and if $q(x)=0$ as $m\to-\infty$.
+\end{proof}
+

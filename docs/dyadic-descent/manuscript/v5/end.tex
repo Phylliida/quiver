@@ -1,0 +1,90 @@
+\section{Decision and bit complexity}\label{sec:end}
+\begin{algorithm}[decision]\label{alg:decide}
+Treat connected components separately and require all to succeed.
+Accept an acyclic component at once. For each remaining component:
+\begin{enumerate}
+\item Compute the tree exponents, $M$ and $S=M(1)$. If $S$ is positive
+semidefinite, return the result of the guarded game of Section~\ref{sec:game}.
+\item Require $\det M=f$ to be an ordinary monic polynomial of degree $n$
+with constant one. Require its largest real zero $\rho$ to exist, exceed
+one and be simple. Take the first column of $\adj M(\rho)$ and require
+all its coordinates nonzero. Apply~\eqref{eq:choose} and topologically
+sort the off-diagonal support.
+\item Build $U$ directly from $B$ in that order. Verify
+$\det(U+tU\T)=f(t)$ and the passing test, using the row $A$ of
+Section~\ref{sec:height}. Require $K(U)_{11}\ne0$ and $A c_U=\rho A$.
+\item Compute the single row~\eqref{eq:round}. Run Algorithm~\ref{alg:sweep}
+on $U,w$. Accept precisely if it returns an obtuse matrix.
+\end{enumerate}
+A failed requirement, including an impossible sort, rejects the component.
+\end{algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Mutation cannot join connected components. By involutivity it cannot
+split them either. The game branch was proved in Section~\ref{sec:game}.
+Any acceptance in the other branch gives a frame in a connected acyclic
+system by Section~\ref{sec:sweep}. The checked row and polynomial thus
+give soundness by Lemma~\ref{lem:cert}. Conversely, on a positive instance
+\eqref{eq:real} gives the correct inertia and characteristic polynomial.
+In the indefinite branch Section~\ref{sec:geometry} supplies $\rho$.
+Section~\ref{sec:order} guarantees a nonzero first adjugate column,
+and Proposition~\ref{prop:choice} gives a passing order with a frame.
+Lemma~\ref{lem:rankone} validates the choice of eigenrow. The row is valid
+by Theorem~\ref{thm:single}, so the sweep succeeds.
+
+It remains to justify the algebraic calculations. We give details to
+avoid either an algebraic-number oracle or a unit-cost assumption for
+large integers. In the following, polynomial size means polynomial in
+$n$ and the entry bit length.
+
+\lead{Rational linear algebra.}
+Gaussian elimination over reduced fractions takes polynomial bit time:
+active entries are ratios of bordered minors to the pivot minor by the
+block determinant identity. After clearing denominators, determinant
+expansion bounds their bit lengths polynomially. Symmetric elimination
+also computes inertia: pivot simultaneously on a nonzero diagonal entry,
+or, if there is none, on a nonzero off-diagonal pair giving one sign of
+each kind. The zero remainder gives the nullity. For polynomial matrices
+of polynomial degree and coefficient size, determinant and adjugate
+polynomials follow by evaluation and interpolation at consecutive integers
+through the degree bound, again using determinant expansion. For the
+Laurent matrix first multiply by $t^n$; the determinant and adjugate
+shifts are $n^2$ and $n(n-1)$. All degrees are $O(n^2)$, and at $\rho>1$
+the adjugate shift does not affect signs.
+
+\lead{Exact signs at the largest real zero.}
+Here is a short method even for $f$ with repeated zeros elsewhere.
+For a rational polynomial $g$ form the matrix of
+\[
+ (u,v)\longmapsto \tr(m_{guv})\quad\text{on }\Q[t]/(f),
+\]
+where $m$ denotes multiplication. Its signature (positive minus negative
+index) is the sum of $\sgn g(x)$ over the \emph{distinct} real roots of
+$f$. Indeed over $\mathbb C$ the trace is the sum over the roots with
+multiplicity, by triangularizing multiplication by $t$. Evaluation at
+the distinct roots is onto by interpolation, respecting conjugation
+for real inputs. Thus each real point contributes the sign stated, each
+nonreal pair gives either a zero form or a multiple of
+$\operatorname{Re}(z w)$ in suitable complex coordinates with one sign
+of each kind, and the evaluation kernel contributes zero. The matrices
+are computed from powers of the companion matrix up to polynomial
+exponents, so have polynomial bit size.
+
+Using $g=1$ and $t-q$ counts roots above a rational nonroot $q$.
+At a possible endpoint root subtract its contribution from the total
+count of distinct roots before taking the half-sum. Bisect above one
+up to the monic root bound. Polynomially many bisections isolate the
+largest root if present: the product of the squared differences over
+unordered pairs of distinct roots is a nonzero integer, being a symmetric
+polynomial in the roots of the monic squarefree part. That part is
+integral since its coefficients are rational algebraic integers. Each
+factor has polynomial bit upper bound by the root bound. Hence every
+separation is at least two to a negative polynomial power. For instance if $|x|\le D$ for every root, any pair is separated by
+at least $(2D)^{-n^2}$, using the same product. A rational root above
+one is excluded by monicity and the constant term. Given a rational
+$q$ strictly between $\rho$ and all smaller real roots, the half-sum
+of signatures for $g$ and $(t-q)g$ gives exactly $\sgn g(\rho)$.
+Use $g=f'$ for simplicity. The same method handles all other comparisons,
+including floors by binary search on a polynomial-bit range from
+Section~\ref{sec:height}. This concludes the bit bound.
+\end{proof}

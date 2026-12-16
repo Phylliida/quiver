@@ -1,0 +1,147 @@
+\section{Measuring a root by two areas}\label{sec:bounds}
+A bound for the height of a positive root need not, by itself, give a
+bound for its coordinates. In Example~\ref{ex:twins} the height ignores
+both end coordinates. We could change the height, but then we would
+have to decide by how much to change it. Instead we use two other
+linear functionals, neither of which has to be computed by the algorithm.
+
+\begin{lemma}\label{lem:area}
+Let $p_k=(X_k,Y_k)$ be a finite collection of points off the coordinate
+axes. Assume that each of the rows $X,Y$ has entries of both signs and
+that $X+sY>0$ for $s$ just above 1. There exist $i,j$ with
+$Y_i>0>Y_j$ such that for every $k$,
+\begin{equation}\label{eq:area-sum}
+ d_k:=\det(p_k,p_i)+\det(p_j,p_k)>0.
+\end{equation}
+Furthermore $Y_i\ge|X_i|$ and $X_j\ge |Y_j|$.
+\end{lemma}
+\begin{proof}
+Start just above $s=1$ and rotate the line $x+s y=0$ in either direction until it hits a point.
+That is, choose $i,j$ for which the endpoints of the interval of
+strict positivity are
+\[
+ \ell=\max_{Y_k>0}\frac{-X_k}{Y_k}=\frac{-X_i}{Y_i},\qquad
+ r=\min_{Y_k<0}\frac{-X_k}{Y_k}=\frac{-X_j}{Y_j}.
+\]
+Then $0<\ell\le1<r$, using a negative entry of $X$ for the first
+inequality. This gives the last two assertions. The two terms in
+\eqref{eq:area-sum} are respectively
+\[
+              Y_i(X_k+\ell Y_k),\qquad |Y_j|(X_k+rY_k).
+\]
+Both are nonnegative. For both to vanish, $p_k$ would have to lie on
+two different lines through the origin.
+\end{proof}
+\begin{figure}[ht]
+\centering\includegraphics[width=.9\linewidth]{areas.pdf}
+\caption{The two summands in \eqref{eq:area-sum}. Even at an extreme
+point, where one of the shaded parallelograms collapses, the other
+has positive area.}\label{fig:areas}
+\end{figure}
+
+Apply Lemma~\ref{lem:area} in the simple basis for $s$ just above 1, as in Theorem~\ref{thm:wall}. We use $E,L$ for the
+Euler matrix and the frame in this basis. Take
+\[
+                          X=AL^{-1},\qquad Y=FL^{-1}.
+\]
+The entries are nonzero by Corollary~\ref{cor:sign}; each row has both
+signs, since it annihilates the positive eigenvector belonging to the
+other eigenvalue. Choose the common sign as at the end of
+Section~\ref{sec:walls}. We now have $X+sY>0$ for $s$ just above 1.
+
+The usefulness of areas comes from the following identity, in which
+$L$ does not appear on the right:
+\begin{equation}\label{eq:mixed}
+                         X\T Y=qK(E).
+\end{equation}
+Indeed \eqref{eq:xy} gives $A\T F=qK(U)$, and the two eigenlines and
+the Euler pairing transform together, giving $K(U)=L\T K(E)L$.
+The determinants in Figure~\ref{fig:areas} are entries of the skew part
+$X\T Y-Y\T X$.
+
+\begin{example}\label{ex:areas}
+Reflect the simple basis of the chain in Example~\ref{ex:twins} at
+its first vertex and interchange the first two places. The acyclic
+quiver now has two arrows from the first vertex to each of the others.
+In this basis
+\[
+ X=(14\rho-2,-4\rho,-4\rho),\qquad Y=(-2\rho-2,4\rho,4\rho).
+\]
+Thus $(\ell,r)=(1,\rho)$, and with $i=2,j=1$ we obtain
+$d=4\rho(12\rho-4)(1,1,1)\T$. Up to scale, the new functional is
+just the sum of all three coordinates.
+\end{example}
+
+\subsection{An explicit bound}
+We use $\norm V$ for the largest absolute entry of a matrix or vector.
+Let $n$ be the size of the connected input and $\beta=\norm B$. Put
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ D=(2n(1+\beta))^{2n},\qquad H=D^{5n},\qquad M_0=4^nH^{3n},\\
+ M_1=(1+nD)M_0,\qquad J=D(1+\beta)^{n-1} M_1^2.
+\end{gathered}
+\end{equation}
+These generous bounds have polynomial bit length.
+
+\begin{proposition}\label{prop:bound}
+Under the assumptions of Theorem~\ref{thm:sweep}, every entry of every
+basis vector stored by Algorithm~\ref{alg:sweep}, in the original input
+coordinates, has absolute value at most $J$. Every quotient in
+\eqref{eq:floor} is at most $2J$.
+\end{proposition}
+\begin{proof}
+We first estimate the size of the initial list in simple coordinates,
+then return to input coordinates. The distinction matters since we have
+no such estimate for an arbitrary choice of Coxeter translate of $L$.
+
+\emph{The two Euler matrices.} The sum of the absolute coefficients of
+$f$ is at most $n!(2+\beta)^n$, by expanding the determinant for $U$.
+The monic root bound therefore bounds all conjugates of $\rho$ by $D$.
+We also have $\norm E\le D$. Indeed, taking the trace in
+$\Phi=-(I+N+\cdots+N^{n-1})(I-N\T)$ gives
+\[
+            \sum_{ij}N_{ij}^2\le n+\tr(\Phi)=n-[t^{n-1}]f(t).
+\]
+For either $V=U$ or $V=E$, equation~\eqref{eq:K} now bounds the entries
+of $K(V)$ in every embedding by
+$n^2D^2(n-1)!(2D^2)^{n-1}\le H$.
+
+\emph{The two areas.} A nonzero algebraic integer in $\Q(\rho)$, bounded
+by $T\ge1$ in every embedding, has absolute value at least $T^{1-n}$,
+since its norm is a nonzero integer. Put $C=X\T Y$. Its entries are
+algebraic integers bounded in every embedding by $H^2$ by
+\eqref{eq:mixed}. In Lemma~\ref{lem:area} we have
+$Y_i^2\ge|C_{ii}|$ and $X_j^2\ge|C_{jj}|$, so $Y_i,X_j\ge H^{1-n}$.
+Dividing $C_{ki}$ by $Y_i$ and $C_{jk}$ by $X_j$ yields
+$\norm X,\norm Y\le H^{n+1}$ at the chosen real embedding.
+
+Each $d_k$ is positive and bounded in every embedding by $4H^2$, so
+$d_k\ge(4H^2)^{1-n}$. On the other hand
+\[
+ d\T L=(Y_i-Y_j)A-(X_i-X_j)F,\qquad \norm{d\T L}\le4H^{n+2}.
+\]
+Since a column $w$ of $L$ is a real root, no cancellation occurs in
+$d\T w$. Hence
+\[
+            \|w\|_1\le4H^{n+2}(4H^2)^{n-1}=M_0.
+\]
+
+\emph{Changing the basis.} Passing to any completion reflects at a subset
+of pairwise nonadjacent sinks. Each affected coordinate is negated and
+receives a sum of unchanged coordinates with coefficients at most $D$.
+Thus the columns of the new frame $L'$ have absolute sums at most $M_1$.
+For the corresponding $E'$ we have $\norm{E'}\le D$. Since
+$(L')^{-1}=U^{-1}(L')\T E'$, we get
+\[
+                      \norm{(L')^{-1}}\le(1+\beta)^{n-1}M_1D.
+\]
+Here we bounded the absolute row sums of $U^{-1}$ by counting increasing
+paths from a fixed vertex according to their sets of remaining vertices.
+
+For an arbitrary finite initial part of the reduction choose the one
+completion of Lemma~\ref{lem:prefix}. Lemma~\ref{lem:decrease} shows
+that every stored vector $v$ satisfies $\|L'v\|_1\le M_1$. Multiplication
+by $(L')^{-1}$ gives $\norm v\le J$. Finally, $v-v'=k\Delta$ in
+\eqref{eq:division}, and the nonzero integral vector $\Delta$ has an
+entry of absolute value at least one. Thus $k\le2J$.
+\end{proof}

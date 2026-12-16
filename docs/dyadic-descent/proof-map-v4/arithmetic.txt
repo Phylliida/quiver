@@ -1,0 +1,1 @@
+{'cache updates': 24, 'decodes nonzero': 192, 'decodes zero': 192, 'division probe runs': 404, 'division, exact': 162, 'division, remainder': 3118, 'flip': 8352, 'small pivot': 15302, 'subtract': 16118}

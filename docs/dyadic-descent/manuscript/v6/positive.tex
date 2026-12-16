@@ -1,0 +1,140 @@
+\section{When there is no expanding line}\label{s:psd}
+If $S$ is positive semidefinite, the signature is not itself a verdict.
+For the directed triangle with equal multiplicities $b$, a switch gives
+diagonal two and off-diagonal $b$. With $b=1$ one mutation opens the
+cycle; with $b=2$ every mutation just reverses it. The following algorithm
+accepts only by actual mutations.
+
+\begin{prop}\label{p:psd}
+For a connected input with $S$ positive semidefinite, the insertion
+procedure below decides mutation-acyclicity with at most $n+1$
+insertions, each with at most $n^3$ rounds of at most $n$ mutations.
+\end{prop}
+\begin{proof}
+We give the rules first. Choose a reserved vertex $v$ for which deleting
+its row and column from $S$ gives positive determinant. Insert vertices
+in label order except for $v$, which goes last. Maintain an acyclic
+inserted part $H$. Mutations always act on the whole quiver.
+
+\head{One insertion.}
+To insert $d$ use the row $z_i=b_{di}$ on $H$. If $z\le0$, add $d$ as
+a sink. Otherwise select $i$ with $z_i>0$ and zero entries at all
+its strict ancestors in $H$, meaning vertices with a nonempty directed
+path to $i$. If none is eligible, report a block. Clear the ancestors
+by mutating at sources among them until none remain, then mutate at $i$.
+This is one round; recompute $z$ and repeat. A source exists by following
+incoming arrows backwards; each clearing turns that source into a sink
+without creating new ancestors. A mutation of this kind at $k$ reverses
+its arrows in $H$ and gives, since $z_k\ge0$,
+\[
+                 z'_k=-z_k,\qquad z'_j=z_j+z_k|b_{kj}|\quad(j\ne k).
+\]
+In particular clearing with $z_k=0$ leaves $z$ fixed.
+
+\head{One change of pivot.}
+Only on a block while inserting $v$ may we change the reserved vertex.
+Choose $p$ with $z_p>0$, set $H$ to the complement of $p$, and run
+one more insertion with $d=p$. Reject any other block, a missing
+choice, a cyclic $H$, a weight above two at any stage, or a need for
+more than $n^3$ rounds per insertion. Accept only a final acyclic quiver.
+These guards give a polynomial algorithm. We show they do not reject
+on a mutation-acyclic input.
+
+\head{Why the deletion works.}
+On such an input, at every stage the seed Gram matrix is positive
+semidefinite by \eqref{e:label} and Appendix~\ref{s:roots}. Two-by-two
+minors imply the weight bound. Nullity is at most one: for the connected
+acyclic representative the off-diagonal entries of $G_E$ are nonpositive,
+so taking absolute values of a nullvector still gives a nullvector.
+One zero coordinate then forces its neighbours to vanish, and hence
+all coordinates. Thus no two independent nullvectors exist. In corank
+one a nonzero coordinate of a radical generator specifies a positive
+definite deletion: any nullvector on the deletion would extend by zero
+to a nullvector of the whole positive semidefinite matrix. In full rank
+any deletion works. Under \eqref{e:seed} coordinates of a fixed vector
+in the moving basis change only at the mutated label. Thus definiteness
+off $v$ persists until a pivot change, and similarly off a new pivot
+once its deletion is definite.
+
+Every mixed chordless cycle supports a nullvector with precisely its
+vertices as support. Indeed, by Appendix~\ref{s:cycles} signs on it can
+be switched to be negative. The all-ones vector there, zero elsewhere,
+has quadratic form at most zero, hence lies in the radical. Undo the
+switches. In particular all such cycles at one stage have the same
+support and must include any vertex with definite deletion.
+
+\head{Round count.}
+Whenever the restriction to $H$ is definite, so is $C$ with diagonal
+two and off-diagonal $-|b_{ij}|$ there. All chordless cycles in $H$
+are mixed, so this is a switch of the restricted companion. It is fixed
+throughout the insertion. Let $\Sigma$ consist of its nonnegative
+integral vectors of squared length two. Any integral vector of that
+length has one sign: positive and negative parts would otherwise
+contribute at least two each by evenness and have nonpositive mutual
+pairing. Thus the coordinate reflection $s_k$ negates $e_k$ and
+permutes $\Sigma\setminus\{e_k\}$. The row update is $z'=zs_k$;
+a round decreases $\#\{x\in\Sigma:zx>0\}$ by one. Distinct members
+of $\Sigma$ have contacts $-1,0,1$ by strict Cauchy--Schwarz. The
+polynomials $x\mapsto (x,y)^3-(x,y)$ for $y\in\Sigma$ are linearly
+independent by evaluation on $\Sigma$, so their number is at most
+$(|H|+1)^3$ by counting monomials.
+
+\head{A first block.}
+Each positive endpoint $p$ in a block has a shortest directed path to
+it from an ancestor with nonzero entry. There are no chords or nonzero
+internal entries. Closing via $d$ gives a mixed chordless cycle: both
+last arrows point into $p$. Hence $d=v$, since before then the cycle
+would miss $v$. Choose a positive endpoint with no positive ancestor.
+The starting entry on this path is negative. Thus this cycle contains
+just one positive endpoint. Every other positive endpoint would also
+belong to a mixed cycle with the same support, an impossibility.
+Consequently $p$ is unique. Removing it makes $v$ a sink, so the new
+complement is acyclic. Its restriction is definite because the cycle
+nullvector is nonzero at $p$.
+
+\head{A second block is impossible.}
+At the pivot change take the switched companion $G$ with
+$G_{pj}=b_{pj}$ off the diagonal in row $p$ and negative entries on
+edges off $p$. This has the required parity. Every directed chordless
+cycle contains $p$ and contributes one positive edge. Every mixed one
+has the blocking support, on which $p$ is a sink, contributing none.
+
+We verify that this sign convention persists. At a vertex $k$ where
+all outgoing edges have negative entries, the operation
+\[
+       T e_k=-e_k,\qquad T e_j=e_j+[b_{kj}]_+e_k\quad(j\ne k)
+\]
+gives a switched companion $T\T GT$ after mutation. To see this, switch
+the incoming neighbours as needed to make all incident entries negative;
+these switches commute with $T$. For the actual seed update the neighbours
+receiving additions already have negative incident entries by the seed
+order. Normalize that companion by switching only the others, again
+commuting with the update. The two normalized companions
+are switch-equivalent and agree at the star. The switches between them
+must have a common sign on that star. We may make that sign positive
+by a global negation, leaving only switches outside the star. These
+commute with both updates. With the incident
+entries negative, using incoming instead of outgoing neighbours in the
+addition changes the result just by switching $k$: off $k$ both subtract
+$|b_{ik}b_{kj}|$ between opposite types of neighbours and leave other
+entries alone. The entries at $k$ have opposite signs. This proves the
+claim, including when there are incoming arrows from outside $H$.
+
+During the last insertion each mutated $k$ is a source off $p$ with
+$b_{pk}\ge0$. All outgoing entries at $k$ are therefore negative.
+The displayed operation negates $G_{pk}$ and adds
+$b_{pk}|b_{kj}|$ to $G_{pj}$ for $j\ne p,k$, preserving our convention.
+If a second block occurred, choose a positive endpoint with no positive
+ancestor. The path from a nearest nonzero ancestor starts at a negative
+entry. Closing via $p$ now gives a mixed chordless cycle with exactly one
+positive edge in $G$, contrary to parity. This completes the proof.
+\end{proof}
+
+\begin{ex}
+For arrows $1\to3$, $1\to4$, $3\to2$, $2\to4$, $4\to3$, all single,
+use the first three as tree. The leading minors of $S$ are $2,4,4,0$.
+Reserve 4. Inserting 3 fires 2. Inserting 4 starts with $(-1,1,0)$,
+fires 2 again and returns the original quiver. Now $(-1,-1,1)$ is
+blocked by $1\to3$. Reserve 3 instead. On $1,2,4$ its row is
+$(-1,1,-1)$. Firing the source 2 yields $(-1,-1,0)$ and ends the game.
+\end{ex}

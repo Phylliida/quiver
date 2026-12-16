@@ -1,0 +1,49 @@
+\section{Guide to the formalization}\label{app:lean}
+
+The mathematical specification and the executable code are distinct
+objects. The companion project contains a Lean formalization of correctness
+for its transcription of the dyadic procedure. In the namespace
+\lean{QuiverMutation.Dyadic}, an ASCII rendering of the statement in
+\lean{DyadicDecide/Main.lean} is
+\begin{verbatim}
+theorem decideDyadic_iff {n : Nat} {B : Mat n} (hB : IsSkew B) :
+    decideDyadic B = true <-> MutationAcyclic B
+\end{verbatim}
+Paths below are relative to \lean{lean/QuiverMutation/}. These references
+are for comparing proofs, not hypotheses of the paper.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Mathematical step & Formalization entry point\\\midrule
+Root frame and sign test & \lean{Frames/TwoTest.lean}\\
+Descent specification & \lean{DyadicDescent/Spec.lean}\\
+Soundness and termination & \lean{DyadicDescent/Sound.lean}, \lean{Fuel.lean}\\
+Validity and completion & \lean{DyadicDescent/Complete.lean}\\
+Winding order & \lean{DyadicDecide/WindingOK.lean}\\
+Order selection & \lean{DyadicDecide/SelectComplete.lean}\\
+Integer heights & \lean{DyadicDecide/HeightsOK.lean}\\
+Positive semidefinite case & \lean{UnitAlgoComplete.lean}\\
+Assembly & \lean{DyadicDecide/MainStaged.lean}, \lean{Main.lean}\\\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the three descent statements are named
+\lean{reduceD\_sound}, \lean{reduceD\_terminates} and
+\lean{reduceD\_complete}. The files \lean{CheckAxioms.lean} in the two
+dyadic directories list commands for inspecting dependencies. The project
+records only the standard Lean axioms for the headline correctness result.
+
+The transcription follows the integer and combinatorial control flow.
+It uses its own procedures for real-root certificates, algebraic signs
+and enclosures. In particular, correctness of the transcription is not
+a verification of the Python interpreter or of every intermediate
+integer produced by the two implementations. Nor is the bit bound of
+Theorem~\ref{thm:cost} part of the displayed Lean statement.
+
+The direct sink argument of Section~\ref{sec:sink}, the proof of eventual signs by
+balancing slopes, and the mixed-product and interval estimates of Section~\ref{sec:margin} and
+Appendix~\ref{app:bounds} are mathematical arguments in this version of
+the paper. The Lean result does not independently verify those arguments.
+The rational trials of Appendix~\ref{sec:pair} and the height-product bound of Lemma~\ref{lem:widthbits} are not part of that verification.
+The chord-splitting shortcut in Section~\ref{sec:select} is optional;
+Algorithm~\ref{alg:decide} still uses the independent cycle calculation.

@@ -1,0 +1,169 @@
+\section{Introduction}\label{sec:intro}
+
+Consider a directed triangle with arrow multiplicities $12,2,10$ in cyclic
+order. Can a sequence of quiver mutations remove the cycle? What if the
+three multiplicities are $2,2,2$? In the second case mutation at any
+vertex just reverses the cycle. In the first, mutation opposite the side
+of multiplicity $12$ replaces it by a side of multiplicity $2\cdot10-12=8$.
+Continuing to reduce the largest side eventually breaks the cycle. Already
+for the family $2k+2,2,2k$, this procedure can take order $k$ steps on
+an input of length $O(\log k)$. Indeed, as long as $k>1$, mutating opposite $2k+2$ gives
+$2(2k)-(2k+2)=2k-2$, leaving the same family with $k-1$ up to
+labelling. At $k=1$ the opposite side vanishes. We want a method that
+also works in higher rank and does not pay once for each such step.
+
+Our aim is to decide existence without first finding a word. The input is a quiver without loops or oriented two-cycles. We
+encode it by the matrix $B$ whose entry $b_{ij}$ counts arrows from $i$
+to $j$ minus arrows in the reverse direction. An acyclic representative
+is a quiver with no directed cycle, obtained by finitely many mutations
+as defined in Section~\ref{sec:quivers}.
+
+\begin{maintheorem}
+There is a deterministic algorithm which, given an integral skew-symmetric
+$n\times n$ matrix $B$ in binary, decides whether its quiver has an acyclic
+representative. Its running time in bit operations is polynomial in $n$
+and $1+\log_2(1+\max_{i,j}|b_{ij}|)$ (take the empty maximum to be zero). In particular, mutation-acyclicity
+of quivers belongs to $\mathsf P$.
+\end{maintheorem}
+
+Tang~\cite[Thm.~1.1]{Ta} established decidability in the more general
+skew-symmetrizable setting. The contribution here is a polynomial bit
+bound for a different algorithm in the skew-symmetric case. The algorithm does not
+bound the length of a mutation word leading to an acyclic representative
+or decide equivalence for two unrestricted quivers.
+
+\subsection{A small calculation in place of a long search}
+\label{sec:preview}
+Number the first triangle so that its arrows are $1\to2$, $2\to3$ and
+$3\to1$, with multiplicities $12,2,10$ respectively. Keep the order
+$(1,2,3)$. Fill the diagonal of a matrix with ones, put $-B$ above it
+and zeros below. The result is the first matrix in
+\[
+ U=\begin{pmatrix}1&-12&10\\0&1&-2\\0&0&1\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&0&0\\0&-5&6\\0&-6&7\end{pmatrix},\qquad
+ P^TUP=\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+The rightmost matrix describes an acyclic quiver: two sources each send
+two arrows to one sink. How might we find $P$ without guessing its entries?
+
+For now, suppose we are handed the row $w=(1,13,-11)$. Use it to give
+vectors heights: the height of $x$ is $wx$. Start with the three unit
+vectors, negating the third to make its height positive. Of the three
+pairs $x,y$, only one has $x^T(U+U^T)y>0$: it is the pair
+$u=-e_3$, $v=e_2$, of heights $11,13$. Their pairing is two.
+Reflecting the taller vector in the shorter and correcting its sign
+gives $2u-v$, of height $9$. Repeating produces heights
+\[
+              13,\ 11,\ 9,\ 7,\ 5,\ 3,\ 1,\ 1 .
+\]
+We do not need to visit the intermediate heights. Put $d=v-u$, of
+height $2$. A single division $11=5\cdot2+1$ tells us to take
+$u-5d$ and $6d-u$. Together with $e_1$ these are precisely the columns
+of $P$ above. Example~\ref{ex:triangle} will explain their order.
+
+There are two catches. The row was supplied by hand, and a change of
+integral basis need not come from quiver mutations. This leaves two questions: \emph{How do we choose the order and the row?
+Why can we trust the output?} For the whole family with multiplicities
+$2k+2,2,2k$, just one division will still suffice, however large $k$ is.
+
+\subsection{What the algorithm reconstructs}
+In a topological order of an acyclic quiver $Q$, the triangular matrix
+just constructed is its Euler matrix $E_Q$. For the input $B$ in a
+suitable order, we look for an identity
+\[
+                  U=L^TE_QL
+\]
+with an extra condition on the columns of $L$. Each must be a \emph{real
+root}: a vector obtainable from a unit vector by reflections for $Q$.
+We call such an $L$ a \emph{frame}. We will also test a sign pattern
+computed from $U$. In the case where we use this search, a frame and a
+passing sign test together certify mutation-acyclicity
+(Theorem~\ref{thm:twotest}).
+
+The search proceeds in the opposite direction to $L$. We change the
+input basis until the resulting matrix $V=P^TUP$ has nonpositive
+entries above its diagonal. We then take $E_Q=V$ and $L=P^{-1}$.
+We prove that the particular steps allowed in this search guarantee
+the root condition. We never have to enumerate roots. In fact the program need not store
+$P$ either. The proof keeps track of it to show why the output is correct.
+
+\subsection{A map of the proof}
+The algorithm works component by component. On a connected input, first
+try to exhibit an actual sequence of mutations by adjoining one vertex
+at a time. This succeeds whenever an acyclic representative has positive
+semidefinite symmetric form. A failed attempt says nothing by itself;
+return to the original input and use the following procedure.
+
+\begin{center}
+\begin{tabular}{@{}p{.18\linewidth}p{.52\linewidth}l@{}}\toprule
+Task & Calculation on the input & Justification\\\midrule
+Choose an order & Use cycle sums to get a first order, then signs of an eigenvector to correct it. & \briefcell{Section~\ref{sec:select}}\\[3pt]
+Test signs & Compare the signs of an eigenrow with the entries above the diagonal of $U$. & \briefcell{Sections~\ref{sec:ST} and~\ref{sec:perrongeom}}\\[3pt]
+Choose heights & Combine two eigenrows and round. If a comparison is uncertain, start again at higher precision. & \briefcell{Section~\ref{sec:heights}}\\[3pt]
+Recover a basis & Sweep adjacent vectors past one another until all the pairings off the diagonal are nonpositive. Check connectivity. & \briefcell{Sections~\ref{sec:descent} and~\ref{sec:complete}}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the proof runs in a different order.}
+Start with the last row of the table. It is an integer algorithm that
+can be studied without knowing how its inputs were chosen. There are
+three separate assertions.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Soundness.} If the search succeeds, it supplies a frame,
+even if the heights were poor. The sign test then links this frame to
+quiver mutation via Speyer--Thomas~\cite[Thm.~1.4]{ST}.
+\item \emph{Completeness.} Suppose an acyclic representative exists.
+If the search by mutations did not succeed, a suitable frame is
+hidden in the input. We show that our particular order and heights
+allow the integer algorithm to recover it.
+\item \emph{Cost.} Even if there is no such frame, we have to stop in
+polynomial time. Hence the comparisons that can interrupt a sweep and
+the cutoff on the precision.
+\end{enumerate}
+The search by actual mutations does not use the spectral argument. We justify it in Section~\ref{sec:finite}. For an overview of
+the control flow, see Algorithm~\ref{alg:decide}. The bit bounds are in
+Section~\ref{sec:complexity} and Appendix~\ref{app:bounds}.
+
+\paragraph{A first reading through the examples.}
+\begin{itemize}
+\item \emph{What does a sweep do?} Compare the triangle in
+Section~\ref{sec:preview} with Example~\ref{ex:triangle}. The two use the
+same numbers, first as a calculation with vectors, then as updates of a
+matrix. Lemma~\ref{lem:route} explains why a traveller has a clear path.
+\item \emph{What do the eigenvectors tell us?} Examples~\ref{ex:three},
+\ref{ex:balance} and~\ref{ex:sink} all use just two vertices and three
+arrows. They show how to construct heights, change the simple basis and
+carry a list of roots across a sink. For the decision criterion itself,
+see Theorem~\ref{thm:twotest}.
+\item \emph{When is failure conclusive?} Example~\ref{ex:pivot} shows a
+failed attempt at adjoining a vertex that we can repair. In contrast,
+the last example of Appendix~\ref{app:example} gives an obstruction
+that certifies a negative answer even though the signs pass.
+\end{itemize}
+Appendix~\ref{app:example} also gives the actual heights computed for
+the triangle. No part of the proof requires the code or the formalization
+described in Appendix~\ref{app:lean}.
+
+\subsection{Keeping track of the two coordinate systems}
+Here are the main matrices at a glance. The distinction between a
+representation in a basis and a change of basis matters: a real root
+condition travels in only one direction under a general frame.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Symbol & Meaning \\\midrule
+$B$, $\sigma$ & Input matrix and a list of its vertices \\
+$U$ & Triangular companion in list order, $U^T-U=B^\sigma$ \\
+$Q$, $E_Q$ & Acyclic quiver in topological order and its Euler matrix \\
+$S_U$, $C_Q$ & Symmetric forms $U+U^T$ and $E_Q+E_Q^T$ \\
+$c_U$, $\Phi_Q$ & Coxeter matrices $-U^{-1}U^T$ and $-E_Q^{-1}E_Q^T$ \\
+$L$ & Sends input coordinates to simple coordinates of $Q$ \\
+$P$ & Current ordered columns in input coordinates during descent \\
+$V$ & Euler matrix $P^TUP$ at a successful endpoint \\\bottomrule
+\end{tabular}
+\end{center}
+On a positive instance we analyze the run using $L$, but the algorithm
+knows neither $L$ nor $Q$. The output basis $P$ then has the property
+that $LP$ is a permutation matrix. Conversely, even on a trial for which
+no such $L$ was given, a successful output yields the frame $P^{-1}$
+relative to the new acyclic quiver $V^T-V$. These are different uses of
+the change-of-basis calculation.

@@ -1,0 +1,43 @@
+Rubric,Section,Topic,Scored,Points,Maximum,Percent
+R1,A,"Purpose, audience, claims",7,41,57,71.9
+R1,B,"Title, abstract, introduction, ending",8,26,42,61.9
+R1,C,Architecture,12,49,66,74.2
+R1,D,"Context, credit, citations",7,28,33,84.8
+R1,E,Professional finish,7,24,27,88.9
+R2,A,Theorem and lemma statements,7,33,45,73.3
+R2,B,Definitions,8,38,51,74.5
+R2,C,Justification and logical status,9,53,69,76.8
+R2,D,Proof structure and readability,10,50,60,83.3
+R2,E,Error-resistance,3,15,15,100.0
+R2,F,"Solutions module (competition, homework, exercises, prover output)",0,0,0,N/A
+R3,A,Notation design,13,50,63,79.4
+R3,B,Formulas inside sentences,12,51,63,81.0
+R3,C,Logic words and ambiguity,10,35,54,64.8
+R3,D,"Grammar, usage, punctuation",13,37,45,82.2
+R3,E,"Sentences, paragraphs, voice, tense, tone",10,33,39,84.6
+R3,F,Typesetting and layout,5,15,15,100.0
+R4,A,Audience and purpose,4,21,30,70.0
+R4,B,Motivation and narrative,6,19,33,57.6
+R4,C,Examples and intuition,8,34,51,66.7
+R4,D,Selection and accuracy,6,33,39,84.6
+R4,E,Readability,6,19,24,79.2
+R4,F,Exercises (N/A if none),0,0,0,N/A
+R5,A,Focus and audience,0,0,0,N/A
+R5,B,Content,0,0,0,N/A
+R5,C,Structure and timing,0,0,0,N/A
+R5,D,Medium and delivery,0,0,0,N/A
+R6,A,What has become difficult?,3,13,21,61.9
+R6,B,What should the new idea accomplish?,3,16,21,76.2
+R6,C,When is the machinery needed?,2,5,15,33.3
+R7,A,Getting started,3,20,24,83.3
+R7,B,Performing and checking a step,3,21,21,100.0
+R7,C,What did the experiment teach?,2,10,12,83.3
+R8,A,Understanding the result on its own,3,18,21,85.7
+R8,B,Using it with the proof covered,3,17,21,81.0
+R8,C,How much must stay in mind?,2,10,15,66.7
+R9,A,Following the thread,2,8,12,66.7
+R9,B,What changes on a return?,3,19,21,90.5
+R9,C,What has been resolved?,3,21,24,87.5
+R10,A,Can the reader predict the role?,4,16,21,76.2
+R10,B,Can the reader substitute?,4,24,33,72.7
+R10,C,Do the meanings survive a change of context?,4,22,30,73.3

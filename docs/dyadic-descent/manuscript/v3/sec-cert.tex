@@ -1,0 +1,148 @@
+\section{From a root basis back to quiver mutation}\label{sec:ST}
+
+We have proved statements about bases and reflections, but we started
+with a question about mutations. The missing link is a theorem of
+Speyer and Thomas. It recognizes certain lists of real roots as the
+columns obtained by carrying an extra identity matrix along a sequence
+of quiver mutations. Here is how we use the theorem in both directions.
+\begin{itemize}
+\item Starting with a mutation sequence, we get a frame in a suitable
+order. This is the existence statement needed for the search.
+\item Starting with a frame, we need additional sign conditions to go
+back. If the columns acquire those signs after applying a common power
+of $\Phi$, the original quiver is mutation-acyclic.
+\end{itemize}
+The second assertion might appear to require a search through powers.
+Section~\ref{sec:perrongeom} will replace that search by one test on an
+eigenrow.
+
+\subsection{Seeds, \texorpdfstring{$c$}{c}-vectors and the Speyer--Thomas theorem}\label{sec:seeds}
+Fix an acyclic upper labelled quiver $Q_0$ with matrix $B^0$, and write $E_0=E_{Q_0}$, $\chi_0=\chi_{E_0}$ and $\Phi=\Phi_{Q_0}$. Use $\ip{\,}{}_0$ for the
+symmetric pairing and suppress $Q_0$ on $W$, $\Dl$ and $\Dl^+$.
+Start with the $2n\times n$ matrix
+$\binom{B^0}{I}$. When mutating at $k$, apply the usual formula to the
+whole rectangle: the extra $n$ rows change too, but we never mutate at
+one of them. Call the top block $B^t$ and the bottom block $\mathsf C_t$
+after a word $t$ of mutations. The columns of $\mathsf C_t$ are the
+\emph{$c$-vectors} $c^t_1,\ldots,c^t_n$. We refer to the position reached
+by a word as a \emph{seed}. This is the principal-coefficient pattern
+of~\cite[\S3]{FZ4}. Different words may give the same data.
+
+For example, start with two arrows $1\to2$ and mutate at $1$. The
+horizontal line separates the quiver from the additional rows:
+\[
+ \left(\begin{array}{rr}0&2\\-2&0\\\hline 1&0\\0&1\end{array}\right)
+ \quad\xrightarrow{\ \mu_1\ }\quad
+ \left(\begin{array}{rr}0&-2\\2&0\\\hline -1&2\\0&1\end{array}\right).
+\]
+The new columns below the line are $-e_1$ and $2e_1+e_2$.
+The question is which lists of columns can arise this way, without a
+bound on the length of the word.
+
+A useful feature of the characterization is that separate checks on
+individual columns do not suffice. One must also check how columns of
+the same sign pair, and take the reflection product in a suitable order.
+
+\begin{theorem}[Speyer--Thomas~{\cite[Thm.~1.4]{ST}}]\label{thm:ST}
+Vectors $v_1,\dots,v_n\in\Z^n$ are the $c$-vectors of some seed (in some labelling) if and only if
+\begin{enumerate}[label=(\arabic*)]
+\item each $v_i$ lies in $\Dl$;
+\item if $i\ne j$ and $v_i,v_j$ are both positive or both negative, then $\ip{v_i}{v_j}_0\le0$;
+\item the $v_i$ can be ordered so that the positive ones precede the negative ones and the product of the corresponding reflections, in this order, is $s_1s_2\cdots s_n=\Phi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[conventions]
+We use the preprint numbering. Its convention in~\cite[\S2.1]{ST}
+gives $\dim\Ext^1(S_i,S_j)=b^0_{ij}$ for the simple representations with
+$i<j$, and zero for $i\ge j$. Thus the Euler matrix is $E_0$.
+The symmetric form in~\cite[\S1.2]{ST} is its symmetrization and the
+Coxeter element is $\Phi$. The mutation rule agrees with ours.
+\end{remark}
+
+\begin{theorem}[seed Gram matrix]\label{thm:STrep}
+Let $t$ be a seed. There is an ordering $\ell(1),\dots,\ell(n)$ of the labels such that $w_a=c^t_{\ell(a)}$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item $\chi_0(w_a,w_a)=1$ for all $a$, and $\chi_0(w_b,w_a)=0$ for $a<b$;
+\item $b^t_{\ell(a)\ell(b)}=\chi_0(w_b,w_a)-\chi_0(w_a,w_b)$ for all $a,b$; equivalently $B^t=\mathsf C_t^TB^0\mathsf C_t$;
+\item if $a<b$ and $w_a,w_b$ have the same sign, then $\chi_0(w_a,w_b)\le0$; if $w_a$ is negative and $w_b$ positive, then $\chi_0(w_a,w_b)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Here is a derivation avoiding derived categories. By Theorem~\ref{thm:ST}
+the columns at every seed are sign-coherent. Thus mutation at $k$ has
+\begin{equation}\label{eq:cchange}
+ c'_k=-c_k,\qquad c'_j=c_j+[\epsilon b^t_{kj}]_+ c_k\quad(j\ne k),
+ \qquad \epsilon=\sgn(c_k).
+\end{equation}
+Write $\mathsf C'=\mathsf C_t M$ for this column operation; $\det M=-1$, so the columns
+always form an integral basis. The exchange rule gives
+$B'=M^T B^t M$: away from $k$ the new entry differs by
+$[\epsilon b^t_{ki}]_+ b^t_{kj}+b^t_{ik}[\epsilon b^t_{kj}]_+$,
+which equals the specified mutation increment for either sign.
+Starting with the identity basis proves (b), in any order.
+
+Order the columns by condition (3) of Theorem~\ref{thm:ST}. Negating
+the negative columns does not change their reflections. Apply (R2) of Section~\ref{sec:routefacts} to
+the resulting positive roots: (R1) and exceptionality give diagonal $1$
+and zero below it. Restoring signs preserves those entries, giving (a).
+The same-sign assertion in (c) now follows from condition (2) since
+the reverse Euler entry is zero. The other assertion is vacuous in this
+positives-first order, but useful after commuting orthogonal neighbours.
+\end{proof}
+
+\begin{definition}[seed orders]\label{def:seedorder}
+An order $\sigma$ of the labels of $t$ is a \emph{seed order} if $w_a=c^t_{\sigma(a)}$ satisfies (a)--(c) of Theorem~\ref{thm:STrep}. The \emph{transport map} of $\sigma$ is the matrix $L$ with columns $w_1,\dots,w_n$.
+\end{definition}
+
+\begin{corollary}\label{cor:seedorder}
+Let $\sigma$ be a seed order of $t$ with transport map $L$, and $U=U(B^t,\sigma)$. Then $L^TE_0L=U$, $L\in GL_n(\Z)$, $\Phi L=Lc_U$, and $L(\Dl_U)\subseteq\Dl$. Exchanging two adjacent labels $\sigma(a),\sigma(a+1)$ that are not joined by an arrow of $B^t$ gives another seed order.
+\end{corollary}
+
+\begin{proof}
+By (a) and (b), the Gram matrix $L^TE_0L$ is upper unitriangular with $(a,b)$ entry $\chi_0(w_a,w_b)=-b^t_{\sigma(a)\sigma(b)}$ for $a<b$, which is $U$. Taking determinants, $\det(L)^2=1$. Lemma~\ref{lem:coxeter}(c) gives $\Phi L=Lc_U$. The $c$-vectors are real roots (Theorem~\ref{thm:ST}(1)), so Lemma~\ref{lem:transport} with $N=L$ gives $L(\Dl_U)\subseteq\Dl$. For the exchange: $\chi_0(w_a,w_{a+1})=-b^t_{\sigma(a)\sigma(a+1)}=0=\chi_0(w_{a+1},w_a)$, so the Gram matrix in the new order is the old one with two rows and columns exchanged, again upper unitriangular, and (b), (c) are unaffected.
+\end{proof}
+
+\subsection{Certificates}\label{sec:cert}
+For an upper unitriangular $U$ and signs $\eps\in\{\pm1\}^n$ write $\StOk(U,\eps)$ if for all $a<b$:
+\[
+U_{ab}\le0\ \text{ when }\eps_a=\eps_b,\qquad U_{ab}=0\ \text{ when }(\eps_a,\eps_b)=(-1,+1).
+\]
+Theorem~\ref{thm:STrep}(c) says that a seed order satisfies $\StOk(U(B^t,\sigma),\eps)$ where $\eps_a$ is the sign of $w_a$.
+
+In words, two columns of the same sign must be obtuse. A negative
+column before a positive column must be orthogonal to it, so that we
+can commute the two. A positive column before a negative column is
+unrestricted. These are exactly the rules that let us sort by sign
+without changing the reflection product.
+
+\begin{lemma}[shifted certificates]\label{lem:shift}
+Let $B$ be a quiver, $\sigma$ an order, $U=U(B,\sigma)$, and let $Q$ be an upper labelled acyclic quiver with $L^TE_QL=U$ for some $L\in GL_n(\Z)$. Let $m\in\Z$, $g=\pm1$ and $r_a=g\,\Phi_Q^mLe_a$. If every $r_a\in\Dl_Q$ and $\StOk(U,\eps)$ holds for the signs $\eps_a$ of the $r_a$, then $B$ is mutation equivalent to $Q$. In particular $B$ is mutation-acyclic.
+\end{lemma}
+
+\begin{proof}
+The transformation $g\Phi_Q^m$ preserves the Euler form, so
+$\chi_{E_Q}(r_a,r_b)=U_{ab}$. In particular the columns $r_a$ form a
+basis with upper unitriangular Gram matrix. They are real roots by
+hypothesis. A same-sign pair with $a<b$ has symmetric pairing
+$U_{ab}\le0$.
+
+For the remaining condition of Theorem~\ref{thm:ST},
+Lemma~\ref{lem:coxeter}(b) gives $s_{r_1}\cdots s_{r_n}=\Phi_Q$
+in the current order. Move the positive columns to the front, preserving
+relative order within each sign. Each exchange is of orthogonal columns
+by $\StOk$, so their reflections commute. This proves condition (3).
+
+Thus $r_a=c^t_{\ell(a)}$ for a seed $t$ of $Q$ and a labelling $\ell$.
+Theorem~\ref{thm:STrep}(b) identifies its exchange matrix:
+\[
+ b^t_{\ell(a)\ell(b)}=\chi_{E_Q}(r_b,r_a)-\chi_{E_Q}(r_a,r_b)
+                     =U_{ba}-U_{ab}=b_{\sigma(a)\sigma(b)} .
+\]
+It is exactly $B$ up to relabelling.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:shift} is the only place where the ``if'' direction of Theorem~\ref{thm:ST} is used. It guarantees the existence of a mutation sequence; we do not construct that sequence.
+\end{remark}

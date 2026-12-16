@@ -1,0 +1,212 @@
+\section{Bit complexity}\label{sec:complexity}
+
+\begin{theorem}\label{thm:cost}
+On a skew-symmetric integer matrix of order $n$ with entries of at most
+$s$ binary digits in absolute value, Algorithm~\ref{alg:decide} can be
+implemented deterministically in $\operatorname{poly}(n,s)$ bit operations.
+This includes inputs on which one or both of the required frames do not exist.
+\end{theorem}
+
+We give the details because neither a unit-cost model for algebraic
+numbers nor an iteration bound restricted to successful inputs would
+suffice. Take $s\ge1$. Below, ``polynomial'' means bounded by a fixed
+polynomial in $n,s$. A rational has polynomial size if its numerator and
+denominator in lowest terms have polynomial bit length. We use ordinary
+integer arithmetic, exact division when indicated, and reduced fractions.
+Each elementary operation on polynomial-size numbers costs polynomial
+time by long arithmetic and the Euclidean algorithm.
+
+\subsection{Graph work and the integer descent}
+There are at most $n$ components. The graph operations, including checking
+connectivity of the result, have polynomial cost. The extension games
+are covered by Theorem~\ref{thm:unit}. In the winding calculation there
+are $O(n^2)$ cycles and $O(n^3)$ attempted replacements, each using only
+polynomial work over $\mathrm{GF}(2)$. The rational system has dimension
+$O(n^2)$ and entries in $\{0,1,-1\}$. During elimination its active entries
+are ratios of minors: eliminating a nonsingular pivot block $P$ replaces
+an entry $a$ by the Schur complement $a-rP^{-1}c$, equal to the determinant
+of the bordered block divided by $\det P$. Solved rows are entries of
+$P^{-1}$ times the remaining columns, also ratios of minors. These facts
+apply to the augmented matrix, with the row permutations made so far.
+Determinant expansion bounds the sizes polynomially. The bounded
+Bellman--Ford passes make only polynomially many additions and comparisons,
+including on inconsistent inputs.
+
+For a trial at $b$ bits, $|w_i|\le 2^b$ since $|lo_i|\le\mathrm{size}$.
+Thus $Z\le b+1$, taking $Z\ge1$ also for the all-zero row. We have
+$b\le\mathrm{limit}=O(n^6(s+\log(n+1)))$. There are at most
+$2+\bl(\mathrm{limit})$ trials. Theorem~\ref{thm:dfuel} bounds the
+operation count of each. To bound the integers even on a rejected trial,
+put $H=\max(1,\max_i|w_i|)$. At every accepted comparison for a crossing,
+with local heights $a<b'$ and contact $c$, the integer gap gives
+\[
+ c<a/b'+b'/a<1+H.
+\]
+The division quotient is at most $H$. Hence each contact update with a
+third label multiplies the current maximum absolute entry by at most
+$2(H+2)$; the new contact of the pair is bounded by $\max(2,c)$.
+There are $O(n^4Z)$ exchanges. The bit sizes are therefore
+$O(s+1+n^4Z^2)$. The same bound holds for temporary values in the guards:
+old heights and errors are at most $H$, and even a contact rejected before
+use has the preceding bit bound. This argument uses neither the existence
+of a hidden basis nor the bit length of a mutation sequence.
+
+\subsection{Polynomial arithmetic}
+We give a size argument for ordinary rational remainder sequences; it also
+explains why computing a Sturm sequence here does not require a special
+arithmetic model. For a polynomial we bound both its degree and the bit
+sizes of all coefficients. A single long division over the rationals has
+polynomial cost in these bounds: clear the input denominators, then after
+$j$ cancellations a power at most $j$ of the divisor's leading coefficient
+clears the new denominators. Each step on the cleared numerator multiplies
+its maximum absolute coefficient by at most twice the maximum absolute
+coefficient of the divisor. Iterating this estimate blindly over a whole
+Euclidean algorithm, however, would not give the desired result.
+
+\begin{lemma}\label{lem:remainders}
+For two integer polynomials of polynomial degree and coefficient size,
+the Euclidean algorithm over $\Q$, with either sign of each remainder,
+uses polynomially many bit operations.
+\end{lemma}
+\begin{proof}
+A zero input needs no loop. Otherwise, interchange inputs or perform one division to get
+strictly decreasing degrees. Clearing its denominators only changes an
+initial scalar. Write $A,B$ for the two polynomials, $m=\deg A>l=\deg B$,
+and $R_0=A,R_1=B,\dots$ for the nonzero remainders with degrees $d_i$.
+Write $R_i=U_i A+V_i B$ by propagating the same row operations from the
+identity. Consecutive rows $(U_i,V_i)$ have determinant $\pm1$ with one
+another, so each row is coprime. For $i\ge1$,
+\[
+ \deg U_i\le l-d_{i-1},\qquad \deg V_i=m-d_{i-1},
+\]
+where a negative bound requires zero. Indeed the first row in question
+is $(0,1)$ and the quotient in forming $R_{i+1}$ has degree
+$d_{i-1}-d_i$; the leading term in the new second coordinate cannot cancel.
+
+For $i\ge1$ the monic multiple of $R_i$ is given by the unique pair $U,V$ within
+these degree bounds for which $UA+VB$ has degree $d_i$ and leading
+coefficient one. To prove uniqueness set $R=UA+VB$. Then
+$RV_i-R_iV=(UV_i-U_iV)A$ has degree at most $d_i+m-d_{i-1}<m$.
+It vanishes, so coprimality makes the pair a polynomial multiple of
+$(U_i,V_i)$, necessarily a constant multiple by the bound on $V$.
+Thus the monic remainder is obtained from a uniquely solvable linear
+system with polynomially many equations and input-size coefficients.
+Cramer's rule on independent rows bounds its size polynomially.
+
+Finally write $R_i=a_i\widehat R_i$ with $\widehat R_i$ monic. Then
+$a_{i+1}$ is $\pm a_{i-1}$ times the leading coefficient of the remainder
+of $\widehat R_{i-1}$ by $\widehat R_i$. Each such factor has polynomial
+size by the single-division estimate. The product of at most $m+1$ such
+factors still has polynomial size. This bounds every actual division,
+not just an alternative normalized algorithm.
+\end{proof}
+
+\subsection{Exact roots and signs}
+The entry bounds of Section~\ref{sec:capproof}, part 1, for $U^{-1}$ and
+$c_U$ used no frame hypothesis. For $c=c_U$, form $f(X)=\det(XI-c)$ and
+$\adj(XI-c)$ by the following recurrence. Start at $B_0=I$ and take
+\[
+ a_k=-\tr(c B_{k-1})/k,\qquad B_k=cB_{k-1}+a_kI\quad(1\le k\le n).
+\]
+Indeed comparing coefficients in $(XI-c)\adj(XI-c)=f(X)I$ and using
+$f'(X)=\tr\adj(XI-c)$ gives these formulas, with $a_k$ the coefficient
+of $X^{n-k}$ and $B_k$ that of $X^{n-1-k}$ in the adjugate for $k<n$.
+The coefficients are integers of polynomial size by determinant expansion.
+The polynomials for the second adjugate row are obtained by reversing
+coefficients in degree $n-1$. Products, sums and reductions used for
+$z$,~\eqref{eq:signrule} and the height row preserve polynomial size:
+there are only boundedly many multiplication layers on entries and
+polynomially many summands.
+
+The implementation first removes cyclotomic factors. This is optional:
+it cannot remove a real root greater than one. To see that the preprocessing
+is inexpensive, only orders $d\le2n^2$ can contribute since
+$\phi(d)^2/d=\prod_{p^a\parallel d}p^{a-2}(p-1)^2\ge1/2$.
+Compute the cyclotomic polynomials in increasing order by exact division
+of $X^d-1$ by those for proper divisors. Every intermediate monic factor
+has roots of modulus one and coefficients bounded by $2^d$. Likewise
+all monic factors of $f$ have polynomial coefficient size: their roots
+are bounded by $\Theta$ and their coefficients are elementary symmetric
+sums. This also bounds the squarefree part $h$ of the remaining polynomial,
+computed by gcd with its derivative using Lemma~\ref{lem:remainders}.
+If $h$ is constant there is no candidate root.
+
+Use the Sturm chain of $h,h'$ (successive negative remainders). The drop
+in sign variations between nonroot endpoints, ignoring zeros, counts the
+roots in between. Indeed, at an interior member's zero the two neighbours
+have opposite signs by the recurrence and adjacent members never vanish
+together. At a root of $h$, its sign changes from opposite to that of
+$h'$ to equal to it. This proves the count, since the last member is a
+nonzero constant. The initial interval has endpoints $1$ and one plus
+the largest modulus of a nonleading coefficient of $h$, a strict upper
+bound by the geometric series. The left endpoint is not a root after
+stripping, and every root above one is irrational: $f$ is monic integral
+with constant term one. Bisect, keeping the rightmost nonempty interval,
+until exactly one root remains.
+
+Only polynomially many bisections are needed. For $r=\deg h\ge2$, the
+absolute discriminant is a positive integer, a product of $\binom r2$
+squared root differences. All differences are at most $2\Theta$, so the
+least separation is at least $(2\Theta)^{1-\binom r2}$. The initial
+endpoints have polynomial size. Evaluations at dyadic endpoints use
+polynomial-size numerators and denominators by the degree bound and
+Lemma~\ref{lem:remainders}. Once isolated, the root can be refined by
+signs of $h$ alone.
+
+For each integer polynomial $P$ to be tested at this root $\rho$,
+including $f'$ for the simplicity check, reduce modulo $h$. Zero is
+decidable by the gcd of $P$ and $h$: a nonconstant gcd vanishes at
+$\rho$ exactly when it changes sign over the isolating interval.
+For a nonzero value we may refine until its enclosing interval excludes
+zero. To bound the work, let $S\ge2$ bound the original interval and
+$\Theta$. For $P$ of degree $m$ put
+$M(P)=(m+1)(1+\sum_i|P_i|)S^{m+1}$, with $M(0)=1$.
+All conjugates of $P(\rho)$ are bounded by $M(P)$, so a nonzero value
+has modulus at least $M(P)^{1-n}$ by the norm estimate. Termwise
+enclosures on a nonnegative interval of width $w$ have width at most
+$w M(P)$ by the power difference formula. As $\log M(P)$ is polynomial,
+polynomially many extra bits suffice. A fixed number of interval trials
+before the gcd test does not change the bound.
+
+\subsection{Computing the height row on arbitrary trials}
+There is a different precision issue here: even in the absence of a
+frame, the interval loop of Section~\ref{sec:heights} must stop. Its row
+$v$ is nonzero since its two summands are nonzero eigenrows at distinct
+eigenvalues. Each coordinate is $t P(\rho)+Q(\rho)$ for integer
+polynomials of the preceding sizes, with any chosen signs absorbed into
+their coefficients. Take $M$ the maximum of $M(P),M(Q)$ over these
+coordinates. The field has degree at most $d=n(n+1)$ and $t$ and $\rho$
+are algebraic integers. Thus
+\[
+ \mathrm{size}\ge\|v\|_\infty\ge(3M)^{1-d} .
+\]
+This bound needs neither a chamber nor any lower bound on $v(g_a)$.
+
+At working precision $W$, refine the isolating interval to width
+$2^{-W}$ or less. Enclose $t$ by the adjacent multiples of $2^{-W}$
+ending at $2^{-W}\lceil(2^{W(n+1)+1})^{1/(n+1)}\rceil$.
+The product of the intervals for $t$ and $P(\rho)$ has width at most
+$3M2^{-W}$ since $0\le t\le2$ holds throughout that enclosure and
+the absolute endpoint bounds on $P$ are at most $M$. Rounding the two
+ends outwards to this grid adds at most $2\cdot2^{-W}$. Adding the
+interval for $Q$ gives total width at most $(4M+2)2^{-W}$. Thus
+\[
+ 2^W\ge 4\cdot 2^b(4M+2)(3M)^{d-1}
+\]
+suffices for~\eqref{eq:round}. Starting with $W=b+8$ and doubling $W$
+uses only polynomial working precision and polynomially many operations.
+
+Integer roots can be found by binary search. The integer Newton method
+used in the implementation also takes polynomial time. For $r=X^{1/p}$,
+$p=n+1$, it starts at a power of two between $r$ and $2r$ and replaces
+$u$ by $\lfloor((p-1)u+X/u^{p-1})/p\rfloor$. The inner division can be
+floored before averaging without changing this value. The unrounded
+iterate is at least $r$ by arithmetic--geometric mean. While $u\ge r$,
+the new excess over $r$ is at most $(1-1/p)(u-r)$. Hence within
+$O(p(1+\log X))$ steps the estimate lies at one of the two integers
+bracketing $r$. Above $r$ the integer iterate strictly decreases, and at
+$\lfloor r\rfloor$ it cannot decrease. At most one correction is needed
+for the ceiling. All powers have polynomial bit length here.
+
+This completes the proof of Theorem~\ref{thm:cost}. Together with
+Theorem~\ref{thm:decide} it proves the Main Theorem.\qed

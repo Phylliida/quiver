@@ -1,0 +1,162 @@
+\section{A decision procedure using the Laurent matrix}\label{sec:decision}
+The new part of the algorithm ends with either a last vertex $v$ or a
+triangular matrix $U$ in a specified order. We describe the two routines
+to which these are passed. The results used from the earlier manuscript
+are listed here so the logical dependence is explicit. In particular,
+we do not invoke correctness of the \emph{old selector} as a black box.
+
+\subsection{Extending through one specified last vertex}
+The extension routine uses genuine quiver mutations. We recall enough of
+the game from~\cite[Section 10]{D} to specify this version. Suppose $H$
+induces an acyclic subquiver, and we wish to make $d\notin H$ a sink on
+$H\cup\{d\}$. Take the row $z_i=b_{di}$, $i\in H$.
+\begin{enumerate}
+\item If no $z_i>0$ remains, finish. Otherwise find a positive entry
+all of whose strict ancestors in $H$ have zero entries. If none exists,
+report a block and the first positive vertex.
+\item Mutate at sources of $H$ among the strict ancestors of the chosen
+vertex until it is a source. Mutate at it and return to step 1.
+\end{enumerate}
+Here an ancestor reaches the given vertex by a directed path of positive
+length. Break ties by label. The mutations are on the whole quiver.
+Use the guards of~\cite[Algorithm 10.8]{D}: require entries bounded by two
+in magnitude initially and after every mutation; stop on a missing
+source or after $n^3+1$ rounds without termination in a game.
+
+Insert the vertices other than $v$ in label order, taking the previously
+inserted vertices as $H$. Insert $v$ last. Only if this last game blocks
+at $p$, try once more with $p$ distinguished and all other vertices in
+$H$. Accept only on successful completion with an acyclic quiver.
+A guard failure, an earlier block or a second block is failure.
+
+\begin{lemma}\label{lem:game}
+On a positive input with $S$ positive semidefinite, choosing any $v$
+from Proposition~\ref{prop:last} suffices. The guarded procedure for one
+$v$ takes $O(n^7)$ elementary graph and small-integer operations after
+the initial size check, on arbitrary inputs.
+\end{lemma}
+\begin{proof}
+The proof of~\cite[Theorem 10.9]{D} uses the choice of $v$ only through
+the radical condition in Proposition~\ref{prop:last}(i). For clarity,
+that condition is preserved by mutations away from $v$: in the column
+update, coordinates in the seed basis change only at the mutated index.
+The restriction off $v$ therefore stays definite. The blocking-cycle
+lemma and the companion argument of~\cite[Lemmas 10.4--10.7]{D} exclude
+an early block. In the final game a blocking cycle must carry the
+one-dimensional radical; its positive pivot lies in that support. The
+second game is precisely the pivot case of the same theorem. Thus no
+other choice of last vertex was needed. For cost, each of at most $n+1$
+games uses $O(n^3)$ rounds. Each round takes at most $O(n)$ graph scans
+and mutations, each quadratic. A source cleared from the ancestor set
+becomes a sink, and cannot reappear in that set during the clearing.
+\end{proof}
+
+\begin{example}[One last vertex still permits a pivot]\label{ex:pivot}
+List the strict upper triangle one row at a time. For $(0,1,1,-1,1,-1)$ the tree rooted at 1 gives
+\[
+ S=\begin{pmatrix}2&0&-1&-1\\0&2&-1&1\\-1&-1&2&-1\\-1&1&-1&2\end{pmatrix},
+ \qquad \ker S=\R(1,0,1,1)\trp .
+\]
+The first three principal pivots are positive, so choose $v=4$.
+Inserting 3 fires 2. The last game fires 2 again,
+returning to the initial quiver. Vertex 3 is now positive in row 4
+and has the negative ancestor 1. Changing to the pivot 3 allows a
+firing at 2, after which the order $(1,4,2,3)$ is topological.
+\end{example}
+
+\subsection{Recovering a frame at one specified order}
+For clarity, the dyadic routine in this paper is the composition of the
+following operations from~\cite{D} at an order that has \emph{already}
+been chosen:
+\begin{enumerate}
+\item Compute $c=-U^{-1}U\trp$ and its characteristic polynomial. Use
+the largest real zero $\rho>1$, requiring simplicity, and take the first
+nonzero rows of $\adj(\rho I-c)$ and $\rho^{n-1}\adj(\rho^{-1}I-c)$.
+Call these $a,b$. Test $a$ by Definition~\ref{def:pass}. Choose the sign
+of $b$ so $(a+b)U^{-1}(a+b)\trp>0$; fail if impossible.
+\item Use the guarded rounding and doubling of~\cite[Sections 9 and 11]{D}
+on $2^{1/(n+1)}|b_*|a+|a_*|b$, where a subscript $*$ means first
+nonzero entry. This gives an integer height row. Run the dyadic sweep
+at each prescribed precision, increasing precision only on a request
+for more. The final trial has error allowance zero.
+\item Accept only on a returned upper unitriangular matrix $V$ with
+nonpositive off-diagonal entries and connected undirected support.
+\end{enumerate}
+For intuition, a sweep uses a positive contact to shorten a taller root
+by a reflection, with a sign correction. It moves the shorter root along
+the list and interrupts the walk when a binary digit is lost. A division
+handles a close pair of contact two. On the triangle~\eqref{eq:tri},
+for instance, the division has quotient five. The matrix of the change
+in list coordinates and its effect are
+\[
+ P=\begin{pmatrix}1&0&0\\0&-5&6\\0&-6&7\end{pmatrix},\qquad
+ P\trp U_* P=\begin{pmatrix}1&0&-2\\0&1&-2\\0&0&1\end{pmatrix}.
+\]
+It is essential that the updates come from the descent, not just from
+integral congruence.
+
+\lead{The precise interface used here.}
+The soundness theorem~\cite[Theorem 3.10]{D} produces a real-root frame
+from a successful descent. With the sign and spectral checks, the
+two-test theorem~\cite[Theorem 7.10]{D} implies mutation-acyclicity.
+In the other direction, at a passing order with a frame in a connected
+wild acyclic system, the validity and rounding results~\cite[Proposition
+9.2 and Corollary 9.4]{D} and completeness~\cite[Theorem 4.2]{D} force
+success by the precision limit. The bit bound for these steps, including
+when there is no frame, is proved in~\cite[Section 12]{D}. Thus these
+facts about a \emph{specified} order make no assumption about how it
+was found. In particular the preliminary winding-order algorithm and
+its proof are not used.
+
+\subsection{Putting the two branches together}
+\begin{algorithm}[Laurent decision]\label{alg:decide}
+Process connected components separately; all must pass. Accept an acyclic
+component immediately. For each remaining component:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item Construct $k$ by Algorithm~\ref{alg:tree}, and compute $S=M_k(1)$.
+\item If $S$ is positive semidefinite, reject for corank greater than one.
+Otherwise, within this branch choose one $v$ with positive principal
+deletion determinant, and return the result of the guarded extension
+procedure for that vertex.
+\item If $S$ is indefinite, compute $f=\det M_k(t)$. Require an ordinary
+monic polynomial of degree $n$ with constant term one. Its largest real
+zero above one must exist and be simple. Evaluate the first column of
+$\adj M_k$ there, rejecting any zero entry. Form $U_*$ by
+Theorem~\ref{thm:selection} and topologically sort its off-diagonal
+support. Reject if this is impossible.
+\item In the resulting order $o$ form $U(B,o)$ directly from $B$.
+Require $\det(tU+U\trp)=f(t)$. Run the frame routine just described,
+including its independent sign test, and return its result.
+\end{enumerate}
+All failed requirements reject the component. Topological sorting
+chooses the least available source.
+\end{algorithm}
+
+\begin{theorem}\label{thm:decide}
+Algorithm~\ref{alg:decide} decides mutation-acyclicity in deterministic
+polynomial bit time for binary skew-symmetric integer inputs.
+\end{theorem}
+\begin{proof}
+Mutation cannot join separate components. Since it is an involution it
+cannot split them either. Thus it suffices to prove the claim on a
+connected matrix. An acceptance in step 2 gives a mutation path. In
+step 4 it gives a frame and a passing sign test. In both cases we have
+soundness independently of the choices made using cycle sums.
+
+For completeness suppose $Q$ exists. Equation~\eqref{eq:realization}
+identifies the inertia of $S$ with that of the hidden symmetric form.
+Thus in step 2 Proposition~\ref{prop:last} and Lemma~\ref{lem:game} force
+success. Otherwise the hidden type is wild and $f$ is the characteristic
+polynomial of $\Phi$. Theorem~\ref{thm:selection} and Lemma~\ref{lem:column}
+ensure that step 3 finds a framed passing order. Its polynomial is $f$
+by congruence, so the frame routine succeeds. The cost of the new steps
+is established in Section~\ref{sec:cost} below.
+\end{proof}
+
+\lead{Two different reasons for rejection.}
+On the directed triangle with all multiplicities two, in the same tree
+gauge as~\eqref{eq:tri}, $S=2(1,-1,-1)\trp(1,-1,-1)$. The excess corank
+ends the test. By contrast the input $(1,2,-2,0,-2,2)$ reaches the order
+$(4,1,2,3)$ and passes the sign test. It is the repeated-contact-row
+obstruction of~\cite[Appendix A]{D} that rejects it. Neither the
+existence of the kernel vector nor its sign pattern replaces descent.

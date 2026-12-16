@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype}
+\definecolor{ink}{RGB}{2,80,112}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.06}
+\newcommand{\task}[1]{\par\medskip{\color{ink}\bfseries #1}\par\nobreak}
+\newcommand{\head}[2]{{\color{ink}\noindent\textnormal{DYADIC DESCENT\hfill #1}\par\hrule height .7pt}\vspace{8pt}{\bfseries #2\par}\smallskip}
+\newcommand{\blank}{\rule{1.9em}{.35pt}}
+\begin{document}
+\raggedbottom
+\head{WORKSHEET\quad 1 / 2}{Which vector moves next?}
+A quiver may have a directed cycle even when some sequence of mutations
+removes all cycles. One part of the decision algorithm looks for a better
+basis instead of trying mutation sequences. This worksheet isolates that
+calculation. You only need matrix multiplication. Answers are on the back.
+
+\task{1. Start with the slots in order $1,2,3,4$.}
+The four vectors have permanent labels. Vector $x_i$ has height $h_i=wx_i$.
+For this calculation we supply the row $w$ by hand. Put
+\[
+ U=\begin{pmatrix}1&0&-3&1\\0&1&-1&0\\0&0&1&-3\\0&0&0&1\end{pmatrix},\quad
+ w=(1,5,32,-11),\quad (x_1,x_2,x_3,x_4)=(e_1,e_2,e_3,-e_4).
+\]
+The minus sign gives label 4 positive height. For each pair define the
+\emph{contact} $G_{ij}=x_i^T(U+U^T)x_j$. Which pair has positive contact?
+
+\task{2. Cross that pair and restart.}
+The shorter vector $u$ moves past its taller neighbour $v$. For the
+contacts $c$ in this exercise, exchange their slots and replace the taller
+vector by $v-cu$ or its negative, choosing the sign that gives positive height.
+The shorter vector stays the same. If any height loses a binary digit,
+stop moving and choose a fresh pair. Compute the new vector of label 3.
+What are its contacts with labels 1, 2 and 4?
+
+\task{3. Now there are two positive pairs.}
+Scan labels by increasing number of binary digits in the height, breaking ties
+by smaller label. Stop at the first label that has a positive contact with an
+already scanned label. Use its nearest such partner in slot order.
+The shorter of these two travels one slot at a time toward and through
+the other, crossing each positive neighbour as in step 2. Restart on a bit
+loss even if the traveller has not yet arrived. Complete this table:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+State & Labels in slot order & Heights in \emph{label} order\\\midrule
+Initial & $1,2,3,4$ & $(1,5,32,11)$ \\
+After step 2 & $1,2,4,3$ & $(1,5,\blank,11)$ \\
+After the next crossing & $1,2,\blank,\blank$ & $(1,5,1,\blank)$ \\
+After the last crossing & $1,\blank,\blank,4$ & $(1,\blank,1,\blank)$ \\\bottomrule
+\end{tabular}
+\end{center}
+Check the contact of labels 2 and 4 after each of the last two crossings.
+What changes if you start with $w=(1,5,29,-10)$ instead?
+
+\task{4. What did we actually find?}
+List the final columns in slot order as $P$ and compute $V=P^TUP$. If
+$V$ is upper triangular with ones on the diagonal and nonpositive entries
+above it, draw the arrows $i\to j$ with multiplicity $-V_{ij}$ for $i<j$.
+Do you see why the resulting graph is acyclic?
+\newpage
+\head{WORKSHEET\quad 2 / 2}{Check your sweep}
+\task{1. Normalize signs before reading contacts.}
+For unit vectors the contacts would be the entries of $U+U^T$. Negating
+$e_4$ reverses the off-diagonal signs in row and column 4. Thus
+\[
+ G=\begin{pmatrix}2&0&-3&-1\\0&2&-1&0\\-3&-1&2&3\\-1&0&3&2\end{pmatrix}.
+\]
+Only labels 3 and 4 have positive contact. The traveller is 4: its height
+is 11, not 32.
+
+\task{2. A sign changes, and a height loses five digits.}
+The proposed height is $32-3\cdot11=-1$. Flip the sign, so the new vector
+of label 3 is $x_3=-e_3-3e_4$ with height $1$. Thus $100000$ in binary
+has become $1$. The new contacts of 3 with $1,2,4$ are $0,1,3$ respectively.
+For example, the first contact is $3(-1)-(-3)=0$.
+
+\task{3. Priority chooses the destination; position gives the route.}
+The scan visits $1,3,2,4$ in that order. The first two have zero contact.
+Label 2 has positive contact with 3, so 3 travels left to 2. It must cross
+4 first. Its own vector does not change in either crossing.
+\begin{center}
+\begin{tabular}{@{}lllcl@{}}\toprule
+State & Slots & Heights by label & $G_{24}$ & Bit loss?\\\midrule
+After the flip & $1,2,4,3$ & $(1,5,1,11)$ & $0$ & yes\\
+After crossing 4 & $1,2,3,4$ & $(1,5,1,8)$ & $-3$ & no\\
+After crossing 2 & $1,3,2,4$ & $(1,4,1,8)$ & $0$ & no\\\bottomrule
+\end{tabular}
+\end{center}
+First $x_4$ loses $3x_3$, so $G_{24}$ falls to $0-3\cdot1=-3$ and
+$G_{34}$ becomes $-3$. Then $x_2$ loses $x_3$, so $G_{24}$ returns to
+$-3-(-3)=0$. The two height changes are $11\to8$ and $5\to4$.
+With the other starting row the flip still gives $1$, but $10\to7$ crosses
+the threshold $8$. Restart. The scan chooses the same pair again, now
+adjacent. There are two sweeps after the flip instead of one.
+
+\task{4. Read the columns in their new order.}
+\[
+ P=\begin{pmatrix}1&0&0&0\\0&0&1&0\\0&-1&1&3\\0&-3&3&8\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&0&0&-1\\0&1&-1&-3\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+Every arrow goes to a later slot: $1\to4$, $2\to3$, and three arrows
+$2\to4$. This basis change is \emph{not} a mutation sequence. To see why
+it is useful, read Example 3.1 and Lemmas 3.7--3.9 of the v3 manuscript.
+Theorem 7.10 explains which additional sign test turns a frame into a
+certificate. For the entire decision procedure, see Algorithm 11.1.
+\end{document}

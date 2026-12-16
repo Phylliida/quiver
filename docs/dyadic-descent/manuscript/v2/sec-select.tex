@@ -1,0 +1,394 @@
+\section{Choosing one order instead of trying all of them}\label{sec:select}
+Fix a connected $B$ with a connected wild acyclic representative $Q_0$.
+For purposes of the proof, put $\chi_0=\chi_{E_{Q_0}}$ and write
+$(\ ,\ )_0$ for the symmetric form. We do not know $Q_0$ or a mutation path to it. How can we choose the
+order in which to test $B$?
+
+For any linear order $o$, draw the underlying graph of $B$ with all edges
+directed from earlier to later in $o$. Call this orientation $O_o$.
+It need not agree with the arrows of $B$. To find the right orientation,
+the algorithm does two things:
+\begin{enumerate}
+\item Find an order with prescribed sums around cycles. These sums do not
+change if we move the first vertex to the end, so they cannot tell us
+where to start the list.
+\item Use a vector computed from that order to decide which edges of
+$O_o$ to reverse. The new orientation will be acyclic, and any of its
+topological orders will work.
+\end{enumerate}
+For instance, on the triangle of Section~\ref{sec:preview} the first
+step can give $(2,3,1)$. In that order the vector has one sign on $2,3$
+and the other on $1$. Reverse the two edges incident with $1$ in $O_o$:
+the corrected order is $(1,2,3)$. The original quiver is unchanged.
+Appendix~\ref{app:example} gives the numbers.
+
+We will show first that the cycle sums identify one class of orders.
+Then we prove that some member passes the sign test, and that the vector
+in step 2 recovers its orientation without finding the hidden quiver.
+
+\subsection{What cycle sums can tell us}
+Given an order $\sigma$, mark each arrow that points backwards in that
+order. On a traversal of a cycle in the underlying graph, count a marked
+arrow as $+1$ when traversed forwards and $-1$ when traversed backwards.
+All unmarked edges contribute zero. Count each edge once, irrespective
+of multiplicity. The total is the \emph{winding number}. For instance,
+in the order $(2,3,1)$ on our triangle only $1\to2$ is marked, so the
+winding along the arrows is one.
+
+Let $\Lambda(B)$ consist of the orders giving the following sums on
+every chordless cycle:
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Traversal & Required winding\\\midrule
+Along all arrows & $1$\\
+Against all arrows & $-1$\\
+With some arrows and against others & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Here a cycle in the underlying graph has distinct vertices before it
+closes, and length at least three. It is \emph{chordless} if no two
+nonconsecutive cycle vertices are joined. We give the winding arguments
+explicitly so that testing total properness is not an assumption of the
+algorithm. The connection with total properness is due to
+Fomin--Neville~\cite[Cor.~14.10]{FN} and Neville~\cite[Thm.~1.1]{Ne}.
+
+\begin{theorem}[windings of seed orders]\label{thm:P}
+If $\sigma$ is a seed order of a seed $t$ of an acyclic quiver, then
+$\sigma\in\Lambda(B^t)$.
+\end{theorem}
+\begin{proof}
+We keep the signs in the chordless-cycle argument of Seven~\cite[Lemmas~3.2--3.3]{Se}.
+Drop the seed superscripts and put $S_{ij}=\ip{c_i}{c_j}_0$. On an arrow
+$i\to j$ put $d_{ij}=[S_{ij}>0]$. By the seed Gram matrix theorem,
+$|S_{ij}|=|b_{ij}|$ off the diagonal; moreover $d_{ij}=1$ exactly when
+the arrow goes backwards in the order. Such an arrow starts at a negative
+column and ends at a positive column by $\StOk$. Thus the winding is the
+signed sum of the indicators $d_{ij}$, computed in \emph{any} seed order. In particular
+the sum is independent of that choice.
+
+Consider two consecutive arrows $p\to k\to q$ on a chordless cycle.
+Mutate at $k$. By~\eqref{eq:cchange},
+\[
+ S'_{pq}=S_{pq}-S_{pk}S_{kq}.
+\]
+Indeed, if $c_k$ is positive only $c_q$ of the two changes, by adding
+$b_{kq} c_k$, and $S_{kq}=-b_{kq}$. If $c_k$ is negative only $c_p$
+changes, by adding $b_{pk}c_k$, and $S_{pk}=-b_{pk}$.
+At most one of $d_{pk},d_{kq}$ is one. Hence the sign indicator of
+$-S_{pk}S_{kq}$ equals $d_{pk}+d_{kq}$.
+
+For length at least four, $p,q$ were not joined. Replacing the two
+arrows by the new arrow $p\to q$ gives a shorter chordless cycle with the
+same signed sum, since all other vertices on the cycle are orthogonal to
+$c_k$ and not adjacent to $k$. Orientedness, including the direction of
+traversal, is preserved. In an oriented triangle at least one edge must
+go backwards and no two can do so. In a non-oriented triangle write the
+arrows as above with the third arrow $p\to q$. Here
+$|S'_{pq}|=b_{pq}+b_{pk}b_{kq}$ forces $S_{pq}$ and $-S_{pk}S_{kq}$ to
+have the same sign, so $d_{pq}=d_{pk}+d_{kq}$ and the winding is zero.
+
+It remains to start the shortening when the arrows alternate. Mutate at
+a source of the cycle. Its two incident arrows reverse; no other edge
+or chord inside the cycle changes. If the source column is positive,
+both indicators were zero and stay zero: the two neighbours and the
+source are reflected together. If it is negative, only the source column
+changes sign among cycle vertices, so the two indicators are complemented.
+In either case the signed sum stays fixed, since the two edges are
+traversed with opposite signs. The resulting cycle is still non-oriented
+but now has a directed two-edge path at a former neighbour. Shortening
+and induction on the length prove the claim simultaneously for all seeds.
+\end{proof}
+
+\begin{theorem}[rotation and commutation, cf.~{\cite[Thm.~2.14]{FN}}]\label{thm:wiggle}
+Two orders in $\Lambda(B)$ are related by \emph{rotations} (moving the
+first vertex to the end) and \emph{commutations} (exchanging consecutive
+vertices not joined by an arrow).
+\end{theorem}
+\begin{proof}
+For an order $o$, define $\eta_o(u,v)=[v\text{ precedes }u]$ on arrows
+$u\to v$ and extend by antisymmetry to reverse traversals. Its sum along
+a cycle is the winding. The difference $\eta_{o'}-\eta_o$ has zero sum
+on all chordless cycles, thus on all closed walks, by splitting at chords
+and repeated vertices. It is therefore $h_u-h_v$ on $(u,v)$ for an integer
+potential $h$: fix a base vertex and take the negative sum along a path
+from it. Normalize $\min h=0$.
+
+If $h_u>h_v$ on adjacent vertices, then $u$ must precede $v$ in $o$, regardless
+of the actual arrow direction. If the maximum is positive, the first
+vertex of maximum height therefore has no earlier neighbour. Commute it
+to the front and rotate it to the end. The effect on $\eta_o$ is to add
+one on each traversal starting at that vertex and subtract one on the
+reverse. Thus we can lower its $h$ by one. Iterate until all $h$ vanish.
+Now both orders agree on the relative order of the endpoints of every
+edge. They differ only by commutations: bring the desired first vertex
+to the front and proceed on the remaining list.
+\end{proof}
+
+Commutations do not change $O_\sigma$; a rotation turns the first vertex, a source of $O_\sigma$, into a sink (or conversely).
+
+\begin{lemma}[frames along $\Lambda$]\label{lem:framesrotate}
+If $\sigma$ has a frame $L$ of $(U(B,\sigma),Q_0)$, so does every order obtained from $\sigma$ by rotations and commutations. Under a commutation the frame columns are exchanged; under the rotation moving $\sigma(1)$ to the end, the columns $(w_1,\dots,w_n)$ become $(s_{w_1}w_2,\dots,s_{w_1}w_n,w_1)$.
+\end{lemma}
+
+\begin{proof}
+For a commutation this is the argument of Corollary~\ref{cor:seedorder}. For the rotation, write $U=U(B,\sigma)$ and $U'=U(B,\sigma')$. Since $\sigma(1)$ comes first, $\ip{w_1}{w_b}_0=U_{1b}$, so $s_{w_1}w_b=w_b-U_{1b}w_1$, and for $2\le a,b\le n$: $\chi_0(s_{w_1}w_a,s_{w_1}w_b)=U_{ab}-U_{1b}\cdot0-U_{1a}U_{1b}+U_{1a}U_{1b}=U_{ab}$, $\chi_0(w_1,s_{w_1}w_b)=U_{1b}-U_{1b}=0$, $\chi_0(s_{w_1}w_b,w_1)=-U_{1b}=b_{\sigma(1)\sigma(b)}=-b_{\sigma(b)\sigma(1)}$, which is the entry of $U'$ in the rows of $\sigma(b)$ and $\sigma(1)$. The new vectors are real roots.
+\end{proof}
+
+\subsection{A sign test forces a positive vector}\label{sec:triangular}
+At a framed order $o$ write $U=U(B,o)$. Let $\lambda$ be a nonzero
+left eigenrow of $c_U$ for its largest real eigenvalue $\rho$. Put
+\[
+                 z^o=U^{-T}\lambda^T .
+\]
+In this formula the entries are in slot order. When comparing different
+orders we attach each entry to the vertex in that slot. For a frame $L$
+we may take $\lambda=\ell^+ L$. In that normalization,
+\[
+ z^o=U^{-T}L^TE_{Q_0}^Ty^-=L^{-1}y^- .
+\]
+So these are the coordinates of one positive eigenvector in the unknown
+basis. The sign test can force all these signs to agree
+without knowing anything about that basis.
+
+For the next lemma only, take any upper unitriangular $U$ and a real row $\lambda$ without zero entries
+satisfying $\lambda(-U^{-1}U^T)=\rho\lambda$, $\rho>0$. The sign test
+requires that, after possibly negating $\lambda$, same-sign upper entries of
+$U$ are nonpositive, and every upper entry from a negative to a positive
+index is zero. Put $z=U^{-T}\lambda^T$.
+
+\begin{lemma}[one-signedness]\label{lem:tri}
+If the sign test passes, $z$ has one strict sign. With the global sign of $\lambda$ chosen to pass, $z$ is strictly positive. Neither a frame nor simplicity of $\rho$ is required.
+\end{lemma}
+\begin{proof}
+Choose the global sign that passes. Move the positive indices to the front,
+keeping relative order within each sign. Every inversion being removed is
+zero in both directions. In these coordinates write
+\[
+ U=\begin{pmatrix}A&F\\0&D\end{pmatrix},\qquad
+ \lambda=(\lambda_P,\lambda_N),\qquad \lambda_P>0,\quad\lambda_N<0.
+\]
+Both $A^{-1}$ and $D^{-1}$ are nonnegative, with unit diagonal, by the
+finite geometric series. Transposing the eigenrow equation gives
+$-UU^{-T}\lambda^T=\rho\lambda^T$. Use different equations on the two blocks:
+\[
+ U^Tz=\lambda^T,\quad Uz=-\rho\lambda^T
+ \quad\Longrightarrow\quad
+ z_P=A^{-T}\lambda_P^T>0,\qquad z_N=-\rho D^{-1}\lambda_N^T>0 .
+\]
+This is why we used both equations. Each triangular solve avoids the
+off-diagonal block $F$. Undoing the sign choice proves the claim.
+\end{proof}
+
+\subsection{Why there is a passing order}\label{sec:sink}
+So far we have only seen what happens \emph{if} a passing order exists.
+To prove existence, change the hidden acyclic representative, not $B$.
+Each time we reverse a sink, we carry along the basis that exhibits
+$U(B,o)$ as an Euler Gram matrix. One special case requires moving a
+column from the end of the list to the front. We count how often that
+case can occur by tracking precisely the coordinates just introduced.
+
+There are two different sets of labels in this argument. The vertices
+of $Q$ index the \emph{rows} of a basis matrix $L$. The vertices of $B$
+name its \emph{columns}, which we keep in a list $o$. In the current
+acyclic representative $Q$, write $E$ for the Euler matrix in vertex
+coordinates and $\chi(x,y)=x^TEy$. We require that the columns be real
+roots forming a basis, and that
+\begin{enumerate}[label=(\roman*)]
+\item $L^TEL=U(B,o)$ and $o\in\Lambda(B)$;
+\item the positive columns come first and each same-sign pair has
+nonpositive symmetric pairing.
+\end{enumerate}
+Start with $Q_0$ in topological order. Such a list exists by
+Theorems~\ref{thm:STrep} and~\ref{thm:P} applied to a seed giving $B$ up
+to relabelling. From now on we need only properties (i) and (ii), not a
+description of which seed gave the list.
+
+Let $k$ be a sink of $Q$ and let $Q'$ reverse all arrows at $k$.
+With $k$ last, for a nonnegative column $r$ the two Euler matrices and
+simple reflection are
+\[
+ E=\begin{pmatrix}E_H&-r\\0&1\end{pmatrix},\qquad
+ E'=\begin{pmatrix}E_H&0\\-r^T&1\end{pmatrix},\qquad
+ S=s_k=\begin{pmatrix}I&0\\r^T&-1\end{pmatrix}.
+\]
+Here $H$ denotes the other vertices and $r$ lists the multiplicities
+of the arrows into $k$. Write $\chi'$ for the new Euler form.
+In particular $S^TE'S=E$ and $\chi(e_k,x)=x_k$. The simple reflection
+preserves the sign of every real root other than $\pm e_k$.
+
+\begin{lemma}[carrying the list across a sink]\label{lem:sink}
+The list can be continued to $Q'$ with the same labelled input $B$.
+Normally apply $S$ to every column, first moving $e_k$ to the end of
+the positive block if it is present. The only exception is when the list
+contains $-e_k$: then change that column to $e_k$, leave all other columns
+unchanged and place the changed column first. Orders change only by
+commutations and rotations.
+\end{lemma}
+\begin{proof}
+If neither $e_k$ nor $-e_k$ occurs, this is just the isometry. If $e_k$ occurs,
+move it to the end of the positive block. Indeed for a later positive $w$,
+$0\ge\chi(e_k,w)=w_k\ge0$, so only orthogonal exchanges are needed.
+Now apply $S$. Only this column changes sign. Against every old negative
+column $w$ its forward entry was $w_k\le0$, which is exactly the new
+same-sign condition. After this commutation, applying $S$ preserves the ordered Gram matrix.
+
+If $-e_k$ occurs, every other column $w$ has $w_k=0$. For earlier columns
+this follows from triangularity; for later columns, which are negative,
+$0\ge\chi(-e_k,w)=-w_k\ge0$. Thus $-e_k$ commutes to the end. Apply
+the exceptional rule. On the other columns both forms agree. The new
+first column satisfies
+\[
+ \chi'(w,e_k)=0,\qquad \chi'(e_k,w)=-r^Tw_H=-\chi(w,-e_k).
+\]
+This is precisely the change of upper entries required when the last
+label moves to the front for the same $B$. The new forward entry is
+nonpositive for every other positive column. The root set is unchanged
+because the symmetric form is unchanged. This proves all the assertions.
+\end{proof}
+
+A commutation changes no edge comparison, and moving an end vertex
+to the other end changes the backward-arrow counts by a difference of
+vertex potentials. Thus neither operation changes any winding number.
+
+\begin{example}[The exceptional step]\label{ex:sink}
+Again let the hidden $Q$ be $1\xrightarrow{3}2$. Take the input $B$
+to have three arrows $2\to1$, and the initial list to be
+$(w_1,w_2)=(e_1,-e_2)$. The forward Euler entry is $3$, as required by
+$B$. The sink is $2$, and the second column is exactly the exceptional
+one. Change it to $e_2$ and put it first. The new list $(e_2,e_1)$ has
+forward entry $-3$ for the reversed hidden quiver, as required for the
+\emph{same} $B$ listed in order $(2,1)$.
+
+The right eigenvector $y^-=(1,d)^T$ becomes $s_2y^-=(1,3-d)^T$.
+In \emph{label} order the coefficients of these vectors in the two lists
+are $(1,-d)$ and $(1,3-d)$. Only the second coefficient changed, and
+it became positive. The next argument shows that this happens at most
+once per label, regardless of rank.
+\end{example}
+
+\begin{theorem}[existence of a passing order]\label{thm:passing}
+Along any sequence of sink changes there are at most $n$ exceptional
+steps. There exists an order $\sigma^*\in\Lambda(B)$ with a frame for
+$Q_0$ at which the sign test passes for the largest real Coxeter eigenvalue.
+\end{theorem}
+\begin{proof}
+Track a positive right eigenvector $y$ for $\rho^{-1}$ of the current
+Coxeter matrix. At every step, even an exception, update $y'=Sy$.
+The isometry intertwines the two Coxeter transformations. The new
+eigenline contains a strictly positive vector by Theorem~\ref{thm:ringel}, and
+$Sy$ agrees with $y$ off $k$, so $Sy>0$.
+
+Write $y=\sum_a z_a w_a$, indexing the coefficients by persistent labels,
+not positions. An ordinary step leaves all $z_a$ unchanged. At an exception
+with label $a$, all other columns have zero $k$-coordinate. Thus
+$z_a=-y_k<0$ before the step and $z'_a=y'_k>0$ afterwards. The other
+coefficients are unchanged: delete coordinate $k$ and use the basis of
+the remaining space given by the other columns. Each exception permanently
+removes one negative coefficient.
+
+Take $Q_0$ in topological order and repeat the sink round $n,n-1,\ldots,1$.
+At each step all neighbours with higher labels have already been
+reflected and those with lower labels have not, so the next vertex is
+indeed a sink. Each edge reverses twice; each round returns to $Q_0$. Starting at a round boundary after the last
+exception, each complete round acts on the labelled columns by
+$s_1\cdots s_n=\Phi_{Q_0}$. Eventually every column has the sign of
+$\ell^+$ evaluated on that column, by Corollary~\ref{cor:pervanish} and
+$\ell^+\Phi=\rho\ell^+$. Hence the current order passes the sign test, since
+$\ell^+ L$ spans the left $\rho$-eigenline of $c_U$. The order stayed in $\Lambda(B)$ by Lemma~\ref{lem:sink} and the observation following it.
+\end{proof}
+
+\begin{remark}[The exact number of exceptions]
+There is a useful converse to the counting argument. At the end of a
+sufficiently late round take $\lambda=\ell^+L$ with its actual sign. It
+passes without a global sign change. Since $U=L^TEL$ and
+$\ell^+=(y^-)^TE$,
+\[
+ U^{-T}\lambda^T=L^{-1}y^->0
+\]
+by Lemma~\ref{lem:tri}. Here the tracked eigenvector is a positive multiple
+of $y^-$. A zero coordinate could neither change in an ordinary step nor
+trigger an exception. Every initially negative coordinate must therefore
+change, and does so exactly once. For repeated complete sink rounds,
+\[
+ \#\{\text{exceptional steps}\}
+   =\#\{a:(L_{\rm initial}^{-1}y^-)_a<0\}.
+\]
+This count is about the proof construction, not the number of sweeps in
+dyadic descent. It does not bound the waiting time between exceptions.
+\end{remark}
+
+\subsection{Recovering the passing orientation}
+What can be recovered from an arbitrary winding order $o$? The vector
+$z^o$ itself depends on the order. However, moving a source of $O_o$ to
+the end reverses all its incident edges. It also changes the sign of
+its coordinate relative to all the others. We can cancel those two changes.
+
+\begin{lemma}[the flip invariant]\label{lem:flip}
+Suppose that every order obtained from $\sigma$ by rotations and commutations has a frame of $(U(B,\cdot),Q_0)$. For such an order $\tau$, define the orientation $F_\tau$ from $O_\tau$ by reversing every edge whose endpoints $u,v$ have $z^\tau_u z^\tau_v<0$ (this requires $z^\tau$ to have no zero entry). Then $z^\tau$ has no zero entry if and only if $z^\sigma$ has none, and in that case $F_\tau=F_\sigma$.
+\end{lemma}
+
+\begin{proof}
+For this proof it is important to compare vectors in the same coordinates.
+Let $X$ be $U(B,\tau)$ indexed by vertices: $X_{uu}=1$, $X_{uv}=-b_{uv}$ if $u$ precedes $v$, $X_{uv}=0$ otherwise. It depends only on $O_\tau$. The identity $Uz=-\rho U^Tz$ in Lemma~\ref{lem:tri} shows that $z^\tau$ spans the kernel of $M(O_\tau)=X+\rho X^T$, which is a line because $U+\rho U^T=U(I-\rho c_U)$ and $\rho^{-1}$ is a simple eigenvalue of $c_U$. Commutations change neither $X$ nor the line spanned by $z$.
+
+Let $O'$ be obtained from $O$ by turning a source $v$ into a sink. For a neighbour $w$ of $v$, $M(O)_{vw}=-b_{vw}$ and $M(O)_{wv}=-\rho b_{vw}$, while $M(O')_{vw}=\rho b_{vw}$ and $M(O')_{wv}=b_{vw}$; all other entries agree. So $M(O')=\Delta M(O)\Delta^{-1}$ with $\Delta=\diag(1,\dots,-\rho,\dots,1)$ ($-\rho$ at $v$), and $z'\propto\Delta z$: up to common scale, the entry at $v$ is multiplied by $-\rho$ and the others are unchanged. Thus zero entries are preserved; and for every edge, the change of orientation is cancelled by the change of sign precisely on the edges at $v$. Hence the corrected orientation is unchanged.
+\end{proof}
+
+\begin{theorem}[selection]\label{thm:select}
+Let $B$ be connected and mutation equivalent to a connected wild acyclic quiver $Q_0$, and let $\sigma\in\Lambda(B)$. Then $z^\sigma$ has no zero entry, the orientation $F_\sigma$ is acyclic, and every order $\sigma'$ with $O_{\sigma'}=F_\sigma$ has a frame of $(U(B,\sigma'),Q_0)$ and passes the sign test for $\lambda_+$.
+\end{theorem}
+
+\begin{proof}
+Choose a passing order $\sigma^*$ with a frame in $\Lambda(B)$ by Theorem~\ref{thm:passing}. By Theorem~\ref{thm:wiggle}, $\sigma$ and $\sigma^*$ are related by rotations and commutations, so by Lemma~\ref{lem:framesrotate} all orders in between have frames, and Lemma~\ref{lem:flip} applies. By Lemma~\ref{lem:tri}, $z^{\sigma^*}$ is one-signed, so $F_{\sigma^*}=O_{\sigma^*}$, and $F_\sigma=O_{\sigma^*}$ is acyclic. An order $\sigma'$ with $O_{\sigma'}=O_{\sigma^*}$ is obtained from $\sigma^*$ by commutations (both are linear extensions of the same acyclic orientation). Commutations transport the frame, permute the entries of $\lambda_+$ up to a common nonzero factor, and keep $\StOk$, because the exchanged entry of $U$ is $0$.
+\end{proof}
+
+\subsection{Finding an order in \texorpdfstring{$\Lambda(B)$}{Lambda(B)}}
+Algorithm~\ref{alg:decide} needs one order in $\Lambda(B)$. For a cycle $C$ and an order $\sigma$, the winding number is determined by the cochain $\eta_\sigma(u,v)=[v\text{ precedes }u]$ on arrows $u\to v$ (extended antisymmetrically), namely as its sum along $C$. Fix a spanning tree $T$ (breadth-first from vertex $1$) and let $h$ be the potential with $h(\text{root})=0$ and $h(v)=h(\mathrm{par}(v))+\eta_\sigma(\mathrm{par}(v),v)$. The \emph{tree-normalized} cochain $\kappa=\eta_\sigma+h(u)-h(v)$ vanishes on $T$ and has the same sums along cycles.
+
+\paragraph{Computing one number per non-tree edge.}
+Here is a direct way to see which numbers we want. For a non-tree arrow
+$u\to v$, traverse it and return along the unique tree path. This is its
+\emph{fundamental cycle}. The sum of $\kappa$ along it is $\kappa_{uv}$,
+since all the other edges lie in the tree.
+
+Split the cycle along a chord, keeping both pieces with their inherited
+traversal directions. The two traversals of the chord cancel. Thus the
+winding of the cycle is the sum of the windings of the pieces. Repeat to
+obtain chordless cycles, for which the prescribed answers are known.
+A cycle of length $m$ gives at most $m-2$ pieces: at every split the two
+new lengths minus two add to $m-2$. Under the promise $\Lambda(B)\ne
+\emptyset$, summing those answers gives the required $\kappa_{uv}$.
+This gives a direct alternative to steps 1 and 2 below.
+
+\paragraph{How the implementation computes the same numbers.}
+The supplied program chooses a shared set of independent chordless
+cycles and solves for all the non-tree entries at once. We justify this
+version too, including its behavior if the promise fails.
+
+\begin{proposition}[winding order]\label{prop:winding}
+There is a polynomial-time algorithm that, given a connected quiver $B$ with $\Lambda(B)\ne\emptyset$, returns an element of $\Lambda(B)$:
+\begin{enumerate}[label=(\arabic*)]
+\item compute a breadth-first spanning tree and, for each non-tree edge, its fundamental cycle; split cycles along chords, keeping the family independent over $\mathrm{GF}(2)$, until all are chordless (at most $n-2$ splits per cycle);
+\item solve the integer linear system $A\kappa=\mathrm{target}$ for the values of $\kappa$ on the non-tree edges, where row $i$ sums $\kappa$ along the $i$-th chordless cycle and the target is $+1$, $-1$ or $0$ (oriented along, against the traversal, or not oriented);
+\item with $N=n+1$, find integers $Y$ with $1\le Y_v-Y_u+N\kappa_{uv}\le N-1$ for every arrow $u\to v$ by the Bellman--Ford algorithm ($n+1$ rounds), and sort the vertices by $Y\bmod N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The fundamental cycles are independent because their incidence vectors
+restrict to distinct unit vectors on the non-tree edges. If a cycle is
+split by a chord, the two new incidence vectors add to the old one modulo
+two. They cannot both be in the span of the remaining family. Keep a half
+outside that span, testing by elimination. Its length is strictly smaller,
+so the stated bound holds. There are at most $\binom n2$ initial cycles.
+
+(2) The family has one cycle per non-tree edge, and the restriction of their $\mathrm{GF}(2)$ vectors to the non-tree edges is invertible: a $\mathrm{GF}(2)$-combination of cycles has even degree at every vertex, and if it vanishes off the tree, its support is a set of tree edges with even degrees, hence empty (look at a deepest vertex). So $\det A$ is odd, the solution is unique, and for $\sigma_0\in\Lambda(B)$ the tree-normalized cochain of $\sigma_0$ solves it (its sums along the chordless cycles are the targets).
+
+(3) Constraints with $Z_v=Nh(v)+\mathrm{pos}_{\sigma_0}(v)$ are feasible: the potential terms cancel and the position difference is adjusted by $N$ exactly on backward arrows. For each inequality $Y_v\le Y_u+c$ put an arc of weight $c$ from $u$ to $v$. Initialize all values to zero and repeatedly decrease $Y_v$ to $Y_u+c$ whenever the inequality fails. Feasibility rules out negative cycles by summation. Each value is a walk weight, and after $j$ passes it is at most the weight of every walk of length at most $j$ ending there. Removing cycles gives a minimum on paths of at most $n-1$ edges, so a pass with no change occurs within $n+1$ passes.
+
+For the order $\sigma$ by $Y\bmod N$ (ties broken arbitrarily), write $Y_v=Nq_v+y_v$ with $0\le y_v<N$. The constraint on an arrow $u\to v$ says $1\le y_v-y_u+N(q_v-q_u+\kappa_{uv})\le N-1$, which forces $q_v-q_u+\kappa_{uv}\in\{0,1\}$ with value $1$ exactly when $y_v<y_u$; so $\eta_\sigma(u,v)=\kappa_{uv}+q_v-q_u$. Hence $\eta_\sigma$ and $\kappa$ have the same sums along every cycle. By uniqueness, $\kappa$ equals the tree-normalized cochain of $\sigma_0$, which has the cycle sums of $\eta_{\sigma_0}$. So $\sigma$ has the winding numbers of $\sigma_0$ on every cycle, and $\sigma\in\Lambda(B)$. If the rational solution is not integral or the constraints are infeasible, report failure. The proof shows that this cannot happen when $\Lambda(B)$ is nonempty. For the time bound see Section~\ref{sec:complexity}.
+\end{proof}
+
+\begin{remark}
+If $\Lambda(B)=\emptyset$ then $B$ is not mutation-acyclic (Theorem~\ref{thm:P}). The implementation may then return an order not in $\Lambda(B)$; this is harmless, because \YES{} answers are certified independently (Theorem~\ref{thm:twotest}).
+\end{remark}

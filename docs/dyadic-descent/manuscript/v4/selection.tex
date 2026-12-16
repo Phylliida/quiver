@@ -1,0 +1,203 @@
+\section{Reading a companion from the matrix}\label{sec:selection}
+Let $B$ be connected. The following statements about the meaning of the
+matrix assume that an acyclic representative $Q$ exists. The calculations
+require no knowledge of $Q$. In particular we never have to decide whether
+all chordless cycles have the right periods.
+
+\subsection{At one: choose the branch, and sometimes a vertex}
+By~\eqref{eq:realization}, $S=M_k(1)$ is congruent to $C=E+E\trp$.
+Thus it has the same inertia. Moreover it differs from the symmetric
+Gram matrix of the seed columns just by signs on the vertices. The
+zero pattern of a radical vector is insensitive to these signs.
+
+\begin{proposition}[one last vertex]\label{prop:last}
+If $S$ is positive semidefinite, its kernel has dimension at most one.
+For a vertex $j$ the following conditions are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item every nonzero radical vector in seed coordinates is nonzero at $j$;
+\item $\det S_{\hat j}>0$, where a hat deletes the indicated row and column;
+\item the restriction of $S$ off $j$ is positive definite.
+\end{enumerate}
+At least one such $j$ exists.
+\end{proposition}
+\begin{proof}
+In acyclic coordinates, replacing a nullvector by its coordinatewise
+absolute value cannot increase the quadratic form. Thus the absolute
+value is still null. A zero coordinate of a nonnegative nullvector forces
+zeros at all neighbours, and then everywhere by connectivity. Two independent
+nullvectors would give a nonzero one with a prescribed zero coordinate.
+Transport back to obtain the dimension bound, not the full-support
+assertion. Now a semidefinite form is strictly positive on a subspace
+away from zero precisely when that subspace misses the radical away
+from zero. Apply this to the coordinate hyperplane at $j$. Its restricted
+eigenvalues are nonnegative, so the product test is equivalent. If the
+radical is a line, choose any coordinate in the support of a generator;
+otherwise every vertex works.
+\end{proof}
+
+There is no need to take $n$ determinants. Complete squares, removing
+one positive diagonal pivot at a time and keeping the names of the
+remaining vertices. If one vertex is left with a zero entry, delete
+that vertex: the preceding pivots certify positive definiteness on its
+complement. This is the last vertex of the extension procedure in
+Section~\ref{sec:decision}, not necessarily the final sink if that
+procedure needs its extra pivot.
+
+\subsection{At a real root: correct all signs at once}
+Suppose $C$ is indefinite. We call this the wild case. We use these
+facts from~\cite[Theorem 6.3 and Corollary 7.8]{D}:
+\begin{itemize}
+\item $f(t)$ has a largest real root $\rho>1$, simple, and $\Phi$ has
+strictly positive right eigenvectors $y^+,y^-$ of eigenvalues $\rho,\rho^{-1}$.
+\item Set $\ell^+=(y^-)\trp E$, $\ell^-=(y^+)\trp E$. Neither row kills a
+real root. For a real root $x$ the sign of $\Phi^m x$ for large positive
+$m$ is the sign of $\ell^+(x)$; for large negative $m$ it is the opposite
+of the sign of $\ell^-(x)$.
+\end{itemize}
+The signs refer to roots, which have all coordinates weakly of one sign.
+The first assertion concerns the largest \emph{real} root. We need no
+comparison with the moduli of complex roots. Since $\Phi$ preserves $E$,
+$\ell^+\Phi=\rho\ell^+$ and $\ell^-\Phi=\rho^{-1}\ell^-$.
+
+\begin{definition}[passing order]\label{def:pass}
+For $U=U(B,o)$ and $c_U=-U^{-1}U\trp$, take a left $\rho$-eigenrow $\la$.
+Require that none of its entries vanish and that, up to globally negating
+it, the following hold for $a<b$:
+\[
+ \la_a\la_b>0\ \Longrightarrow\ U_{ab}\le0,\qquad
+ \la_a<0<\la_b\ \Longrightarrow\ U_{ab}=0 .
+\]
+An order satisfying this test is passing. A frame for $U$ means a
+unimodular matrix of real roots $L$ with $U=L\trp E L$ in list order.
+\end{definition}
+
+\begin{theorem}[direct selection]\label{thm:selection}
+Let $B$ have a connected wild acyclic representative. For the cochain in
+Algorithm~\ref{alg:tree}, take \emph{any} nonzero $z$ in $\ker M_k(\rho)$.
+This is a line with no zero coordinates on nonzero vectors. Write
+\[
+ J=\diag(\sgn z_i),\qquad \boxed{\displaystyle U_*=\frac{J S J-B}{2}} .
+\]
+The result is independent of all choices. Its off-diagonal support,
+directed from row to column, is acyclic. In any topological order it
+is the triangular companion of $B$, has a frame, and passes the sign test.
+\end{theorem}
+
+There are two reasons the formula works. First, in a passing order the
+signs disappear. Second, changing the gauge changes these signs and
+those of $S$ in exactly compensating ways.
+
+\begin{lemma}\label{lem:onesign}
+If $U$ passes, then $z_0=U^{-T}\la\trp$ has one strict sign and
+$(U+\rho U\trp)z_0=0$.
+\end{lemma}
+\begin{proof}
+The two equations are $U\trp z_0=\la\trp$ and $Uz_0=-\rho\la\trp$, the
+latter by the left eigenrow equation. Use the global sign in the test.
+Move positive entries first, preserving both internal orders. Every
+inversion removed has zero entry. Write $A,D$ for the two diagonal
+blocks of $U$ in this order. They have nonnegative inverses with ones
+on the diagonal by the finite geometric series. Use the first equation
+on the positive block and the second on the negative block:
+\[
+ (z_0)_+=A^{-T}\la_+\trp>0,\qquad
+ (z_0)_-=-\rho D^{-1}\la_-\trp>0 .
+\]
+Here the subscripts denote blocks, not eigenvalues. Empty blocks cause
+no difficulty. Neither computation uses the off-diagonal block.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Take a compatible passing order with a frame, whose existence we prove
+just below. In its wrap gauge the matrix at $\rho$ is $U+\rho U\trp$ up
+to simultaneous permutation. This has nullity one by simplicity. By
+Lemma~\ref{lem:onesign}, $J=\pm I$, so $JSJ=X+X\trp$. Subtracting $B=X\trp-X$
+and halving gives precisely $X$ in vertex labels.
+
+In any other gauge~\eqref{eq:pot}, $z$ is multiplied by $D(\rho)$ up to
+common scale. Since $\rho>0$, the signs of that diagonal matrix are the
+entries of $D(1)$. Thus $J$ changes to $\pm D(1)J$ and $S$ to
+$D(1)S D(1)$. Their product $JSJ$ is fixed. Finally every topological
+ordering of the support gives the same labelled comparisons on every
+edge. Passing between these orders only permutes the frame columns
+and row entries; a pair whose order changes has zero contact. Both
+properties survive.
+\end{proof}
+
+\begin{lemma}[one column suffices]\label{lem:column}
+Under the hypotheses of Theorem~\ref{thm:selection}, any one column
+of $\adj M_k(\rho)$ is nonzero. In particular the algorithm may always
+take the first. More precisely, if $L$ and $X$ are in vertex labels as
+in~\eqref{eq:realization}, each Euler-dual vector $d_j=LX^{-T}e_j$
+is a real root and $\chi(d_j,x)=e_j\trp L^{-1}x$.
+\end{lemma}
+\begin{proof}
+The pairing identity follows from $X=L\trp E L$.
+Start with $c_j$ and reflect successively in the columns later in the
+seed order, from left to right. Just before using $c_i$, the current
+vector $x$ is in the span of earlier columns. Thus $\chi(c_i,x)=0$
+and the reflection subtracts $\chi(x,c_i)c_i$. This sets $\chi(x,c_i)$
+to zero without changing its values against earlier columns, by
+triangularity. The resulting vector is $d_j$.
+
+In the seed gauge the left kernel is generated by $(L^{-1}y^+)\trp$.
+Its $j$th coordinate equals
+\[
+ \chi(d_j,y^+)=-\chi(y^+,\Phi d_j)=-\rho^{-1}\ell^-(d_j)\ne0,
+\]
+using $E\Phi=-E\trp$ and nonvanishing on real roots. Diagonal rescaling
+cannot introduce a zero. At a simple determinant root the adjugate has
+rank one, and every nonzero row spans this left kernel. Such a row has
+no zero entry, so no column can vanish.
+\end{proof}
+
+\subsection{Existence, not an order search}\label{sec:exist}
+For clarity we include the argument behind~\cite[Theorem 8.7]{D}.
+Begin with the ordered seed columns of Section~\ref{sec:seed}. We change
+the \emph{hidden acyclic quiver}, keeping the input $B$ fixed. At each
+step the list must have a triangular Euler matrix, positive columns before
+negative, and nonpositive entries within either block. Its order must
+remain compatible.
+
+Reverse a sink $v$ of $Q$. The simple reflection $R=s_v$ transports the
+old Euler pairing to the new one. Indeed, listing $v$ last, the three
+matrices are
+\[
+ E=\begin{pmatrix}A&-r\\0&1\end{pmatrix},\quad
+ E'=\begin{pmatrix}A&0\\-r\trp&1\end{pmatrix},\quad
+ R=\begin{pmatrix}I&0\\r\trp&-1\end{pmatrix},\qquad R\trp E'R=E.
+\]
+We use the simple-root sign rule: only $\pm e_v$ change sign under $R$.
+Indeed all other coordinates stay put and real roots have one weak sign.
+
+\lead{Ordinary move.} If $-e_v$ is absent, apply $R$ throughout.
+If $e_v$ occurs, first slide it to the end of the positive block. Every
+later positive column $w$ has $0\ge\chi(e_v,w)=w_v\ge0$ and so commutes
+with it. On changing sign, that column joins the negatives with forward
+entries $w_v\le0$ against the old negatives, as needed.
+
+\lead{Exceptional move.} If $-e_v$ occurs, every other column $w$ has
+$w_v=0$: use triangularity for earlier columns and $-w_v\le0$ for later
+ones, which are negative. Commute $-e_v$ to the end, then put $+e_v$
+first and leave the other columns unchanged. They are still real roots
+since the symmetric form is unchanged. The identities
+$\chi'(w,e_v)=0$ and $\chi'(e_v,w)=-r\trp w_{\hat v}=-\chi(w,-e_v)$
+give exactly the new triangular matrix for the same $B$. Against positive
+columns this new forward entry is nonpositive. The commutations change
+no edge comparison, and moving the last label to the front changes the
+wrap cochain by a potential. Hence both moves preserve the periods.
+
+\lead{Why the exceptions stop.} Carry $y^-$ by $R$ even in an exceptional
+move. It is still positive: the new eigenline contains a strictly positive
+vector, and coordinates away from $v$ have not changed. Its coefficients
+in the list, tracked by vertex names, are constant on ordinary moves.
+At an exception just one changes, from $-y^-_v<0$ to $(Ry^-)_v>0$.
+Indeed the other columns have zero $v$-coordinate and form a basis off
+$v$. There can be at most $n$ exceptions.
+
+Repeat complete sink rounds in reverse topological order. A round returns
+to $Q$ and, after the last exception, acts by $\Phi$ on every column.
+The eventual signs now agree simultaneously with the row $\ell^+ L$,
+which is a left $\rho$-eigenrow of $c_U$. The conditions on the list
+therefore give the sign test. No bound on these rounds enters the cost:
+the algorithm never runs them.\qed

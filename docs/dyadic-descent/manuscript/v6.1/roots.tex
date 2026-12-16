@@ -1,0 +1,137 @@
+\section{Frames arising from seeds}\label{app:roots}
+This appendix proves Proposition~\ref{prop:seed}, the compatibility
+assertion used in Theorem~\ref{thm:select}, and the input from
+representation theory in Lemma~\ref{lem:route}.
+
+\subsection{The conventions on reflections and representations}
+We recall the real-root sign property in the convention of
+\cite[\S5]{ST}. In simple coordinates every real root is nonnegative
+or nonpositive. A simple reflection changes just one coordinate, hence
+can send a positive root to a negative one only if that root is the
+corresponding simple root (use squared length two). In particular a word
+of length $l$ in simple reflections changes at most $l$ positive roots
+to negative ones.
+
+For the acyclic quiver with Euler matrix $E$, consider representations
+in finite-dimensional complex vector spaces. Write $X_i$ for the space
+at $i$ and $X_\alpha$ for the linear map assigned to an arrow. For two
+representations $X,Y$, the map
+\[
+ \bigoplus_i\Hom_{\mathbb C}(X_i,Y_i)\longrightarrow
+ \bigoplus_{\alpha:i\to j}\Hom_{\mathbb C}(X_i,Y_j),\qquad
+ (f_i)\longmapsto(Y_\alpha f_i-f_jX_\alpha)
+\]
+has kernel $\Hom(X,Y)$ and cokernel $\Ext^1(X,Y)$. For the latter
+description split an extension of $X$ by $Y$ at each vertex. The
+off-diagonal arrow blocks are arbitrary elements of the space on the
+right, and changing the splittings adds elements of the image. Thus
+\[
+ \chi_E(\dim X,\dim Y)=\dim\Hom(X,Y)-\dim\Ext^1(X,Y).
+\]
+A short exact sequence in either argument gives a short exact sequence
+of two-term complexes, hence the usual exact sequence of kernels and
+cokernels, ending at $\Ext^1$.
+
+An \emph{exceptional sequence} here is a list of representations with
+scalar endomorphisms and no self-extensions, such that both $\Hom$ and
+$\Ext^1$ from a later term to an earlier one vanish. Each term is
+indecomposable. We use the following consequence of Igusa--Schiffler
+\cite[Theorem 4.1]{IS}: an ordered basis of positive real roots whose
+reflection product is $\Phi$ is the list of dimension vectors of an
+exceptional sequence. Indeed the simple representations in source-first
+order have our reflection product, the inverse of the Coxeter element
+in their convention. Equivalently, their Theorem 1.4 connects the lists
+of reflections by braid moves, which lift to exceptional sequences by
+\cite[\S2.2, Theorem 2.3 and Corollary 2.4]{IS}. A reflection determines
+the positive root, since the image of its difference from the identity
+is the root line and the squared length is two. For parallel arrows we use the reflection representation in \cite[\S4.1]{IS}. For a
+disconnected system apply the assertion componentwise; each real root
+is supported on a single component.
+
+\subsection{The signs of the columns}
+Start with the extended matrix $\binom{B_E}{I}$ and mutate its original
+vertices by \eqref{eq:mutation}, also applying the rule to the extra
+rows. We call such a matrix a seed and its bottom columns $c$-vectors.
+The criterion of Speyer--Thomas \cite[Theorem 1.4]{ST} says that a
+collection of $n$ vectors occurs this way, up to permutation, if and
+only if they are real roots, distinct members of the same sign have
+nonpositive pairing, and they admit an ordering with the positives
+first and reflection product $\Phi$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:seed}]
+Write $B,L$ for the two blocks of a seed and $v_i$ for the columns of
+$L$. If the sign of $v_k$ is $\epsilon$, the mutation rule reads
+\begin{equation}\label{eq:seed}
+ v'_k=-v_k,\qquad v'_j=v_j+[\epsilon b_{kj}]_+v_k\quad(j\ne k).
+\end{equation}
+Let $T$ be the unimodular matrix of these operations. Thus $L'=LT$.
+We also have $B'=T\T BT$: away from $k$ the increment at $ij$ is
+$[\epsilon b_{ki}]_+b_{kj}+b_{ik}[\epsilon b_{kj}]_+$, which is the
+increment in \eqref{eq:mutation} for either sign. Induction gives
+\begin{equation}\label{eq:transport}
+                           B=L\T B_E L.
+\end{equation}
+
+Take an order as in the criterion. Remove the signs of the columns; the
+reflection product does not change. The exceptional sequence above
+shows that all Euler entries below the diagonal vanish. Restoring the
+signs preserves these zeros. The diagonal entries are one, so
+\eqref{eq:transport} implies $L\T E L=U$. We have a frame satisfying
+\eqref{eq:sign}. We call this a \emph{seed order}.
+
+Conversely, in a frame satisfying \eqref{eq:sign}, exchange neighboring
+negative-positive inversions until the positives come first. These are
+commuting pairs of reflections, so their ordered product remains
+$\Phi$, by \eqref{eq:cox}. The criterion gives a seed, and
+\eqref{eq:transport} recovers the required quiver, up to relabeling.
+\end{proof}
+
+\subsection{The periods of chordless cycles}
+\begin{lemma}\label{lem:cycle}
+Every seed order is compatible.
+\end{lemma}
+\begin{proof}
+In vertex labels let $G=L\T G_E L$. Mark the arrows $i\to j$ for which
+$G_{ij}>0$. By upper triangularity $|G_{ij}|=|b_{ij}|$ off the diagonal,
+and a mark is the same thing as a backward arrow. A mark always goes
+from a negative column to a positive one, so two consecutive arrows of
+a directed path cannot both be marked.
+
+Along $i\to k\to j$, mutation at $k$ gives
+$G'_{ij}=G_{ij}-G_{ik}G_{kj}$. For a positive $v_k$ only $v_j$ of the
+two endpoints is updated, and $k\to j$ is unmarked. For a negative
+$v_k$ use $v_i$ and $i\to k$ instead. This proves the formula by
+\eqref{eq:seed}.
+
+Induct on length, simultaneously at all seeds. A directed triangle must
+have a backward arrow and cannot have two. In a triangle with shortcut
+$i\to j$ the shortcut weight increases by the full path product. Thus
+$G_{ij}$ has the sign of $-G_{ik}G_{kj}$, and the shortcut indicator is
+the sum of the path indicators. This gives period zero. On a longer
+chordless cycle containing a directed two-step path, mutation creates a
+shortcut with precisely this indicator sum. Erasing $k$ leaves a shorter
+chordless cycle of the same type and period. No other chords arise since
+only the two neighbors of $k$ on the cycle are incident to it.
+
+The remaining cycles alternate. Mutate at a source of the cycle. If its
+column is positive, it and the two adjacent columns undergo a common
+reflection, leaving both incident edges unmarked. Otherwise the two
+indicators are complemented. As both edges reverse, their contribution
+$a-b$ becomes $-(1-a)+(1-b)=a-b$. The other cycle edges do not change.
+The cycle is still mixed but now contains a directed two-step path, so
+the preceding argument applies.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+On a mutation-acyclic input, $S$ and the seed matrix $G$ differ only by
+simultaneous changes of sign in corresponding rows and columns. On each
+chordless cycle the number of positive entries along edges of $G$ is
+odd precisely for a directed cycle.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:gauge} at 1 and reduce the periods modulo two. Conversely,
+for fixed off-diagonal magnitudes and diagonal, these parities determine
+the matrix up to the stated sign changes. Indeed, discrepancies have
+even sum on every cycle by splitting at chords, and one can then choose
+the signs along a spanning tree. Compare \cite[Theorem 1.3]{Se}.
+\end{proof}

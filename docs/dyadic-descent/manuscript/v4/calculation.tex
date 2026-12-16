@@ -1,0 +1,115 @@
+\section{One exact evaluation instead of symbolic determinants}\label{sec:cost}
+It is possible to interpolate all the polynomials needed for the new
+selection step. We give a different implementation that needs only one
+integer matrix for the determinant and adjugate column. The price is
+larger integers. We bound their bit lengths even when the cycle data
+are inconsistent.
+
+\subsection{Encoding the coefficients}
+Let $\beta=\max|b_{ij}|$, and let $\bl$ denote binary length. Set
+\[
+ d=\max\bigl(\{0\}\cup\{-k_{ij},k_{ij}-1:i\to j\}\bigr),\qquad
+ A(t)=t^d M_k(t),\qquad R=2^{2+n\bl(2n(1+\beta))}.
+\]
+The entries of $A$ are integral polynomials of degree at most $2d+1$
+with sum of absolute coefficients at most $2(1+\beta)$. By
+Lemma~\ref{lem:tree}, $d\le n$. Every minor has degree at most
+$n(2d+1)$ and every coefficient has magnitude at most
+\[
+                 n!\,[2(1+\beta)]^n < R/2 .
+\]
+Indeed expand the determinant and use submultiplicativity of the sum
+of absolute coefficients. Thus we can recover a minor from its value
+at $R$. Read the residue modulo $R$ in $[-R/2,R/2)$, subtract it and
+divide by $R$. Repeat to obtain the coefficients from constant upward.
+This also shows that a polynomial minor whose value at $R$ is zero
+vanishes identically. No assumption on its signs is required.
+
+\begin{example}[Why use signed digits?]
+For~\eqref{eq:tri}, $d=0$. The determinant evaluated at $R$ is
+$R^3-5R^2-5R+1$. After the digit 1, the next ordinary residue is $R-5$;
+reading it as $-5$ prevents a spurious carry into the following
+coefficient. The four digits are $1,-5,-5,1$ in that order.
+\end{example}
+
+\subsection{The determinant and a column in one solve}
+Apply fraction-free elimination to $[A(R)\mid e_1]$. Swap rows when
+necessary. If no pivot exists the determinant vanishes and the wild
+branch fails. Otherwise the last pivot, with the row permutation sign,
+is $D_0=\det A(R)$. Scale the last column of the resulting triangular
+system by $D_0$ and back substitute. The solution is the integer column
+$\adj A(R)e_1$ by Cramer's rule. Decoding gives
+\[
+ \det A(t)=t^{nd} f(t),\qquad
+ \adj A(t)e_1=t^{(n-1)d}\adj M_k(t)e_1.
+\]
+Check the zeros below exponent $nd$ before discarding the shift on the
+determinant. Leave the column shifted: at a positive real root this
+factor cannot change any sign.
+
+For completeness, the fraction-free update below a pivot $a$ replaces
+an entry $u$ by $(au-bc)/q$, where $b,c$ are the entries in its row and
+column at the pivot, and $q$ is the previous pivot (initially 1). After
+$k$ pivots each active entry is the determinant of the chosen $k$ rows
+and columns bordered by its own row and column, in elimination order.
+Indeed divide each such determinant by the leading $k$-row determinant
+to get the corresponding Schur complement entry. Taking the two-by-two
+determinant of these entries and multiplying back the leading determinant
+gives exactly the update, proving the assertion inductively. This applies
+to the augmented column as well. In particular every indicated division
+is exact, even after a pivot exchange.
+
+\subsection{Bit cost on arbitrary inputs}
+There are $O(n^2)$ fundamental cycles, each yielding $O(n)$ pieces, and a
+quadratic scan suffices for each chord search. For the symmetric branch,
+positive diagonal pivots are exact Schur complements, ratios of minors
+of $S$. If a negative diagonal occurs the form is indefinite; if all
+remaining diagonals vanish, a nonzero off-diagonal entry certifies
+indefiniteness by a two-by-two restriction. Otherwise the remaining
+zero block gives the nullity. Principal-minor expansion bounds every
+reduced rational used here by polynomially many bits.
+
+Since $\log R=O(n\log(n(1+\beta)))$, every evaluated minor, including
+one involving the augmented column, has
+$O(n^3\log(n(1+\beta)))$ bits by the degree and coefficient bounds.
+Products before division and sums of $n$ products in back substitution
+have the same order of bit length. There are $O(n^3)$ arithmetic operations
+in the elimination, and $O(n^2)$ coefficient extractions per decoded
+integer. These are \emph{not} constant-time operations on ordinary machine
+words. Long integer arithmetic is sufficient for a polynomial bit bound.
+
+The extracted $f$ is tested for shape before root isolation. Once monicity,
+degree $n$ and constant one have been checked, the root and sign routines
+of~\cite[Section 12]{D} apply, without a frame. In particular a rational
+root greater than one is impossible; use the squarefree part for isolation
+and test the derivative of the original $f$ for simplicity. The shifted
+cofactors have polynomial degree and bit size. Reduction modulo the monic
+squarefree polynomial keeps this size polynomial. A gcd detects a zero at
+the chosen root, and refinement separates nonzero values: if $P(\rho)\ne0$,
+the product of its conjugates is a nonzero integer. All conjugates have
+polynomial bit bounds by the coefficient bounds and the root bound for
+$f$, and there are at most $n$ of them. Thus polynomially many bits
+suffice. This reasoning does not require reciprocal roots until step 4,
+where the polynomial is checked against a triangular companion. Together
+with the bounds in Section~\ref{sec:decision} this proves the claimed
+running time.
+
+\subsection{Reproducibility and scope}
+The companion \texttt{laurent.py} implements Algorithm~\ref{alg:decide}.
+Use \texttt{--trace} for local vertex numbers starting at zero and for
+polynomials listed by ascending exponent. The file \texttt{check\_v4.py}
+checks examples, integer decoding and the two mutation formulas. It
+compares cyclic triangles with the independent criterion of~\cite{BBH}
+and runs a differential test against the earlier solver on every labelled
+four-vertex matrix of maximum multiplicity two. The latter shares the
+source game, algebraic arithmetic and descent with this version. These
+checks are not a proof and do not test every possible branch.
+
+The cofactor question came from the project note on Coxeter peeling;
+the relation between eigenvector ratios and the times of transjective
+summands also occurs in the project's earlier work on order selection.
+Here the same matrix supplies both the signs for the algorithm and the
+relative positions in~\eqref{eq:phases}. The local mutation proof and
+strict deletion statement are separate from the proof of descent.
+The prior Lean result concerns an earlier algorithm, not the Laurent
+construction, these Python routines or the bit-cost analysis.

@@ -1,0 +1,139 @@
+\section{Two coordinates for each vector}\label{sec:plane}
+In Example~\ref{ex:shift} we corrected the signs of a frame by a
+Coxeter transformation. In the connected indefinite case, after enough such
+transformations all the signs stabilize. Can one predict the eventual
+signs \emph{before} finding the frame? We will do so using a single row
+computed in the original basis. A second row will supply the missing
+information for choosing the exchanges.
+
+For a companion $V$ put $c=c_V=-V^{-1}V\T$. We record the identities
+\begin{equation}\label{eq:cox}
+ \chi_V(v,w)=-\chi_V(w,cv),\qquad c\T Vc=V,
+ \qquad c=s_{e_1}\cdots s_{e_n}.
+\end{equation}
+The first two follow from $Vc=-V\T$. For the last one assume that
+$V$ is upper unitriangular and solve $Vw=-V\T v$ by back substitution.
+Updating the coordinates of $v$ from last to first is precisely the
+indicated sequence of reflections. A change of basis $U=L\T E L$
+conjugates $c_E$ to $c_U=L^{-1}c_E L$.
+
+Assume for the moment that the largest real root $\rho$ of
+\begin{equation}\label{eq:f}
+ f(t)=\det(tI-c)=\det(tV+V\T)=\det(V+tV\T)
+\end{equation}
+is simple and $\rho>1$. By reciprocity $\rho^{-1}$ is also a simple root.
+We call the span of the corresponding eigenlines the \emph{Coxeter
+plane}. Write $P_+$ and $P_-$ for the projections onto the lines of
+$\rho$ and $\rho^{-1}$ along the remaining generalized eigenspaces,
+and $P=P_++P_-$. No assertion concerning the other eigenvalues is
+implicit in this notation.
+
+\begin{proposition}\label{prop:plane}
+The restrictions of the two forms $G_V$ and $B_V$ to the Coxeter plane
+are determined by one rank-one bilinear form
+\[
+ R(v,w)=-\chi_V(P_+v,w).
+\]
+More precisely, identifying a form with its matrix, we have
+\begin{align}
+ P\T G_VP&=-(1-\rho^{-1})(R+R\T),\label{eq:metric}\\
+ P\T B_VP&=\phantom{-}(1+\rho^{-1})(R-R\T).\label{eq:area}
+\end{align}
+\end{proposition}
+\begin{proof}
+If $cu=\rho u$, then $\chi_V(u,cw)=\rho^{-1}\chi_V(u,w)$.
+Consequently $\chi_V(u,\cdot)$ vanishes on the image of
+$c-\rho^{-1}I$, i.e., on all the generalized eigenspaces except the
+contracting line. The pairing with that line is nonzero by
+nonsingularity. The same argument applies with the two lines interchanged.
+Thus $R(v,w)=-\chi_V(P_+v,P_-w)$, whereas
+$\chi_V(P_-w,P_+v)=\rho^{-1}R(v,w)$ by \eqref{eq:cox}.
+Adding and subtracting gives the two formulas.
+\end{proof}
+
+\begin{remark}\label{rem:three}
+In dimension three the remaining eigenvalue is $-1$. Since
+$B_V=-V(I+c)$, the complementary line is in the radical of the arrow
+pairing. Thus $P\T B_V P=B_V$. In larger dimensions the projections in
+\eqref{eq:area} cannot in general be omitted: the right hand side has
+rank at most two.
+\end{remark}
+
+\subsection{Fixing the scales}
+We cannot add coordinates along the two lines until we have specified
+the units in which to measure them. Choose a vector $e$ with
+$R(e,e)\ne0$, called the \emph{anchor}. In the algorithm $V=U$ and
+$e=e_1$. Put $\sigma=\sgn R(e,e)$, and define $x(v),y(v)$ by
+\[
+                  Pv=x(v)\,\sigma P_+e+y(v)\,P_-e.
+\]
+Equivalently, writing $p(v)=(x(v),y(v))$, we have
+\begin{equation}\label{eq:xy}
+ p(e)=(\sigma,1),\qquad p(cv)=(\rho x(v),\rho^{-1}y(v)),\qquad
+ R(v,w)=|R(e,e)|x(v)y(w).
+\end{equation}
+In these coordinates the quadratic form on the plane is a negative
+multiple of $xy$. A point is called \emph{timelike} if $xy>0$ and
+\emph{spacelike} if $xy<0$. The arrow pairing on the plane is a
+positive multiple of the signed area $x(v)y(w)-x(w)y(v)$.
+
+\begin{definition}\label{def:height}
+The \emph{height} of a vector $v$ is
+\begin{equation}\label{eq:h}
+                         h(v)=x(v)+y(v).
+\end{equation}
+Only relative heights matter; we may multiply $h$ by any positive scalar.
+\end{definition}
+
+There are two ways in which \eqref{eq:h} arises. If $\sigma=1$, then
+$h(v)$ is proportional to $-(Pv,Pe)_V$. If $\sigma=-1$, it is
+a positive multiple of $(Pv)\T B_VPe$. In the first case the line $h=0$ is
+perpendicular to $Pe$ with respect to $G_V$. In the second case it
+\emph{contains} $Pe$; see Figure~\ref{fig:anchor}.
+\begin{figure}[ht]
+\centering\includegraphics[width=.92\linewidth]{anchor.pdf}
+\caption{The two choices of sign in \eqref{eq:xy}. The axes are the
+null lines. The height vanishes on the dashed line. The point $(1,1)$
+is the anchor's projection on the left and is perpendicular to it on
+the right.}\label{fig:anchor}
+\end{figure}
+
+\subsection{Computing the coordinates}
+We prefer to work with algebraic integers. Set
+\begin{equation}\label{eq:K}
+ K(V)=f'(\rho)R=-\adj(\rho I-c)\T V
+                  =-V\T\adj(V+\rho V\T)V .
+\end{equation}
+Indeed $\adj(\rho I-c)=f'(\rho)P_+$, as is seen by splitting off the
+simple eigenline, and $V+tV\T=(tI-c)\T V\T$. Notice that $f'(\rho)>0$.
+Taking $e=e_1$ and $K=K(U)$, let $q=|K_{11}|$. By \eqref{eq:xy},
+\begin{equation}\label{eq:rows}
+ A=K_{\bullet 1}\T=q x,\qquad F=\sigma K_{1\bullet}=q y,
+ \qquad qh=A+F.
+\end{equation}
+Thus we need only a column and a row. In particular $A$ is a left
+$\rho$-eigenvector of $c_U$.
+
+\begin{example}[the heights of $Q_m$]\label{ex:heights}
+For the entire family \eqref{eq:opening} one obtains
+\[
+ f(t)=(t+1)(t^2-6t+1),\qquad \rho=3+2\sqrt2,\qquad
+ K_{11}=4\rho-(1+\rho)^2=-4\rho.
+\]
+The anchor is spacelike. By Remark~\ref{rem:three} and \eqref{eq:area},
+\[
+ (A+F)\T=(K-K\T)e_1=\frac{f'(\rho)}{1+\rho^{-1}}B e_1
+       =(12\rho-4)\begin{pmatrix}0\\-m-1\\m\end{pmatrix}.
+\]
+This explains \eqref{eq:heights}, including the zero. Moreover
+\[
+ A=\big(-4\rho,\;2(m+1)-(2m+6)\rho,\;(2m+4)\rho-2m\big).
+\]
+The signs of $-A$ are precisely the signs we obtained after applying
+$-\Phi$ in Example~\ref{ex:shift}.
+\end{example}
+
+Two features of this calculation require justification. Why is the
+expanding coordinate a reliable predictor of the sign of a root?
+And why can we allow the height to vanish on some of the roots? Both questions have answers in terms of the
+positions of the simple roots in the plane.

@@ -1,0 +1,101 @@
+\section{A Laurent matrix associated with a quiver}\label{pencil}
+
+Suppose that $U$ has a frame as in~\eqref{frameeq}. Then
+\begin{equation}\label{pencilidentity}
+ U+tU\T=L\T(E+tE\T)L.
+\end{equation}
+In particular, $\det(U+tU\T)$ is the characteristic polynomial of $\Phi$; transpose the matrix on the right between the two factors involving $L$ and use $\det E=1$. The difficulty with using~\eqref{pencilidentity} is that to form even its left side one must first order the vertices. We explain how to circumvent this difficulty.
+
+Work in the original vertex labels. An order assigns an integer $k_{ij}$ to each arrow $i\to j$: put $k_{ij}=0$ for a forward arrow and $k_{ij}=1$ for a backward arrow. The contribution of an edge $i\xrightarrow{b}j$ to the two off-diagonal entries of the left side of~\eqref{pencilidentity} is
+\[
+ \begin{array}{c|cc}
+ &ij&ji\\\hline
+ i\text{ precedes }j&-b&-bt\\
+ j\text{ precedes }i&bt&b .
+ \end{array}
+\]
+The two lines suggest the following construction.
+
+\begin{definition}
+Allow arbitrary integers $k_{ij}$ on the arrows, with a common value on parallel arrows. Set $p=-t$. Define $M(t)$ by
+\begin{equation}\label{M}
+ M_{ii}=1+t,\qquad M_{ij}=-b p^{k_{ij}},\qquad M_{ji}=b p^{1-k_{ij}}\qquad(i\xrightarrow{b}j).
+\end{equation}
+All unspecified entries are zero. Two specializations will be useful: $M(-1)=-B$, whereas $S=M(1)$ is symmetric.
+\end{definition}
+
+Adding $h_i-h_j$ to each $k_{ij}$, for integers $h_i$ at the vertices, replaces $M$ by
+\begin{equation}\label{switch}
+ D_h M D_h^{-1},\qquad D_h=\diag(p^{h_1},\ldots,p^{h_n}).
+\end{equation}
+At $t=1$ this merely multiplies some rows and the corresponding columns by $-1$. We refer to these operations on $S$ as \emph{switches}.
+
+Take a simple cycle in the underlying undirected graph (parallel arrows count as a single edge). Traverse it in one of the two directions and add the integers on the edges, subtracting instead of adding when traversing an edge against the arrows. The sum is unchanged by~\eqref{switch}. Call a cycle \emph{chordless} if no edge connects two nonconsecutive vertices.
+
+\begin{definition}\label{compat}
+A linear order is \emph{compatible} if its integers give the following sums on all chordless cycles:
+\begin{equation}\label{winds}
+ \begin{cases}
+ 1&\text{all arrows agree with the traversal},\\
+ -1&\text{all arrows disagree with the traversal},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+We call a cycle of the last kind \emph{mixed}.
+\end{definition}
+
+\begin{lemma}\label{wind}
+Every seed order is compatible in the sense of Definition~\ref{compat}.
+\end{lemma}
+\begin{proof}
+In the labels of the current seed put $G=L\T(E+E\T)L$. For $i\to j$ we have $|G_{ij}|=b_{ij}$; the arrow is backward exactly when $G_{ij}>0$. Thus the indicators we are counting are independent of the choice of seed order for this seed. By~\eqref{signs} a backward arrow goes from a negative root to a positive one. In particular, two consecutive arrows of a directed path cannot both be backward.
+
+We use induction on the number of edges of the cycle, allowing all seeds at each stage. On a directed triangle there is at least one and hence exactly one backward arrow. Now suppose the cycle contains $i\to v\to j$. Under mutation at $v$,
+\begin{equation}\label{shorten}
+                        G'_{ij}=G_{ij}-G_{iv}G_{vj}.
+\end{equation}
+For a positive column at $v$, the edge $v\to j$ is forward, so $G_{vj}=-b_{vj}$. Formula~\eqref{columnmut} adds $b_{vj}$ times the column at $v$ to the one at $j$. For a negative column at $v$, it is the column at $i$ that changes, and $G_{iv}=-b_{iv}$.
+
+If $i\to j$ is the third edge of a mixed triangle, its multiplicity increases by $b_{iv}b_{vj}$. Hence the two summands on the right of~\eqref{shorten} have the same sign. It follows that the indicator on $i\to j$ equals the sum of the two indicators along the path. This proves~\eqref{winds} for this triangle. On a longer chordless cycle $G_{ij}=0$, and the same addition rule holds for the newly created arrow $i\to j$. Replacing the path by this arrow preserves the sum, as well as whether the cycle is directed. The shorter cycle has no chord: $v$ had no other neighbor on the original cycle. We can therefore use induction.
+
+If arrows alternate, mutate at any source in the cycle. The only affected edges of the cycle are the two incident ones. At a positive source both indicators were zero and stay zero: all three columns are reflected together. At a negative source both indicators are complemented. The two traversal signs reverse, so the contribution changes from $a-b$ to $-(1-a)+(1-b)=a-b$. The new cycle is mixed and has a directed two-step path. This is the case just treated.
+\end{proof}
+
+\begin{algorithm}[Tree construction]\label{tree}
+In a connected quiver, fix a spanning tree. Set its integers to zero. For each remaining arrow, follow it and return by the tree. If the resulting cycle has a chord, cut along that chord, orienting the two traversals so as to retain the original traversal of the outer edges. Continue until all pieces are chordless. Assign to the arrow the sum of the numbers in~\eqref{winds} for these pieces. Use~\eqref{M} with these integers.
+\end{algorithm}
+
+Cutting an $r$-cycle gives two cycles of lengths $a,b$ with $(a-2)+(b-2)=r-2$. Hence there are at most $r-2$ final pieces. In particular $|k_{ij}|\le n$, and the construction takes polynomial time even when no compatible order exists. We are not testing consistency of a system with potentially exponentially many cycle conditions.
+
+\begin{proposition}\label{recoverM}
+If a compatible order exists, its $U+tU\T$, written in vertex labels, and the matrix constructed by Algorithm~\ref{tree} are related by~\eqref{switch}.
+\end{proposition}
+\begin{proof}
+Choose the $h_i$ successively along the tree to make the integers of the order zero on the tree. Each remaining integer is determined by its cycle sum. In computing that sum all chords used for cutting cancel in pairs.
+\end{proof}
+
+\begin{corollary}\label{inertia}
+For a connected quiver mutation equivalent to an acyclic $Q$, $S$ has the inertia of $E+E\T$, and
+\begin{equation}\label{characteristic}
+               f(t):=\det M(t)=\det(tI-\Phi).
+\end{equation}
+Moreover on each chordless cycle the number of positive edge entries of $S$, counted once per edge, is odd precisely for directed cycles.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{wind} and Proposition~\ref{recoverM} to a seed order, and use~\eqref{pencilidentity}. For parity reduce~\eqref{winds} modulo two. A switch at a vertex on the cycle changes two edge signs.
+\end{proof}
+
+The parity condition is the one familiar from the theory of quasi-Cartan companions; see Seven~\cite[Theorem~1.3]{se}. For fixed absolute values, the parities on chordless cycles determine the signs up to switches. Indeed, match signs on a tree and apply chord cutting modulo two to each remaining edge.
+
+\begin{example}\label{ex:M}
+For $Q_m$ use the two edges at $1$ as the tree. Only $2\to3$ is assigned a nonzero integer, namely $1$. With $a=2m+2$ and $b=2m$, we get
+\begin{equation}\label{triM}
+ M(t)=\m{1+t&-a&-bt\\-at&1+t&2t\\-b&2&1+t},\qquad
+ f(t)=(t+1)(t^2-6t+1).
+\end{equation}
+Here one can see the change of exponents explicitly:
+\[
+  D M(t)=(U_m+tU_m\T)D,\qquad D=\diag(1,1,-t).
+\]
+The parameter $m$ has disappeared from the determinant, as predicted by~\eqref{cert1}. It has not disappeared from the matrix. We will use the matrix itself at the largest zero of $f$.
+\end{example}

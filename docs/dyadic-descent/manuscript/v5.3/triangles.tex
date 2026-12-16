@@ -1,0 +1,64 @@
+\section{Introduction}\label{intro}
+How many quiver mutations does it take to get rid of all oriented cycles?
+Consider, for example, the quiver $Q_m$ in \gref{fig:qm}, where $m$ is a positive integer. Mutation at $3$ replaces the edge of multiplicity $2m+2$ by one of multiplicity
+\[
+                         2\cdot 2m-(2m+2)=2m-2.
+\]
+For $m=1$ the edge disappears. Otherwise we obtain $Q_{m-1}$, up to relabeling. Iterating, we get an acyclic quiver in $m$ steps. As we shall see, one cannot do better.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(338,86)
+\put(0,0){\includegraphics[width=338pt]{tri.pdf}}
+\pt{27}{12}{1}\pt{123}{12}{2}\pt{75}{76}{3}
+\pt{75}{0}{2m+2}\pt{112}{46}{2}\pt{30}{46}{2m}
+\pt{169}{40}{\xrightarrow{\quad\mu_3\quad}}
+\pt{215}{12}{1}\pt{311}{12}{2}\pt{263}{76}{3}
+\pt{263}{0}{2m-2}\pt{300}{46}{2}\pt{218}{46}{2m}
+\end{picture}\par\medskip
+\caption{The quiver $Q_m$ and its mutation at $3$. An arrow labeled $b$ stands for $b$ parallel arrows.}\label{fig:qm}
+\end{figure}
+
+A quiver is called \emph{mutation-acyclic} if it can be transformed into an acyclic quiver by a finite sequence of mutations. Our main result is the following.
+
+\begin{theorem}\label{main}
+Mutation-acyclicity of quivers can be decided in polynomial time.
+\end{theorem}
+
+Here and below, the input is a skew-symmetric integer matrix $B=(b_{ij})$ of size $n$. We accept the empty matrix by convention. The number of bit operations is bounded by a polynomial in $n$ and $\log(2+\max |b_{ij}|)$. In particular we allow time polynomial in $\log(m+1)$ for $Q_m$.
+
+Decidability, more generally for skew-symmetrizable matrices, was established by Tang~\cite[Theorem~1.1]{ta}. Our approach to the complexity question makes use of the unipotent companions of Fomin and Neville~\cite[Definitions~4.2 and~8.1]{fn} and is motivated by Neville's total properness theorem~\cite[Theorem~1.1]{ne}. We give the cycle calculation we need below. We make no assertion about the running time for skew-symmetrizable matrices in general.
+
+\begin{definition}
+A \emph{quiver} is a finite directed graph without loops or oriented cycles of length two. We identify it with its \emph{exchange matrix} $B$, writing $b_{ij}=b>0$ if there are $b$ arrows $i\to j$, and $b_{ji}=-b$. A missing edge gives two zeros. The \emph{mutation} $\mu_k$ replaces $B$ by $B'$ given by
+\begin{equation}\label{mut}
+ b'_{ij}=\begin{cases}
+ -b_{ij}& i=k\text{ or }j=k,\\
+ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+&\text{otherwise},
+ \end{cases}
+\end{equation}
+where $[a]_+=\max(a,0)$. In the quiver, add an arrow $i\to j$ for every two-step path $i\to k\to j$, reverse all arrows at $k$, and cancel opposite pairs. Mutation is an involution.
+\end{definition}
+
+\begin{proposition}\label{dist}
+The minimum number of mutations taking $Q_m$ to an acyclic quiver is $m$.
+\end{proposition}
+\begin{proof}
+Consider a cyclically oriented triangle with edge multiplicities $2\le a\le b<c$. Mutating opposite either smaller edge produces a cyclically oriented triangle in which the new edge is the unique largest one. Indeed, the two possibilities are $bc-a>c$ and $ac-b>c$; cf.~\cite[Lemma~2.1]{bbh}. From now on, unless we undo the preceding mutation, we must again mutate opposite a smaller edge. The largest multiplicity will keep increasing, and we will never leave the set of cyclically oriented triangles. Thus in a shortest solution for $Q_m$ every move is forced, as in \gref{fig:qm}.
+\end{proof}
+
+Here is another way to record that $Q_m$ is mutation-acyclic. Write
+\begin{equation}\label{qm}
+ U_m=\m{1&-2m-2&2m\\0&1&-2\\0&0&1},\quad
+ E=\m{1&-2&-2\\0&1&0\\0&0&1}.
+\end{equation}
+The matrices $U_m\T-U_m$ and $E\T-E$ represent $Q_m$ and an acyclic quiver, respectively. One checks that
+\begin{equation}\label{cert1}
+ U_m=L_m\T E L_m,\qquad L_m=\m{2&m+3&-m-2\\0&m+2&-m-1\\1&0&0}.
+\end{equation}
+In \secf{cert} we explain what is special about the columns of $L_m$ that makes~\eqref{cert1} a certificate of mutation-acyclicity. A change of basis alone would not justify this conclusion.
+
+In general only $B$ is given. How do we order its vertices to form $U$? And how do we find a suitable basis? In the indefinite case we choose the order by computing a nullvector. To find the basis we operate on two consecutive columns at a time. One division can replace arbitrarily many such operations.
+
+For a first reading follow $Q_5$ through Examples~\ref{ex:hand}, \ref{ex:M}, \ref{ex:order}, \ref{ex:row}, and~\ref{ex:slots}. The algorithm is given in \secf{decision}, with the column operations in \secf{reduce} and a separate procedure for the semidefinite case in \secf{game}. Sections~\ref{geometry}, \ref{order}, and~\ref{rounding} justify the spectral calculations. Section~\ref{finish} gives the bit cost. Appendix~\ref{lazy} replaces rounding by exact comparisons.

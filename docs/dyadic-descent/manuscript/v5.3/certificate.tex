@@ -1,0 +1,119 @@
+\section{A certificate of mutation-acyclicity}\label{cert}
+\begin{definition}
+Fix a linear ordering of the vertices, and list the rows and columns of $B$ in this order. The \emph{unipotent companion} $U$ is the unique upper unitriangular matrix satisfying $B=U\T-U$. Thus $U_{ij}=-b_{ij}$ for $i<j$. All the entries above the diagonal are nonpositive if and only if every arrow goes from an earlier vertex to a later one. We call such a matrix \emph{obtuse}.
+\end{definition}
+
+Given $U$, put
+\begin{equation}\label{forms}
+ \ang{x}{y}_U=x\T Uy,\qquad (x,y)_U=\ang{x}{y}_U+\ang{y}{x}_U,
+ \qquad c_U=-U^{-1}U\T .
+\end{equation}
+If $(x,x)_U=2$, write $s_x(y)=y-(x,y)_U x$. The reflection $s_x$ preserves $(\,,\,)_U$, but need not preserve $\ang{\,}{\,}_U$. Denote the coordinate columns by $e_i$ and set $s_i=s_{e_i}$.
+
+\begin{lemma}\label{product}
+We have $c_U=s_1\cdots s_n$ and $\ang{x}{y}_U=-\ang{y}{c_Ux}_U$. Consequently $c_U$ preserves both forms in~\eqref{forms}.
+\end{lemma}
+\begin{proof}
+To compute $z=s_1\cdots s_nx$, change the coordinates in the order $n,n-1,\ldots,1$. At step $i$ the reflection formula reads
+$z_i+\sum_{j>i}U_{ij}z_j=-x_i-\sum_{j<i}U_{ji}x_j$.
+This is $Uz=-U\T x$. The other assertions follow at once.
+\end{proof}
+
+Let $Q$ be acyclic. Number its vertices so that all arrows go forward. Its companion $E=I-N$, where $N_{ij}$ counts the arrows $i\to j$, is called the \emph{Euler matrix}. We call $\ang{x}{y}_E$ the \emph{Euler form} and $\Phi=c_E$ the \emph{Coxeter transformation}. We omit the subscripts for $E$.
+
+A \emph{real root} of $Q$ is an image of a coordinate vector under a product of the $s_i$. Such a root is either positive or negative, i.e., all its coordinates are nonnegative or all are nonpositive; see \cite[\S5, p.~14]{st}. The roots are closed under negation and under the reflections $s_x$ in real roots $x$, since $s_{ge_i}=gs_i g^{-1}$ for each product $g$ of simple reflections. Observe that $s_i$ takes just one positive root, namely $e_i$, to a negative root: only the $i$th coordinate changes. Thus each $g$ changes the signs of only finitely many roots.
+
+\begin{definition}
+A \emph{frame} for $U$ in $Q$ is a basis $v_1,\ldots,v_n$ of $\Z^n$ consisting of real roots of $Q$ such that
+\begin{equation}\label{frameeq}
+                  \ang{v_i}{v_j}=U_{ij},\qquad\text{or equivalently}\qquad U=L\T E L,
+\end{equation}
+where $L$ has columns $v_i$. The \emph{sign condition} on a sequence $\sigma_1,\ldots,\sigma_n$ of signs is the following: for $i<j$,
+\begin{equation}\label{signs}
+ \begin{array}{c|ccc}
+ (\sigma_i,\sigma_j)&(+,+)\text{ or }(-,-)&(-,+)&(+,-)\\\hline
+ U_{ij}&\le0&=0&\text{unrestricted}.
+ \end{array}
+\end{equation}
+\end{definition}
+
+\begin{proposition}\label{certprop}
+A quiver with exchange matrix $B$ is mutation equivalent, up to relabeling, to $Q$ if and only if for some ordering of its vertices its companion has a frame in $Q$ whose column signs satisfy~\eqref{signs}.
+\end{proposition}
+
+\begin{example}
+For~\eqref{qm} the simple reflections act by replacing, respectively, $x_1,x_2,x_3$ by
+\[
+ 2x_2+2x_3-x_1,\quad 2x_1-x_2,\quad 2x_1-x_3.
+\]
+Put $u_j=(j+1,j,0)\T$. Then $u_0=e_1$, $u_1=s_1e_2$, and $s_1s_2u_j=u_{j+2}$ for $j\ge0$. The columns of $L_m$ are $s_1e_3,u_{m+2},-u_{m+1}$. Since $\det L_m=1$, Proposition~\ref{certprop} applies with signs $+,+,-$.
+\end{example}
+
+\begin{example}[Finding the basis by hand]\label{ex:hand}
+Start with $U_5$ and forget $E$ and $L_5$. Assign heights to $e_1,e_2,e_3$ by the row $w=(1,-23,19)$, and extend linearly. We will account for the choice of heights in Example~\ref{ex:row}.
+
+Our aim is to make the matrix of $\ang{\,}{\,}_{U_5}$ obtuse. Negate $e_2$ to make all heights positive. In the new basis the three entries above the diagonal are $12,10,2$. Keep $e_1$ and reflect its two neighbors successively in it, exchanging positions each time:
+\[
+  (e_1,-e_2,e_3)\longmapsto (y,e_1,e_3)\longmapsto(y,x,e_1),\qquad
+  \begin{array}{l}y=-e_2-12e_1,\\ x=e_3-10e_1.\end{array}
+\]
+The heights are now $11,9,1$. The sole positive entry above the diagonal is $\ang{y}{x}_{U_5}=2$. Put $\Delta=y-x$. Since $w\Delta=2$ and $9=4\cdot 2+1$, take
+\[
+             x'=x-4\Delta,\qquad y'=\Delta-x'.
+\]
+All three heights are now $1$. With the columns in order $x',y',e_1$ we obtain
+\begin{equation}\label{P}
+ P=\m{-2&0&1\\4&-5&0\\5&-6&0},\qquad P\T U_5 P=\m{1&-2&-2\\0&1&0\\0&0&1}=E.
+\end{equation}
+Notice that the frame recovered by this computation is $P^{-1}$, not $P$. Its columns have signs $+,-,+$, which do \emph{not} satisfy~\eqref{signs}. There is no contradiction: $-\Phi P^{-1}=L_5$. Multiplying a frame by a common power of $\Phi$, or negating it, gives another frame. This freedom to change signs will be important.
+\end{example}
+
+\begin{remark}
+There are two questions here. Why is a frame with prescribed signs a certificate? Why does this particular method of finding one work? Only the first question will be addressed in the remainder of this section. A reader interested in the algorithm may take Proposition~\ref{certprop} for granted and proceed to \secf{pencil}.
+\end{remark}
+
+A representation $X$ of $Q$ over $\mathbb C$ assigns a finite-dimensional space $X_i$ to each vertex $i$ and a linear map $X_a\colon X_i\to X_j$ to each arrow $a\colon i\to j$. Write $\dim X$ for the column of dimensions. The map
+\begin{equation}\label{homext}
+ \bigoplus_i\Hom_{\mathbb C}(X_i,Y_i)\longrightarrow
+ \bigoplus_{a:i\to j}\Hom_{\mathbb C}(X_i,Y_j),\qquad (f_i)\longmapsto(Y_a f_i-f_jX_a)_a
+\end{equation}
+has kernel $\Hom(X,Y)$ and cokernel $\Ext^1(X,Y)$. Indeed an extension splits at each vertex, and its off-diagonal arrow blocks are arbitrary modulo changes of these splittings. Consequently the difference of the dimensions of the kernel and cokernel is $\ang{\dim X}{\dim Y}$. A short exact sequence in either variable gives a short exact sequence of the two-term complexes~\eqref{homext}; the associated long exact sequence ends at $\Ext^1$.
+
+An \emph{exceptional sequence} consists of representations $X_1,\ldots,X_n$ with $\End(X_i)=\mathbb C$, $\Ext^1(X_i,X_i)=0$, and $\Hom(X_j,X_i)=\Ext^1(X_j,X_i)=0$ for $j>i$. In particular, the Euler matrix on their dimension vectors is upper unitriangular. We use the following result in this section and in Lemma~\ref{route}.
+
+\begin{proposition}[Igusa--Schiffler, in the form needed here]\label{isfact}
+Suppose a basis of the root lattice of $Q$ consists of positive real roots $v_i$, and $s_{v_1}\cdots s_{v_n}=\Phi$. Then the $v_i$, in this order, are dimension vectors of an exceptional sequence.
+\end{proposition}
+
+This is the source-first convention (the product denoted by $C^{-1}$ in \cite[\S\S4.1--4.2, Theorem~4.1]{is}). To see the deduction directly, apply \cite[Theorem~1.4]{is} to the given reflection list and the list for the simple representations. The braid moves connecting the two lift to exceptional sequences by \cite[Theorem~2.3 and Corollary~2.4]{is}. The reflection determines its positive root: the image of $1-s_x$ is its line, and $(x,x)=2$ fixes the normalization.
+
+In the presence of parallel arrows the identification in \cite[\S4.1]{is} concerns reflections; the symmetric forms for different multiplicities need not be the same. For disconnected $Q$ each root belongs to one component; apply the argument to the resulting bases on the components.
+
+Our second input is a result about the extension of the exchange matrix by an identity matrix. Mutate $\binom{E\T-E}{I}$ by~\eqref{mut}, using the same formula on the bottom $n$ rows and allowing mutations only at the original vertices. The columns of the bottom block are called \emph{$c$-vectors}.
+
+\begin{theorem}[Speyer--Thomas {\cite[Theorem~1.4]{st}}]\label{stfact}
+A collection of $n$ vectors is a collection of $c$-vectors at a common seed, up to relabeling, if and only if
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item they are real roots of $Q$;
+\item two distinct members of like sign have nonpositive symmetric pairing;
+\item they can be ordered with the positive ones first so that the product of their reflections in this order is $\Phi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{example}
+To check the conventions, take two arrows $1\to2$. Mutation at $1$ gives $-e_1,2e_1+e_2$. In the order in (iii) these columns form $L=\sm{2&-1\\1&0}$. With $E=\sm{1&-2\\0&1}$ one obtains $L\T E L=E$. Indeed the positive root is $s_1e_2$, and $s_{s_1e_2}s_{-e_1}=s_1s_2$.
+\end{example}
+
+\begin{proof}[Proof of Proposition~\ref{certprop}]
+Write $B,L$ for the top and bottom blocks after any sequence of extended mutations, and $v_j$ for the columns of $L$. Mutation at $k$ acts by
+\begin{equation}\label{columnmut}
+ v'_k=-v_k,\qquad v'_j=v_j+[\sigma_k b_{kj}]_+v_k\quad(j\ne k),\qquad \sigma_k=\sgn v_k.
+\end{equation}
+Indeed every nonzero entry in $v_k$ has sign $\sigma_k$. If $L'=LD$ in~\eqref{columnmut}, then $D$ is unimodular and $B'=D\T BD$: for $i,j\ne k$ the increment is $[\sigma_k b_{ki}]_+b_{kj}+b_{ik}[\sigma_k b_{kj}]_+$, as required by~\eqref{mut}. We obtain
+\begin{equation}\label{top}
+                         B=L\T(E\T-E)L.
+\end{equation}
+Choose the order in Theorem~\ref{stfact}(iii). Replacing negative roots by their opposites does not affect the reflection product. By Proposition~\ref{isfact} and~\eqref{homext} the Euler entries below the diagonal vanish. This remains true on restoring signs. The diagonal entries are one, so~\eqref{top} gives~\eqref{frameeq}. Part (ii) of the criterion gives~\eqref{signs}. We call the resulting vertex order a \emph{seed order}.
+
+Conversely, in a frame the product of the $s_{v_i}$ is $Lc_UL^{-1}=\Phi$ by Lemma~\ref{product}. By~\eqref{signs} we can move all positives to the left: each adjacent interchange needed is between orthogonal roots, whose reflections commute. The like-sign condition follows from~\eqref{signs} and triangularity. Now Theorem~\ref{stfact} gives the bottom block, and~\eqref{top} gives the desired top block.
+\end{proof}

@@ -1,0 +1,115 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{navy}{RGB}{0,80,102}
+\definecolor{rust}{RGB}{149,55,19}
+\usepackage[colorlinks,urlcolor=navy,linkcolor=navy]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.6em}
+\linespread{1.07}
+\pagestyle{plain}
+\newcommand{\topic}[1]{\par\medskip\scalebox{1.11}{\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\lead}[2]{{\small\bfseries\color{rust}#1}\par\vspace{-2pt}\scalebox{1.32}{\bfseries #2}\par\medskip}
+\newcommand{\ruleofthumb}[1]{\par\smallskip\textbf{\color{rust}Try this.}\enspace #1\par}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\lead{WRITING STUDY\quad /\quad QUIVER MUTATION PROJECT\quad /\quad DECEMBER 2026}{What is an example doing the second time?}
+A study of mathematical exposition in two solo papers by Sergey Fomin and three joint works, with applications to draft 6.1 of the Coxeter-plane paper.
+
+In reading these papers, I kept finding that the example I needed had already been introduced several pages earlier. Often the first appearance did very little. I could check a matrix entry, for instance. On returning to the same example I could follow an involution or test a determinant formula. The author had arranged for the cost of learning the example and the cost of learning the argument to fall on different pages.
+
+This is a more useful observation for revision than the general advice to include more examples. In fact, one way to put it into practice is to \emph{delete} an example and give its job to an earlier one.
+
+\topic{1. A small experiment in reading a research paper}
+In Fomin's \emph{Loop-erased walks and total positivity}, mark the five numbered examples of Section 2. Then follow just their explicit references. Here are the locations I found, counting the first page of the PDF as page 1.
+
+\begin{center}\small
+\begin{tabular}{@{}lcl@{}}\toprule
+Example & PDF pages & What to look for on returning \\ \midrule
+2.1 & 3, 12 & The walk matrix becomes a test of the minor expansion.\\
+2.2 & 4, 5 & A Markov chain acquires a boundary.\\
+2.3 & 4, 12 & A random walk tests the meaning of the summands.\\
+2.4 & 4, 16 & The hitting matrix is revisited in Example 7.3.\\
+2.5 & 5, 16 & The boundary interpretation leads back to probabilities.\\
+\bottomrule\end{tabular}
+\end{center}
+All five labels occur on a later page. The striking cases are 2.1 and 2.3. There is a long interval in which the reader acquires a new operation, loop erasure, and sees how it enters the cancellation of terms of a determinant. The two examples return together, but they test different things. One checks a calculation. The other makes the reader confront what the nonintersection condition actually counts.
+
+\ruleofthumb{Make a two-column list: what the reader can calculate on the first visit; what the reader can distinguish on the second. If the second column just says ``same calculation, larger numbers,'' the return may not earn its space.}
+
+\newpage
+\lead{02\quad /\quad SOLO WORKS}{How a question earns the next definition}
+\topic{The research paper: a problem with two possible answers}
+In the opening of \emph{Loop-erased walks} (pp.~1--2), there are two starting points and two endpoints. Some information about who reached which endpoint is missing. Before learning the main construction, one can already compare two possible assignments. This small asymmetry gives the determinant a role: the difference of the two products of hitting probabilities is a $2\times2$ minor. In a few steps a question about a picture has turned into a sign question about a matrix.
+
+The transition works because the reader can say what a negative determinant would \emph{mean}. Introducing a representation of the determinant before the comparison would have changed the experience. We would have had a formula to check but no particular reason to care about its sign.
+
+A second instructive pause occurs just after Theorem 6.1 (pp.~10--11). There is now a potential objection: the operation on walks treats the two walks differently. The text draws attention to the asymmetry and then reduces the proof to a local operation on two walks before specifying how to choose a pair in a larger family. This is a useful order of explanation for any argument that selects a pair, acts on it, and must prove that no other pair intervenes.
+
+\topic{The survey: an example that stops working}
+In \emph{Total positivity and cluster algebras}, Section 2 (pp.~5--10), an economical test of positivity leads to chamber minors. One can perform a local move on the arrangement and compute the new minor from the old ones. At this point a reader might think the picture has explained everything. But it has explained the exchange only when the picture is available. What data would let us make further exchanges without the arrangement?
+
+This is where quivers enter. They supply the missing information. Fomin then returns to the example on p.~10, now with the new rule. On the first visit the arrangement explained the rule; on the second the rule produces information about the example. That reversal is worth trying even when the exposition has no figures.
+
+\topic{The sentence-level lesson}
+The grammatical subject at a transition often changes less quickly than the mathematics. The reader keeps the endpoints, the same minor, or the same chamber while the description changes. After a formula, try naming one of its entries in the old language. A restatement that lets the reader compute an entry does more than a sentence announcing that the formula is useful.
+
+\ruleofthumb{Before defining a new object, ask what the reader could almost do without it. Show the failure at exactly that point.}
+
+\newpage
+\lead{03\quad /\quad JOINT WORKS}{What changes with the audience?}
+The following are practices of the joint texts. They cannot be attributed to a particular coauthor on the strength of the published version.
+
+\topic{A research collaboration with several kinds of reader}
+In Fomin--Neville, \emph{Cyclically ordered quivers}, compare Definition 2.10, Example 2.11, Remark 2.12 and Theorem 2.14 (pp.~8--9). A signed quantity is defined, computed, and given an interpretation by going around a circle. Only then does it have to distinguish equivalence classes. The algebraic description is useful for checking the sign; the geometric one makes it possible to anticipate invariance. They are doing different jobs.
+
+Follow Example 1.11 on pp.~6, 19 and 23 as well. The quiver reappears in the context of companions and cosquares, and then of proper mutation. In Section 14, Algorithm 14.12 is followed by Proposition 14.13 and discussion of what its output does and does not imply. In a recognition paper the distance from an algorithm to its precise guarantee is an editorial decision with mathematical consequences.
+
+\topic{A foundations paper and a book}
+Fomin--Zelevinsky, \emph{Cluster algebras I}, uses the rank-two pattern of Example 2.5 on pp.~7, 15, 20 and 27. The descriptions change: relations, matrices, detailed rank-two calculations, and the exchange graph. The reader can compare the different kinds of data without having to decide whether a difference is due to a change of example. In Section 3, the passage from Theorem 3.1 to Theorem 3.2 and the local lemma separates what one wants from what is convenient to prove by induction.
+
+Fomin--Williams--Zelevinsky, \emph{Introduction to Cluster Algebras}, asks for economical tests in Section 1.1. In Section 1.2 the quadrilateral and the three-term relation are available together; look at Figures 1.2 and 1.3 beside the proof of Theorem 1.2.3. A drawing helps here because it tells the reader which factor to replace. A figure of the final configuration alone would lose this information.
+
+\topic{A check against overgeneralizing}
+I counted literal question marks, not rhetorical questions. In the solo research paper there are two on pp.~1--19, both in the opening two pages. The solo survey has seven on pp.~1--16, including two on p.~8. The first four numbered sections of Fomin--Neville (pp.~5--20) have one. The spans differ; these are not rates or authorship statistics. An imitation based on inserting a question before every definition would miss what the questions are for.
+
+\newpage
+\lead{04\quad /\quad REVISION NOTES}{A reading experiment for the Coxeter plane}
+\topic{Where the original draft made the reader wait}
+Draft 6 opened with coincident projections. It was a good puzzle, but to decide what was puzzling one first had to learn what was being projected, which line was spacelike, and what the full pairing said. The reader could not do much with the puzzle until the wall theorem. Draft 6.1 keeps that comparison, now in Examples 5.8--5.9, where it tests the tempting converse to the sign criterion.
+
+The initial calculation in 6.1 has a different purpose. A reader can verify $2\cdot 2m-(2m+2)=2m-2$ directly from Figure 1. This proves that a natural reduction takes a long time. A proposed substitute then seems to have exactly the same defect: the reflections give an arithmetic progression. Lemma 2.4 compresses it. The new question is how the heights were found in the first place.
+
+\topic{Two sample transitions, written for this project}
+\textbf{An announcement.} The spectral construction yields an efficient height function for the descent.
+
+\textbf{A calculation.} For $Q_5$ use the numbers $0,-6,5$. They are half the first column of the arrow matrix. That matrix has rank two. If a fourth vertex is added, the rank may already be four. Which two directions are we to retain?
+
+\textbf{An announcement.} The choice of orientation of a zero-height root does not affect correctness.
+
+\textbf{A calculation.} The two roots $e_i+e_j$ and $e_i$ have the same height if $h(e_j)=0$. Subtracting one from the other gives $e_j$ or $-e_j$. A proof allowing either choice must explain why we can honor all earlier choices at once. The frozen columns in Lemma 6.5 do just that.
+
+\topic{What belongs to this project}
+The triangle family, its distance, and the device of returning to it were already present in this project's work, notably draft 5.3. Draft 6 supplied the exact wall algorithm. The change here is to run the family through that algorithm, keep $m$ symbolic for the comparison of heights and signs, and place the two possible quotients at the end. This is an editorial experiment, not a claim that any author studied here proposed or endorsed it.
+
+\ruleofthumb{Ask a reader to stop after Example 2.5. Can they explain both why division helps and why the calculation still does not certify the answer? Repeat after Example 5.8: what information has projection lost? These questions test the revision more directly than counting examples.}
+
+\newpage
+\lead{05\quad /\quad SOURCES AND METHOD}{Reading list and audit trail}
+The study is a close reading of selected passages, with a reproducible index of example labels and punctuation. It is not an analysis of all of Fomin's work. The solo texts let us compare research and expository writing. Three collaborative works test how the devices look in the subject and formats closest to our manuscript. The syllabus below is ordered by the reading exercise, not chronologically. Links refer to the versions used.
+
+\topic{Two solo texts}
+\textbf{Sergey Fomin.} \paper{math/0004083v1}{Loop-erased walks and total positivity}, arXiv:math/0004083v1. Compare pp.~1--2 with pp.~17--19 for the endpoint problem; Section 2 with Examples 6.2, 6.3, 7.3 for returns; pp.~10--12 for the local and general involutions.
+
+\textbf{Sergey Fomin.} \paper{1005.1086v2}{Total positivity and cluster algebras}, arXiv:1005.1086v2. Read pp.~5--10 in one sitting. Locate the point at which the chamber picture no longer suffices.
+
+\topic{Three joint texts}
+\textbf{Sergey Fomin and Scott Neville.} \paper{2406.03604v3}{Cyclically ordered quivers}, arXiv:2406.03604v3. Sections 2, 4, 6 and 14. Compare the winding formula with the circular interpretation and the companion calculation; distinguish the output of the ordering algorithm from its guarantee.
+
+\textbf{S. Fomin and A. Zelevinsky.} \paper{math/0104151v1}{Cluster algebras I: Foundations}, arXiv:math/0104151v1. Sections 2--4, 6--7. Trace Example 2.5 across the change in formalism. Compare Theorems 3.1 and 3.2 with Lemma 3.3.
+
+\textbf{Sergey Fomin, Lauren Williams and Andrei Zelevinsky.} \paper{1608.05735v5}{Introduction to Cluster Algebras, Chapters 1--3}, arXiv:1608.05735v5. Compare Sections 1.1--1.2 and 2.1--2.2. Check which parts of the computation a figure can actually perform for the reader.
+
+\topic{Reproducing the counts}
+The accompanying \texttt{map\_examples.py} runs Poppler's text extraction in layout mode on local PDFs, checks file identifiers and records physical pages, not printed folios. \texttt{index.txt} contains its output. The search matches an explicit singular label followed by a two- or three-part decimal number. Mentions include headings and cross-references in either direction. Plurals, references by figure alone and informal returns are missed. The survey, which has no matches, illustrates why this count cannot measure how example-driven a paper is. No scores were inferred from the counts.
+\end{document}

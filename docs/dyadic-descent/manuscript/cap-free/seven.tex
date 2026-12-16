@@ -1,0 +1,250 @@
+\clearpage
+\section{How much arithmetic does descent take?}\label{sec:seven}
+
+A large quotient can save many reflections. Does finding that quotient
+cost us a second factor of the input length? To see why it does not,
+count the binary levels a column loses in the very step that uses the
+quotient. We will also remove the $\log n$ in the former height estimate.
+As before, $s$ is the bit length of the largest multiplicity $\beta$;
+write $S=s+1$ to include the zero matrix.
+
+\begin{theorem}[Descent account]\label{thm:seven}
+The sum of the cached scalar charges for the indefinite descents,
+including failed trials, is at most $20000 n^7 S$. The verdict is
+unchanged. In particular, with exact comparisons at the selected root,
+the descents take $O(n^7 S)$ arithmetic operations.
+\end{theorem}
+
+Here a height query costs one unit and a projection check nine. The
+account also charges $n+1$ units per outer step and per attempted
+crossing, and $n^3$ for setup and reconstruction in a trial. We will
+explain how to implement these charges up to constant factors. This is
+not a bound on the bit cost of an exact comparison.
+
+\paragraph{How many levels?}
+Work in a component, using $n$ for its size. Put
+\[
+ L=nS+2,\qquad D=2^L,\qquad k=27nL,\qquad R=2^k.
+\]
+Once the initial checks pass, every height is at most $R\delta$.
+To prove this, first use upper triangularity of $U$, not the determinant
+expansion. The absolute row sum of $U^{-1}$ at row $i$, numbered from
+one, is at most $(1+\beta)^{n-i}$ by back substitution: its bound is
+one plus $\beta$ times the sum of the bounds at later rows. Thus each
+entry of $-U^{-1}U^{\mathrm T}$ is bounded by $(1+\beta)^n$. Its absolute
+row sums are at most $n 2^{ns}\le D-1$. In particular $1+r\le D$, and
+the same modulus bound on eigenvalues applies to all conjugates of $r$.
+The nonzero algebraic integer $r-1$ has nonzero integer norm, so
+$r-1\ge D^{-4n}$, with room to spare.
+
+Now use the column check \emph{at the anchor itself}. There
+$|\kappa(e_j)|=q$, so $q\ge\tau^2$. We get
+\[
+ \tau\ge D^{-8n},\qquad \mu=\tau\sqrt q\ge D^{-16n},\qquad
+ \delta\ge D^{-21n}.
+\]
+The entries of $K=-U^{\mathrm T}\operatorname{adj}(U+rU^{\mathrm T})U$
+have absolute value at most $D^{5n}$: expand each minor using
+$2D^2$ per entry, then use $2n\le D$ for the two outer products and
+the factorial. The initial heights are therefore at most $D^{6n}$,
+which proves the claim. This argument works for a trial that might
+later reject. We used no hidden acyclic system.
+
+\clearpage
+\paragraph{Who pays for doubling and bisection?}
+For $x\ge0$ let $E(x)$ be the number of thresholds $2^j\delta$,
+$0\le j\le k$, at most $x$. Sum $E$ over the \emph{current} heights,
+not the references. This sum begins at most $n(k+1)$ and never grows.
+For a successful division of $x$ by $d=y-x$ put $m=\lfloor x/d\rfloor$
+and let $a$ be the bit length of $m$. If $z$ is the new height of the
+taller label, then
+\[
+ z\le d,\qquad d\ge\delta,\qquad 2^{a-1}d\le x\le y\le R\delta.
+\]
+Consequently $E(y)-E(z)\ge a-1$: each doubling from $d$ to
+$2^{a-1}d$ gains a threshold. The search needs at most $2a+1$ probes.
+Charge three to the crossing and two per lost threshold. A final
+unsuccessful search may have no subsequent decrease; reserve another
+$2(k+1)$ probes, since the gap check precedes the search. So long
+divisions need not be charged at the worst precision on every sweep.
+
+\paragraph{Summing the bill.}
+There are at most $1+n(k+1)$ epochs by the reference-height argument.
+The barrier allows at most $1+\binom n2$ outer steps per epoch, counting
+the interrupted, rejecting or terminal step. Scan all ordered pairs of
+labels in $O(n^2)$ operations to rank the reference heights and choose
+the pair. Store both slot maps, the Gram matrix, the integer columns,
+and the two projected rows on the current columns. A crossing changes
+at most two columns. Update their projections by the same linear
+combinations, and the Gram matrix by the corresponding row and column
+operations. This takes $O(n)$ work, including checking any changes to
+frozen vectors. In a division probe compare $x-md$ to zero using the
+stored values; do not build a vector of length $n$ for every probe.
+Thus a sweep costs $O(n^2)$ apart from the separately counted probes.
+The total is $O(n^5(k+1))=O(n^7S)$.
+
+More precisely, put $P=(1+n(k+1))(n^2+1)$ and
+$T=n+1+n^2+2+n(n+1+54+5n)$. The formal account is at most
+\[
+ n^3+2(n+1)+10n+PT+2n(k+1)+2(k+1)\le 20000n^7S
+\]
+for $n\ge1$. Component sizes $n_i$ satisfy $\sum_i n_i^7\le n^7$.
+
+\paragraph{What was checked?}
+Run the second audit in the \texttt{lean} directory:
+\begin{center}\texttt{lake build QuiverMutation.Plane.Free.ScalarAudit}\end{center}
+In the namespace \texttt{Free.Scalar} the two relevant results are:
+\begin{itemize}
+\item \texttt{descent\_seven}: even the returned matrix is unchanged;
+\item \texttt{all\_descents\_seven}: the sum is bounded on the actual component traversal.
+\end{itemize}
+Neither counts the selector
+or the semidefinite game. The original bit charge cannot satisfy a
+linear bound in $s$: already at rank two its splitting charge contains
+$(s+5)^2$. This is a fact about the charge, not a lower bound on the
+problem. The next argument is separate from the formalization.
+
+\clearpage
+\section{Implementing the arithmetic bound with rationals}\label{sec:rational}
+
+\begin{theorem}[Arithmetic implementation]\label{thm:rat}
+The cap-free algorithm of the projection supplement with the selector
+of draft 6.1 can be implemented in $O(n^7S)$ rational arithmetic
+operations and comparisons, on numbers of polynomial bit length.
+\end{theorem}
+
+We count $+,-,\times,/$ and comparison as single operations on rationals.
+This theorem is a paper argument, not a statement about interpreter
+speed. The issue is how to handle \emph{exact} zeros in constant
+arithmetic work per comparison. We evaluate at one rational point
+near $r$, keep the resulting row values exact at that point, and prove
+that no nonzero test can be mistaken for zero.
+
+\paragraph{How large can a stored column become?}
+We first bound the columns of the ideal run with exact comparisons.
+Measure heights in units of $\delta$ and let $u_i$ be the larger of one
+and the resulting height of label $i$. Thus $1\le u_i\le R$. Write
+\[
+ M=\max\left(1,\max_i\frac{\|v_i\|_1}{u_i}\right),\qquad
+ P=\prod_i u_i.
+\]
+Initially $M=1$. Write $M',P'$ for their values after a crossing and
+$F_0=P/P'\ge1$. A column below unit height stays fixed thereafter.
+Separate the run into stretches ending whenever another column first
+falls below one. Include the crossing causing the fall in the old stretch.
+
+For an ordinary subtraction with pivot height $x\ge1$, let $y,y'$ be
+the old and new target heights. Without negation the new norm is at
+most $M(2y-y')$. If $y'\ge1$, normalization costs a factor at most
+$2y/y'-1\le(y/y')^2$. If $y'<1$ use $2F_0$ instead. With negation the
+bound is $M(2y+y')$, giving a factor at most $3F_0$. In that case
+either the stretch ends or $F_0\ge2$ by the halving test.
+
+In division both new $u$'s are at most $d$ and $y>2d$. Each new norm
+is at most $M(2m+3)y\le 5Mxy/d$. Dividing by the corresponding new
+$u$ gives a factor at most $5F_0\le F_0^4$, since the other new $u$
+is at most $d$ and $F_0>2$.
+
+For a pivot below unit height use its \emph{fixed} norm, at most the
+value $M_0$ at the start of the stretch. The multiplier bound in
+Section~2 gives $|c|\le4R$: both $W=\max_i|h(e_i)|$ and
+$\sqrt{q(1+r)^{n-1}}$ are at most $D^{6n}\le R\delta$.
+Thus $M'\le F_0 M+4R M_0$. The additive terms in a stretch of $t$
+crossings cost a factor at most $1+4Rt$ on top of the multiplicative
+bounds, since all those bounds are at least one.
+
+\clearpage
+\paragraph{One point for every query.}
+There are at most $n+1$ stretches and at most $N=20000n^7S$ crossings.
+The factors $F_0$ telescope to at most $R^n$. Hence an upper bound on
+all stored column norms is
+\[
+ X=R^{4n+1}3^n(1+4RN)^{n+1},\qquad \log_2 X=O(n^3S).
+\]
+This includes the initial columns. For transient queries take
+$Y=100(1+\beta)X^3+100RX$. Indeed a proposed ordinary coefficient is
+bounded by $2(1+\beta)X^2$ by bilinearity, and the largest doubling
+probe is at most $2R$. These estimates cover the signed sums, differences
+and halving tests even in a proposal that will fail.
+
+After choosing the anchor sign, the entries of the two rows and the
+anchor magnitude are evaluations of fixed integer polynomials of degree
+at most $n$. Let $C$ be two plus the largest sum of absolute coefficients
+of these polynomials. By determinant expansion $\log C=O(n(s+\log(2n)))$.
+With $d_0=8(n+1)$ and $Q=2^{d_0}(100YC)^4$, each descent test is a sign
+of a polynomial $g$ of degree at most $d_0$ and coefficient sum at most
+$Q$. Indeed a projected linear form has coefficient sum at most $YC$;
+the largest tests multiply two such forms by $(1+t)^{4n+4}$ and compare
+with the anchor polynomial times $(t-1)^2$. Resolve absolute values by
+sign tests first. The initial tests meet the same bounds even if they
+fail before the height estimate becomes available.
+
+Put $V=2+d_0 Q(1+D)^{d_0}$. At every conjugate of $r$, $|g|\le V$.
+The algebraic integer norm therefore gives
+$g(r)=0$ or $|g(r)|\ge V^{1-n}$. Also $|g'|\le V$ on $[1,D]$.
+Use one phase of bisection to find a dyadic $r_0$ in that interval with
+$|r-r_0|<1/(4V^n)$. Then
+\[
+ g(r)=0\quad\Longleftrightarrow\quad |g(r_0)|<\tfrac12 V^{1-n};
+\]
+otherwise use the sign at $r_0$. This costs $O(n\log V+\log D)=O(n^4S)$
+bisections and $O(n)$ operations per bisection by Horner evaluation.
+
+Evaluate the fixed data and powers at $r_0$ once. Never round the
+updated values: integral column operations give precisely the evaluation
+on the new columns at $r_0$. Thus each test uses a bounded number of
+rational operations. Induct on the first possible disagreement with
+the ideal run: all earlier decisions agree, so the bounds just proved
+apply to the next query and preclude a disagreement. The denominator
+of each evaluation divides the denominator of $r_0$ to power $d_0$;
+there is no repeated loss of precision. This is a precision choice,
+not a stopping condition.
+
+\clearpage
+\paragraph{Starting the calculation.}
+For clarity, here is the remaining arithmetic for the version using
+trace forms in draft 6.1, Section~8. The bound does not require the
+Lean program's particular root isolator to have this cost.
+\begin{enumerate}
+\item The tree construction splits each fundamental cycle into at most
+$n$ pieces; dense chord searches cost $O(n^5)$ in all. Test inertia
+by rational symmetric elimination. Multiply the Laurent matrix by
+$t^n$. Its determinant and the required column of cofactors have degree
+$O(n^2)$. Evaluate the $n+1$ determinants at $O(n^2)$ consecutive
+positive integers and interpolate, then undo the known monomial shifts.
+This costs $O(n^6)$ operations using elimination and quadratic
+interpolation per polynomial. Check that the determinant after shifting
+back is monic of degree $n$ with constant term one.
+\item Its coefficient sum is at most $n!(2+\beta)^n$. Before the order
+is known, use the monic root bound $D_0=1+n!(2+\beta)^n$. The
+squarefree part is monic integral. Its nonzero discriminant bounds
+separation of distinct roots below by $(2D_0)^{-n^2}$. Hence
+$O(n^2\log D_0)$ interval halvings suffice to isolate the largest
+real root above one or reject. Count such roots by the trace signatures
+of draft 6.1. A signature takes $O(n^3)$ operations: use Newton sums
+through degree $O(n^2)$ by the order-$n$ recurrence. For a weight $g$,
+the matrix entries depend only on the sum of the two indices, so only
+$2n-1$ dot products with its coefficient list are needed. Shifted
+cofactors can be used directly for signs since $r>1$. The same method
+tests simplicity and the required signs, including the anchor sign.
+The total is $O(n^5\log D_0)=O(n^7S)$ since $\log D_0=O(n^2S)$.
+\item Verify the recovered order and characteristic polynomial. Computing
+the two fixed projection rows by minors and interpolation also fits the
+preceding budget. Now all roots have modulus at most $D-1$. Intersect
+the isolating interval with $[1,D]$ and refine by ordinary sign bisection
+as above, since the selected root is simple. A rational endpoint above
+one cannot itself be a root. If the lower endpoint is one and $f(1)=0$,
+use the known sign immediately below the largest simple root (negative).
+\item In the semidefinite branch the definite settled subsystem gives
+$O(n^3)$ rounds per insertion, even on failure. Find eligible vertices
+and order their ancestors by dense graph searches in $O(n^3)$ per round.
+The at most $n$ mutations of a round also fit that budget. With at most
+$n+1$ insertions this costs $O(n^7)$.
+\end{enumerate}
+The initial integer evaluations, interpolation, Newton sums and reduced
+elimination entries have polynomial bit length by the degree and minor
+bounds. All subsequent dyadic evaluations have polynomial bit length by
+the preceding estimates. Forming the powers in the precision bound
+costs at most $O(n^4S)$ operations even by repeated multiplication.
+Summing over components and scanning the input preserves the bound. This
+proves Theorem~\ref{thm:rat} without assuming an algebraic sign oracle.

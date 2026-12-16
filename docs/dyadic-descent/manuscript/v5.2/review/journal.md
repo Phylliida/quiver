@@ -1,0 +1,37 @@
+Task: score lazy/paper (v5.1) using all available rubrics; revise in passes, check math and layout, rescore. Keep v5.1 unchanged, changes only in manuscript/v5.2. Next read criteria and release tooling.
+- Use full R1–R4 and all R5 checks for transfer to page/diagnostic only. Scoring gates and stage definitions per writing/rubrics/README. Inspect criteria.
+- R1–2 priorities: explicit scope and motivation, two-sided/cost statement for sweep, pivot and order propositions, witness and adjacency examples. Read scoring details R3–5.
+- Establish v5.1 lint baseline from expanded source. Read R3 and rubric inventory. Use R5 as transfer (what the reader sees in a first skim; no delivery score).
+- Set up v5.2 edit area and expanded-source checks; confirm citations with project sources. Read text for exact examples and intro.
+- Baseline mathlint 9,746; check samples, summary before edits and attribution. Source metadata only for citations. Confirm case of degree/winding. Plan add labelled concrete yes/no contrast, short pair proof, pivot kernel example, capsule review.
+- Confirm Seven reference and exact Schur/trace conventions. Derive hand-checked opening contrast (3,2,1? use 1,1,1 vs 2,2,2) and pivot. Quantify A/F with rank-3. Record before scores in data, then revise.
+- Pivot trace 2,2,2 with (0,1,1,-1,1,-1), distinguished 4. Verify signs using actual pivot principal minors. Double triangle at start and in game. Separate sign-passing NO via double failure (rank-four example reversed to derive contradiction if yes). Confirm reference locators.
+- Explore 4-vertex sign-only nonexample: constant integer proof via two columns difference in radical at pair contact two would contradict strict gap applied to a real eigenrow combination in the hidden chamber. Determine explicit algebraic and linear constants. Verify pivot minor magnitudes by correct det.
+- Verified Seven metadata (v5 Thm 1.3), FN §4 Def 4.2 and §8 Def 8.1, Ne v2 Thm 1.1. Found direct sign-pass/no-frame contradiction: rank four, t²=7t−1, z−e1 radical and z=−s_x s_y x. Now lock baseline, per-criterion locations using rubric JSON.
+- Baseline locked R1=76.1 R2=72.0 R3=76.2 R4=61.7 weighted=74.46. Pass 1: architecture, examples, explicit intermediate statements and scopes.
+- Pass 1 expanded to 23 pages. Lint got noisier with new examples. Need compact §4 proof, §5 two functions and explicit proof steps, §6 helper, §8 barrier diagram, §9. Check root and cofactor example signs and references. Check layout after pass 2.
+- Pass 2 edit notation, disambiguate local proofs and frame hypotheses. Require explicit nonzero kernel in mono-or-epi, guarded semantics and sign proof. Check algebraic eigenrow once independently. Layout follow-up.
+- Notation decision: xi,eta for positive right eigenvectors, retain e+ and e- rows and show dual scaling convention. Check after edits with symbol search and render. Update proof and geometry.
+- Edit script stopped on a wrapped line. Re-run from pass 1 snapshot with whitespace-tolerant matching and check any misses.
+- p2: consistency in §§7–A. Fix sign conventions, tighten bounds with actual factors, chronological barrier diagram and readable lazy comparison specifications. Verify all captions and references.
+- Check state after second pass. Verify numerical examples, notation, proofs, then score and package.
+- Proof pass: §§2–4 inspect simultaneous order compatibility, source firing and pivot trace; compare definitions and versioned citations.
+- §§2–4 trace consistent by hand. Explicitly limit seed changes to acyclic starting point and distinguish simplex graph, vertex from evaluation at 1; fix broken asymptotic sign statement if needed. Review 5–7.
+- Existence proof: clarify first exception-free full round and per-label signs; use r-interval rather than repeated direction. Read precision, quotient and frame details carefully.
+- Checked rank-four eigenrow and radical by hand. Audit bit accounting on negative inputs and appendix bounds, then formalize example check script. Confirm grade gates.
+- Found potential extra conclusion: (2,m,m+1) has distance m. Check project credit before replacing closing question. Strengthen Example 8 by compatibility and forced selection via passing kernel. Check opening and authoritative assumptions.
+- Rank-three contrast already in docs/moonshots/forks/REPORT.md; prove by no-backtracking rule: only changing largest can decrease; any diversion makes a new strict largest, keeps triangle cyclic. Check BBH credit. Assess source of arithmetic bound for gap lemma and operation guards.
+- Verify exact identity z for example, first-column minor, selected order, eigenrow, K signs, and wall example. Record full check independent of solver.
+- Pass 3: add distance argument and strengthen the passing NO. Ensure labels unambiguous in sweep (zero swaps do not test equality); explain role of prioritization. Pin wall arithmetic and cofactor. Tie every example to checker.
+- Third build 25 pages; all 48 labels referenced. Need ensure diagrams have not split, numeric checks, scoring + archive. Compare metadata for ST paper. 
+- Check examples independently in standard Python: integer determinants via 0..n and pairs in quadratic ring, signed endpoints, source pivot trace, distance controls by BFS. Read original bibliography metadata to ensure FN/BBH and Tang. Inspect line break structure.
+- Checker failed on F; compare coefficients with exact interpolation before adjusting. Check paper vs expected values (F constants 0,12,-10), and rerun.
+- Confirmed F by direct congruence: wrong expected constant only in test, not paper. Correct checker, review pages 15/18/20 and legibility.
+- All exact checks pass. Copy transient page renders into review for workspace viewing. Remaining pass on layout and evidence.
+- Render inspection pages 15/18/20: diagram and radical example fit; mixed cycle wraps, algorithm straddles break. Improve pagination and exposition: separate top of §2, keep sweep algorithm together; strengthen precision lemma domain, cyclic-support notation and avoid spurious open question. Finish blind rescore using rubrics.
+- Fix 12 pt indent overfull on Algorithm 8.5, bad article introduced by recast (§2); move entire decision algorithm to next page. Recheck build and layout. Scoring report next.
+- Layout now clean 25 pp, 48/48 labels referenced; descriptor overflows fixed. Freeze manuscript for rubric comparison. Check edge cases in scoring before writing evidence and audit.
+- Rescore all 208 criteria. R1-A7 now N/A as §9 settles the word-length question; report common denominator sensitivity. R5 transfer-only. Check rationale for gates and R2/R4 below maximum.
+- Results paper 74.46→91.01, exposition compute from unrounded values. Generate scorecard, gates and R5 transfer notes; then clean archive test.
+- Created review/REPORT.md and scores.csv (208 criteria, 16 gates assessed; R5 transfer only). Clean packaging with no prior-version or software edits. Rebuild in a new directory and compare text.
+- Completed v5.2. ZIP 15 files, 275042 bytes. Clean extraction and rebuild: all PDF text and layout breaks match, no observed warnings, 25 pages. Independent exact examples incl. BFS m=1..10 pass. Scores recalculated from CSV: paper 74.5→91.0, exposition 67.7→88.2, no applicable gates detected. No v5.1, solver, or Lean changes. Next useful step is a human math check of §2/6 and §7.

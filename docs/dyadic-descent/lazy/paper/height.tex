@@ -1,0 +1,194 @@
+\section{One integer row, even on a wall}\label{sec:height}
+We now know $U$ but not the frame. To descend we need a row $w$ which,
+in some hidden simple basis, is positive on all the simples. The
+following construction uses the same pencil a second time. There is
+no test for proximity to a wall, and no need to distinguish two nearby
+walls from coincident ones. We first bound the size of \emph{one} unknown
+basis using a counting argument. The bound travels around the whole
+period. The algorithm can therefore use a fixed direction with a small
+one-sided perturbation.
+
+\subsection{A rank-one matrix fixes the relative sign}
+Define
+\begin{equation}\label{eq:K}
+          K(U)=-U\T\adj(U+\rho U\T)U .
+\end{equation}
+Use its first column transposed and its first row, with one sign change:
+\[
+      A=K(U)_{\bullet 1}\T,\qquad F=\sgn(K(U)_{11})\,K(U)_{1\bullet},
+           \qquad h(s)=A+sF .
+\]
+On positive inputs all these entries of $K$ are nonzero, as we show
+next. On other inputs reject a zero pivot $K(U)_{11}$.
+
+\begin{lemma}\label{lem:rankone}
+For a frame $U=L\T E L$ in a connected indefinite system,
+\[
+ K(U)=L\T K(E)L,\qquad K(E)=-\alpha(e^+)\T e^-\quad(\alpha>0).
+\]
+In particular $A\T F=|K(U)_{11}|K(U)$ and for some $a_0,b_0>0$ and
+$\epsilon\in\{1,-1\}$,
+\[
+                  \epsilon h(s)L^{-1}=a_0e^+-s b_0 e^- .
+\]
+\end{lemma}
+\begin{proof}
+The adjugate transforms by inverse congruence since $\det L=\pm1$.
+The adjugate of $E+\rho E\T$ is $\alpha c a\T$ by the two kernel lines.
+Differentiation of the determinant gives
+$f'(\rho)=\alpha a\T E\T c=\alpha e^+a$. Both $f'(\rho)$ and $e^+a$ are
+positive, the former because $f$ is monic with a simple largest real
+zero. This gives the formula. Neither row vanishes on a frame column
+by Corollary~\ref{cor:tail}. The factorization of $A\T F$ follows by
+rank one. Its negative sign in hidden coordinates makes the two factors
+oppositely scaled as claimed.
+\end{proof}
+
+\subsection{A gap somewhere in the period}
+Divide $[1,\rho^2]$ into $n+1$ equal parts, with midpoints
+\begin{equation}\label{eq:grid}
+       s_j=1+(2j+1)\delta,\qquad
+       \delta=\frac{\rho^2-1}{2(n+1)},\qquad 0\le j\le n.
+\end{equation}
+For $h(s)$ the chamber parameter in Lemma~\ref{lem:chamber} is
+$u=s b_0/a_0$. Despite this unknown scale, there are at most $n$ wall
+values in the \emph{open} interval: each of $n$ geometric progressions
+has ratio $\rho^2$. At least one part has no wall in its interior. A
+wall on its boundary does not matter.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(410,78)
+\put(169,36){\color{ink!12}\rule{76pt}{19pt}}
+\put(17,45){\rule{380pt}{.65pt}}
+\multiput(17,38)(76,0){6}{\rule{.6pt}{14pt}}
+\put(17,62){\makebox(0,0){$1$}}
+\put(397,62){\makebox(0,0){$\rho^2$}}
+\put(41,45){\makebox(0,0){$\bullet$}}
+\put(132,45){\makebox(0,0){$\bullet$}}
+\put(263,45){\makebox(0,0){$\bullet$}}
+\put(347,45){\makebox(0,0){$\bullet$}}
+\put(207,45){\makebox(0,0){\color{ink}$\blacklozenge$}}
+\put(207,65){\makebox(0,0){\small\color{ink}bound one basis here}}
+\put(22,45){\makebox(0,0){\color{ink}$\blacktriangle$}}
+\put(22,26){\makebox(0,0)[l]{\small\color{ink}use this side of $1$}}
+\put(22,6){\makebox(0,0)[l]{\small $\bullet$ wall\qquad
+$\color{ink}\blacklozenge$ midpoint of an empty part\qquad
+$\color{ink}\blacktriangle$ chosen direction}}
+\end{picture}
+\par\smallskip
+\small Schematic for $n=4$. Only the proof uses the unknown wall positions.
+\end{center}
+
+Fix such a midpoint $s$. Use the same new simple basis throughout the
+interior of its part. Write $E'$ for its Euler matrix, and $L'$ for
+the frame in that basis, so $U=(L')\T E'L'$. Negate the entire frame
+if necessary to absorb $\epsilon$. If $X=A(L')^{-1}$ and $Y=F(L')^{-1}$,
+then for every $i$
+\begin{equation}\label{eq:key}
+ H_i=X_i+sY_i>0,\qquad H_i\ge\delta |Y_i|,\qquad
+ X_iY_i=|K(U)_{11}|\,K(E')_{ii}\ne0 .
+\end{equation}
+The inequality follows by taking limits from the interior at both ends.
+For the last identity, take the diagonal in
+\[
+   X\T Y=(L')^{-T} A\T F(L')^{-1}=|K(U)_{11}| K(E').
+\]
+Nonvanishing follows from Lemma~\ref{lem:rankone}, applied also to
+the identity frame of $E'$.
+This is the point of using the
+adjugate: neither factor on the left is directly observable, but their
+product involves no unknown change-of-basis entries.
+
+\subsection{Bounding an unseen basis}
+Here are deliberately loose bounds to specify a uniform algorithm.
+Let $\beta=\max|b_{ij}|$ and put
+\[
+       D=(2n(1+\beta))^{2n},\qquad H=D^{5n},\qquad T=H^{n+3} .
+\]
+Here $n$ is the component size. We are on a cyclic component, so $n\ge3$ and $\beta\ge1$.
+\begin{lemma}\label{lem:margin}
+For the chosen midpoint, $\min_i H_i\ge T^{-1}$,
+$\|h(s)\|_\infty\le T$, and every entry of $(L')^{-1}$ is at most $T^3$
+in absolute value.
+\end{lemma}
+\begin{proof}
+Expansion of $f(t)=\det(U+tU\T)$ bounds its coefficients by $\sqrt D$,
+so each conjugate of $\rho$ has modulus at most $D$ by the monic root
+bound. Also $|E'_{ij}|\le D$: for $E'=I-N'$ the path series gives
+\[
+   -n+\sum_{i<j}(N'_{ij})^2\le\tr(-(E')^{-1}(E')\T)=-[t^{n-1}] f(t).
+\]
+At any embedding, entries in either pencil are bounded by $2D^2$.
+Consequently entries of $K(U),K(E')$ are algebraic integers of modulus
+at most $n^2D^2(n-1)!(2D^2)^{n-1}\le H$ at every embedding. Each nonzero
+one has modulus at least $H^{1-n}$ here: the product over the at most
+$n$ embeddings of $\Q(\rho)$ is a nonzero rational integer. Indeed,
+these entries are in $\Z[\rho]$; multiplication in the power basis modulo
+the monic minimal polynomial has integral matrix with that product as
+determinant. Likewise
+$\rho-1\ge(2D)^{1-n}$, so $\delta\ge H^{-1}$.
+
+Now $\|h(s)\|_\infty\le(1+D^2)H\le T$. By~\eqref{eq:key},
+\[
+ H^{2-2n}\le |X_iY_i|\le (1+s/\delta)H_i^2/\delta
+                              \le H^4 H_i^2 .
+\]
+This gives the asserted lower bound. Each column of $L'$ has one sign;
+since $h(s)=(H_i)_i L'$, its absolute column sum is at most $T^2$.
+Finally $(L')^{-1}=U^{-1}(L')\T E'$ and the row sums of $|U^{-1}|$
+are at most $(1+\beta)^{n-1}$ by the triangular path expansion. This
+proves the inverse bound.
+\end{proof}
+
+Already this proves that $n+1$ integer trials suffice: for the good
+midpoint $\lfloor T^5h(s)\rfloor (L')^{-1}$ has entries at least
+$T^4-nT^3>0$. The next step removes the search.
+
+\subsection{Transport the bound, not the algorithm}
+\begin{theorem}[one-sided rounding]\label{thm:single}
+Put $R=T^{6n}$. Compute just one integer row, with coordinatewise floors:
+\begin{equation}\label{eq:round}
+          \boxed{w=\big\lfloor R^2(A+F)+RF\big\rfloor.}
+\end{equation}
+On a positive instance there is a frame $U=L_0\T E_0L_0$ such that
+$wL_0^{-1}$ is strictly positive. On every input reaching this step the
+entries of $w$ have $O(n^4\log(2n(1+\beta)))$ bits.
+\end{theorem}
+\begin{proof}
+Starting in the chamber of the good midpoint, decrease $s$ toward $1$
+from above. For the chamber immediately to the right of $1$, we need at
+most $n$ additional sink moves. Indeed, take $s_0>1$ sufficiently close
+to $1$ and put $u_0=s_0 b_0/a_0$. Lower a maximum ratio whenever it is
+above $u_0$. Each such ratio starts below $s b_0/a_0<\rho^2 u_0$ and
+therefore needs only one division by $\rho^2$. No ratio ends below
+$u_0/\rho^2$. Ties at a maximum are nonadjacent by the strict edge bound.
+The resulting basis works for all sufficiently small $s_0-1>0$.
+
+Call the resulting frame $L_0$. Each step right multiplies the inverse
+frame by a simple reflection (and possibly a permutation). The maximum
+absolute entry grows by at most $1+nD$ per step, since only the
+orientation changes. As $(1+nD)^n\le T$, every entry of $L_0^{-1}$ is
+at most $T^4$ in absolute value. Put
+\[
+       x=(A+F)L_0^{-1},\qquad y=FL_0^{-1}.
+\]
+For each $i$, $x_i+\epsilon y_i>0$ for all sufficiently small
+$\epsilon>0$. Thus $x_i>0$ or $x_i=0$ and $y_i>0$. This is the only
+information about the actual wall at $1$ that we need.
+
+The entries of both rows are algebraic integers, with all conjugates of
+modulus at most $2nHT^4\le T^5$. Hence each nonzero entry has modulus
+at least $T^{-5(n-1)}$. If $x_i=0$, then $Ry_i\ge T^{n+5}$. If $x_i>0$,
+then $R^2x_i+Ry_i\ge R(T^{n+5}-T^5)$. Either bound exceeds $nT^4$,
+the maximum error from taking floors before multiplying by $L_0^{-1}$.
+Finally $|w_i|\le 3R^2 H+1$ even without a frame, by the bounds on the
+observed pencil. This gives the claimed bit length.
+\end{proof}
+
+Thus we need neither the good midpoint nor any wall location. The row
+$w$ is an exact functional in its own right. The descent does not have
+to track the error in approximating an algebraic row. Any coordinatewise
+rounding with error at most one also works. We can likewise round the
+scale $R$ itself up to a power of two: the margin proof works for any
+larger scale and this changes its bit length by at most one.

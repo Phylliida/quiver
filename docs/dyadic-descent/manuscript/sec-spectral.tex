@@ -1,0 +1,212 @@
+\section{Perron data, frames, and the two-test certificate}\label{sec:spectral}
+
+This section proves the criterion by which the algorithm answers \YES{} on wild components (Theorem~\ref{thm:twotest}). We need only the largest \emph{real} eigenvalue and the eventual signs of orbits of real roots. Rather than invoke the full spectral-radius theorem of Ringel~\cite{Ri94}, we derive these facts from the Perron--Frobenius theorem for irreducible nonnegative matrices and the root signs.
+
+\subsection{Wild quivers}\label{sec:wild}
+A connected acyclic quiver $Q$ is \emph{wild} if $\Phi_Q$ has an eigenvalue of modulus $>1$.
+
+\begin{lemma}\label{lem:psdcox}
+If $C_Q$ is positive semidefinite, every eigenvalue of $\Phi_Q$ has modulus $1$. So a wild quiver has an indefinite symmetric form.
+\end{lemma}
+
+\begin{proof}
+Each simple reflection fixes the radical $R=\ker C_Q$ pointwise, since $\ip{x}{e_i}=0$ for $x\in R$. So $\Phi_Q$ fixes $R$ pointwise, and on $\R^n/R$ it preserves the positive definite form induced by $C_Q$. It therefore acts there by an orthogonal map. All eigenvalues of $\Phi_Q$ have modulus $1$.
+\end{proof}
+
+Suppose now that $Q_0$ is connected and upper labelled, with $E_0=I-N^0$
+and $C_{Q_0}$ not positive semidefinite. Write $\Phi=\Phi_{Q_0}$.
+For $t\ge1$ consider the nonnegative matrix
+\[
+ H(t)=\frac{tN^0+(N^0)^T}{1+t},\qquad
+ (1+t)(I-H(t))=tE_0+E_0^T.
+\]
+Its support contains both directions of each edge, so it is irreducible.
+At $t=1$ its spectral radius is greater than one since
+$2(I-H(1))=C_{Q_0}$ has a negative direction. As $t\to\infty$, the
+radius tends to zero since $N^0$ is nilpotent. By continuity there is a
+last value $\rho>1$ at which the radius is one. At that value $H(\rho)$
+has positive right and left eigenvectors $y^+$ and $(y^-)^T$ for $1$,
+unique up to scaling, by Perron--Frobenius. The pencil identity and its
+transpose give
+\[
+ \Phi y^+=\rho y^+,\qquad \Phi y^-=\rho^{-1} y^- .
+\]
+For $t>\rho$ the radius is less than one, so $\rho$ is the largest real
+eigenvalue of $\Phi$. Its eigenspace has dimension one. To rule out a
+Jordan block, we compare the ratios $\theta_i=y^-_i/y^+_i$ along arrows.
+
+\subsection{The arrow inequality}
+\begin{theorem}[arrow inequality]\label{thm:arrow}
+For every arrow $k\to l$ of $Q_0$: $\theta_k<\theta_l<\rho^2\theta_k$.
+\end{theorem}
+
+\begin{proof}
+Write $a=y^+$, $c=y^-$, $H=\rho N^0+(N^0)^T$ and $g(k,l)=c_kH_{kl}a_l\ge0$. The eigen-equations $E_0\Phi y^\pm=-E_0^Ty^\pm$ read $(1+\rho)a_k=\sum_jN^0_{jk}a_j+\rho\sum_jN^0_{kj}a_j$ and $(1+\rho^{-1})c_k=\sum_jN^0_{jk}c_j+\rho^{-1}\sum_jN^0_{kj}c_j$. Multiplying the first by $c_k$ and the second by $\rho a_k$ gives the two \emph{conservation laws}
+\[
+\textstyle\sum_lg(i,l)=(1+\rho)a_ic_i=\sum_lg(l,i)\qquad(i\in[n]).
+\]
+This flow turns the comparison of eigenvector coordinates into a local
+inequality. For an arrow $k\to l$ of multiplicity $b$, $g(k,l)=\rho bc_ka_l$ and $g(l,k)=bc_la_k$, so $g(k,l)\,g(l,k)=\rho b^2a_kc_ka_lc_l$, and the two inequalities to be proved read $g(k,l)<\rho\,g(l,k)$ and $g(l,k)<\rho\,g(k,l)$. So it suffices to show that the maximum $T$ of the ratios $g(j,i)/g(i,j)$, over ordered pairs $(i,j)$ joined by an edge, is less than $\rho$. Suppose $T\ge\rho$, attained at $(i,j)$, with multiplicity $b$.
+
+At the vertex $i$ put $x_l=g(i,l)$ and $r_l=g(l,i)/g(i,l)\in[1/T,T]$ for the neighbours $l$ of $i$; then $r_j=T$, and the conservation laws say $\sum_lx_l=\sum_lr_lx_l=K_i:=(1+\rho)a_ic_i$. Hence
+\[
+K_i=\textstyle\sum_lr_lx_l\ \ge\ Tx_j+T^{-1}(K_i-x_j),
+\]
+that is, $(1+T)\,g(i,j)\le K_i$, with equality only if $r_l=1/T$ for every neighbour $l\ne j$. At $j$ instead use $x_l=g(l,j)$ and $r_l=g(j,l)/g(l,j)$,
+so $x_i=g(i,j)$ and $r_i=T$. Conservation again gives $(1+T)\,g(i,j)\le K_j$. Multiplying, and using $T\,g(i,j)^2=g(i,j)g(j,i)=\rho b^2a_ic_ia_jc_j$,
+\[
+\frac{(1+T)^2}{T}\,\rho\,b^2\le(1+\rho)^2 .
+\]
+As $(1+T)^2/T$ is increasing for $T\ge1$, this forces $b=1$, $T=\rho$, and equality in both inequalities. Equality at $i$ means that every edge $\{i,l\}$ also attains the maximal ratio (in the direction $(l,i)$), and the same holds at $j$. Repeating the argument along these edges and using connectivity, every edge has multiplicity $1$ and attains ratio $\rho$, and $a_kc_k=:G$ is the same for all $k$. Then each edge at $k$ contributes $(g(k,l),g(l,k))\in\{(G,\rho G),(\rho G,G)\}$. If $\alpha$ edges at $k$ are of the first kind and $\beta$ of the second, the conservation laws give $\alpha+\beta\rho=1+\rho=\alpha\rho+\beta$, so $\alpha=\beta=1$. Every vertex has exactly two neighbours, each joined by a single edge, and the underlying graph is a cycle. Its symmetric form $\ip xx_0=\sum_{\text{edges }\{i,j\}}(x_i-x_j)^2$ is positive semidefinite, contradicting our hypothesis on $C_{Q_0}$.
+\end{proof}
+
+\begin{theorem}[real spectral data]\label{thm:ringel}
+For a connected acyclic quiver, wildness is equivalent to the symmetric
+form not being positive semidefinite. In this case the largest real
+eigenvalue $\rho$ exceeds $1$. Both $\rho$ and $\rho^{-1}$ are simple,
+with strictly positive right eigenvectors $y^+$ and $y^-$, respectively.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:psdcox} and the pencil argument only simplicity remains.
+With $a=y^+$ and $c=y^-$, multiply $(1+\rho)a=(\rho N^0+(N^0)^T)a$
+on the left by $c^T$. Rearranging gives
+\[
+ c^TE_0a=\frac{a^TN^0c-c^TN^0a}{1+\rho}
+ =\frac{\sum_{k<l}N^0_{kl}a_ka_l(\theta_l-\theta_k)}{1+\rho}>0
+\]
+by Theorem~\ref{thm:arrow}. There is at least one edge. Since $\Phi$
+preserves the Euler form, $c^TE_0$ is a left eigenvector for $\rho$.
+It annihilates the image of $\Phi-\rho I$, but not $a$, so no Jordan
+chain has length two. Reciprocity gives simplicity of $\rho^{-1}$.
+\end{proof}
+
+\subsection{Perron functionals}\label{sec:perronfun}
+Fix a connected wild upper labelled quiver $Q$. Write $E=E_Q$,
+$\chi=\chi_E$ and $\Phi=\Phi_Q$. Choose $\rho,y^\pm$ as in
+Theorem~\ref{thm:ringel}. The \emph{Perron functionals} are
+\[
+\ell^+=\chi(y^-,\cdot),\qquad \ell^-=\chi(y^+,\cdot),\qquad p=-\ell^+,\qquad q=-\ell^-.
+\]
+
+\begin{lemma}\label{lem:perron}
+\begin{enumerate}[label=(\alph*)]
+\item $\ell^+\circ\Phi=\rho\,\ell^+$ and $\ell^-\circ\Phi=\rho^{-1}\ell^-$; the left $\rho^{\pm1}$-eigenspaces of $\Phi$ are the lines $\R\ell^\pm$.
+\item $p(P_i)=\rho^{-1}y^-_i>0$ and $q(P_i)=\rho\,y^+_i>0$. Hence $p(\Phi^mP_i)=\rho^{m-1}y^-_i>0$ and $q(\Phi^mP_i)=\rho^{1-m}y^+_i>0$ for all $m\in\Z$.
+\item For $m\ge1$, $\Phi^mP_i\in-\Dl^+$.
+\item If $x$ is a real root and $\ell^+(x)\ne0$, then $\Phi^m x$ has the sign of $\ell^+(x)$ for all sufficiently large $m$. If $\ell^-(x)\ne0$, then $\Phi^{-m}x$ eventually has the sign of $-\ell^-(x)$. In both assertions the norm tends to infinity.
+\item $\ell^+(y^+)>0$, $\ell^-(y^-)<0$, and $\chi(y^+,y^-)=-\rho\,\chi(y^-,y^+)<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:coxeter}(a), $\chi(y^-,\Phi x)=\chi(\Phi^{-1}y^-,x)=\rho\,\chi(y^-,x)$, and similarly for $\ell^-$. The eigenvalues $\rho^{\pm1}$ are simple, so their left eigenspaces are lines, and $\ell^\pm\ne0$ because $\chi$ is nondegenerate.
+
+(b) By Lemma~\ref{lem:coxeter}(a), $\chi(y^-,P_i)=-\chi(P_i,\Phi y^-)=-\rho^{-1}\chi(P_i,y^-)=-\rho^{-1}y^-_i$, since $\chi(P_i,x)=x_i$. Likewise $\chi(y^+,P_i)=-\rho\,y^+_i$. The rest follows from (a).
+
+(c) $\Phi P_i=-I_i\in-\Dl^+$ by Lemma~\ref{lem:inv}. Suppose $x=\Phi^mP_i\in-\Dl^+$ with $m\ge1$. By Lemma~\ref{lem:inv}, $\Phi x=-\Phi(-x)$ is positive only if $-x=P_j$ for some $j$. But $p(x)>0$ by (b), while $p(-P_j)<0$. So $\Phi x\in-\Dl^+$, and (c) follows by induction.
+
+(e) The proof of Theorem~\ref{thm:ringel} gave $\ell^+(y^+)>0$.
+By Lemma~\ref{lem:coxeter}(a), $\ell^-(y^-)=-\rho\ell^+(y^+)$.
+
+(d) First the signs stabilize. In a forward orbit a change of sign
+can occur only at $\pm P_i$ by Lemma~\ref{lem:inv}; after that (c)
+prevents any further change. This holds on the whole two-sided orbit,
+so it holds going backwards as well.
+
+We explain how to read the eventual sign without assuming spectral
+dominance. Write $T=\Phi$ or $\Phi^{-1}$, with corresponding right and
+left eigenvectors $y,\ell$ for $\rho$. In either case the largest real
+eigenvalue is $\rho$ by reciprocity. Shift the orbit and if necessary
+negate it, obtaining a root $z$ with $T^jz\ge0$ for every $j\ge0$.
+Consider the rational vector function
+\[
+ F(r)=(I-rT)^{-1}z=\sum_{j\ge0}r^j T^j z .
+\]
+The series converges for $0\le r<1/\rho$. Indeed, a scalar rational
+function with nonnegative Taylor coefficients and finite radius of
+convergence $R>0$ must have a pole at $R$. Otherwise choose $b<R$
+positive so close to $R$ that the Taylor series about $b$ converges at
+some $d>R$ (there are only finitely many poles). Expanding its derivatives
+at $b$ in the original series and summing in the opposite order is
+legitimate by nonnegativity. The binomial formula then gives convergence
+of the original series at $d$, a contradiction. Here there is no positive
+pole below $1/\rho$.
+
+Consequently $F(r)\ge0$ on that interval. Splitting off the invariant
+line $\R y$ along $\ker\ell$, on which $\rho$ is not an eigenvalue, gives
+\[
+ 0\le\lim_{r\uparrow 1/\rho}(1-r\rho)F(r)=y\,\ell(z)/\ell(y).
+\]
+Thus a nonzero $\ell(z)$ has the sign of $\ell(y)$. Undo the shift and
+sign change, and use (e). Finally $|\ell(T^m x)|=\rho^m|\ell(x)|$
+forces the asserted growth.
+\end{proof}
+
+\subsection{Frames}\label{sec:frames}
+\begin{definition}[frames]\label{def:frame}
+Let $U$ be upper unitriangular and $Q$ an upper labelled acyclic quiver. A \emph{frame} of $(U,Q)$ is a matrix $L\in\Z^{n\times n}$ with $L^TE_QL=U$ whose columns $Le_1,\dots,Le_n$ are real roots of $Q$.
+\end{definition}
+
+The transport map of a seed order (Corollary~\ref{cor:seedorder}) is a frame of $(U(B^t,\sigma),Q_0)$. Frames are the central objects of the paper: the descent of Section~\ref{sec:descent} constructs one, and the selection of Section~\ref{sec:select} is formulated in terms of them.
+
+\begin{lemma}\label{lem:frame}
+Let $L$ be a frame of $(U,Q)$, $\Phi=\Phi_Q$.
+\begin{enumerate}[label=(\alph*)]
+\item $L\in GL_n(\Z)$, $\Phi L=Lc_U$, and $L(\Dl_U)\subseteq\Dl_Q$.
+\item $\Phi^jL$ is a frame of $(U,Q)$ for every $j\in\Z$.
+\item $c_U$ and $\Phi$ have the same characteristic polynomial.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Taking determinants, $\det(L)^2=1$. Lemma~\ref{lem:coxeter}(c) gives $\Phi L=Lc_U$, and Lemma~\ref{lem:transport} gives $L(\Dl_U)\subseteq\Dl_Q$. (b) $\Phi$ preserves $\chi_{E_Q}$, and $\Phi=s_1\cdots s_n\in W_Q$ maps $\Dl_Q$ to itself. (c) follows from (a).
+\end{proof}
+
+\begin{lemma}[the two Perron coefficients]\label{lem:ab}
+Let $Q$ be connected, wild and upper labelled, let $L$ be a frame of $(U,Q)$, and let $\lambda_\pm$ be nonzero left eigenvectors of $c_U$ for $\rho^{\pm1}$. Then there are real numbers $a_+,a_-\neq0$ with
+\[
+\ell^+\circ L=a_+\lambda_+,\qquad \ell^-\circ L=a_-\lambda_-,
+\]
+and
+\[
+\lambda_\pm U^{-1}\lambda_\pm^T=0,\qquad a_+a_-\cdot\lambda_+U^{-1}\lambda_-^T=\chi(y^+,y^-)<0,\qquad a_+a_-\cdot\lambda_-U^{-1}\lambda_+^T=\chi(y^-,y^+)>0.
+\]
+In particular $(\lambda_++\lambda_-)U^{-1}(\lambda_++\lambda_-)^T=(1-\rho)\,\chi(y^-,y^+)/(a_+a_-)$ is nonzero, and it is positive if and only if $a_+a_-<0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:frame}(a) and Lemma~\ref{lem:perron}(a), $(\ell^+\circ L)\,c_U=\ell^+\Phi L=\rho\,(\ell^+\circ L)$, and $\ell^+\circ L\ne0$ because $L$ is invertible. By Lemma~\ref{lem:frame}(c), $\rho$ is a simple eigenvalue of $c_U$, so its left eigenspace is the line $\R\lambda_+$. The same argument applies to $\ell^-$. From $U=L^TEL$ we get $LU^{-1}L^T=E^{-1}$. Writing $\ell^\pm$ as the rows $(y^\mp)^TE$,
+\[
+(\ell^+L)\,U^{-1}(\ell^-L)^T=(y^-)^TE\,E^{-1}E^Ty^+=\chi(y^+,y^-),
+\]
+and in the same way $(\ell^-L)U^{-1}(\ell^+L)^T=\chi(y^-,y^+)$ and $(\ell^\pm L)U^{-1}(\ell^\pm L)^T=\chi(y^\mp,y^\mp)$. For an eigenvector $x$ of $\Phi$ with eigenvalue $\mu\ne-1$, $\chi(x,x)=-\chi(x,\Phi x)=-\mu\,\chi(x,x)$ by Lemma~\ref{lem:coxeter}(a), so $\chi(x,x)=0$. The signs come from Lemma~\ref{lem:perron}(e), and the last formula is the sum of the four terms.
+\end{proof}
+
+\subsection{The two-test certificate}\label{sec:twotest}
+The algorithm certifies a wild component with two tests at one order: a sign test on an eigenvector, and a frame produced by the descent.
+
+\begin{definition}[sign test]\label{def:signtest}
+Let $U$ be upper unitriangular and $\lambda$ a real row vector. The \emph{sign test} passes for $(U,\lambda)$ if $\lambda$ has no zero entry and $\StOk(U,\eta\sgn\lambda)$ holds for some $\eta\in\{\pm1\}$, where $(\sgn\lambda)_a=\sgn\lambda(e_a)$.
+\end{definition}
+
+\begin{theorem}[two-test certificate]\label{thm:twotest}
+Let $B$ be a quiver, $\sigma$ an order and $U=U(B,\sigma)$. Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item $V$ is an upper unitriangular matrix with $V_{ab}\le0$ for $a<b$, the quiver $Q=V^T-V$ is connected, and there is a frame $L$ of $(U,Q)$, so that $E_Q=V$;
+\item $c_U$ has a real eigenvalue $\rho>1$ that is its largest real eigenvalue, and the sign test passes for $(U,\lambda_+)$, where $\lambda_+$ is a nonzero left eigenvector of $c_U$ for $\rho$.
+\end{enumerate}
+Then $B$ is mutation equivalent to the acyclic quiver $Q$.
+\end{theorem}
+
+\begin{proof}
+$Q$ is upper labelled because $V$ is obtuse. By Lemma~\ref{lem:frame}(c), $\Phi=\Phi_Q$ has the eigenvalue $\rho>1$, so $Q$ is wild (and its symmetric form is indefinite, Lemma~\ref{lem:psdcox}). The largest real eigenvalue of $\Phi$ is precisely $\rho$, so Theorem~\ref{thm:ringel} and Lemma~\ref{lem:ab} apply: $\ell^+\circ L=a_+\lambda_+$ with $a_+\ne0$.
+
+Let $x_k=Le_k\in\Dl_Q$. Then $\ell^+(x_k)=a_+\lambda_+(e_k)\ne0$.
+By Lemma~\ref{lem:perron}(d), for all sufficiently large $m$ and every $k$,
+$\Phi^m x_k$ has sign $\sgn(a_+)\sgn\lambda_+(e_k)$.
+Let $\eta$ be the sign of the sign test and $g=\eta\sgn(a_+)$. The vectors $r_k=g\,\Phi^mx_k$ are real roots of $Q$ with signs $\eta\sgn\lambda_+(e_k)$, and $\StOk(U,\eta\sgn\lambda_+)$ holds. Lemma~\ref{lem:shift} concludes.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:twotest} uses neither the selection theory of Section~\ref{sec:select} nor the descent's correctness proof: it only needs \emph{some} frame. This is why the \YES{} answers of the algorithm are sound on every input, whatever the outcome of the earlier steps (Section~\ref{sec:decide}). The converse, that a mutation-acyclic wild $B$ has an order where both tests can be passed, is the content of Sections~\ref{sec:perrongeom}--\ref{sec:heights}.
+\end{remark}

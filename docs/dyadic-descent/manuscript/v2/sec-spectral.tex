@@ -1,0 +1,185 @@
+\section{Finding two useful eigenrows}\label{sec:spectral}
+We can apply a common power of the Coxeter transformation to all the
+columns of a frame without changing their Euler Gram matrix. The shifted certificate of Section~\ref{sec:ST}
+asks whether some common power gives the right signs. We will read the
+eventual signs from a single left eigenvector. A second left eigenvector
+will help turn those signs into useful heights.
+
+Here we construct the two rows on an acyclic quiver. The frame transports
+them to the matrix $U$ that we actually know. Only the largest \emph{real}
+eigenvalue matters; we will not need the full spectral-radius theorem of
+Ringel~\cite{Ri94}.
+
+\subsection{Wild quivers}\label{sec:wild}
+A connected acyclic quiver $Q$ is \emph{wild} if $\Phi_Q$ has an eigenvalue of modulus $>1$.
+
+\begin{lemma}\label{lem:psdcox}
+If $C_Q$ is positive semidefinite, every eigenvalue of $\Phi_Q$ has modulus $1$. So a wild quiver has an indefinite symmetric form.
+\end{lemma}
+
+\begin{proof}
+Each simple reflection fixes the radical $R=\ker C_Q$ pointwise, since $\ip{x}{e_i}=0$ for $x\in R$. So $\Phi_Q$ fixes $R$ pointwise, and on $\R^n/R$ it preserves the positive definite form induced by $C_Q$. It therefore acts there by an orthogonal map. All eigenvalues of $\Phi_Q$ have modulus $1$.
+\end{proof}
+
+Suppose now that $Q_0$ is connected and upper labelled, with $E_0=I-N^0$
+and $C_{Q_0}$ not positive semidefinite. Write $\Phi=\Phi_{Q_0}$.
+For $t\ge1$ consider the nonnegative matrix
+\[
+ H(t)=\frac{tN^0+(N^0)^T}{1+t},\qquad
+ (1+t)(I-H(t))=tE_0+E_0^T.
+\]
+The point of this change of matrices is that $\Phi$ can have negative
+entries, but $H(t)$ has none. Its support contains both directions of each edge, so it is irreducible.
+At $t=1$ its spectral radius is greater than one since
+$2(I-H(1))=C_{Q_0}$ has a negative direction. As $t\to\infty$, the
+radius tends to zero since $N^0$ is nilpotent. By continuity there is a
+last value $\rho>1$ at which the radius is one. At that value $H(\rho)$
+has positive right and left eigenvectors $y^+$ and $(y^-)^T$ for $1$,
+unique up to scaling, by Perron--Frobenius. Thus $(\rho E_0+E_0^T)y^+=0$ and
+$(E_0+\rho E_0^T)y^-=0$. Multiplication by $E_0^{-1}$ gives
+\[
+ \Phi y^+=\rho y^+,\qquad \Phi y^-=\rho^{-1} y^- .
+\]
+For $t>\rho$ the radius is less than one, so $\rho$ is the largest real
+eigenvalue of $\Phi$. Its eigenspace has dimension one. To rule out a
+Jordan block, we compare the ratios $\theta_i=y^-_i/y^+_i$ along arrows.
+
+\subsection{The arrow inequality}
+The quotient of the two eigenvector entries gives a number at each
+vertex. The key fact is local: across an arrow the quotient increases,
+but never by a factor as large as $\rho^2$. This upper limit will let us
+reverse an arrow by changing a single quotient. The strict increase will
+also show that $\rho$ is simple.
+
+\begin{theorem}[arrow inequality]\label{thm:arrow}
+For every arrow $k\to l$ of $Q_0$: $\theta_k<\theta_l<\rho^2\theta_k$.
+\end{theorem}
+
+\begin{proof}
+We rescale $H(\rho)$ by $1+\rho$ to work without fractions.
+Write $a=y^+$, $c=y^-$ and $H=\rho N^0+(N^0)^T$. Send a flow
+$g(k,l)=c_kH_{kl}a_l$ from $k$ to $l$. It can travel in both directions
+along an edge, regardless of the direction of the quiver arrow.
+Since $Ha=(1+\rho)a$ and $c^TH=(1+\rho)c^T$, the outgoing and incoming
+totals agree at every vertex:
+\[
+\textstyle\sum_lg(i,l)=(1+\rho)a_ic_i=\sum_lg(l,i)\qquad(i\in[n]).
+\]
+This flow turns the comparison of eigenvector coordinates into a local
+inequality. For an arrow $k\to l$ of multiplicity $b$, $g(k,l)=\rho bc_ka_l$ and $g(l,k)=bc_la_k$, so $g(k,l)\,g(l,k)=\rho b^2a_kc_ka_lc_l$, and the two inequalities to be proved read $g(k,l)<\rho\,g(l,k)$ and $g(l,k)<\rho\,g(k,l)$. \par\smallskip
+\noindent\emph{Control the worst edge.} It suffices to show that the maximum $T$ of the ratios $g(j,i)/g(i,j)$, over ordered pairs $(i,j)$ joined by an edge, is less than $\rho$. Suppose $T\ge\rho$, attained at $(i,j)$, with multiplicity $b$.
+
+At the vertex $i$ put $x_l=g(i,l)$ and $r_l=g(l,i)/g(i,l)\in[1/T,T]$ for the neighbours $l$ of $i$; then $r_j=T$, and the conservation laws say $\sum_lx_l=\sum_lr_lx_l=K_i:=(1+\rho)a_ic_i$. Hence
+\[
+K_i=\textstyle\sum_lr_lx_l\ \ge\ Tx_j+T^{-1}(K_i-x_j),
+\]
+that is, $(1+T)\,g(i,j)\le K_i$, with equality only if $r_l=1/T$ for every neighbour $l\ne j$. At $j$ instead use $x_l=g(l,j)$ and $r_l=g(j,l)/g(l,j)$,
+so $x_i=g(i,j)$ and $r_i=T$. Conservation again gives $(1+T)\,g(i,j)\le K_j$. Multiplying, and using $T\,g(i,j)^2=g(i,j)g(j,i)=\rho b^2a_ic_ia_jc_j$,
+\[
+\frac{(1+T)^2}{T}\,\rho\,b^2\le(1+\rho)^2 .
+\]
+As $(1+T)^2/T$ is increasing for $T\ge1$, this forces $b=1$, $T=\rho$, and equality in both inequalities. 
+
+\noindent\emph{Exclude equality.} Equality at $i$ means that every edge $\{i,l\}$ also attains the maximal ratio (in the direction $(l,i)$), and the same holds at $j$. Repeating the argument along these edges and using connectivity, every edge has multiplicity $1$ and attains ratio $\rho$, and $a_kc_k=:G$ is the same for all $k$. Then each edge at $k$ contributes $(g(k,l),g(l,k))\in\{(G,\rho G),(\rho G,G)\}$. If $\alpha$ edges at $k$ are of the first kind and $\beta$ of the second, the conservation laws give $\alpha+\beta\rho=1+\rho=\alpha\rho+\beta$, so $\alpha=\beta=1$. Every vertex has exactly two neighbours, each joined by a single edge, and the underlying graph is a cycle. Its symmetric form $\ip xx_0=\sum_{\text{edges }\{i,j\}}(x_i-x_j)^2$ is positive semidefinite, contradicting our hypothesis on $C_{Q_0}$.
+\end{proof}
+
+\begin{theorem}[real spectral data]\label{thm:ringel}
+For a connected acyclic quiver, wildness is equivalent to the symmetric
+form not being positive semidefinite. In this case the largest real
+eigenvalue $\rho$ exceeds $1$. Both $\rho$ and $\rho^{-1}$ are simple,
+with strictly positive right eigenvectors $y^+$ and $y^-$, respectively.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:psdcox} and the pencil argument only simplicity remains.
+With $a=y^+$ and $c=y^-$, multiply $(1+\rho)a=(\rho N^0+(N^0)^T)a$
+on the left by $c^T$. Rearranging gives
+\[
+ c^TE_0a=\frac{a^TN^0c-c^TN^0a}{1+\rho}
+ =\frac{\sum_{k<l}N^0_{kl}a_ka_l(\theta_l-\theta_k)}{1+\rho}>0
+\]
+by Theorem~\ref{thm:arrow}. There is at least one edge. Since $\Phi$
+preserves the Euler form, $c^TE_0$ is a left eigenvector for $\rho$.
+It annihilates the image of $\Phi-\rho I$, but not $a$, so no Jordan
+chain has length two. Reciprocity gives simplicity of $\rho^{-1}$.
+\end{proof}
+
+\subsection{Perron functionals}\label{sec:perronfun}
+Fix a connected wild upper labelled quiver $Q$. Write $E=E_Q$,
+$\chi=\chi_E$ and $\Phi=\Phi_Q$. Choose $\rho,y^\pm$ as in
+Theorem~\ref{thm:ringel}. The \emph{Perron functionals} are
+\[
+\ell^+=\chi(y^-,\cdot),\qquad \ell^-=\chi(y^+,\cdot),\qquad p=-\ell^+,\qquad q=-\ell^-.
+\]
+
+The \emph{projective classes} and \emph{injective classes} of $Q$ are
+\[
+P_i=E_Q^{-T}e_i,\qquad I_i=E_Q^{-1}e_i\qquad(i\in[n]).
+\]
+Since $E_Q=1-N$ with $N\ge0$ strictly upper triangular, $E_Q^{-1}=\sum_{r\ge0}N^r\ge0$, so $P_i,I_i\in\N^n$; and $\chi_{E_Q}(P_i,x)=x_i=\chi_{E_Q}(x,I_i)$. (They are the dimension vectors of the indecomposable projective and injective representations, but we do not need this.)
+
+In particular $\Phi P_i=-E^{-1}E^TE^{-T}e_i=-I_i$. Thinking of
+$E^{-1}$ as a path-count matrix, $P_i$ counts paths starting at $i$
+and $I_i$ counts paths ending at $i$, including the empty path.
+
+\begin{lemma}\label{lem:perron}
+\begin{enumerate}[label=(\alph*)]
+\item $\ell^+\circ\Phi=\rho\,\ell^+$ and $\ell^-\circ\Phi=\rho^{-1}\ell^-$; the left $\rho^{\pm1}$-eigenspaces of $\Phi$ are the lines $\R\ell^\pm$.
+\item $p(P_i)=\rho^{-1}y^-_i>0$ and $q(P_i)=\rho\,y^+_i>0$. Hence $p(\Phi^mP_i)=\rho^{m-1}y^-_i>0$ and $q(\Phi^mP_i)=\rho^{1-m}y^+_i>0$ for all $m\in\Z$.
+\item $\ell^+(y^+)>0$, $\ell^-(y^-)<0$, and
+$\chi(y^+,y^-)=-\rho\chi(y^-,y^+)<0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:coxeter}(a), $\chi(y^-,\Phi x)=\chi(\Phi^{-1}y^-,x)=\rho\,\chi(y^-,x)$, and similarly for $\ell^-$. The eigenvalues $\rho^{\pm1}$ are simple, so their left eigenspaces are lines, and $\ell^\pm\ne0$ because $\chi$ is nondegenerate.
+
+(b) By Lemma~\ref{lem:coxeter}(a), $\chi(y^-,P_i)=-\chi(P_i,\Phi y^-)=-\rho^{-1}\chi(P_i,y^-)=-\rho^{-1}y^-_i$, since $\chi(P_i,x)=x_i$. Likewise $\chi(y^+,P_i)=-\rho\,y^+_i$. The rest follows from (a).
+
+(c) The proof of Theorem~\ref{thm:ringel} gave $\ell^+(y^+)>0$.
+By Lemma~\ref{lem:coxeter}(a), $\ell^-(y^-)=-\rho\ell^+(y^+)$.
+\end{proof}
+
+\begin{example}[Two vertices and three arrows]\label{ex:three}
+For $1\xrightarrow{3}2$, put $d=(3+\sqrt5)/2$, so $d+d^{-1}=3$.
+Direct multiplication gives
+\[
+ E=\begin{pmatrix}1&-3\\0&1\end{pmatrix},\qquad
+ \Phi=\begin{pmatrix}8&-3\\3&-1\end{pmatrix},\qquad
+ \rho=d^2,\qquad y^+=\binom{d}{1},\quad y^-=\binom{1}{d} .
+\]
+Notice how the left eigenrows use the \emph{opposite} right eigenvectors:
+\[
+ \ell^+=(y^-)^TE=(1,-d^{-1}),\qquad
+ \ell^-=(y^+)^TE=(d,-d^2).
+\]
+Neither row alone is positive on both simple roots. This already acyclic
+example lets us see the calculations of the next two sections without
+large matrices. The algorithm itself would accept it immediately.
+\end{example}
+
+\subsection{Transporting eigenrows through a frame}
+Our algorithm computes eigenrows of $c_U$, not of the unknown $\Phi_Q$.
+Eigenrows are determined only up to scale, even up to sign. The next
+calculation gives an observable way of fixing their \emph{relative} sign.
+We will also use its product identity in the rounding proof.
+
+\begin{lemma}[the two Perron coefficients]\label{lem:ab}
+Let $Q$ be connected, wild and upper labelled, let $L$ be a frame of $(U,Q)$, and let $\lambda_\pm$ be nonzero left eigenvectors of $c_U$ for $\rho^{\pm1}$. Then there are real numbers $a_+,a_-\neq0$ with
+\[
+\ell^+\circ L=a_+\lambda_+,\qquad \ell^-\circ L=a_-\lambda_-,
+\]
+and
+\[
+\lambda_\pm U^{-1}\lambda_\pm^T=0,\qquad a_+a_-\cdot\lambda_+U^{-1}\lambda_-^T=\chi(y^+,y^-)<0,\qquad a_+a_-\cdot\lambda_-U^{-1}\lambda_+^T=\chi(y^-,y^+)>0.
+\]
+In particular $(\lambda_++\lambda_-)U^{-1}(\lambda_++\lambda_-)^T=(1-\rho)\,\chi(y^-,y^+)/(a_+a_-)$ is nonzero, and it is positive if and only if $a_+a_-<0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:frame}(a) and Lemma~\ref{lem:perron}(a), $(\ell^+\circ L)\,c_U=\ell^+\Phi L=\rho\,(\ell^+\circ L)$, and $\ell^+\circ L\ne0$ because $L$ is invertible. By Lemma~\ref{lem:frame}(c), $\rho$ is a simple eigenvalue of $c_U$, so its left eigenspace is the line $\R\lambda_+$. The same argument applies to $\ell^-$. From $U=L^TEL$ we get $LU^{-1}L^T=E^{-1}$. Writing $\ell^\pm$ as the rows $(y^\mp)^TE$,
+\[
+(\ell^+L)\,U^{-1}(\ell^-L)^T=(y^-)^TE\,E^{-1}E^Ty^+=\chi(y^+,y^-),
+\]
+and in the same way $(\ell^-L)U^{-1}(\ell^+L)^T=\chi(y^-,y^+)$ and $(\ell^\pm L)U^{-1}(\ell^\pm L)^T=\chi(y^\mp,y^\mp)$. For an eigenvector $x$ of $\Phi$ with eigenvalue $\mu\ne-1$, $\chi(x,x)=-\chi(x,\Phi x)=-\mu\,\chi(x,x)$ by Lemma~\ref{lem:coxeter}(a), so $\chi(x,x)=0$. The signs come from Lemma~\ref{lem:perron}(c), and the last formula is the sum of the four terms.
+\end{proof}
+

@@ -1,0 +1,149 @@
+\section{One exponent per arrow}\label{sec:matrix}
+In the underlying graph use one edge per adjacent pair, even when
+there are parallel arrows. Work on a connected component with $n$ vertices.
+A cochain assigns an integer $k_{ij}$ to each arrow $i\to j$. On a walk
+against the arrow count $-k_{ij}$. The \emph{period} is the sum along
+a closed walk. A change of the form
+\begin{equation}\label{eq:pot}
+                  k'_{ij}=k_{ij}+h_i-h_j\qquad (h_i\in\Z)
+\end{equation}
+leaves periods unchanged. We call it a change of gauge. Conversely, if
+two cochains agree on the periods of simple cycles then their difference
+has this form: integrate the difference along paths from a fixed vertex,
+with a minus sign. Path independence follows by splitting closed walks
+at repeated vertices and cancelling backtracks.
+
+\subsection{Computing the exponents}
+A cycle here has distinct vertices before closing and length at least
+three. A chord joins nonconsecutive vertices of that cycle. Prescribe
+the following periods on cycles without chords:
+\[
+ \begin{array}{c|ccc}
+ \text{traversal}&\text{all along arrows}&\text{all against}&\text{mixed}\\ \hline
+ \text{period}&1&-1&0.
+ \end{array}
+\]
+There could be many such cycles. We do not enumerate them.
+
+\begin{algorithm}[tree normalization]\label{alg:tree}
+Choose a spanning tree and set its exponents to zero. For each remaining
+arrow $i\to j$, go \emph{from $i$ to $j$ on that arrow}, then back on the
+tree. If the cycle has a chord, cut along it, orienting both pieces by
+the inherited traversal. Keep \emph{both} pieces. Continue until none has
+a chord. Set $k_{ij}$ to the sum of the prescribed periods of the final
+pieces. The reference algorithm uses a breadth-first tree and the first
+chord in lexicographic order of positions on each list.
+\end{algorithm}
+
+\begin{lemma}\label{lem:tree}
+A cycle of length $m$ gives at most $m-2$ final pieces. If the prescribed
+periods are consistent, there is a unique cochain with those
+periods that is zero on every tree edge, and the algorithm finds it. Without consistency, every computed $|k_{ij}|$ is still
+at most $n-2$ for $n\ge2$.
+\end{lemma}
+\begin{proof}
+The two lengths minus two sum to the original length minus two.
+The two traversals of the chord cancel. Any cochain realizing the periods
+can be made zero on the tree by solving~\eqref{eq:pot} outward from the
+root. Its value on a nontree arrow is now the period of just the cycle
+computed for that arrow. This proves uniqueness and the claim.
+\end{proof}
+
+\begin{example}[A negative exponent]
+Take arrows $2\to1$, $2\to3$, $1\to3$, $3\to4$, $4\to1$, each of weight
+one. Mutation at $4$ makes this quiver acyclic. Use the spanning path
+$1,4,3,2$. For the nontree arrow $2\to1$ follow $2,1,4,3,2$.
+Cut at $1,3$. The triangle $2,1,3,2$ is mixed; $1,4,3,1$ runs against
+all three arrows. Thus $k_{21}=0-1=-1$. An arrow exponent is not in
+general an indicator, even on a positive input.
+\end{example}
+
+\subsection{The matrix and its gauge}
+Put $p=-t$. In $\Z[t,t^{-1}]$ define
+\begin{equation}\label{eq:Laurent}
+ M_{ii}=1-p,\qquad (M_{ij},M_{ji})=(-b p^{k_{ij}},\ b p^{1-k_{ij}})
+                      \quad(i\xrightarrow{b}j).
+\end{equation}
+Other entries vanish. Write $M_k$ if the cochain matters. Then
+\[
+ M(-1)=-B,\qquad M(t)\trp=tM(t^{-1}),\qquad
+ M_{k'}(t)=D(t)M_k(t)D(t)^{-1},\quad D(t)=\diag(p^{h_i})
+\]
+for~\eqref{eq:pot}. In particular $S=M(1)$ is symmetric and changes by
+signs, and every principal determinant is unchanged as a Laurent polynomial.
+
+An order $o$ has a \emph{wrap cochain} $\eta_o$: one on arrows pointing
+backward in the order, zero elsewhere. We say that $o$ is compatible
+if its periods are the prescribed ones. Keep the vertex names as indices
+and set $X_{ii}=1$, $X_{ij}=-b_{ij}$ if $i$ precedes $j$, and $X_{ij}=0$
+if $i$ follows $j$. Thus $X\trp-X=B$. Substitution on each arrow gives
+\begin{equation}\label{eq:wrap}
+                      M_{\eta_o}(t)=X+tX\trp .
+\end{equation}
+The same $X$ listed in order $o$ will be denoted $U(B,o)$ or $U$.
+This is the only distinction between $X$ and $U$.
+
+\begin{proposition}[what the determinant remembers]\label{prop:restriction}
+If a compatible order exists, then for every subset $I$ the principal
+determinant on $I$ is the determinant computed afresh on the induced
+quiver, multiplying over its components. In particular it is a monic
+polynomial of degree $|I|$ with constant term one.
+\end{proposition}
+\begin{proof}
+The order restricts: a chord of a cycle on $I$ would still be present
+in the induced quiver. Restrict the gauge in Lemma~\ref{lem:tree} and
+use~\eqref{eq:wrap} in the restricted order. Both the constant and
+leading coefficients are determinants of unitriangular matrices.
+\end{proof}
+
+\subsection{Why the periods are consistent on positive inputs}\label{sec:seed}
+Here and below a positive input means a mutation-acyclic quiver. We make
+explicit our starting fact about seeds, the seed Gram matrix theorem
+of~\cite[Theorem 5.3 and Corollary 5.5]{D}, based on Speyer--Thomas~\cite{ST}.
+Let $Q$ be an acyclic representative in topological order, $E=I-N$ with
+$N$ its strictly upper triangular arrow-count matrix, and
+$\chi(x,y)=x\trp E y$. A real root is obtained from a coordinate vector
+by reflections $s_i x=x-e_i\bigl(e_i\trp(E+E\trp)x\bigr)$.
+A seed reached from $Q$ has a unimodular matrix $L$ of real-root columns
+$c_i$, each having one weak sign. For an order with positive columns
+first, $L\trp E L=X$ as above, and the entries between distinct columns
+of the same sign are nonpositive. The order within the two blocks is
+part of the assertion. On mutation at $v$ the column $c_v$ changes sign;
+add $b_{vj}c_v$ to every outgoing neighbour $j$ if $c_v$ is positive,
+or $b_{iv}c_v$ to every incoming neighbour $i$ if it is negative, using
+old columns. This is the principal-coefficient mutation rule.
+
+\begin{lemma}[seed periods]\label{lem:periods}
+The indicated seed order is compatible. In particular, on a positive
+input
+\begin{equation}\label{eq:realization}
+ M_k(t)=D(t)L\trp(E+tE\trp)L D(t)^{-1},\qquad
+ f(t):=\det M_k(t)=\det(tI-\Phi),\quad\Phi=-E^{-1}E\trp .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is the signed version of the chordless-cycle argument of
+Seven~\cite{Se}; see also~\cite[Theorem 8.1]{D}. Write $G=X+X\trp$.
+A backward arrow is exactly an edge with $G_{ij}>0$ and must go from a
+negative to a positive column. Hence along $i\to v\to j$ at most one
+arrow is backward. Mutation gives $G'_{ij}=G_{ij}-G_{iv}G_{vj}$: if
+$c_v$ is positive only $c_j$ of these endpoints changes and $G_{vj}=-b_{vj}$;
+if negative only $c_i$ changes and $G_{iv}=-b_{iv}$.
+
+On a chordless cycle of length at least four the new arrow $i\to j$
+therefore has indicator equal to the sum of the old two. It shortens
+the cycle without changing the period or whether all arrows agree.
+In a directed triangle exactly one arrow is backward. In a triangle
+with shortcut $i\to j$ the absolute weight of the shortcut after mutation
+is the sum of the old weight and the two-step product, so $G_{ij}$ and
+$-G_{iv}G_{vj}$ agree in sign. Its period is zero. For an alternating
+cycle, first mutate at a source on the cycle. On its two incident edges
+the old indicators are both zero and stay zero if its column is positive
+(the columns are reflected together); if negative both indicators are
+complemented. As the two edges have opposite traversal directions the
+period is unchanged. The cycle is still mixed and now has a directed
+two-step path. This proves the period rule by induction over all seeds.
+
+Now apply Lemma~\ref{lem:tree} and~\eqref{eq:wrap}. Taking determinants,
+transposing the pencil and factoring out $E$ gives~\eqref{eq:realization}.
+\end{proof}

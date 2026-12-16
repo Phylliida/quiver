@@ -1,0 +1,96 @@
+\section{Introduction}\label{sec:intro}
+Let $m$ be a positive integer. Consider the quiver $Q_m$ on the left
+in Figure~\ref{fig:triangle}. How many mutations does it take to get
+rid of the oriented cycle?
+\begin{figure}[ht]
+\centering\includegraphics[width=.94\linewidth]{triangles.pdf}
+\caption{The quiver $Q_m$ and the effect of mutation at vertex 3, for
+$m\ge2$. The quiver on the right is $Q_{m-1}$ up to relabeling.}
+\label{fig:triangle}
+\end{figure}
+
+The answer is exactly $m$. Indeed, the three multiplicities are $2,2m,2m+2$.
+Mutating opposite the largest edge changes its multiplicity to
+$2\cdot 2m-(2m+2)=2m-2$. For $m=1$ the edge disappears. Otherwise
+we can repeat the procedure. To see that there is no shorter way,
+suppose that at a cyclic triangle with multiplicities $2\le a\le b<c$
+we change one of the smaller multiplicities. The new multiplicity is
+$bc-a$ or $ac-b$, in either case strictly larger than $c$, and the
+triangle is still cyclic. From now on the maximum will keep increasing
+unless we undo a mutation immediately.
+
+Suppose, for instance, that $m=10^{100}$. Even writing down the
+mutations would take too long. On the other hand, to convince ourselves
+that a sequence exists, we needed only the identity $2\cdot 2m-(2m+2)=2m-2$. We would like to make this distinction for arbitrary quivers.
+
+\newpage
+
+A \emph{quiver} is a finite directed graph without loops or oriented
+2-cycles. We allow parallel arrows. We identify a quiver with its
+skew-symmetric integer matrix $B=(b_{ij})$, where $b_{ij}>0$ means
+there are $b_{ij}$ arrows from $i$ to $j$. Mutation at $k$ reverses the
+arrows incident to $k$ and changes the remaining entries by the rule
+\begin{equation}\label{eq:mutation}
+ b'_{ij}=b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+,
+ \qquad [a]_+=\max(a,0)\quad(i,j\ne k).
+\end{equation}
+Thus an oriented path of length two through $k$ contributes an arrow
+between its endpoints, subject to cancellation. This gives the rule
+used in Figure~\ref{fig:triangle}; cf.\ \cite{BBH}.
+A quiver is \emph{mutation-acyclic} if some sequence of mutations
+transforms it into a quiver without oriented cycles.
+
+\begin{theorem}\label{thm:main}
+Mutation-acyclicity of a quiver on $n$ vertices with arrow multiplicities
+at most $\beta$ can be decided deterministically in time polynomial in
+$n$ and $\log(2+\beta)$, in the bit model.
+\end{theorem}
+
+Tang \cite[Theorem 1.1]{Ta} proved decidability for the more general
+class of skew-symmetrizable matrices. Our concern here is the running
+time for skew-symmetric matrices. The example above shows why the
+distinction between recognizing a quiver and producing a sequence of
+mutations matters when multiplicities are written in binary.
+
+Let us describe a calculation of an entirely different kind for $Q_m$.
+We write down two matrices, one upper triangular, the other obtained
+from it by an integral change of basis:
+\begin{equation}\label{eq:opening}
+ U_m=\begin{pmatrix}1&-2m-2&2m\\0&1&-2\\0&0&1\end{pmatrix},
+ \qquad
+ W_m\T U_m W_m=\begin{pmatrix}1&-2&0\\0&1&-2\\0&0&1\end{pmatrix},
+\end{equation}
+where
+\begin{equation}\label{eq:W}
+ W_m=\begin{pmatrix}0&-2&1\\m&-m-1&0\\m+1&-m-2&0\end{pmatrix}.
+\end{equation}
+One recovers the quiver on the left of Figure~\ref{fig:triangle} by
+taking $U_m\T-U_m$. The same operation on the second matrix gives the
+acyclic quiver $1\xrightarrow{2}2\xrightarrow{2}3$, independently of $m$.
+
+There are two questions about \eqref{eq:opening}. Under what conditions
+does such a calculation certify mutation-acyclicity? And how does one
+find the matrix $W_m$? The first question concerns the columns of
+$W_m^{-1}$; the second concerns the columns of $W_m$. We begin with the
+second question. For $Q_m$ all we will need to guide the calculation is
+the list of three integers
+\begin{equation}\label{eq:heights}
+                        0,\quad -m-1,\quad m.
+\end{equation}
+These are the entries of the first column of $B$, divided by two.
+
+At first sight the recipe suggested by \eqref{eq:heights} is simply to
+use a column of $B$. There is something special about a skew-symmetric
+matrix of order three: unless it is zero, it has rank two. For larger
+quivers it is a rank-two form on the vertex lattice that we must first
+find. We shall see how to construct it, and when the zero in
+\eqref{eq:heights} persists.
+
+Sections~\ref{sec:exchanges}--\ref{sec:walls} give the basis operations
+and the geometry behind \eqref{eq:heights}. We recover the order of the
+vertices in Section~\ref{sec:order}, and the basis itself in
+Section~\ref{sec:reduction}. Sections~\ref{sec:bounds} and~\ref{sec:algorithm}
+give the estimates and the complete algorithm. Two ingredients of a
+different nature are given separately: the connection with $c$-vectors
+in Appendix~\ref{app:roots}, and the treatment of a positive semidefinite
+form in Appendix~\ref{app:finite}.

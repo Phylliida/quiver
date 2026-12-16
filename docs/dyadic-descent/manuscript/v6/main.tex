@@ -1,0 +1,155 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.09in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,microtype,xcolor}
+\definecolor{ink}{RGB}{0,87,99}
+\definecolor{ochre}{RGB}{166,61,20}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\linespread{1.06}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist{leftmargin=*,topsep=.35em,itemsep=.18em}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{alg}[thm]{Algorithm}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\T}{^{\mathrm T}}
+\newcommand{\size}[1]{\lVert#1\rVert_{\max}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\title[The Coxeter plane of a quiver]{The Coxeter plane of a quiver\\and the recognition of mutation-acyclicity}
+\author{Quiver mutation project \textperiodcentered\ draft 6}
+\date{December 2026}
+\thanks{AI-assisted working proof. Neither this argument nor the algorithm presented here has been refereed or formally verified.}
+\begin{document}
+\begin{abstract}
+We give a polynomial bit-time algorithm for deciding whether a quiver
+can be made acyclic by mutation. In the indefinite case we project a
+moving root basis to a plane on which the Coxeter transformation expands
+one axis and contracts the other. The first coordinate detects the signs
+needed for a seed. Looking along a line in the plane orders the roots for
+descent. Roots projecting to this line are simple up to sign in a suitable
+basis, and their distinct directions can be oriented independently. This lets us use just one
+exact height, with no perturbation. Areas between rays bound
+the integer columns throughout the calculation. All three uses of the
+plane come from one bilinear form. We also describe precisely which real
+roots can project to the same wall, and why the plane alone cannot
+replace the root certificate.
+\end{abstract}
+\maketitle
+\section{What can a plane tell us?}\label{s:intro}
+What should we conclude when two independent vectors project to the
+same point? For a directed triangle with arrow counts $12,2,10$, the
+vectors in question are the two leaf roots of an acyclic representative.
+In a four-vertex example the same coincidence proves that the quiver
+cannot be made acyclic. The difference is a single
+pairing, computed before projection
+(Examples~\ref{x:fail} and~\ref{x:leaves}).
+
+A quiver here is a skew-symmetric integer matrix $B$. A positive
+$b_{ij}$ counts arrows $i\to j$. A mutation at $k$ negates row and
+column $k$ and, for $i,j\ne k$, replaces $b_{ij}$ by
+\[
+ b_{ij}+[b_{ik}]_+[b_{kj}]_+-[-b_{ik}]_+[-b_{kj}]_+,
+ \qquad [a]_+=\max(0,a).
+\]
+The quiver is \emph{mutation-acyclic} if a finite sequence of these
+operations leaves no directed cycle.
+\begin{thm}\label{t:main}
+For an $n\times n$ quiver with entries of absolute value at most $\beta$,
+mutation-acyclicity can be decided deterministically in a number of bit
+operations polynomial in $n$ and $\log(2+\beta)$.
+\end{thm}
+Tang \cite[Theorem 1.1]{Ta} established decidability in the wider
+skew-symmetrizable setting. Here both the arithmetic bound and the
+restriction to skew-symmetric input matter. Even on three vertices, a
+shortest successful mutation word may have exponential length in the
+binary input size (\S\ref{s:decision}). We seek a different witness.
+
+\head{What we try to recover.}
+Given an order, form the upper unitriangular matrix $U$ with
+$U_{ij}=-b_{ij}$ above the diagonal, so $U\T-U=B$ in that order.
+This is the unipotent companion of Fomin--Neville \cite[Definition 4.2]{FN}.
+A topological order gives an \emph{obtuse} companion: its off-diagonal
+entries are nonpositive. Write $E=I-N$ for such a matrix, with $N$ the
+arrow counts of an acyclic quiver. Acyclic systems will be written in
+topological order unless we are tracking vertex labels.
+
+For $V=U$ or $E$ set
+\[
+ \chi_V(v,w)=v\T Vw,\qquad G_V=V+V\T,\qquad B_V=V\T-V,
+ \qquad c_V=-V^{-1}V\T.
+\]
+The \emph{contact} $(v,w)_V=v\T G_Vw$ is symmetric; the arrow pairing
+$v\T B_V w$ is alternating. For $(v,v)_V=2$ put $s_v w=w-(v,w)_Vv$.
+In the acyclic system a \emph{real root} is an image of a coordinate
+vector by a product of coordinate reflections. The hidden object is a
+\emph{frame}:
+\begin{equation}\label{e:frame}
+ U=L\T E L,\qquad L\in\mathrm{GL}_n(\ZZ),\qquad
+ \text{each column of $L$ a real root for $E$.}
+\end{equation}
+An integral congruence without the last condition is not our certificate.
+We will recover a frame by exchanging neighbouring columns and reflecting
+one in the other. A separate test will tell us when the columns can serve as the
+$c$-vectors of a seed, after a common change of basis. We call a
+mutation-acyclic input a \emph{positive instance}; this refers to the
+answer, not to a matrix signature.
+
+\head{How to read the argument.}
+Think of $U$ as known for now. When $G_E$ is indefinite and the system
+is connected, the main uses of the plane are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Question & Data used & Justification\\\midrule
+Which signs can occur? & Expanding coordinate & \S\S\ref{s:hidden}--\ref{s:order}\\
+Which root is shorter? & Direction in the plane & \S\S\ref{s:plane}--\ref{s:hidden}\\
+How large can the columns get? & Areas of pairs & \S\ref{s:area}\\
+Can we reach an obtuse basis? & Heights and full contacts & \S\ref{s:sweep}\\\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{s:order} removes the assumption that the order was given:
+a Laurent matrix constructed from $B$ supplies the contracting line,
+which selects $U$. Algorithm~\ref{a:decision} puts the operations in execution order. The appendices supply the seed and cycle arguments and the separate
+positive semidefinite procedure. Familiarity with quivers and linear
+algebra suffices for the plane construction. We specify the two
+representation-theoretic inputs in Appendix~\ref{s:roots}.
+
+\input{projection}
+\input{chambers}
+\input{selection}
+\input{areas}
+\input{sweep}
+\input{decision}
+\appendix
+\input{seeds}
+\input{cycles}
+\input{positive}
+\head{Project history.}
+This version develops the project's dyadic descent, Laurent selection and
+two-ray estimate. The question of how to refine a comparison without restarting
+descent led first to a two-coordinate comparison, and then to the
+on-wall procedure here. We thank the
+project collaborators. The arithmetic guards in this paper describe a
+mathematical algorithm, not a verification of the earlier software.
+\begin{thebibliography}{XX}
+\bibitem[BBH]{BBH} A. Beineke, T. Br\"ustle and L. Hille, with an appendix by O. Kerner, \emph{Cluster-cyclic quivers with three vertices and the Markov equation}, \href{https://arxiv.org/abs/math/0612213v2}{arXiv:math/0612213v2}.
+\bibitem[FN]{FN} S. Fomin and S. Neville, \emph{Cyclically ordered quivers}, \href{https://arxiv.org/abs/2406.03604v3}{arXiv:2406.03604v3}.
+\bibitem[IS]{IS} K. Igusa and R. Schiffler, \emph{Exceptional sequences and clusters}, \href{https://arxiv.org/abs/0901.2590v3}{arXiv:0901.2590v3}.
+\bibitem[Ne]{Ne} S. Neville, \emph{Mutation-acyclic quivers are totally proper}, \href{https://arxiv.org/abs/2409.17832v2}{arXiv:2409.17832v2}.
+\bibitem[Se]{Se} A. Seven, \emph{Cluster algebras and symmetric matrices}, \href{https://arxiv.org/abs/1201.4270v5}{arXiv:1201.4270v5}.
+\bibitem[ST]{ST} D. E. Speyer and H. Thomas, \emph{Acyclic cluster algebras revisited}, \href{https://arxiv.org/abs/1203.0277v1}{arXiv:1203.0277v1}.
+\bibitem[Ta]{Ta} Q. Tang, \emph{Decidability of mutation-acyclicity}, \href{https://hexagonmath.org/2611.00163v1}{Hexagon:2611.00163v1}.
+\end{thebibliography}
+\end{document}

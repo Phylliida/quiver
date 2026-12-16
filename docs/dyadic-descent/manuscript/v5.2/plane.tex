@@ -1,0 +1,190 @@
+\section{A circle of positive chambers}\label{sec:geometry}
+In this section suppose $Q$ is connected and $E+E\T$ indefinite.
+The next arguments concern $Q$ in the proof, not an acyclic representative
+that the algorithm must first find. We want a linear form positive on
+all the simple roots. Rather than find such a form in a prescribed basis,
+we allow changes of basis by reflections.
+
+\lead{The two uses of the geometry.}
+A real root has a sign, but we do not know its coordinates in the
+hidden simple basis. First we find two eigenrows. One detects the eventual sign of each
+root under forward iteration. Then we use linear combinations
+of the rows to measure the sizes of roots. The same inequality along
+an arrow is responsible for both facts.
+
+\subsection{The last real zero}
+\begin{proposition}\label{prop:spectral}
+Let $E=I-N$ come from a connected acyclic quiver with indefinite
+$E+E\T$. The largest real eigenvalue $\rho$ of $\Phi=-E^{-1}E\T$
+is simple and exceeds one. Both $\rho$ and $\rho^{-1}$ have strictly
+positive eigenvectors.
+\end{proposition}
+We prove existence first. The strict inequality of Lemma~\ref{lem:edge}
+will then give simplicity.
+Consider $H(x)=(xN+N\T)/(1+x)$ for $x\ge1$. Its support is connected
+in both directions. Its positive eigenvalue with positive eigenvectors
+is greater than one at $1$, since $2(I-H(1))$ is indefinite, and tends
+to zero at infinity since $N$ is nilpotent.
+
+For completeness, fix $H=H(x)$ and consider its largest eigenvalue in modulus.
+Maximize $r$ subject to $Hu\ge r u$ on the closed nonnegative unit
+simplex. The maximum exists by compactness and the column-sum bound.
+Applying $(I+H)^{n-1}>0$ and renormalizing gives $u>0$ and rules out
+any slack, since slack would then be strict everywhere. Comparing ratios
+to $u$ at a maximum shows uniqueness of the real eigenline at $r$
+(equality propagates along edges); the same argument with absolute
+values bounds every eigenvalue in modulus by $r$. Apply this also to
+the transpose. The value varies continuously: at a nearby matrix the
+minimum and maximum ratios on this same $u$ bound the new value, by
+pairing with the new positive left vector. At infinity any subsequential
+limit is an eigenvalue of $N$.
+
+Let $\rho>1$ be the last point where the positive eigenvalue equals
+one. Since $xE+E\T=(1+x)(I-H(x))$, we have $f(\rho)=0$. At every
+larger $x$ the positive eigenvalue is strictly below one, so no
+eigenvalue equals one there. Hence $\rho$ is the largest real zero.
+Take positive columns $\xi,\eta$ with
+\[
+  (\rho N+N\T)\xi=(1+\rho)\xi,\qquad \eta\T(\rho N+N\T)=(1+\rho)\eta\T .
+\]
+Thus $\Phi \xi=\rho \xi$ and $\Phi \eta=\rho^{-1}\eta$.
+
+\begin{lemma}[edge bound]\label{lem:edge}
+For the positive eigenvectors above put $\theta_i=\eta_i/\xi_i$. On each
+arrow $i\to j$ one has $\theta_i<\theta_j<\rho^2\theta_i$.
+\end{lemma}
+\begin{proof}
+We use a balanced flow on the two directions of each edge and
+bound its worst imbalance. The flow $g_{ij}=\eta_i(\rho N+N\T)_{ij}\xi_j$ has equal incoming and outgoing
+totals $g_i=(1+\rho)\xi_i \eta_i$ by the two eigenvector equations. For
+an arrow $i\to j$ of multiplicity $b$ we have
+\[
+ g_{ij}g_{ji}=\rho b^2\xi_i \eta_i \xi_j \eta_j,\qquad
+ \frac{g_{ji}}{g_{ij}}=\frac{\theta_j}{\rho\theta_i}.
+\]
+Thus it suffices to bound the maximum $\tau$ of $g_{ji}/g_{ij}$ over
+\emph{both} directions of all edges by a number strictly below $\rho$.
+Suppose $\tau\ge\rho$, attained at $i,j$. Then
+\[
+ g_i\ge \tau g_{ij}+\tau^{-1}(g_i-g_{ij}),\qquad
+ (1+\tau)g_{ij}\le\min(g_i,g_j),
+\]
+using the same estimate with incoming and outgoing interchanged at $j$.
+Multiplying the bounds gives $\rho b^2(1+\tau)^2/\tau\le(1+\rho)^2$.
+Since $b\ge1$ and $(1+\tau)^2/\tau$ is increasing for $\tau>1$, equality holds,
+$b=1$ and $\tau=\rho$. Every other edge incident at $i$ or $j$ attains
+the same maximum in the opposite sense: otherwise the inequality for
+$g_i$ or $g_j$ would have slack. Also $g_i=g_j=(1+\tau)g_{ij}$.
+We can repeat the argument at every such edge. Connectivity forces
+all weights to be one and all $\xi_i \eta_i$ to equal some $G$. Every incident edge
+contributes $G$ in one direction and $\rho G$ in the other. Adding both
+totals gives degree two everywhere. The symmetric form is then a graph
+Laplacian, a contradiction.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:spectral}]
+Define $e^+=\eta\T E$ and $e^-=\xi\T E$ (rows). Since $\Phi$ preserves $E$,
+these are left eigenrows for $\rho,\rho^{-1}$ respectively. Moreover
+\[
+ e^+\xi=\frac{\xi\T N \eta-\eta\T N \xi}{1+\rho}
+     =\frac{\sum N_{ij}\xi_i \xi_j(\theta_j-\theta_i)}{1+\rho}>0.
+\]
+The first equality uses the eigenvector equation. The eigenspace at
+$\rho$ is a line; a generalized eigenvector mapping to $\xi$ under
+$\Phi-\rho I$ would give $e^+\xi=0$, a contradiction. Thus $\rho$ is simple. So is $\rho^{-1}$,
+since $\det(tE+E\T)=\det(E+tE\T)$ is reciprocal.
+
+\end{proof}
+\subsection{One wall per vertex and period}
+Consider the height $e^+-u e^-$ as the positive real number $u$ varies.
+At a sink a simple vector is also an Euler dual vector. In the dual
+basis only the vector at the sink changes when we reverse it. We therefore
+track zeros on dual vectors rather than on the simples themselves.
+
+Write $e_i$ for coordinate columns and define the two Euler dual bases by
+\[
+ \begin{array}{lll}
+  P_i=E^{-T}e_i, &\chi(P_i,x)=x_i, & \text{dual in the first argument};\\
+  I_i=E^{-1}e_i, &\chi(x,I_i)=x_i, & \text{dual in the second argument}.
+ \end{array}
+\]
+The identity $I_i=-\Phi P_i$ connects them. For $x$ on the orbit of a $P_i$ put
+\[
+ p(x)=-e^+x,\quad q(x)=-e^-x,\quad r(x)=p(x)/q(x).
+\]
+The Euler identity gives $p(P_i)=\rho^{-1}\eta_i$ and $q(P_i)=\rho \xi_i$.
+Along $\Phi$ the two positive values scale by $\rho,\rho^{-1}$, so
+$r(\Phi x)=\rho^2r(x)$. The height $(e^+-u e^-)x$ vanishes precisely at $u=r(x)$.
+Call these parameters \emph{walls}. Each label contributes the values
+$\rho^{2m}r(P_i)$ for all integers $m$. On the logarithmic circle
+$\log u\bmod\log\rho^2$ each label therefore gives just one point.
+The identification is by the action of $\Phi$, not by equality of rows:
+$(e^+-\rho^2u e^-)\Phi=\rho(e^+-u e^-)$.
+
+\begin{lemma}[moving the basis]\label{lem:chamber}
+For $u>0$ off the walls, some basis obtained by source and sink reflections
+has all simple heights positive for $e^+-u e^-$. The same basis works
+throughout the open interval between consecutive walls containing $u$.
+Its Euler matrix is that of the reoriented acyclic quiver, and its
+coordinates preserve the real root system.
+\end{lemma}
+\begin{proof}
+Track vertex labels. At a sink $k$ apply $s_k$ to the whole current basis,
+in current coordinates. The step reverses the arrows there: the new vector
+at $k$ is $-e_k$ and the others are $e_j+N_{jk}e_k$; substitution in
+$E$ verifies the assertion. The inverse operation is the source step.
+All are simple reflections in current coordinates, preserving the real
+root system. The columns dual for the first argument of $\chi$, initially
+$P_i$, stay fixed except that the dual at $k$ becomes $\Phi^{-1}P_k$
+(with $P_k$ denoting the current dual). Indeed the current sink dual
+is the sink vector itself. The identity
+$\chi(\Phi^{-1}P_k,x)=-\chi(x,P_k)$ gives one on the new column at $k$
+and zero on every other new column: for $j\ne k$ the two terms
+$-N_{jk}$ and $N_{jk}$ in $\chi(e_j+N_{jk}e_k,e_k)$ cancel.
+A source move instead applies $\Phi$ to its dual.
+
+Write $r_i$ for the current dual ratios. Initially
+$r_i<r_j<\rho^2r_i$ on each arrow by Lemma~\ref{lem:edge}; dividing a
+sink ratio or multiplying a source ratio by $\rho^2$ preserves this rule.
+While a ratio is too high, lower a maximum (a sink); then raise minima
+(sources) until
+\[
+                     r_i<u<\rho^2 r_i\quad\text{for all }i.
+\]
+Here ``too high'' means $r_i>u$; we raise a minimum only when
+$\rho^2 r_i<u$. Each move advances one label toward its unique allowed
+level among the numbers $\rho^{2m}r(P_i)$. These same
+moves work until $u$ meets a wall.
+
+In this basis call the vectors $x_i$, the duals $P_i$ and the opposite
+duals $I_i=-\Phi P_i$. With $N$ now the reoriented arrow matrix,
+\[
+         x_i=P_i-\sum_j N_{ij}P_j=I_i-\sum_jN_{ji}I_j.
+\]
+Multiply the dual bases by the transposed Euler matrix and by the Euler
+matrix, respectively, to obtain these expressions. With $h_u=e^+-u e^-$,
+evaluate the first at the lower endpoint and the second at the upper:
+\[
+ \begin{aligned}
+ h_{r_i}x_i &=\sum_j N_{ij}q(P_j)(r_j-r_i)\ge0,\\
+ h_{\rho^2 r_i}x_i &=\rho^2\sum_j N_{ji}q(\Phi P_j)(r_i-r_j)\ge0.
+ \end{aligned}
+\]
+The functionals $p$ and $q$ stay in the original system even as the dual
+vectors move. At least one endpoint height is positive since $i$ has a
+neighbour. Affine dependence on $u$ gives positivity in between.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+Neither row $e^\pm$ vanishes on a real root $x$. Eventually the sign of
+$\Phi^m x$ as $m\to+\infty$ is $\sgn(e^+x)$.
+\end{corollary}
+\begin{proof}
+Choose one chamber as above. Every real root has absolute height at
+least the smallest simple height, by integrality and the root sign rule.
+Apply this to $\Phi^m x$ for all integers $m$:
+$|\rho^m e^+x-u\rho^{-m}e^-x|$ is bounded away from zero. The two tails
+force both coefficients to be nonzero. For $m\to+\infty$ the first term dominates, giving the
+claimed sign in the new basis and unbounded absolute height. The original
+basis disagrees on only finitely many roots, one pair per reflection.
+\end{proof}

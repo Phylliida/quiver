@@ -1,0 +1,24 @@
+# Uncapped semidefinite game. Use a positive-definiteness check then a well-founded game by root-count proof. No changes to old files.
+- Strategy: recursive play under a Prop invariant: represented by valid history ending at (M,ms); use ms.drop prefix as witness. Check full padded Cartan by Schur. Need an equivalence relation to existing fuelled game only in proof.
+- PD guard via full padded cartan and rank via checkC; dynamic step relation for positive moves and `posCount` termination by ms.drop.
+- Build observable preflight as rank/checkC on padded acyclic subquiver and PD. Tie to `classC` operative cost.
+- Qualify UnitAlgo.checkC and isolate bugs; prove that a valid ancestor sweep ending successfully always reaches the chosen source, even if some other states would fail the weight guard.
+- Include mode val_bind after branch split; induction within active rules for any weight-guard-safe step.
+- Cartan magnitude: split branches and norm_num. Plan proof state is run, rank, skew; zero moves and positive move lemmas separately.
+- Ancestor loop via well-founded recursion and valid rank; prove exact Costed equality to n-round scan using card < n (target not its own ancestor), so no executable numeric limit.
+- Fix dependent equality split in clear via split and reducing smaller; track count only when strict ancestor passes.
+- `clear_eq` for every successful DAG. Transition proof in new Trace file holds for rejected inputs also. Track local history by ms.drop initial length.
+- Avoid splitting outer Option before the Boolean guard; reduce via if_pos/if_neg.
+- Well-founded uncapped play. Proof-only comparison to old for all ready states; no gameC, fireC, or ancLoop in computational path.
+- Both local loops proved equal to old costed procedures on preflight. Reuse old source lemma conclusions via checked_val. Top chain by adapting local game at each pivot and intermediate.
+- Install local checked insertion driver, using old extension interfaces with a single structurally tested game. Adapt the project proofs to discharge all checks along complete runs.
+- Validate induction and cost together. Determine exact polynomial via grade expression, middle insertion readiness.
+- Main one-game interface: separate n²(s+1) input guard and word overhead; compute polynomial degree and constant with Grade. Deliver names to collaborator.
+- Grade deg 14 and factor 1115556734162 < 3^26. Increase heartbeat allowance for reduction of cell expressions then build.
+- Separate grade computation from coercions; avoid ring elaborator reducing giant nat expressions.
+- Use `calc` to force elaboration one step at a time. Normalize closed coefficient via bound at (1,1) rather than grade evaluator.
+- All files compile with q; build target and audit test covering first-block pivot, PSD deletion selection, cyclic and nondefinite guards, wild off domain rejection.
+- Regression and proof audit in progress. Document exact scope, composition and transitive executable dependency check.
+- Validate static dependency graph and links; get updated build status.
+- Verify final build transcript, compiler dependency closure and local handoff.
+- Lake FreeGame.Check OK, eight regressions and nine axiom checks. Correct scratch dependency traversal and check two game loops.
