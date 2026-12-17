@@ -1,0 +1,137 @@
+
+## Two-page proof attempt
+- Goal: polynomial bit time for skew-symmetric quivers, using published dependencies and spth.tex. Check new and existing reductions; do not use unpublished project results as black boxes.
+- Check NT final exceptional realization criteria, plus available shortcuts in v6.1 and Seven. Need a genuinely short sufficiency argument.
+- NT gives non-crossing seed frames, compatibility, braid action. Possible short route by using generic height in the Coxeter plane and bounding initial/shifted simple heights, then abort on a polynomial bit threshold. Investigate.
+- Look for published results replacing chamber and nonvanishing via asymptotic preprojective/regular-root signs. Check exact descent barrier, PSD shortcut and project notes.
+- Explore reduction of PSD branch to existing finite mutation recognition via FST/Seven, or use affine Coxeter plane with unipotent directions or universal methods. Check available sources.
+- Key compression: use generic high-degree (over Q(r)) height h, only need a bound on one YES hidden system; cut off non-YES by direct time budget. Need bound hidden scaling after Coxeter shifts. Check prior notes and spectral estimates.
+- Investigate published recognition via Gu decomposition + FST classification for PSD. Also seek direct avoidance of flow via simple PF argument. Check Seven/BGZ criteria.
+- Found PSD citation route: Gu 2011 reconstruction + Bucher–Yakimov uniqueness and FST finite/D affine surfaces. For heights use c^m to balance invisible ratio and 2n generic samples; on one simple system positivity with polynomial separation by avoidance, not κ certificates.
+- Idea: use FN/NT to get representative order via chord periods and difference constraints. Any representative companion produces final labelled companion by switching with sign of kernel. Do NOT rely on n cuts alone. Check direct published theorem on LP complexity and FST examples.
+- Citing Gu 2011, Thm 2 + algorithm and FST examples; verify pinpoint numbers. Hidden balancing trick: take ANY left expanding and contracting eigenrows and try both combinations, scaled samples t=1+j(r²-1)/n. Need relative scaling independent of L only up to cycle power.
+- Verify published FN algorithm details (avoid listing chordless cycles), sign conventions and a minimal BRT/IS bridge. Also check Gu and exact arithmetic links.
+- New short bound: left eigenrows x,y of C(U) for r and 1/r, xU^{-1}y^t<0. In any hidden positive slice x L^{-1}=αa, y L^{-1}=βb. αβ=xU^{-1}y^t/(ξ^tEη) is controlled (small algebraic data), so |X_iY_i|≥2^-poly. Try n+1 equally spaced t inside [1,r²]. Avoid at most n projective dual walls; for one t the SAME hidden slice works for t±Δ. With h_i≥Δ|Y_i| and |X_i|≤(1+t/Δ)h_i, all hidden simple heights are ≥2^-poly. Thus log number of halving epochs, and root pairings via hidden coordinates. Store only Euler entries + visible heights or hidden transition matrices; cap time by explicit powers. No coordinate box or generic irrational.
+- FST Cor 12.4 is especially useful for the short proof. Check low-rank exceptions and statements. Verify ST χ signs and FN convention.
+- Draft structure: NT/ST sign criterion; FN candidate arbitrary cut and Gu/SFT branch; spectral PF-flow and windows; corrected cut by switching; n+1 generic trials with uniform mixed-product bound and abort rule; priority proof. Verify NT ordering statement and published numbering.
+- Further compression: cap HEIGHT, not coordinates, on all inputs. Any ordinary legal scalar c < 2 b/a; jump gap d has lower bound from v-kΔ a real root (nearest quotient). With numbers of polynomial bits per crossing and polynomially many updates, storing products stays safe. Use T=2^((n+s+2)^8) or comparable for norm bounds.
+- Write draft proof in ordinary 10pt A4. Explicit T bound/R band; PSD via type recognition. Page break after chamber/separation lemma; count words and inspect pages for omissions.
+- Draft ~1460 words; local 12pt heading font not cached. Check available pdfTeX or adapt to cached article fonts, then mathematical audit.
+- Use only cached Tectonic math fonts for the draft. Count text lines and formula sizes, then trim if needed.
+- Correct declaration; inspect page budget.
+- TeX measured two pages already; switch to upright transposes and explicit integer progression for cached math fonts. Inspect remaining space.
+- First draft actually fits two pages with ordinary 10pt type. Audit: require characteristic equality after switching; define frame/c moves clearly, timeouts on all inputs; add more detail on hidden scaling, gap invariant and braid action. Check typesetting/available room and pinpoint citations.
+- Audit against v6.1: check signs, shifted dual basis, sink label update, stationary priorities, and the ordered contact-two batch. Existing paths only; preserve cap-free and predecessor releases.
+- Audit notes: require det P_U = det P_V to reuse r on arbitrary trials. Use Igusa–Schiffler after Speyer–Thomas 1.4 for the triangular implication. Add hidden connectedness, adjugate normalization, p_i lower bound, nonnegative-meeting proof, trial stopping and polynomial sign citation. Inspect citations and original batch proof.
+- Scaling checked: product |X_i Y_i| invariant under opposite normalization via xU⁻¹y, gives H^{-3n}. Make coefficient estimate via K=2^{(n+s+2)^3}. Confirm NT references for the two-page seed criterion and space on page 1.
+- Rework the local draft, not an earlier release. Give the ordered-product proof, orientation and signed conjugation, separation via mixed product, and precise sweep/attempt guards. Use linked theorem citations and measure resulting text.
+- Revised content over by ~3 lines. Fit using slight spacing and paragraph edits; keep 10pt type. Check text, PDF page count and lower margin.
+- Revised 10pt draft builds to two A4 pages. Final review: distinguish fixed priority vs changing label; describe trial halts on negative/tie and projection to earlier labels. Check FST statement and projected certificate status.
+- Improve final exposition: define YES and n, trial local bounds and polynomial sign representation; use consistent label vs slot language and reset threshold. Fit without changing text size.
+- Final spacing pass: keep 10pt fonts and margins, trim orphan lines, ensure correct spelling of citations and restore a bit of room at foot of page two.
+- Shorten the final paragraphs for one extra line of space on each page; check TeX for layout warnings and final lengths.
+- Current deliverables: main.tex and main.pdf, two A4 pages (10pt). Uses the published seed, order, surface and algebraic-number algorithms, plus n+1 wall-avoiding samples with a product lower bound and guarded sweeps. Paper argument; no Lean claim for this variant. Earlier releases unchanged.
+
+## Lean formalization of the short proof
+- User requested Lean proof. Plan: inventory existing formal statements; prove the n+1 gap, chamber and mixed-product bound; connect to guarded sweep correctness, cost, selection and components. Preserve prior releases.
+- Inspect Plane chart, wall gap/area bound and bit driver APIs; aim for exact grid, not a wrapper of the single-height decision.
+- Read guarded v6 descent and kernel transport signatures to find a reusable proof with strict heights.
+- Aim: use integral query (n+2)A+((n+2)+j(r²−1))F with canonical K column/row. Understand Cut API, strict chart, and available good-grid lemmas.
+- Examine exact parameterization and termination bounds; plan a stand-alone strict grid abstraction and a bit model derived from bounded calls.
+- Inspect costed reducer interface and fixed-sign gate. Want n+1 true new guarded runs, compositional cost and correctness with no fallback.
+- Look for usable uniform separation r-1 and kernel bounds. Plan energy via root heights for Reach only; bit tariff via parameterized reduceC.
+- Prove grid by injection Fin(n+1) → Fin n: each interval blamed on the next tu above the left endpoint. Use unscaled slice center with cleared denominators only in oracle.
+- Grid.lean: prove the n+1 disjoint intervals including both endpoints, by the first projective wall above the left boundary per label.
+- Grid.lean compiles. Next lower bound h_i H^(2n) ≥ 1 via diagonal product and |Y_i|≤h_i/d. Use Liouville on r−1.
+- Separation: use r−1 norm and power H = D^(5n). Check names; build concurrently with axes.
+- Implement the numerical mixed-product and radius estimates, with no use of area bounds.
+- Parameterization strategy: factor grid queries in canonical kernel basis and hidden transported projection and derive product. Review failed checks.
+- Probe gave initial separation errors; implement family Axis for arbitrary positive grid multiplier using factors at t*b.
+- Reprobe both files in one shell with wait (background shell returned before olean output).
+- Fix |* token, normalize nat exponents, correct smul_mulVec lemma.
+- Pencil and Separation compile. Write strict section bound using Slice.evaluate, avoiding conversion of ambient W vectors via an inverse.
+- Strict section and mixed identity checked on first pass; resolve two nonzero-root lemmas, then package the good trial.
+- Define executable sign row with polynomial lists for the grid; clear n+2 by a positive factor. Recheck Strict.lower.
+- Section compiles. Build strict good-trial package and energy range for guarded reduction.
+- Query compiles. Qualify Plane.Reach, bound initial sign orientations, prepare exact descent proof.
+- Use exact window bound on Reach; window is inverted via inv_le_iff_one_le_mul₀ (no swap needed). Test strict reduction.
+- Good compiles. Fix namespace of gramM and typed existential. Review end-to-end selector paths to keep charged and uncharged functions together.
+- Resume after grid_complete. Inspect paper/charged APIs, assemble a theorem for all inputs with a new n+1-trial branch. Document the selector, regular branch and cutoff refinements.
+- Inspect bit helpers for lexical precedence, scale/list estimates, and exact costing; derive conservative uniform polynomial via Plane.Bit.Grade.
+- Design: short-circuit n+1 trials using existing sweep scheduler, binary quotient and materialized bit oracle. Inspect reusable combinators and verify intended widths.
+- Investigate executing the strict height, gap and flip checks from §5, not merely proving a window for the good trial. Need an accepted-step lifting lemma.
+- Plan guarded implementation: one uniform sign comparison g(k,b,v)=sgn(k*(n+2)h(v)+(n+2)b), height window at start/after crossings, strict order and negation tests, coupled to Plane.epoch via a single relational simulation. Check local Change and charged state.
+- Check Move fields, dot notation, batched Costed API before implementing the refined algorithm.
+- Implement §5 guards. Use R = 2^(boxExp n s) and height inequalities proved via H0 and M0. Check division gaps explicitly; tests may be deferred until after capped quotient search. Good trials have no zero heights, ties or surviving non-halving flips.
+- Fix namespace collisions Move and Adj, explicit expansion in jump identity.
+- Strict halving proof works for both actions; avoid simp rewriting scalar multiplication before the half witness. Preparing sign reader with common finite span.
+- Strict.lean compiles. Prove local refinement for a single crossing: sound for all inputs, with converse and invariant preservation only in a certified chamber.
+- Crossing.lean compiles. Lift the crossing relation through physical walks, sweeps, epochs and reduction. Bind over Option-valued Costed results to share proofs.
+- Use a lift for Costed (Option α) so the loops have definitional rejection behavior and the proof composes via Follows.bind. Implement and probe.
+- Dependent matcher constants differ between caller and scheduler; generalize only the continuation argument, then split on the prior result instead of rewriting identical-looking matches.
+- Schedule.lean compiles. Evaluate exact interval strategy; the coarse cap is deliberately large, so plan to certify small v with a norm bound where possible.
+- Reader plan: finite polynomial probe; on small Xval use algebraic_window to certify that testing positivity alone implements both inequalities. Otherwise two offset queries. This avoids padding the examples to worst-case Liouville precision.
+- Repair exact norm namespace and explicit exponent monotonicity for fast magnitude test.
+- Reader compiles including magnitude_exact. Build order trial: one spectral preparation, strict tests on j=0..n, short-circuit at first success. Transfer frame soundness without any true-root or sampling assumption on rejected inputs.
+- Order proof: use nonempty type for Laurent.char, simplify endpoint option explicitly.
+- Fix eval_realPoly scope and integrate the verified Laurent order and regular extension game; no call to an older decision procedure.
+- Order.lean compiles. Correct reduction of conditionals after case split and unfold at the mode discriminator.
+- Individual elaboration through decideC_iff succeeded. Background jobs are off. Check Lean axioms and test actual executable in a foreground probe, including all four trial values on the running triangle.
+- Background jobs enabled. First wide run of Smoke.lean timed out (possibly 15k-bit initial quotient brackets). Begin joint decision build.
+- Isolate smoke tests excluding the known expensive floor-search path. Check signs and progress on several small examples, with standard-axioms report.
+- Check first joint build/diagnostic status. Next: formal span and cost estimates for all evaluations, then per-crossing charges.
+- decideC_iff audit uses only standard axioms. First examples accept the unit triangle and reject Markov; full 12,2,10 test slow. Prove common polynomial span and all-input tariff; separate any smoke performance issue from the proof.
+- Reprobe after concurrent Lake compilation of Reader.olean (the build removes stale .olean files before writing replacements).
+- Disambiguate Exact.lnorm_nonneg and expand abs_le. Running example timeout located after the first two tests; rerun short examples separately.
+- ProbeCost.lean checked. Test wild YES with weight 3 before double-edge case; inspect actual per-trial outcomes.
+- Compose charges with a success-only box invariant; cover failed attempts and final rejections. No Reach, transport, or sign assumption in these cost lemmas.
+- Fix an arithmetic rewrite targeting the internal n(n−1)/2 + 1 instead of total epoch cost; check diagnostics.
+- LoopCost compiles. Assemble one-time spectral preparation, early failure, n+1 grid and component costs. Package bound as a concrete expression for graded-polynomial verification.
+- Fix implicit finRange length argument, compute the graded degree of a complete cell. Second smoke probe confirmed 3,3,10 and timed out during optional all-samples diagnostic.
+- Specify @List.length_finRange (n+1). Derive constants and audit.
+- Graded bound has total degree 65 per connected cell; charge split and sum, then absorb the leading constant with the +3 size convention. Prove a combined end-to-end theorem.
+- Proved TwoPages.two_pages_in_P, charge ≤ (n+s+3)^173, by graded evaluation (65+1 plus coefficient). Verify all new modules together with Lake.
+- Investigate tractable executable smoke tests for all paths. Compare actual order signing and precise imported claims to the paper.
+- Inspect resulting build, use two easier wild tests and separate full capped division probe. Evaluate whether to refine the quotient bracket without changing the argument.
+- Plan a checked small quotient bracket before expensive binary division. The correct ordering is only needed on good trials; arbitrary success yields a frame by the structural step invariant. Save verified baseline in temporary storage.
+- Optimize division without changing the geometric algorithm. Double the bracket until a negative probe or the original cap. Preserve every successful old decision under ExactHeight. Prove soundness on arbitrary inputs directly from the ordered-step invariant, not monotonicity on invalid inputs.
+- Refine move_ok by rewriting both conditionals in lockstep. Use explicit indices in Nat.succ_mul.
+- Bracket.lean passed. Lift completeness via move_ok; use unconditional Basis.Inv directly for soundness of accepted endpoints.
+- Division-aware completeness and scheduling lift compiled. Verify frame soundness directly, also on inconsistent sign oracles. Recheck cost derivation in parallel.
+- Sound proof and loop budget using revised division compile. Recheck complete decision, examples with strict grid overshoot, and final coefficient.
+- Retry exact examples with short quotient brackets, including the larger family and negative inputs. Wait for the new Decide.olean.
+- Plan local reproduction instructions and audit independent of any other branch. Inspect package pins, closure tooling, final build and example logs.
+- Check optimization status, exact import-closure reader and script for packaging a source-only release.
+- Check optimized result and relative case performance. Prepare standard axiom audit, not a #guard-only correctness argument.
+- Create audit target with exact arithmetic guards for empty, finite, wild, disconnected, comparison and jump cases.
+- Revised bracket resolved the timeout in both 12/2/10 and 202/2/200. Add these regressions to the audit, run the final kernel checks.
+- Run the joint Lake audit with nine permanent guards and print the dependencies of the checked declarations; record actual import closure from Lean.
+- Cross-check the literal R in §4: derive the paper interval from the tighter implemented width for the canonical adjugate normalization. Inspect audit job state.
+- The 5-case optimized smoke ran in 50 seconds. Formalize the radius comparison and simultaneous lower/initial-upper bounds as standalone paper-facing corollaries.
+- Audit passed for 15 declarations. Finish the independent paper-scale corollary, then recheck and prepare the reproducible Lean source bundle.
+- Prove boxExp ≤ 10n(n+s+2)^8 by bounding n²z by z³; factor out the cast to avoid reducing large closed powers during elaboration.
+- Make the two natural powers opaque to positivity on the large first-order bound via local variables.
+- Separate the natural-power comparison from the field inequality in paper_window to minimize unification through the spectral chart.
+- Paper.lean checks literal R and the floor for every real root. Add to final audit and set up a reproducible script that checks both declaration identities and the standard axiom lists.
+- Full build and fresh re-elaboration of Audit.lean with paper_window included. Record the transitive import closure directly from Lean’s environment.
+- Prepare short verification guide distinguishing the literal grid/window and strict guarded descent from the verified alternatives to the literature front end. Check cost definitions and theorem signatures against working tree.
+- Review the precise bridge between a good chart and the executable: decide whether to expose a simultaneous per-index theorem with the literal paper scale. Inspect package and cost provenance.
+- Check audit and module list, including preexisting imports. Add explicit same-j trial theorem to the paper corollary, so the reported bounds and the actual strict solver have a single witness.
+- Stage an enhanced paper_trial lemma in a temporary file before the next audit. Use the very same index for recovery and for the chart lower bound.
+- paper_trial elaborated successfully. Inspect previous recheck; add proof and regression to the final release.
+- Run final 17-declaration audit including the same-j theorem, with the nine regression guards. Capture verification output for the release.
+- Document executable, proofs, exact grid and tariff. Check source snapshot inputs, import closure, and lack of local overrides.
+- Verify paths for a source-only snapshot and a fresh re-elaboration using the matching compiled modules. Check whether cost limits affect extracting or rebuilding.
+- Write reader-facing proof map and reproducibility instructions, recording the broad all-input bit-weighted claim separately from the mathematical separation and the shortcuts used only on paper.
+- Assemble the transitive source package from Lean’s environment; check integrity, dependency paths, agreement with the checkout, and freshly emitted axiom names.
+- Final build: 8,892 jobs. All 17 reports and 9 guards passed. Package 571 project modules and pinned project config without cached binaries. Verify hashes and paths after extraction.
+- Archive integrity, hashes, 571 Lean byte comparisons and documentation links passed. Re-elaborate extracted paper and cost theorems plus the audit against the same locally compiled dependencies, not a cold Mathlib build.
+
+### Final verified state — 2026-12-16
+
+- `QuiverMutation.TwoPages.two_pages_in_P` combines the full skew-input `decideC_iff` and `grid_cost` on the actual short-circuiting program. The final coefficient-free exponent is **174**, superseding the pre-doubling estimate 173. The coefficient-bearing degree is 66. These are bit-weighted charges, not machine-step counts. See `README.md` for the choice of previously verified front end and the strict interval, gap and coordinate tests.
+- `paper_trial` supplies a single successful index with the paper's bounds for a transported connected wild frame. No height data are supplied to the decision theorem. Optimized bounded division passed both `(12,2,10)` and `(202,2,200)`.
+- `check.sh`: Lake build (8,892 jobs), nine #guards and fresh standard-axioms audit for 17 declarations passed (`audit.txt`). 21 local TwoPages modules (2,118 lines). Prior solver releases and main.tex/main.pdf left unchanged.
+- `two-pages-lean.zip` SHA256 `5196380352ae0ab1a14cf8f56eb6832b6c5c2a993ff70cba5a531edf05502dc5`. Verified ZIP integrity, extracted SHA256SUMS, guides, and byte identity of the 571 local Lean modules. Re-elaborated Paper, Polynomial and Audit from extraction using matching compiled imports; all reports identical. This was not a cold rebuild from scratch.
+
+- Commit requested. Include the two-page manuscript, proof, reproducibility files and only the 75 additional untracked Plane dependencies identified in the checked snapshot. Leave unrelated working-tree changes alone.
