@@ -20,7 +20,7 @@ open Matrix
 variable {k : ℕ}
 
 /-- The quiver `Q_m`: `1 →(2m+2) 2 →(2) 3 →(2m) 1`. -/
-def Qm (m : ℕ) : Mat 3 := !![0, 2 * m + 2, -(2 * m); -(2 * m + 2), 0, 2; 2 * m, -2, 0]
+def Qm44 (m : ℕ) : Mat 3 := !![0, 2 * m + 2, -(2 * m); -(2 * m + 2), 0, 2; 2 * m, -2, 0]
 
 /-- Two exchange matrices with the same sign pattern. -/
 def SamePattern {n : ℕ} (B B' : Mat n) : Prop :=
@@ -92,18 +92,18 @@ lemma coeff_congr (i j : Fin (k + 1)) : Plane.Laurent.coeff B i j = Plane.Lauren
 
 end Congr
 
-lemma Qm_pattern (m : ℕ) (hm : 1 ≤ m) : SamePattern (Qm m) (Qm 1) := by
+lemma Qm_pattern (m : ℕ) (hm : 1 ≤ m) : SamePattern (Qm44 m) (Qm44 1) := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Qm] <;> omega
+  fin_cases i <;> fin_cases j <;> simp [Qm44] <;> omega
 
-lemma Qm_skew (m : ℕ) : IsSkew (Qm m) := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [Qm]
+lemma Qm44_skew (m : ℕ) : IsSkew (Qm44 m) := by
+  intro i j; fin_cases i <;> fin_cases j <;> simp [Qm44]
 
-lemma Qm1_coeff : Plane.Laurent.coeff (Qm 1) =
+lemma Qm1_coeff : Plane.Laurent.coeff (Qm44 1) =
     !![0, 0, 0; 0, 0, 1; 0, -1, 0] := by
   ext i j; fin_cases i <;> fin_cases j <;> decide
 
-lemma Qm_coeff (m : ℕ) (hm : 1 ≤ m) : Plane.Laurent.coeff (Qm m) = !![0, 0, 0; 0, 0, 1; 0, -1, 0] := by
+lemma Qm_coeff (m : ℕ) (hm : 1 ≤ m) : Plane.Laurent.coeff (Qm44 m) = !![0, 0, 0; 0, 0, 1; 0, -1, 0] := by
   ext i j; rw [coeff_congr (Qm_pattern m hm), Qm1_coeff]
 
 lemma root_le_of_cubic {t : ℝ} (h : (1 + t) * (t ^ 2 - 6 * t + 1) = 0) : t ≤ 3 + 2 * √2 := by
@@ -122,16 +122,16 @@ is a chordless triangle oriented along its arrows; `k_12 = k_31 = 0`, `k_23 = 1`
 `M(t) = [[1+t, -2m-2, -2mt], [-(2m+2)t, 1+t, 2t], [-2m, 2, 1+t]]`;
 `f(t) = (1+t)(t² - 6t + 1)`; so the largest real root of `f` is `ρ = 3 + 2√2` for every `m`. -/
 theorem ex_4_4 (m : ℕ) (hm : 1 ≤ m) :
-    (Dyadic.Wind.bfs (Qm m)).par 1 = some 0 ∧ (Dyadic.Wind.bfs (Qm m)).par 2 = some 0 ∧
-    IsChordlessCycle (Qm m) ![1, 2, 0] ∧ IsFwd (Qm m) ![1, 2, 0] ∧
-    Plane.Laurent.coeff (Qm m) 0 1 = 0 ∧ Plane.Laurent.coeff (Qm m) 2 0 = 0 ∧
-    Plane.Laurent.coeff (Qm m) 1 2 = 1 ∧
-    (∀ t : ℝ, pencilM (Qm m) (Plane.Laurent.coeff (Qm m)) t =
+    (Dyadic.Wind.bfs (Qm44 m)).par 1 = some 0 ∧ (Dyadic.Wind.bfs (Qm44 m)).par 2 = some 0 ∧
+    IsChordlessCycle (Qm44 m) ![1, 2, 0] ∧ IsFwd (Qm44 m) ![1, 2, 0] ∧
+    Plane.Laurent.coeff (Qm44 m) 0 1 = 0 ∧ Plane.Laurent.coeff (Qm44 m) 2 0 = 0 ∧
+    Plane.Laurent.coeff (Qm44 m) 1 2 = 1 ∧
+    (∀ t : ℝ, pencilM (Qm44 m) (Plane.Laurent.coeff (Qm44 m)) t =
       !![1 + t, -(2 * m + 2), -(2 * m) * t; -(2 * m + 2) * t, 1 + t, 2 * t; -(2 * m), 2, 1 + t]) ∧
-    (∀ t : ℝ, fPen (Qm m) t = (1 + t) * (t ^ 2 - 6 * t + 1)) ∧
-    fPen (Qm m) (3 + 2 * √2) = 0 ∧ ∀ t : ℝ, fPen (Qm m) t = 0 → t ≤ 3 + 2 * √2 := by
+    (∀ t : ℝ, fPen (Qm44 m) t = (1 + t) * (t ^ 2 - 6 * t + 1)) ∧
+    fPen (Qm44 m) (3 + 2 * √2) = 0 ∧ ∀ t : ℝ, fPen (Qm44 m) t = 0 → t ≤ 3 + 2 * √2 := by
   have hc := Qm_coeff m hm
-  have hpen : ∀ t : ℝ, pencilM (Qm m) (Plane.Laurent.coeff (Qm m)) t =
+  have hpen : ∀ t : ℝ, pencilM (Qm44 m) (Plane.Laurent.coeff (Qm44 m)) t =
       !![1 + t, -(2 * m + 2), -(2 * m) * t; -(2 * m + 2) * t, 1 + t, 2 * t; -(2 * m), 2, 1 + t] := by
     intro t
     rw [hc]
@@ -141,8 +141,8 @@ theorem ex_4_4 (m : ℕ) (hm : 1 ≤ m) :
     have a4 : ¬ (2 * (m:ℤ) < -2) := by omega
     have a5 : (-2 : ℤ) < 2 * m := by omega
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [pencilM, Qm, a1, a2, a3, a4, a5] <;> ring
-  have hf : ∀ t : ℝ, fPen (Qm m) t = (1 + t) * (t ^ 2 - 6 * t + 1) := by
+    fin_cases i <;> fin_cases j <;> simp [pencilM, Qm44, a1, a2, a3, a4, a5] <;> ring
+  have hf : ∀ t : ℝ, fPen (Qm44 m) t = (1 + t) * (t ^ 2 - 6 * t + 1) := by
     intro t; rw [fPen, hpen, det_fin_three]; simp; ring
   have hm' : (1 : ℤ) ≤ m := by exact_mod_cast hm
   refine ⟨?_, ?_, ?_, ?_, by rw [hc]; rfl, by rw [hc]; rfl, by rw [hc]; rfl, hpen, hf, ?_,
