@@ -1,0 +1,200 @@
+# Journal: choosing the proofs for the final writeup (2026-12-17)
+
+Task (user): read the proof maps (docs/dyadic-descent/proof-map-v5 … v7 and siblings) and the manuscripts in
+~/math/quiver-writeups/ai-writeups/quiver-mutation-acyclicity-in-p/manuscript/ (v2…v6.1), then give opinionated
+thoughts on which proofs/versions to use for the final writeup. Goal: small, and cite other papers as much as
+possible. No writing yet — opinion only.
+
+## Plan
+1. Inventory: READMEs/journals of each proof-map version and each manuscript version; sizes, dates.
+2. For each major component (selection/order, heights/rounding, descent, finite/affine branch, certificate,
+   complexity), list the alternative proofs across versions and what each cites vs proves.
+3. Judge: length, external dependencies (good), in-house infrastructure (bad), Lean status.
+
+## Log
+- inventory: variants = src-zip (4pp dyadic, Lean decideDyadic_iff), shorter/ (1-2pp integer descent, integral.py, no Lean), two-pages/ (Lean two_pages_in_P (n+s+3)^174, guarded grid), manuscript v2..v6.1 (quiver-writeups), proof-map v1..v7 atlases (v7: FIFO winding, double-arrow PSD test, O(n^7(s+1)) rational ops), lean-plane (Plane.Free), simplifications (PSD core, Taylor), stop-free (uncapped), axis-energy, lazy. Reading shortest texts first.
+- read: shorter/main.tex (2pp, cites ST, IS, Neville, FN LP, Gu+FST surface recognition, BRT, Emiris–Tsigaridas; n+1 grid trials; integer sweeps), two-pages/main.tex (Lean two_pages_in_P (n+s+3)^174, guarded grid, same skeleton). manuscripts: v2/v3 60pp, v4 Laurent 15pp, v5 17pp one-row standalone (only IS+ST external), v5.3 30pp triangle-led, v6/v6.1 Coxeter plane (single algebraic height, area bound). proof-map-v7 headline O(n^7(s+1)) rational ops; membership.md = shorter proof.
+- read v6.1 (walls/area bound, PSD insertion game self-contained with Seven citation), v5 outline, v7 atlas sources (13 papers incl. Fu, HK, Nev24, ST, FN, BRT, ET, BGZ, Seven08/12, Lad06, LLMSS18, CA05), simplifications PSD-CORE (BGZ+Seven Fig5 double-arrow test, O(n^3)), TAYLOR, stop-free (box vs default), lean-plane (Plane.direct_iff Lean). Forming opinion now.
+- OPINION (given to user): skeleton = shorter/main.tex (2pp, already maximally cited), expanded with v5.3/v7 triangle opening.
+  Picks: certificate ST1.4+IS4.1 (or HK); order = FN Thm2.16/Alg14.12 + Neville + chord-splitting (matches Lean windingOK);
+  spectral = flow/arrow inequality + sink moves (cite PF, don't reprove); height = n+1 grid + ONE rounding (pure-integer
+  descent; Lean TwoPages guarded variant); descent = integer sweeps + BRT1.3 route (Lean DyadicDescent complete);
+  PSD = insertion game (Lean decideUnitC; ~2pp) rather than Gu/FST surfaces+rank-9 table (shorter) or BGZ+Seven
+  double-arrow (PSD-core, ~same length, new unverified argument); complexity = cite Emiris–Tsigaridas, claim poly only.
+  Drop: v2/v3, Laurent pencil, walls/zero heights/area lemma (v6/6.1), beacon precision loop, Taylor/cap-free/stop-free.
+  Flags: v5 one-row claim abandoned later (unclear why); spth.tex unpublished (ask Scott); Lean matches no single variant.
+
+## 2026-12-17 — DRAFTING the final paper (user: Danielle; NT usable freely; readable, not dense; then rubric iterations)
+Location: ~/math/quiver-writeups/ai-writeups/quiver-mutation-acyclicity-in-p/manuscript/final/ (new; older versions untouched).
+Decisions (refined after reading v6.1/v5.3 closely):
+- ORDER: use v6.1 tree gauge (Lemma tree: exponents k_ij by chord splitting, M(t)=D(t)(U+tU^T)D(t)^{-1}, S=M(1))
+  + nullvector sign switch U_*=(J S J - B)/2 + sink-reversal existence proof (v6.1 Thm select). No LP needed.
+  Compatibility of seed orders: cite Neville Thm 1.1/Lem 4.7 + FN Cor 14.10 (and NT Thm 5.1).
+- CERTIFICATE: ST Thm 1.4 + NT Prop 2.11, Thm 5.2 (reproves ST; c-vectors = exceptional seq) + NT Thm 4.21 (=ST Rem 7.3).
+- SPECTRAL: v6.1 walls.tex (PF, flow arrow inequality, sink moves, eventual signs) minus zero-root classification.
+- HEIGHTS: K_U = -U^T adj(U+rU^T) U, x=col1, y=sgn(K11) row1, n+1 trials t_j, rounding at scale M (v5.3 onebasis bounds;
+  checked: X^T Y = |K11| K_E; Σ N_ij^2 <= n + tr C in any basis; norm lower bounds).
+- DESCENT: DESCENT-PROOF.md with err=0 (exact integers): crossing table, gap lemma, route lemma (Happel–Ringel mono/epi +
+  hereditary Ext right exactness; IS realization), anatomy, two-sweep (M)/(J), endpoint permutation, guard for termination.
+- PSD: v6.1 finite.tex insertion game.
+- Example: Q_m (v6.1 opening U_m, W_m); hand row positive on simple basis; verify with script.
+Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acyclic, 4 Order, 5 Integer descent,
+6 Heights & rounding, 7 Semidefinite, 8 Algorithm & cost, refs.
+- 2026-12-17: final/ dir created with descent.py (paper's descent, exact) + check_examples.py (PASS m=1..11):
+  Q_m with row w=(1,-(4m+5),4m+1) [= (1,1,1)L]: reflect c=2m+2, reflect c=2m, divide k=m -> P=W_m, V=E chain; heights
+  (2m+3,1,4m+1)->(2m+3,2m+1,1)->(1,1,1). -Phi L = [[4,m+4,-m-3],[2,m+3,-m-2],[1,0,0]] signs ++-. det M(t)=(1+t)(t^2-6t+1),
+  r=3+2sqrt2; z signs (+,+,-); x=K col1 signs ++- ; tree at vertex 1 gives M(t)=[[1+t,-(2m+2),-2mt],[-(2m+2)t,1+t,2t],[-2m,2,1+t]].
+  Bound chain for rounding: D=(2n(b+1))^n, H=(2nD^2)^(n+1), d>=1/H, p_i>=H^(-n-1), |L|<=H^(n+3), |L^-1|<=H^(n+4), M=H^(2n+7).
+  NEXT: write TeX files intro/certificate/coxeter/order/descent/heights/semidefinite/algorithm.
+- Example data verified (sym*.py in final/): chain E, rho=3+2sqrt2, a=(1,sqrt2,-1), b=(1,-sqrt2,-1), r(D_i)=(rho^-2,rho^-1,1);
+  window for u in (rho,rho^2): reflect sources 1 then 2: F=[[3,-2,4],[2,-1,2],[0,0,1]], quiver 1->2<-3 (mult 2);
+  K11=-4rho, X=xW_m=4rho*a, Y=4rho*b; trials t_j=1+j(rho^2-1)/5: j=1 interval contains rho (not guaranteed) j=2..4 good;
+  descent succeeds on all trials at scale 1 (V = two sources into sink). Appendix A = direct proof of periods (v6.1 Lemma
+  cycle, Seven-style). PSD branch: cite Seven Thm 1.4/Cor 1.8 for admissibility + plus-rule mutation.
+- Writing TeX now: main.tex, intro.tex, cert.tex, coxeter.tex, order.tex, descent.tex, heights.tex, psd.tex, algorithm.tex,
+  appendix.tex, refs.tex.
+- Written so far in final/: main.tex, intro.tex, cert.tex, coxeter.tex, order.tex, descent.tex (cap C added; ±w symmetry).
+  Heights plan (derived, check in heights.tex): K(U)=-U^T adj(U+ρU^T)U = L^T K(E) L, K(E)=-α a^T b, α=f'(ρ)/(aξ)>0;
+  x=col1(K)^T, y=-sgn(K11) row1(K) ⇒ x-ty = κ(aL - t q bL), κ=-α(bL)_1, q=|(aL)_1/(bL)_1|; X_iY_i=-|K11|K(E')_ii.
+  Bounds: D=n!(β+2)^n+1 (roots, tr c_U, multiplicities of E), H=(nD)^{2n} (entries of K at conjugates), ρ-1≥H^{1-n},
+  r̂∈[ρ²-H^{-n},ρ²] rational, δ̂=(r̂-1)/(2n+2)≥H^{-n}, t_j=1+(2j-1)δ̂, ψ_min≥H^{-2n}, |L' col|_1≤H^{2n+2},
+  Λ=|L'^{-1}|≤H^{2n+3}, M=H^{4n+4}, C=H^{5n+8}. Python checks of the example: sym.py, sym2.py, sym3.py.
+  Appendix dropped (cite Neville/FN/NT). Remaining: heights.tex, psd.tex, algorithm.tex (+status), refs.tex, build.
+- DRAFT 1 BUILT (final/main.pdf, 28 pp). Sections: intro, cert, coxeter, order, descent, heights, psd, algorithm(+status), refs.
+  Review fixes applied: H(t)=(N+tN^T)/(1+t); ξ^T(E+ρE^T)η identity; y sign; size constants; Case-2 forms agree off k;
+  step 5 checks K11/x nonzero; psd count n^5(n+1). check_examples.py PASS. NEXT: rubric pass R1–R10, trim toward 15–20 pp,
+  NT numbering to confirm (Prop 2.11/Thm 5.1/5.2 per spth.tex aux), PSD proof of 'no second block' is a summary of Lean.
+- 2026-12-17 (user Q: self-contained?): grep found only 2 local refs: §8.3 status (Lean library + exact implementation)
+  and Remark psd-lean (PSD 'last two steps' = summary of Lean proof = real dependency). FIXED PSD: now full paper
+  proof via Seven [Se, Thms 1.3-1.4, Def 1.6, Cor 1.8] (checked against arXiv PDF; Seven's convention b_ji>0 for i->j;
+  eps=-1 mutation keeps conventional signs), uniqueness of positive vertex, definite case. Remark now classification-free
+  note. §8.3 left; asked user whether to drop it or point to public github.
+- 2026-12-17 (user): "grade against the rubrics and go through a few cycles of iteration". Plan: read ~/math/writing/rubrics
+  (R1–R10, rubrics.json, mathlint), run mathlint on final/*.tex, score R1/R2/R3 (+R6–R10 reader tests) -> GRADES-1.md in
+  final/, fix top issues, rebuild, re-grade (cycles 2,3). Keep a copy of draft 1 in final/old/draft1/ before editing.
+- 2026-12-17 USER: "prefer the uncapped version of the algorithm (whichever version you consider most elegant)".
+  DECISION: keep integer descent but delete cap C, pair guard (step 4) and insertion round counter (n^3). Reasons:
+  * integer heights are >=1, so every multiplier c<1+maxheight (gap test), k<=height -> entry growth factor <= 2H+3
+    per crossing; #crossings poly by Sigma-bl + barrier => poly bits on EVERY input, no cap needed.
+  * barrier argument (stop-free/README §1) works on every input with our fail-on-negative-contact rule: anatomy (a)(b)
+    via obtuseness/nearest choice, (c)(d) via crossing table; so 'no repeated completed pair' is a lemma, guard dropped.
+    Route lemma then only needed for completeness (no negative contact under (H)).
+  * insertion: check H acyclic and C=2I-|B_H| PD before each insertion; rounds <= |Sigma| <= (|H|+1)^3 on every input.
+    Keep weight<=2 test (membership test by Cor 7.2(a), needed for bit size).
+  Alternative considered: projection method (short.tex, Lean rational_seven) — verified but needs real heights/kappa
+  tests; less elementary. Say so to user.
+  ERRORS found while grading draft 1: (1) Lemma 5.5 last sentence + Lemma 5.9(c): 'strictly smaller' should be
+  'strictly larger' bit length (false as written). (2) Example 5.3 'first pair is (1,2)' false for m=2^k-1 (pair is
+  (1,3); first crossing same). descent.py traces confirm crossings for m=1..8.
+  Draft 1 backed up in final/old/draft1/. mathlint draft1: long sentences 33, if-without-then 37 (mostly false pos.),
+  adjacent formulas 21, 'only' 40, where 14, naked this 9, comma splice 8, citation w/o locator 12.
+- 2026-12-17 DONE (cycle 1): uncapped draft builds (28 pp). Cap C, pair guard, n^3 round counter removed;
+  Lemmas anatomy/no-repeat proved on every input; Thm 5.6 entry bound (2h̄+3)^{(n-1)Ω}; Alg 7.3 PD test on C_H +
+  Lemma lem:rounds. Fixed G1 errors (table 'larger', Ex 5.3 first pair, anatomy(c) last move). §8.3 rewritten to
+  verifiable claims only. descent.py: guard -> assert; 6000 random inputs OK. GRADES-1.md written in final/.
+  Height-bound note: paper uses 𝓗=(nD)^{2n²}, 𝓜=𝓗^{4n+4}; 𝓒 removed (journal entries above with C=H^{5n+8} are stale).
+  NEXT: cycle 2 = cut to ~14pp (§3 flow proof, §4.4 sketch), split long sentences, citation locators.
+- 2026-12-17 CYCLE 2 started (user: "sure let's do that next"). Backup final/old/draft2-uncapped/.
+  Plan: (1) drop TOC (R1-E7); (2) appendices: A = size bounds (Lemma 6.2 + proof Thm 6.3), B = proof of Thm 4.8,
+  C = proof of Prop 7.5; main text keeps statements + 1-paragraph sketches; (3) split long sentences (mathlint
+  per file), add locators [BBH Thm 1.2?], [ET], [Kac]; (4) rebuild, re-grade -> GRADES-2.md.
+- 2026-12-17 CYCLE 2 DONE: draft 3 (backup final/old/draft3/). 17 proofs -> Appendix A with idea paragraphs;
+  main text pp.1-20, appendix 21-28, 30 pp total. Long sentences 33->16, locators added (BBH = proof of Lemma 2.1,
+  checked in docs/papers/beineke-...), §1.4 lists Kac + Seven, Lemma 3.2 equality step and route surjective case
+  written out. GRADES-2.md written. Open: main text still 20pp (needs content cuts, user's call), §8.3/author.
+- 2026-12-18 User: "Could we lean formalize this?" (the draft-3 paper). Step 1: map paper components to existing
+  Lean (DyadicDescent reduceD, DyadicDecide, UnitAlgo/Seven, SelectStage, ST, CK), list gaps, estimate, propose
+  routing (memory formalize-via-channel: #formalize or <=2 Opus subagents only while user allows) before launching.
+- 2026-12-18 User (mid-turn): before Lean, the writeup should state the precise runtime polynomial per our bounds.
+  Derivation (lambda = log2(n(beta+2)), schoolbook arithmetic):
+  log2 D <= n*lambda+1; log2 H <= 2n^2(n+1)lambda; Z := bits of w_j <= 8(n+1)^4 lambda.
+  Descent per run: Omega <= 2n^3 Z sweeps, T <= 2n^4 Z moves; vector bits <= 2TZ <= 4n^4Z^2; contacts <= 9n^4Z^2
+  (maintained by same row/col ops); per crossing O(n^5 Z^3) -> per run O(n^9 Z^4) = O(n^25 lambda^4); n+1 runs -> O(n^26 lambda^4).
+  rho: Sturm bisection on "f has a root > m" to precision p=(4n+7)log2 H <= 9(n+1)^4 lambda: O(n^3 p^3)=O(n^15 lambda^3).
+  adj/K at rho-hat: O(n^5 p^2). PSD branch O(n^8). Final check: |V_ij|>=3 => indefinite, else small.
+  Successful run alone (entries <= 3nH^{4n+6}): O(n^17 lambda^3)/run -> a cap would give O(n^18 lambda^3) total.
+  Fast mult: O~(n^22 lambda^3). Plan: Thm 1.1 + new §8.3 Running time (Thm 8.3 + table) + Thm 5.8 contact bound.
+- 2026-12-18 FOUND soundness gap in Alg 8.1 (draft 3): step 5 uses rho from f=det M(t), but U from U_* need not be
+  compatible on non-acyclic inputs, so det(U+tU^T) may differ from f and x need not be an eigenvector of c_U -> sign test
+  (Def 4.5) not actually performed. FIX: step 3 "if f not monic deg n, answer no"; step 4 "if det(U+tU^T) != f, no".
+  Completeness: Thm 4.8 order compatible -> Lemma 4.3 gauge -> det M = det(U+tU^T). M(t)=t M(1/t)^T so f palindromic.
+- 2026-12-18 DONE draft 4 (backup final/old/draft4): Thm 1.1 now explicit O(n^26 log^4(n(beta+2))) bit ops;
+  new §8.3 Thm 8.3 (running time, every input, O(N^17)), Rem 8.4 (cap would give n^18 lambda^3, fast mult n^22 lambda^3);
+  Thm 5.8 gained contact bound; Alg 8.1 soundness fix (step 3 monic deg n, step 4 det(U+tU^T)=f) + Thm 8.2 proof
+  shows x eigenvector; step 6 indefiniteness shortcut |V_ij|>=3. Next: Lean plan for this paper (user asked).
+- 2026-12-18 USER: subagents OK here; goal = formalize EVERY statement in the draft-4 PDF; commit the untracked
+  Plane/Free, Plane/FreeGame, Plane/V7, Seven/ (+ Plane/*Check, ProjectionBudget) first — they are the user's.
+  Plan: (1) commit those; (2) statement inventory -> LEAN-DRAFT4-PLAN.md; (3) launch <=2 Opus agents, disjoint dirs.
+- 2026-12-18 Committed user's Plane/Free, FreeGame, V7, Seven (2cfc27a1). Remark 4.10 reworded ("we do not know
+  whether a compatible order passing the sign test forces mutation-acyclicity" — old wording was an unproved claim).
+  Blueprint docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md (inventory, phases). Launching PAPA (§1.2,§2,§5) and PAPB (§3,§4).
+  Agent journals: docs/formalization-survey/agents/PAPA.md, PAPB.md. Lean dirs Paper/Cert, Paper/Descent, Paper/Spectral, Paper/Order.
+- 2026-12-18 LAUNCHED PAPA (§1.2,§2,§5) and PAPB (§3,§4), opus, background. 2/2 slots used. Do NOT SendMessage
+  them near completion. On completion: grep sorry/axiom, lake build Paper.<Sub>.CheckAxioms, read headline statements,
+  commit path-limited, then launch PAPC (§6,§7), then PAPD (§8 + §1 + cost model — agree model first).
+- 2026-12-18 USER: no unknowns in the writeup. Deleted Remark 4.10; cut the 'better root separation would improve' sentence of Rem 8.4. Blueprint updated.
+- 2026-12-18 USER Q: what proof/citation would make the argument much shorter? Candidates:
+  (1) "sign test alone at the U_* order => mutation-acyclic" would cut §5,§6, walls (~half). Testing for impostors
+      (/tmp/shortcut/sign.py: random NO instances where _select passes).
+  (2) PSD branch -> leaf reduction: B^_v = B + (0 =3=> v). If B can be made acyclic WITHOUT mutating v, B^_v ~ A+leaf
+      (acyclic) since row of 0 changes only at k=v. Converse by BMR. S(B^_v) indefinite (minor 4-9<0), so main branch.
+      Existence of v in finite/affine type: CT object T in C_Q has >=2 transjective summands (tubes hold <= sum(r_i-1)
+      = n-2 rigid summands); transjective X lies on a slice (acyclic seed); CT objects containing X connected by
+      mutations avoiding X (IY reduction X^perp/X = C_{Q minus i}, BMRRT connectivity). Data: leaf.py seed1: 12/13 all v
+      ok, 1 partial (affine 3-cycle (2,1,1), leaf at the regular vertex fails). Cuts §7 (~4pp), adds rep-theory cites.
+  (3) small: cite Ringel/dlPT for Prop 3.1; Mignotte-type separation for Lemma 6.2.
+- 2026-12-18 PAPB DONE (§3,§4, 33 headlines). Reviewing. Shortcut experiment: sign test alone FAILS (impostors ~17% of NO, e.g. [[0,4,4,-3],[-4,0,-1,0],[-4,1,0,3],[3,0,-3,0]] contains BBH triangle (4,3,3) C=-2). Leaf trick: some v always works in 55 PSD tests.
+- 2026-12-18 Committed PAPB (1aa853ba, 33 headlines, verified build+axioms). Launched PAPC on §6 ONLY; §7 held pending user's choice on the leaf shortcut (would replace §7). Slots: PAPA + PAPC.
+- 2026-12-18 Answered shortening Q: (1) sign test alone FALSE (impostor 17% of NO; B=[[0,4,4,-3],[-4,0,-1,0],[-4,1,0,3],[3,0,-3,0]]
+  has full triangle 0->2->3->0 weights 4,3,3, Markov C=-2 => mutation-cyclic by BBH+BMR). (2) leaf trick for §7 needs
+  "avoidable vertex" lemma: proof via cluster categories + connectedness of seeds containing a cluster variable
+  (Cao–Li? VERIFY reference before use). (3) small: cite Ringel for Prop 3.1; root separation for Lemma 6.2(b).
+  Section spans (draft 4): §2 pp4–6, §3 7–8 (+app ~2.5pp), §4 9–11, §5 12–15 (+app ~2.5), §6 16 (+app ~2), §7 17–19 (+app ~1.5).
+- 2026-12-18 PAPA report: Lemma 5.9 'in particular a≠b' unjustified for c=1. FIXED paper (statement 'and a≠b'; appendix: c=1 via v−u=s_u(v) real root; c≥2 via 2a²>ca²). PAPA continuing (5.9–5.12, Ex 5.3 left).
+- 2026-12-18 USER: likes trims + leaf trick; asks about formalizing cluster categories / prior art.
+  Prior art (web): NO cluster-category formalization anywhere. Mathlib: derived categories D(C), triangulated (Riou, AFM 2025).
+  Enomoto third-Brauer–Thrall (Lean 4.35-rc3, Apache-2.0): path algebras, reps, reflection functors, AR theory, no derived/tilting.
+  Axiom ClusterAlgebras (Apache-2.0): FWZ ch1–7, Laurent, finite type (assumes Cartan–Killing); tree-orientation result assumes CK.
+  Avoidable-vertex lemma chain: seeds<->CT objects (BMRRT, BMR, CK); some summand transjective (finite: all; affine: P[1] summand,
+  else tilting-module classes are a basis and defect<δ,-> nonzero => a summand has defect≠0); transjective => on a slice => acyclic
+  seed containing x_v; link connected (Cao–Li Math. Ann. 2020, arXiv 1803.05281, FZ Conj 4.14(3); or IY + Fu–Geng 1811.04735).
+  Row sign-coherence FAILS (C rows of [[0,-1,2],[1,0,-1],[-2,1,0]] path [1]: row (1,-1,0)), so no cheap Lean shortcut.
+  Small trims RETRACTED: Prop 3.1 proof already short and Ringel gives positivity only in a grip basis; Lemma 6.2(b) is 4 lines.
+  Leaf trick costs factor n in Thm 8.3 (n runs on n+1 vertices) => O(n^27 λ^4).
+- 2026-12-18 USER: citing many papers is a BENEFIT (memory cite-literature-freely). => switch §7 to leaf reduction (pending
+  verified citations). Queue agent LEAF (when PAPA frees its slot): (1) verify the citation chain with exact theorem numbers from
+  sources (local: cao-li-gpairs-1803.05281 Thm "corconnected" = FZ2 Conj 4.14(3), uses GHKK; bmrrt-math0402054; bmr-math0412077;
+  hubery-cluster-complex-0812.1475; crawley-boevey-quiver-lectures; ingalls-thomas; need BMRT "Clusters and seeds in acyclic
+  cluster algebras" math/0510359 and CK II math/0510251), check the defect argument; (2) survey whole draft for own proofs that a
+  citation could replace; (3) Lean route + size estimate for the cited results (reuse ST/, Comb/, SignCoh, POS2 GHKK, FK, Enomoto).
+- 2026-12-18 Committed PAPA (45 headlines, verified). Launching LEAF in the freed slot.
+- 2026-12-18 USER Q: prover targets that would simplify the CORE. Candidates:
+  P-A "impostor = local obstruction": sign test passes at selected order + every proper full subquiver mutation-acyclic
+      => mutation-acyclic (would drop §5/§6/walls; recursion on n-1 vertex subquivers is exponential unless few subsets
+      suffice — needs care). Experiment /tmp/shortcut/imp3.py seeds 21–24 (n=4..6, W=3): counts impostors with a
+      BBH-cyclic triangle / non-acyclic (n−1)-subquiver / NONE (=minimal impostor => P-A false).
+  P-B "single trial row": j=1 (or a fixed j) always works => drop n+1 trials, simpler Thm 6.3 (but ex 6.4 notes ρ in
+      interval 1 so j=1 NOT guaranteed by proof; check data).
+  P-C "no interruption needed" / "one sweep per pair" / Ω linear => simpler §5 + better Thm 8.3.
+  P-D "precision": heights to O(n log) bits suffice (replace 𝓗 = (nD)^{2n²}) => big exponent cut in Thm 8.3.
+- 2026-12-18 P-A DEAD: ~800 "minimal impostors" (pass sign test at selected order, decider NO, every full 3-subquiver
+  mutation-acyclic; n=5: every 4-subquiver too). e.g. [[0,-1,-3,2],[1,0,0,2],[3,0,0,-1],[-2,-2,1,0]]. So no local criterion.
+  Waiting core.py (min precision bits, sweeps, interrupts).
+- 2026-12-18 core.py (17602 wild YES inst, n=3..6, β up to 2^130): min height bits median 12–20 (max hit cap 196 on huge β);
+  sweeps ≤ 39, crossings ≤ 41 (n=6), interrupts ≈ sweeps. Paper bound Ω=(1+Σbl)(C(n,2)+1) is very pessimistic.
+  Impostors totals (seeds 21–24): 12102 impostors, 1227 minimal (~10%).
+- 2026-12-18 USER: thinks a linear-in-n sweep bound exists (PROVER-INSIGHTS / connectome logs); wants prover prompts
+  (prover unavailable 1 day). FOUND: no linear bound. PRIORITY-SWEEP (logs msg 6640) = our bound (1+log2 P)(1+C(n,2)).
+  PROVER-INSIGHTS R21.5/R22.1 sweep lemmas are for a different setting (V-dependent). FORCED-PATH (agent 2, unreviewed):
+  Ω(n^3) strict crossings in EVERY complete descending adjacent word with Z=O(log n) ⇒ sweeps Ω(n^2) ⇒ "sweeps ≤ C n(1+Z)"
+  is FALSE. Logs' open goal O(n^3 Z) ops (O(n^2 Z) sweeps?) remained OPEN. MONOTONE-GRAM (logs): K=2hᵀh−G ≥0, nonincreasing
+  on valid inputs ⇒ contacts O(s+Z) bits. Plan prompts: P7 uninterrupted descent; P8 precision O(n log) bits; P9 monotone
+  contacts/entries (check-based fail rule). Testing P7 loops on invalid inputs + P9 numerically first.
+- 2026-12-18 p79: uninterrupted descent on 99,072 arbitrary inputs: no loop (max 9 sweeps); valid inputs 53,389:
+  c(x,y) ≤ 2h_xh_y always. OBSERVATION (elementary, not prover): under (H), Lv positive roots, ψ_i ∈ ℤ≥1 (heights of
+  simple roots = heights of output vectors), G_E off-diag ≤ 0 ⇒ c ≤ 2h_xh_y; L columns = ±roots of height |w_ℓ| ⇒
+  |L| ≤ h̄, |L⁻¹| ≤ (n−1)!h̄^{n−1} ⇒ vector entries ≤ n!h̄ⁿ. So on the GOOD trial row all integers have O(nZ+n log n)
+  bits; bad rows can be abandoned when a bound is exceeded (Rem 8.4 style). Big cut of Thm 8.3 exponent. Needs user OK
+  (reintroduces a size check, which the user removed for elegance in draft 1).
+  Wrote docs/prover-prompts-2026-12-18/{P7,P8,README}.md.
+- 2026-12-18 PAPC msg: Qm/Qm_skew name clash Cert/Intro (PAPA) vs Order/Example44 (PAPB); PAPC works around; fix assigned to PAPD (rename to Qm44). §6: 6.1, 6.2abc, 6.3 built; Ex 6.4 in progress; thm_6_3 uses PAPA's HypH.

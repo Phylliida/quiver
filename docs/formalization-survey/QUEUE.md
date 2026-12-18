@@ -129,3 +129,13 @@ Model: the library's unit-cost integer RAM `Costed` tick model (`DecideCost.lean
 |---|---|---|---|
 | DCOST1 | descent: `reduceDC` with `.val = reduceD`, cost ≤ c·n⁵·(Z(w)+1) on every input; entry-size invariant | `DyadicDescent/Cost*.lean` | **RUNNING** |
 | DCOST2 | wrapper: costed components/unit/select (winding incl. Gauss–Jordan rational sizes, exact layer)/heights/precision loop; assembly `decideDyadicC_cost` | `DyadicDecide/Cost*.lean` | **RUNNING** |
+
+## Paper formalization (draft-4 "Recognizing mutation-acyclic quivers in polynomial time", 2026-12-18)
+Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above are paused, not running.)
+| ID | item | Lean dir | status |
+|---|---|---|---|
+| PAPA | §1.2, §2, §5 | `Paper/Cert`, `Paper/Descent` | DONE (45 headlines) |
+| PAPB | §3, §4 | `Paper/Spectral`, `Paper/Order` | DONE (33 headlines) |
+| PAPC | §6 heights (§7 held: depends on the user's leaf-shortcut decision) | `Paper/Heights` | **RUNNING** |
+| PAPD | §8 algorithm + bit-operation theorem, §1 (Thm 1.1, triangle claims), global index; FIRST rename PAPB's duplicate `Paper.Qm`/`Qm_skew` in Order/Example44.lean (clash with Cert/Intro.lean) to `Qm44`/`Qm44_skew` | `Paper/Main` | queued |
+| LEAF | research: citation chain for the leaf reduction replacing §7; survey of own proofs replaceable by citations; Lean route/estimate | docs only | **RUNNING** |
