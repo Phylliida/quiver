@@ -137,6 +137,7 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 | PAPA | §1.2, §2, §5 | `Paper/Cert`, `Paper/Descent` | DONE (45 headlines) |
 | PAPB | §3, §4 | `Paper/Spectral`, `Paper/Order` | DONE (33 headlines) |
 | PAPC | §6 heights | `Paper/Heights` | DONE (21 headlines) |
-| PAPD | §8 (Alg 8.1, Thm 8.2; Thm 8.3 cost model PENDING user), §1 (Thm 1.1, triangle claims), global index; FIRST rename PAPB's duplicate `Paper.Qm`/`Qm_skew` in Order/Example44.lean (clash with Cert/Intro.lean) to `Qm44`/`Qm44_skew` | `Paper/Main` | **RUNNING** |
+| PAPD | §8 (Alg 8.1, Thm 8.2; Thm 8.3 cost model PENDING user), §1 (Thm 1.1, triangle claims), global index; FIRST rename PAPB's duplicate `Paper.Qm`/`Qm_skew` in Order/Example44.lean (clash with Cert/Intro.lean) to `Qm44`/`Qm44_skew` | `Paper/Main` | DONE except Thm 8.3 + Rem 8.4 (430b7833) |
 | LEAF | research: citation chain for the leaf reduction replacing §7; survey of own proofs replaceable by citations; Lean route/estimate | docs only | DONE (0eff130b) |
-| LEAFLEAN | Lean: leaf reduction (new §7: Lemmas 7.1–7.2, Cor 7.3) via the leaf-row route | `Paper/Leaf` | **RUNNING** |
+| LEAFLEAN | Lean: leaf reduction (new §7: Lemmas 7.1–7.2, Cor 7.3) via the leaf-row route | `Paper/Leaf` | DONE (6 headlines) |
+| PAPE | Remark 8.4 entry bound (good run) + elementary variant | `Paper/Remark84` (+ new files in Heights, Main index) | **RUNNING** |
