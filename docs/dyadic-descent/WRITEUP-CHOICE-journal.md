@@ -198,3 +198,15 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   (reintroduces a size check, which the user removed for elegance in draft 1).
   Wrote docs/prover-prompts-2026-12-18/{P7,P8,README}.md.
 - 2026-12-18 PAPC msg: Qm/Qm_skew name clash Cert/Intro (PAPA) vs Order/Example44 (PAPB); PAPC works around; fix assigned to PAPD (rename to Qm44). §6: 6.1, 6.2abc, 6.3 built; Ex 6.4 in progress; thm_6_3 uses PAPA's HypH.
+- 2026-12-18 LEAF done+committed 0eff130b. Launched LEAFLEAN (Paper/Leaf). Slots: PAPC + LEAFLEAN. Next (me): rewrite §7 in the paper from LEAF-PROOF.md; backup draft4 first to old/draft4-pre-leaf.
+- 2026-12-18 DRAFT 5 (leaf §7) DONE: backup final/old/draft4-pre-leaf/. psd.tex rewritten (Lemma 7.1 leaf, Lemma 7.2
+  avoidable vertex [proof in appendix: CB §4 type, BMRRT §1/1.3/1.6/1.7/3.3, BMR Thm 5.1, CK Thm 4, HRc Lemma 3.1, CK Cor 3
+  (+CL Thm 6.2 aside), CK Cor 2 for seed determined by cluster], Cor 7.3, Rem 7.4 leaf-row via NZ Thm 1.2 + DWZ Thm 1.7).
+  Alg 8.1 step 2 = runs on B̂_v; Thm 8.2 proof updated; Thm 8.3 = O(n^27 λ^4) = O(N^17.5) (O(n^26) if S indefinite);
+  Rem 8.4: n^18 indefinite / n^19 general / Õ(n^23). Intro outline, "What we use", abstract updated; Seven removed;
+  refs + BMR, BMRRT, CK, CL, DWZ, HRc, NZ; \End operator added. Build clean, 31 pp (§7 now p17–18, was ~4 pp).
+  CHECK LATER: CK "Cor. 2" numbering (first corollary in §ss:connectedness is unnumbered-label; CK published numbering:
+  LEAF verified Cor 3 = connectedness; Cor 2 = seed depends only on cluster — verify), Lemma 7.2 idea mentions HR for
+  Dynkin case loosely. quiver-writeups/…/final is UNTRACKED in the quiver-writeups git repo (not committing unasked).
+- 2026-12-18 PAPC: Ex 6.4 'M=1 all four rows' false for general m (first failure m=50 nearest rounding, m=16 floor; rounding error × W_m). Fixed text to 'For m=2, …'. Lean ex_6_4_descent covers m=2.
+- 2026-12-18 PAPC committed aea6696d (21 headlines). PAPD launched (Paper/Main: Qm44 rename, §1 claims, §8.1, Alg 8.1 + Thm 8.2, global index; NOT Thm 8.3 — cost model pending user: propose Plane/Bit Costed convention). Slots: LEAFLEAN + PAPD.
