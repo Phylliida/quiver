@@ -7,16 +7,18 @@ import QuiverMutation.Paper.Leaf.Index
 import QuiverMutation.Paper.Main.Intro
 import QuiverMutation.Paper.Main.Thm82
 import QuiverMutation.Paper.Remark84.Index
+import QuiverMutation.Paper.Time.Index
 
 /-!
 # Global index: "Recognizing mutation-acyclic quivers in polynomial time" (2026-12-18)
 
 Every numbered statement and every claim of the text, in paper order, with its Lean name (namespace
 `QuiverMutation.Paper`). Axiom check: `Paper/Main/CheckAxioms.lean` (only `propext`, `Classical.choice`,
-`Quot.sound`). Per-section indices: `Paper/{Cert,Spectral,Order,Descent,Heights,Leaf,Remark84}/Index.lean`.
+`Quot.sound`). Per-section indices: `Paper/{Cert,Spectral,Order,Descent,Heights,Leaf,Remark84,Time,TimeD}/Index.lean`.
 
-Not formalized (pending): Theorem 8.3 (bit operations; the cost model is still being decided), hence the
-bit bound of Theorem 1.1 and the cost claims of Remark 8.4. Statements without mathematical content:
+Bit operations (Theorem 8.3, the bit bound of Theorem 1.1, the capped variant of Remark 8.4): `Paper/Time/Index.lean`
+(cost model: the `Costed` monad, schoolbook bill `mulBill`). Not formalized (pending): the fast-multiplication
+bound `Õ(n²³λ³)` of Remark 8.4. Statements without mathematical content:
 Remark 7.4 (an alternative proof of Lemma 7.2), §8.4 (what has been checked by computer).
 -/
 
@@ -35,9 +37,11 @@ open QuiverMutation QuiverMutation.Paper
 #check @sec_1_1_triangle
 -- the largest multiplicity keeps growing unless the last mutation is undone
 #check @sec_1_1_growth
--- Theorem 1.1 (thm:main), correctness part (the bit bound is Theorem 8.3: PENDING)
+-- Theorem 1.1 (thm:main), correctness part
 #check @thm_1_1
 #check @thm_1_1_canon
+-- Theorem 1.1 with its bit bound (`algMainC` decides mutation-acyclicity in `≤ 6·10²¹·n²⁷λ⁴` bit operations)
+#check @thm_1_1_time
 
 /-! ### §1.2 The certificate in the example -/
 /-! ### §1.2 The certificate in the example `Q_m` (every integer `m`; the table for every `m ≥ 1`) -/
@@ -325,9 +329,26 @@ open QuiverMutation QuiverMutation.Paper
 #check @algMain
 
 /-! ### §8.3 Running time -/
--- Theorem 8.3 (thm:time): PENDING (cost model to be decided)
--- Remark 8.4 (rem:cost), cost claims (`O(n⁵Z³)` per good run, `O(n¹⁸λ³)` / `O(n¹⁹λ³)` with abandoning,
--- `Õ(n²³λ³)` with fast multiplication): PENDING with Theorem 8.3
+-- Theorem 8.3 (thm:time), schoolbook bill, `λ = size (n(β + 2))`: every input `≤ 6·10²¹·n²⁷λ⁴` (hence
+-- `cost² ≤ (96·10²¹)²·N³⁵`, `O(N^{17.5})`); connected with `S` indefinite `≤ 5·10¹²·n²⁶λ⁴`; per run the steps other
+-- than the descents `≤ 2·10¹²·n¹⁵λ³`, each row of step 6 `≤ 10¹²·n²⁵λ⁴`
+#check @thm_8_3
+#check @algMainC_cost
+#check @algC_cost_indef
+#check @ndBill_le
+#check @rowBound_le
+-- the cost lemmas for every monotone multiplication bill (steps 1–5, step 2 and the leaf runs, the components)
+#check @runCB_cost
+#check @algCB_cost
+#check @componentsCB_cost
+-- Remark 8.4 (rem:cost), cost of the good run `O(n⁵Z³)` (`17000 n⁵Z³`, PAPG)
+#check @rem_8_4_cost
+-- Remark 8.4, the capped variant (abandon a descent once a number exceeds `2^{2Z}`): decides mutation-acyclicity;
+-- `≤ 8·10¹⁸·n¹⁹λ³` in general, `≤ 4·10¹²·n¹⁸λ³` on a connected input with `S` indefinite
+#check @algCapC
+#check @rem_8_4_capped
+#check @rem_8_4_capped_time
+-- Remark 8.4, `Õ(n²³λ³)` with fast multiplication: PENDING (PAPH)
 -- Remark 8.4, entry bound of the good run: the frame `(E', L')` of the proof of Theorem 6.3 (simple-root heights
 -- `≥ 𝓗^{2n+3}`, entries of `L'⁻¹` `≤ 𝓗^{2n+3}`); every vector `v` of the run (crossing candidates included) has
 -- `L'v` a positive real root of `E'` of height `≤ |w_j| ≤ 3𝓗^{4n+6}`, entries `≤ 3n𝓗^{4n+6}`, contacts

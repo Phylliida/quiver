@@ -12,6 +12,7 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms sec_1_1_growth
 #print axioms thm_1_1
 #print axioms thm_1_1_canon
+#print axioms thm_1_1_time
 #print axioms sec_1_2_companion
 #print axioms sec_1_2_E
 #print axioms sec_1_2_eq_1_2
@@ -173,3 +174,14 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms rem_8_4
 #print axioms rem_8_4_entry_sharp
 #print axioms rem_8_4_elem
+#print axioms thm_8_3
+#print axioms algMainC_cost
+#print axioms algC_cost_indef
+#print axioms ndBill_le
+#print axioms rowBound_le
+#print axioms runCB_cost
+#print axioms algCB_cost
+#print axioms componentsCB_cost
+#print axioms rem_8_4_cost
+#print axioms rem_8_4_capped
+#print axioms rem_8_4_capped_time

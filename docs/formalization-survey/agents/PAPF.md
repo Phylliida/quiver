@@ -190,3 +190,53 @@ Steps45, Rows, Run, Correct, Cost*, Thm83, Capped, Index, CheckAxioms.
   lemmas Z ≤ 29n⁴λ (row bits) and s ≤ λ (PAPH's step6Fast_lam takes them as hypotheses).
 - Coefficient bounds: on every input use `Plane.Bit.det_list : Span (laurentW n s) (Laurent.char B)`; on good
   inputs F = fU U₀ with `LinAlg.maj_det` (|c_k| ≤ n!β'^n C(n,k)); Lipschitz of polys: `Exact.eval_sub_le`.
+
+## PAPF2 (successor, 2026-12-18)
+- Start: CostMain.lean: rowBound_le OK; runC_cost_le times out (line 118 `set`/omega); abs_B_le_two_of_psd broken.
+  Plan: fix runC_cost_le (avoid `set`, use calc + Nat.mul_le_mul), rewrite PSD lemma, then algCB/componentsCB cost.
+- PAPF2 FILE PLAN: `Time/CostGen.lean` (general mb, PAPH): abs_le_two_of_psdQ (x = e_i ± e_j in QPSD (qR (smatQ B))),
+  betaB_leaf (|B| ≤ 2 ⇒ betaB (leaf B v) = 3), betaB_subM_le, algCB_cost (≤ psdBill + max(ndBill+(m+2)R,
+  (m+1)(ndBill mb (m+2) 3 + (m+3)R'))), algCB_cost_indef, componentsCB_cost (g superadditive ⇒ ≤ g n +
+  n·splitBill n (size β)). `Time/CostMain.lean` (mulBill: rowBound_le, runC_cost_le fixed via plain-ℕ arith lemma).
+  `Time/Thm83.lean`: thm_8_3 (a) algMainC ≤ C n²⁷λ⁴, (b) algC on connected+Indefinite S ≤ C n²⁶λ⁴, (c) ndBill;
+  thm_1_1_time. Then `Time/Capped.lean` (goal 4), Index, CheckAxioms.
+- DONE (lake env OK) `Time/CostGen.lean`: quad_single_add, `abs_le_two_of_psd`, psdQ_false_of_indef, `betaB_leaf`,
+  betaB_subM_le, `algCB_cost` (general mb, leaf driver), `algCB_cost_indef`. NEXT: algConnCB_cost, componentsCB_cost.
+- DONE (compiles) CostGen: algConnCB_cost, splitBill_mono, `componentsCB_cost` (g superadditive ⇒ ≤ g n + n·split).
+  CostMain rewritten: runCheckC_cost_le (any β ≥ 1), rowBound_le, arith_run/arith_leaf (plain ℕ; NOTE avoid
+  `set` and `m+1+1` vs `m+2` mismatch: pass k' = k+1 as hypothesis), size_four_mul_le, `lam_leaf_le`, lam_mono,
+  runC_cost(_le) 4e12 n²⁶λ⁴, psdBill_le 392n⁵λ², `algC_cost_indef` 5e12 n²⁶λ⁴, `algC_cost` 5e21 n²⁷λ⁴.
+  NEXT: Time/Thm83.lean (thm_8_3, thm_1_1_time via componentsCB_cost with g k = 5e21 k²⁷ λ⁴).
+- DONE (compiles) `Time/Thm83.lean`: betaB_le, superadd27, `algMainC_cost` (6e21 n²⁷λ⁴), inputBits, lam_le_two_inputBits,
+  `algMainC_cost_N` (cost² ≤ (96e21)² N³⁵), `thm_8_3` (5 conjuncts), `thm_1_1_time`. NEXT: try ndBill_mono_bill
+  (pointwise in bill, gcongr) for PAPH; then goal 4 (capped variant, Time/Capped.lean).
+- DONE CostGen: ndBill_mono_bill, psdBill_mono_bill (pointwise in mb; `unfold …; gcongr <;> apply h`).
+- CAPPED PLAN (goal 4), new files `Time/CapRow.lean`, `Time/CapCorrect.lean`, `Time/CapCost.lean`:
+  rowCapC U w := tick(k²(size βU+1)+2Z63+1); descentCapVC U w (capK U) (= descentG mulBill (some K), V = vOfT);
+  none ⇒ false | some p ⇒ checkC p.2; capK U = 2^(2·Z63 k (betaB U)); betaB_companionAt: betaB (companionAt B o)
+  = betaB B (skew) so cap = rem_8_4_cost's cap. algCapC B := componentsCB mulBill rowCapC n B (reuses all cost lemmas).
+  Correctness: step6R row (general-row step6V; step6V D = step6R D.row rfl), runCB_eq_true_row (copy), row
+  monotonicity ⇒ capped yes ⇒ uncapped yes ⇒ MA (soundness); completeness: copy runV_complete (Correct2:87-209)
+  ending with rem_8_4_cost's j + descentCapC_val + checkC_val_output + goodV_of_frames; componentsCB_val_row
+  (copy of componentsCB_val) + Dyadic.decideCompD_iff; connected case like algV_iff.
+  Cost: row ≤ capBound n Z (2Z63+1) s + checkBound… = O(n¹⁷λ³) (Z63 ≤ 90n⁴λ); then algCB_cost/componentsCB_cost.
+- DONE (compiles) `Time/CapRow.lean`: betaB_relabel, betaB_companion, `betaB_companionAt`, capK, descentCapVC(_val),
+  capSetupBill, `rowCapC`, rowCapC_val, `rowCapC_sound`, `rowCapC_of_cap`, capRowBound, capBound_mono, size_two_pow,
+  `rowCapC_cost` (≤ capRowBound n (betaB U) when |w| ≤ 2𝓗^{4n+6}). NEXT: CapCorrect.lean (step6R, runCB_eq_true_row,
+  mono, runCap_complete copy of runV_complete, componentsCB_val_row, rem_8_4_capped).
+- DONE (compiles) `Time/CapCorrect.lean`: step6R, step6C_val_row, runCB_eq_true_row, `runCap_complete`, step6R/runCB/
+  algCB/algConnCB/componentsCB_mono, componentsCB_val_row, rowCapC_le, algConnCap_iff, `algCapC`, `rem_8_4_capped` ✔.
+  NEXT CapCost.lean: rowCapC_cost with β' ≥ betaB U (monotone Z63/capSetupBill/capBound), Z63 ≤ c n⁴λ, extract
+  checkPart_le from rowBound_le (CostMain), capRowBound ≤ C n¹⁷λ³, runCap/algCap/components ⇒ rem_8_4_capped_time.
+- DONE (compiles) CapRow: rowCapC_cost now for any β ≥ betaB U (capBound_mono 3-arg, Z63_mono, capSetupBill_mono).
+  CostMain: checkPart_le extracted (check ≤ 1e11 n¹⁴λ²). Thm83: superadd_pow (general p), nsplit_le.
+  `Time/CapCost.lean`: Z63_le (162n⁴λ), `capRowBound_le` (2e11 n¹⁷λ³), arith_runCap/arith_leafCap, rowCapC_cost_B,
+  runCap_cost_le (3e12 n¹⁸λ³), `algCapConn_cost_indef` (4e12 n¹⁸λ³), `algCapConn_cost` (7e18 n¹⁹λ³),
+  `algCapC_cost` (8e18 n¹⁹λ³), `rem_8_4_capped_time` (3 conjuncts). ALL GOALS 1–4 DONE.
+  NEXT: Time/Index.lean, Time/CheckAxioms.lean, Main/Index + Main/CheckAxioms edits, full lake build, retire scratch.
+- PAPF2 FINAL (2026-12-18): `Time/Index.lean`, `Time/CheckAxioms.lean` (all headlines: propext, Classical.choice,
+  Quot.sound; ndBill_mono_bill only propext, Quot.sound). `Main/Index.lean` (imports Time.Index; PENDING for Thm 8.3,
+  Thm 1.1 bit bound, Rem 8.4 capped replaced; fast-multiplication line stays PENDING for PAPH) and
+  `Main/CheckAxioms.lean` updated. `lake build QuiverMutation.Paper.Main.CheckAxioms QuiverMutation.Paper.Time.CheckAxioms`
+  OK; every Time module builds. Scratch retired to lean/old/PAPF2/ScratchPAPF2.lean. Nothing false found in the paper's
+  §8.3 / Rem 8.4 claims (our component split is charged n³+2n²(s+1) per split, not the paper's O(n²) total — harmless).
