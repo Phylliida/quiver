@@ -12,10 +12,10 @@ open QuiverMutation QuiverMutation.Paper
 #check @leaf
 -- Lemma 7.1(a): `B̂_v` mutation-acyclic ⇒ `B` mutation-acyclic
 #check @lemma_7_1_a
--- Lemma 7.1(b): a sequence avoiding `v` that makes `B` acyclic ⇒ `B̂_v` mutation-acyclic
-#check @lemma_7_1_b
--- Lemma 7.1(c): `S(B̂_v)` indefinite; `B̂_v` connected if `B` is
+-- Lemma 7.1(b) (draft 7; was 7.1(c)): `S(B̂_v)` indefinite; `B̂_v` connected if `B` is
 #check @lemma_7_1_c
+-- (not a paper statement since draft 7) a sequence avoiding `v` that makes `B` acyclic ⇒ `B̂_v` mutation-acyclic
+#check @lemma_7_1_b
 -- Lemma 7.2 (leaf form): connected, mutation-acyclic, `S` psd ⇒ some `B̂_v` mutation-acyclic;
 -- `S` positive definite ⇒ every `B̂_v` mutation-acyclic
 #check @lemma_7_2
