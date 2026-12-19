@@ -224,3 +224,9 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   (every input, Thm 5.8 sizes) + Rem 8.4(i) good-run cost; dir Paper/TimeD. PAPF = computable Costed steps 1–5 + leaf
   loop + assembly (algC, correctness via per-input Choices C_B trick + thm_8_2) + Thm 8.3 + Thm 1.1 bit bound; dir
   Paper/Time. Rem 8.4 (ii) abandon-variant and (iii) fast multiplication: ask user whether to keep in paper.
+- 2026-12-18 USER: formalize Rem 8.4 (ii) abandon-variant (n^18 indefinite / n^19 general) and (iii) fast multiplication
+  Õ(n^23) too. Plan: message running PAPG/PAPF: route every multiplication charge through one parametric bill
+  (mulBill a b; schoolbook = a·b) so the model can be swapped; PAPG adds descentCapC (abandon when a number exceeds the
+  rem_8_4 bound) + value/cost lemmas; PAPF adds the capped variant algorithm (correctness: good run never exceeds bound by
+  rem_8_4) + its cost theorem. (iii) queued as PAPH after one finishes: fast-multiplication bill
+  (e.g. (a+b)·log(a+b), Harvey–van der Hoeven model, a definition, not an axiom) and the Õ(n^23 λ^3) theorem.

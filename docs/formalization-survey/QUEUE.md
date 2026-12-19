@@ -143,3 +143,4 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 | PAPE | Remark 8.4 entry bound (good run) + elementary variant | `Paper/Remark84` (+ new files in Heights, Main index) | DONE (94a6db06) |
 | PAPG | Thm 8.3 part: computable Costed Alg 5.2 + per-run cost + Rem 8.4(i) | `Paper/TimeD` | **RUNNING** |
 | PAPF | Thm 8.3: computable Costed steps 1–5, leaf loop, assembly, Thm 8.3, Thm 1.1 bit bound | `Paper/Time` | **RUNNING** |
+| PAPH | Rem 8.4 (iii): fast-multiplication cost model + Õ(n²³λ³) for the uncapped algorithm | `Paper/TimeFast` | queued (after PAPF/PAPG) |
