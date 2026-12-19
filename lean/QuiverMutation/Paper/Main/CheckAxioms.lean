@@ -169,3 +169,7 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms thm_8_2
 #print axioms thm_8_2_canon
 #print axioms algMain
+#print axioms thm_6_3_frame
+#print axioms rem_8_4
+#print axioms rem_8_4_entry_sharp
+#print axioms rem_8_4_elem

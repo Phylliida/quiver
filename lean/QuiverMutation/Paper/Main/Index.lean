@@ -6,13 +6,14 @@ import QuiverMutation.Paper.Heights.Index
 import QuiverMutation.Paper.Leaf.Index
 import QuiverMutation.Paper.Main.Intro
 import QuiverMutation.Paper.Main.Thm82
+import QuiverMutation.Paper.Remark84.Index
 
 /-!
 # Global index: "Recognizing mutation-acyclic quivers in polynomial time" (2026-12-18)
 
 Every numbered statement and every claim of the text, in paper order, with its Lean name (namespace
 `QuiverMutation.Paper`). Axiom check: `Paper/Main/CheckAxioms.lean` (only `propext`, `Classical.choice`,
-`Quot.sound`). Per-section indices: `Paper/{Cert,Spectral,Order,Descent,Heights,Leaf}/Index.lean`.
+`Quot.sound`). Per-section indices: `Paper/{Cert,Spectral,Order,Descent,Heights,Leaf,Remark84}/Index.lean`.
 
 Not formalized (pending): Theorem 8.3 (bit operations; the cost model is still being decided), hence the
 bit bound of Theorem 1.1 and the cost claims of Remark 8.4. Statements without mathematical content:
@@ -325,7 +326,18 @@ open QuiverMutation QuiverMutation.Paper
 
 /-! ### §8.3 Running time -/
 -- Theorem 8.3 (thm:time): PENDING (cost model to be decided)
--- Remark 8.4 (rem:cost): PENDING (cost claims; the good-run entry bound needs the frame of the proof of
--- Theorem 6.3, which `thm_6_3` does not export)
+-- Remark 8.4 (rem:cost), cost claims (`O(n⁵Z³)` per good run, `O(n¹⁸λ³)` / `O(n¹⁹λ³)` with abandoning,
+-- `Õ(n²³λ³)` with fast multiplication): PENDING with Theorem 8.3
+-- Remark 8.4, entry bound of the good run: the frame `(E', L')` of the proof of Theorem 6.3 (simple-root heights
+-- `≥ 𝓗^{2n+3}`, entries of `L'⁻¹` `≤ 𝓗^{2n+3}`); every vector `v` of the run (crossing candidates included) has
+-- `L'v` a positive real root of `E'` of height `≤ |w_j| ≤ 3𝓗^{4n+6}`, entries `≤ 3n𝓗^{4n+6}`, contacts
+-- `≤ 18D𝓗^{4n+6}`, both with `≤ 2Z` bits (`Z63`, the bound of Theorem 6.3)
+#check @thm_6_3_frame
+#check @Z63
+#check @rem_8_4
+-- (the argument gives entries `≤ 3𝓗^{4n+6}`)
+#check @rem_8_4_entry_sharp
+-- elementary variant under (H) for any frame: `c(x, y) ≤ 2 h_x h_y`, entries `≤ n! h̄ⁿ`
+#check @rem_8_4_elem
 
 /-! ### §8.4 What has been checked by computer: no mathematical statement -/
