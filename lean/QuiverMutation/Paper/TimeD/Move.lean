@@ -133,12 +133,8 @@ inductive MRel (U : Mat n) (w : Vec n) (cap : Option ℕ) (st : DState n) : MRes
   | fail : MRel U w cap st .fail .fail
   | next (st' : DState n) : (∀ K, cap = some K → Within U K st → Within U K st') →
       MRel U w cap st (.next (liftT U w st')) (.next st')
-  | stop (st' : DState n) : (∀ K, cap = some K → Within U K st → Within U K st') →
-      MRel U w cap st (.stop (liftT U w st')) (.stop st')
   | abandonNext (K : ℕ) (st' : DState n) : cap = some K → ¬ Within U K st' →
       MRel U w cap st .abandon (.next st')
-  | abandonStop (K : ℕ) (st' : DState n) : cap = some K → ¬ Within U K st' →
-      MRel U w cap st .abandon (.stop st')
 
 lemma crossCand_v_of_ne (st : DState n) {p q ℓ : Fin n} (hp : ℓ ≠ p) (hq : ℓ ≠ q) :
     (crossCand U w st p q).v ℓ = st.v ℓ := by
@@ -183,11 +179,6 @@ lemma val_capChkC_some (K : ℕ) (T : TSt n) (p q : Fin n) :
     (capChkC (some K) T p q).val = decide (∀ i, |T.st.v p i| ≤ K ∧ |T.st.v q i| ≤ K ∧ |T.C p i| ≤ K ∧
       |T.C q i| ≤ K ∧ |T.C i p| ≤ K ∧ |T.C i q| ≤ K) := rfl
 
-lemma val_lossC (st st' : DState n) :
-    (lossC (st.ht w) (st'.ht w)).val = decide (BitLoss w st st') := by
-  unfold lossC BitLoss
-  exact decide_eq_decide.mpr Iff.rfl
-
 /-- **One costed move is a move of Algorithm 5.2.** -/
 theorem moveC_rel (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) (st : DState n) :
     MRel U w cap st (moveC mb cap t g (liftT U w st)).val (moveRes U w t g st) := by
@@ -212,39 +203,26 @@ theorem moveC_rel (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) (s
   rcases hcr : crossing U w st t z with _ | st'
   · simp only [Option.map_none, Costed.val_pure]; exact MRel.fail
   simp only [Option.map_some, Costed.val_bind]
-  have hl := val_lossC (w := w) st st'
-  have hlt : (liftT U w st').h = st'.ht w := rfl
-  rw [hlt]
   cases cap with
   | none =>
-    simp only [val_capChkC_none, if_true, Costed.val_bind, hl]
-    by_cases hb : BitLoss w st st'
-    · simp only [hb, decide_true, if_true, Costed.val_pure]
-      exact MRel.stop _ fun K hK => by cases hK
-    · simp only [hb, decide_false, Bool.false_eq_true, if_false, Costed.val_pure]
-      exact MRel.next _ fun K hK => by cases hK
+    simp only [val_capChkC_none, if_true, Costed.val_pure]
+    exact MRel.next _ fun K hK => by cases hK
   | some K =>
     by_cases hchk : ∀ i, |st'.v t i| ≤ K ∧ |st'.v z i| ≤ K ∧ |st'.con U t i| ≤ K ∧ |st'.con U z i| ≤ K ∧
         |st'.con U i t| ≤ K ∧ |st'.con U i z| ≤ K
     · have hchk' : (capChkC (some K) (liftT U w st') t z).val = true := by
         rw [val_capChkC_some]; exact decide_eq_true hchk
       rw [hchk']
-      simp only [if_true, Costed.val_bind, hl]
+      simp only [if_true, Costed.val_pure]
       have hprop : ∀ K', some K = some K' → Within U K' st → Within U K' st' := by
         intro K' hK' hW; cases hK'; exact within_crossing hcr hW hchk
-      by_cases hb : BitLoss w st st'
-      · simp only [hb, decide_true, if_true, Costed.val_pure]
-        exact MRel.stop _ hprop
-      · simp only [hb, decide_false, Bool.false_eq_true, if_false, Costed.val_pure]
-        exact MRel.next _ hprop
+      exact MRel.next _ hprop
     · have hchk' : (capChkC (some K) (liftT U w st') t z).val = false := by
         rw [val_capChkC_some]; exact decide_eq_false hchk
       rw [hchk']
       simp only [Bool.false_eq_true, if_false, Costed.val_pure]
       have hnw : ¬ Within U K st' := fun hW => hchk fun i =>
         ⟨hW.1 t i, hW.1 z i, hW.2 t i, hW.2 z i, hW.2 i t, hW.2 i z⟩
-      by_cases hb : BitLoss w st st'
-      · simp only [hb, if_true]; exact MRel.abandonStop K st' rfl hnw
-      · simp only [hb, if_false]; exact MRel.abandonNext K st' rfl hnw
+      exact MRel.abandonNext K st' rfl hnw
 
 end QuiverMutation.Paper

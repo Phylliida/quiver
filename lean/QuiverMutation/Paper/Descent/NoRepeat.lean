@@ -3,8 +3,9 @@ import QuiverMutation.Paper.Descent.Run
 /-!
 # Paper §5.2: Lemma 5.7 (no repeated pair), on every input
 
-Consecutive completed sweeps (`CompRun`, i.e. no interrupted sweep in between) have pairwise distinct pairs.
-Proof as in the paper (appendix): after a completed sweep for `(x, y)` the labels of lower priority than `y`
+Consecutive completed unmarked sweeps (`CompRun`, i.e. no marked sweep in between: a marked sweep is a
+successful sweep in which some crossing decreases a bit length) have pairwise distinct pairs.
+Proof as in the paper (appendix): after an unmarked sweep for `(x, y)` the labels of lower priority than `y`
 keep their vectors and still have no partner, so the second labels never decrease in priority; for a fixed
 second label `y` the set `C` of first labels that completed a sweep with `y` satisfies (J1), (J2), which
 prevent a repetition. Only Lemma 5.6 and the crossing table are used.
@@ -240,8 +241,9 @@ theorem nrInv_run (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {st st'' : DStat
     simpa [List.reverse_cons, List.append_assoc] using this
 
 /-- **Lemma 5.7** (`lem:tworounds`, no repeated pair). On every input (`U` upper unitriangular, `w` without
-zero entries), between two interrupted sweeps no pair `(x, y)` completes two sweeps: the pairs of any run of
-consecutive completed sweeps are pairwise distinct. -/
+zero entries), between two marked sweeps (successful sweeps in which some crossing decreases a bit length)
+no pair `(x, y)` is chosen for two unmarked sweeps: the pairs of any run of consecutive completed unmarked
+sweeps are pairwise distinct. -/
 theorem lemma_5_7 (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {st0 st : DState n}
     {ps : List (Fin n × Fin n)} (h0 : Reach U w (.choose st0)) (hrun : CompRun U w st0 ps st) :
     ps.Nodup := by

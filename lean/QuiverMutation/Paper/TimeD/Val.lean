@@ -58,15 +58,9 @@ theorem sweepC_sim (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) (mb : ℕ → �
     | next st' hprop =>
       have hr' := hr.move (Step.moveNext _ _ _ _ hy)
       exact ih st' s (m + 1) (k + 1) hr' (by omega) fun K hK => hprop K hK (hcap K hK)
-    | stop st' hprop =>
-      left
-      exact ⟨st', rfl, ⟨m + 1, k + 1, hr.move (Step.moveStop _ _ _ _ hy)⟩, fun K hK => hprop K hK (hcap K hK)⟩
     | abandonNext K st' hK hnw =>
       right
       exact ⟨rfl, Or.inr ⟨K, hK, _, st', runC_reach (hr.move (Step.moveNext _ _ _ _ hy)), rfl, hnw⟩⟩
-    | abandonStop K st' hK hnw =>
-      right
-      exact ⟨rfl, Or.inr ⟨K, hK, _, st', runC_reach (hr.move (Step.moveStop _ _ _ _ hy)), rfl, hnw⟩⟩
 
 /-! ### Rounds -/
 

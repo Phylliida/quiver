@@ -5,8 +5,8 @@ import QuiverMutation.Paper.Descent.Anatomy
 
 * `reach_inv`: along every run (U upper unitriangular, `w` without zero entries) all heights are positive and
   every vector has `(v, v)_U = 2`;
-* `CompSweep st (x, y) st'`: from step 2 at `st`, the pair `(x, y)` is chosen and its sweep is completed with
-  state `st'`; `CompRun st ps st'`: consecutive completed sweeps with pairs `ps`;
+* `CompSweep st (x, y) st'`: from step 2 at `st`, the pair `(x, y)` is chosen and its sweep is completed and
+  unmarked, with state `st'`; `CompRun st ps st'`: consecutive completed unmarked sweeps with pairs `ps`;
 * `compSweep_reach`: completed sweeps are pieces of the run.
 -/
 
@@ -43,7 +43,7 @@ lemma crossing_pos {U : Mat n} {w : Vec n} {st st' : DState n} {p q : Fin n} (hp
 /-- One move keeps all heights positive. -/
 lemma moveRes_pos {U : Mat n} {w : Vec n} {t g : Fin n} {st st' : DState n}
     (hpos : ∀ ℓ, 0 < st.ht w ℓ)
-    (h : moveRes U w t g st = .next st' ∨ moveRes U w t g st = .stop st') : ∀ ℓ, 0 < st'.ht w ℓ := by
+    (h : moveRes U w t g st = .next st') : ∀ ℓ, 0 < st'.ht w ℓ := by
   unfold moveRes at h
   by_cases hg : st.pos t = g
   · simp [hg] at h
@@ -57,14 +57,13 @@ lemma moveRes_pos {U : Mat n} {w : Vec n} {t g : Fin n} {st st' : DState n}
   simp only [hneg, if_false] at h
   by_cases h0 : st.con U t z = 0
   · simp only [h0, if_true] at h
-    rcases h with h | h <;> cases h
+    cases h
     exact hpos
   simp only [h0, if_false] at h
   rcases hcr : crossing U w st t z with _ | st''
   · simp [hcr] at h
-  · simp only [hcr] at h
-    have : st' = st'' := by split_ifs at h <;> simp_all
-    subst this
+  · simp only [hcr, MRes.next.injEq] at h
+    subst h
     exact crossing_pos htz hpos hcr
 
 /-- The state of a configuration (if any). -/
@@ -90,8 +89,7 @@ theorem reach_inv {U : Mat n} (hU : IsUnitri U) {w : Vec n} (hw : ∀ ℓ, w ℓ
       | start st0 x y => cases hst; exact ih rfl
       | complete st0 t g => cases hst; exact ih rfl
       | moveFail => cases hst
-      | moveNext st0 st' t g hm => cases hst; exact moveRes_pos (ih rfl) (Or.inl hm)
-      | moveStop st0 st' t g hm => cases hst; exact moveRes_pos (ih rfl) (Or.inr hm)
+      | moveNext st0 st' t g hm => cases hst; exact moveRes_pos (ih rfl) hm
   · intro ℓ
     have hreach := reach_dstep hw hc
     have hF : Relation.ReflTransGen (DStep U) simple (famOf st) := by
@@ -107,13 +105,14 @@ theorem reach_inv {U : Mat n} (hU : IsUnitri U) {w : Vec n} (hw : ∀ ℓ, w ℓ
 
 /-! ### Sweeps of the run -/
 
-/-- From step 2 at `st`, the pair `p = (x, y)` is chosen and its sweep is completed, with state `st'`. -/
+/-- From step 2 at `st`, the pair `p = (x, y)` is chosen and its sweep is completed and unmarked (no
+crossing of it decreases a bit length), with state `st'`. -/
 def CompSweep (U : Mat n) (w : Vec n) (st : DState n) (p : Fin n × Fin n) (st' : DState n) : Prop :=
   Chosen U w st p.1 p.2 ∧ st.ht w p.1 ≠ st.ht w p.2 ∧
-    ∃ j, SweepPath U w (trav w st p.1 p.2) (st.pos (goalL w st p.1 p.2)) st j st' ∧
+    ∃ j, NLPath U w (trav w st p.1 p.2) (st.pos (goalL w st p.1 p.2)) st j st' ∧
       moveRes U w (trav w st p.1 p.2) (st.pos (goalL w st p.1 p.2)) st' = .arrive
 
-/-- Consecutive completed sweeps, with the list of their pairs. -/
+/-- Consecutive completed unmarked sweeps, with the list of their pairs. -/
 inductive CompRun (U : Mat n) (w : Vec n) : DState n → List (Fin n × Fin n) → DState n → Prop
   | nil (st : DState n) : CompRun U w st [] st
   | cons {st st' st'' : DState n} {p : Fin n × Fin n} {ps : List (Fin n × Fin n)} :
@@ -131,6 +130,6 @@ lemma compSweep_reach {U : Mat n} {w : Vec n} {st st' : DState n} {p : Fin n × 
   obtain ⟨hch, hne, j, hp, harr⟩ := h
   have h1 : Reach U w (.sweep st (trav w st p.1 p.2) (st.pos (goalL w st p.1 p.2))) :=
     h0.tail ⟨_, Step.start _ _ _ hch hne⟩
-  exact (sweepPath_reach hp h1).tail ⟨_, Step.complete _ _ _ harr⟩
+  exact (sweepPath_reach hp.sweepPath h1).tail ⟨_, Step.complete _ _ _ harr⟩
 
 end QuiverMutation.Paper

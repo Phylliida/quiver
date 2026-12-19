@@ -94,9 +94,7 @@ theorem cost_sweepC_le (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {mb : ℕ �
       omega
     | arrive => simp only [Costed.cost_pure]; omega
     | fail => simp only [Costed.cost_pure]; omega
-    | stop st' _ => simp only [Costed.cost_pure]; omega
     | abandonNext => simp only [Costed.cost_pure]; omega
-    | abandonStop => simp only [Costed.cost_pure]; omega
 
 theorem cost_loopC_le (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {mb : ℕ → ℕ → ℕ} (hmb : MonoBill mb)
     (cap : Option ℕ) {K : ℕ} (hK : BitsBound U w cap K) :

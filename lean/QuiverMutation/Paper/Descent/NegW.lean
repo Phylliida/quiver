@@ -102,7 +102,6 @@ def MRes.neg : MRes n → MRes n
   | .arrive => .arrive
   | .fail => .fail
   | .next st => .next (negSt st)
-  | .stop st => .stop (negSt st)
 
 lemma moveRes_negSt (t g : Fin n) (st : DState n) :
     moveRes U (-w) t g (negSt st) = (moveRes U w t g st).neg := by
@@ -111,8 +110,7 @@ lemma moveRes_negSt (t g : Fin n) (st : DState n) :
   split_ifs <;> try rfl
   rcases crossing U w st t (st.slot (nbSlot (st.pos t) g)) with _ | st''
   · rfl
-  · simp only [Option.map_some, bitLoss_negSt]
-    split_ifs <;> rfl
+  · simp only [Option.map_some]; rfl
 
 lemma initState_neg (w : Vec n) : initState (-w) = negSt (initState w) := by
   simp [initState, negSt, Int.sign_neg, neg_smul]
@@ -137,8 +135,6 @@ lemma step_negC {c c' : Cfg n} {e : Ev} (h : Step U w c e c') : Step U (-w) (neg
     exact Step.moveFail _ _ _ (by rw [moveRes_negSt, hm]; rfl)
   | moveNext st st' t g hm =>
     exact Step.moveNext _ _ _ _ (by rw [moveRes_negSt, hm]; rfl)
-  | moveStop st st' t g hm =>
-    exact Step.moveStop _ _ _ _ (by rw [moveRes_negSt, hm]; rfl)
 
 lemma reach_negC {c : Cfg n} (h : Reach U w c) : Reach U (-w) (negC c) := by
   induction h with

@@ -125,7 +125,7 @@ def crossing (U : Mat n) (w : Vec n) (st : DState n) (p q : Fin n) : Option (DSt
     then some (crossCand U w st p q) else none
   else none
 
-/-- A step decreases the bit length of some height. -/
+/-- A step decreases the bit length of some height (a sweep with such a crossing is *marked*). -/
 def BitLoss (w : Vec n) (st st' : DState n) : Prop := ∃ ℓ, bitLen (st'.ht w ℓ) < bitLen (st.ht w ℓ)
 
 instance (w : Vec n) (st st' : DState n) : Decidable (BitLoss w st st') := by
@@ -146,11 +146,10 @@ inductive MRes (n : ℕ) where
   | fail
   /-- the move is done and the sweep goes on -/
   | next (st : DState n)
-  /-- the move was a crossing that decreased a bit length: the sweep is interrupted -/
-  | stop (st : DState n)
 
 /-- One move of the traveller `t` towards the slot `g` (step 3 of Algorithm 5.2): it passes the label `z`
-in the next slot; fail if `c(t, z) < 0`, interchange if `c(t, z) = 0`, cross if `c(t, z) > 0`. -/
+in the next slot; fail if `c(t, z) < 0`, interchange if `c(t, z) = 0`, cross if `c(t, z) > 0`. The sweep
+goes on after every successful crossing, also one that decreases a bit length (no interruption). -/
 def moveRes (U : Mat n) (w : Vec n) (t g : Fin n) (st : DState n) : MRes n :=
   if st.pos t = g then .arrive
   else
@@ -160,7 +159,7 @@ def moveRes (U : Mat n) (w : Vec n) (t g : Fin n) (st : DState n) : MRes n :=
     else
       match crossing U w st t z with
       | none => .fail
-      | some st' => if BitLoss w st st' then .stop st' else .next st'
+      | some st' => .next st'
 
 /-- The traveller: the one of `x, y` of smaller height. -/
 def trav (w : Vec n) (st : DState n) (x y : Fin n) : Fin n := if st.ht w y < st.ht w x then y else x
@@ -212,9 +211,6 @@ inductive Step (U : Mat n) (w : Vec n) : Cfg n → Ev → Cfg n → Prop
   /-- a move, the sweep goes on -/
   | moveNext (st st' : DState n) (t g : Fin n) : moveRes U w t g st = .next st' →
       Step U w (.sweep st t g) .move (.sweep st' t g)
-  /-- a crossing decreased a bit length: the sweep is interrupted; return to step 2 -/
-  | moveStop (st st' : DState n) (t g : Fin n) : moveRes U w t g st = .stop st' →
-      Step U w (.sweep st t g) .move (.choose st')
 
 /-- The initial configuration. -/
 def initCfg (w : Vec n) : Cfg n := .choose (initState w)

@@ -201,7 +201,7 @@ lemma dstep_init {U : Mat n} (w : Vec n) (hw : ∀ ℓ, w ℓ ≠ 0) :
 
 /-- One move keeps the family reachable by descent steps. -/
 lemma moveRes_dstep {U : Mat n} {w : Vec n} {t g : Fin n} {st st' : DState n}
-    (h : moveRes U w t g st = .next st' ∨ moveRes U w t g st = .stop st') :
+    (h : moveRes U w t g st = .next st') :
     Relation.ReflTransGen (DStep U) (famOf st) (famOf st') := by
   unfold moveRes at h
   by_cases hg : st.pos t = g
@@ -218,15 +218,14 @@ lemma moveRes_dstep {U : Mat n} {w : Vec n} {t g : Fin n} {st st' : DState n}
   simp only [hneg, if_false] at h
   by_cases h0 : st.con U t z = 0
   · simp only [h0, if_true] at h
-    rcases h with h | h <;> cases h
+    cases h
     exact dstep_swap0 st htz hadj h0
   simp only [h0, if_false] at h
   have hc : 0 < st.con U t z := by omega
   rcases hcr : crossing U w st t z with _ | st''
   · simp [hcr] at h
-  · simp only [hcr] at h
-    have : st' = st'' := by split_ifs at h <;> simp_all
-    subst this
+  · simp only [hcr, MRes.next.injEq] at h
+    subst h
     exact dstep_cross st htz hadj hcr
 
 /-- Along the run, the vectors in slot order are reached from the standard basis by exchanges, divisions and
@@ -248,8 +247,7 @@ theorem reach_dstep {U : Mat n} {w : Vec n} (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg
     | start => exact ih
     | complete => exact ih
     | moveFail => trivial
-    | moveNext st st' t g h => exact ih.trans (moveRes_dstep (Or.inl h))
-    | moveStop st st' t g h => exact ih.trans (moveRes_dstep (Or.inr h))
+    | moveNext st st' t g h => exact ih.trans (moveRes_dstep h)
 
 /-- `LowerPrio` is a strict total order on distinct labels. -/
 lemma lowerPrio_total (w : Vec n) (st : DState n) {ℓ ℓ' : Fin n} (h : ℓ ≠ ℓ') :

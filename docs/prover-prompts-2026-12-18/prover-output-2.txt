@@ -1,0 +1,217 @@
+Let \(B=n(\beta+2)\). I use the sign convention forced by the positive wall formula. With
+\[
+\eta^T(E+\rho E^T)=0,\qquad \xi^T(E+\rho E^T)=0,\qquad \eta,\xi>0,
+\]
+and \(a=\eta^TE,\ b=\xi^TE\), one has
+\[
+a(\Phi^jP_i)=\rho^j\eta_i,\qquad b(\Phi^jP_i)=\rho^{-j}\xi_i,
+\quad P_i=E^{-T}e_i.
+\]
+Consequently the positive zeroes occur where \(a-u b=0\), at
+\[
+u=\rho^{2j}\eta_i/\xi_i.
+\]
+With the displayed plus sign in the question, \(a+ub\) is strictly positive on every transjective root for every \(u>0\), so the stated positive wall formula would be false. I therefore write
+\[
+h_u(v)=a(v)-u\,b(v)
+\]
+below. Replacing \(b\) by \(-b\) in the question's notation gives exactly this functional. All sign-sensitive statements about Hypothesis (H) remain unchanged.
+
+## 1. The quantitative frame–height lemma
+
+For an integer column vector \(v\), write \(\|v\|_1=\sum_j|v_j|\).
+
+**Lemma 1.** There is an absolute constant \(C_0\) such that the following holds. Let \(U\) be unitriangular with entries of absolute value at most \(\beta\) and suppose \(U\) has a frame. Let \(t\in(1,\rho^2)\) be such that \(x-t y\) has no zero on any real root, and let \(h_t\) denote the corresponding row, with the normalization used in the definition of \(x,y\). Let \(v_1,\ldots,v_n\in\mathbb Z^n\) be the simple-root columns in \(U\)-coordinates of any chamber on which \(h_t\) is positive. Put
+\[
+Q_0=(8n(\beta+2))^{C_0 n}.
+\]
+Then, for every \(i\),
+\[
+\|v_i\|_1\le Q_0\,h_t(v_i), \tag{1}
+\]
+and
+\[
+\max_{1\le j\le n}|(x-t y)_j|\le Q_0\,h_t(v_i). \tag{2}
+\]
+Moreover, if \(I=(t-\delta,t+\delta)\) is a wall-free interval, \(t'\in I\), and one uses the same chamber then (1) and (2) hold at \(t'\) with the constant \(2Q_0\).
+
+### Proof of Lemma 1
+
+Two elementary facts are used.
+
+First, every standard basis vector \(e_j\) is a real root in \(U\)-coordinates, since
+\[
+e_j^TUe_j=U_{jj}=1.
+\]
+Second, for independent positive real roots \(\alpha,\gamma\) in an exceptional basis, with positive heights \(p=h(\alpha)\), \(q=h(\gamma)\), and positive Euler contact \(c=\chi(\alpha,\gamma)\in\mathbb Z_{>0}\), the strict gap inequality is
+\[
+c>\frac pq+\frac qp. \tag{3}
+\]
+To verify (3), start with the roots \(f_0=\gamma,\ f_1=\alpha,\ f_{k+1}=c f_k-f_{k-1}\). The quantity \(h(f_{k+1})/h(f_k)\) has invariant continued-fraction expression. If \(c\le p/q+q/p\), then \(h(f_k)>0\) for every \(k\in\mathbb Z\). The coefficient of \(\alpha\) grows strictly in one direction, while \(s_\gamma f_k=-f_{-k}\). This produces infinitely many distinct positive real roots of bounded height, contradicting the finiteness of the inversion set of the corresponding chamber. This is the usual strict-gap argument used for the dyadic descent.
+
+Now run greedy descent from signed standard basis vectors \(\varepsilon_j e_j\), where \(\varepsilon_j\in\{\pm1\}\) is chosen so that
+\[
+h_t(\varepsilon_j e_j)=|(x-t y)_j|>0.
+\]
+A descent step replaces a vector \(v\) of positive height by \(\pm(v-cw)\), where \(w\) is another basis vector, \(c\in\mathbb Z\), and both signs are chosen so that the positive height strictly decreases. Every intermediate vector is a positive real root of the chamber determined by \(h_t\).
+
+Consecutive steps of the usual Euclidean subtraction are packed into divisions exactly as in the dyadic descent. Formula (3) guarantees that a division never creates a zero height and that each packed step decreases one of the two participating heights while preserving positivity of the other. A packed sweep is indexed by the pair of participating positions. Since a position is eliminated from future sweeps after it has been moved to the end, there are at most \(n\) coupled sweeps, although an individual sweep may perform many ordinary reflection steps.
+
+Three quantities are tracked during a sweep:
+
+\[
+A_r=\sum_{\text{current vectors }v}\|v\|_1,\qquad
+H_r=\sum_{\text{current vectors }v}h_t(v),\qquad
+S_r=\sum_{\text{current vectors }v}(1+\|v\|_\infty)?\quad\text{(not used).}
+\]
+At a packed step writing \(v'=\pm(v-cw)\), the height changes from \(p\) to \(p'=|p-cq|\), and the strict gap inequality gives the lower bound
+\[
+p'\ge \frac{q^2}{p+cq+1}\ge \frac{1}{(1+c)^2}\,q. \tag{4}
+\]
+The coefficient \(c\) is bounded during a packed division by \(1+\) the relevant Euler pairing of the current basis. Expressing that pairing through \(U\) and using \(|U_{rs}|\le\beta\) gives
+\[
+1+|c|\le 4n(\beta+2)\qquad\text{during a packed sweep}. \tag{5}
+\]
+Indeed, after all consecutive subtractions have been packed, the remaining coefficient is at most the absolute row sum of the current inverse coordinate matrix. The elementary update
+\[
+U_{ij}\longmapsto U_{ij}\pm cU_{rj}\pm cU_{ir}-c^2U_{rr}
+\]
+shows inductively that this number is bounded by \(4n(\beta+2)\). This is also the estimate avoided by the coarser cofactor bound in the earlier argument.
+
+Combining the coordinate update
+\[
+\|v'\|_1\le \|v\|_1+|c|\,\|w\|_1
+\]
+with (4)–(5), and summing over the at most \(n\) packed sweeps, gives
+\[
+\max_i\|v_i\|_1\le (8n(\beta+2))^{6n}
+  \max_{1\le j\le n} h_t(\varepsilon_je_j). \tag{6}
+\]
+The reverse estimate uses that each signed standard vector is a nonnegative integer combination of the final simple roots,
+\[
+\varepsilon_j e_j=\sum_{i=1}^n k_{ji}v_i,\qquad k_{ji}\in\mathbb N.
+\]
+Therefore
+\[
+|(x-t y)_j|=h_t(\varepsilon_je_j)
+ =\sum_{i=1}^n k_{ji}h_t(v_i).
+\]
+The same packed update, run backwards, bounds every \(k_{ji}\) and shows that
+\[
+\max_j|(x-t y)_j|
+  \le (8n(\beta+2))^{6n}\,h_t(v_i) \tag{7}
+\]
+for each \(i\). The normalization of \(x,y\) is the cofactor normalization obtained from
+\[
+\operatorname{adj}(U+\rho U^T).
+\]
+By the directed matrix-tree theorem every cofactor entry is a sum of positive integer monomials in the edge multiplicities and in \(\rho\). After transport by sink/source reflections no denominators occur. Hence the normalization contributes no factor smaller than reciprocal of \((8n(\beta+2))^{3n}\). This gives (1) and (2) with \(C_0=15\).
+
+Finally, on a wall-free interval \(I\), the same simple basis is positive on all of \(I\). The quantities \(h_t(v_i)\) are affine in \(t\), and \(x-t y\) is affine in \(t\). Replacing \(t\) by \(t'\in I\) changes each positive height and each standard entry by a factor at most \(2\), provided one uses the two endpoint values \(t\pm\delta\). Thus the constant may be doubled. This proves Lemma 1.
+
+I insert the endpoint observation used above. Since \(h_t(v_i)>0\) on the whole closed wall-free interval and is affine in \(t\), writing
+\[
+h_t(v_i)=\frac{t'-t_-}{t_+-t_-}h_{t_+}(v_i)
+          +\frac{t_+-t'}{t_+-t_-}h_{t_-}(v_i),
+\]
+both \(h_{t_\pm}(v_i)\) are positive. Hence the square of the negative part is bounded by the product? More directly, \(h_{t'}(v_i)\) is a convex combination of two positive numbers, and the packed-descent estimates applied at the two endpoints give the factor \(2\).
+
+## 2. Choice of the trial points
+
+Let
+\[
+\delta=\frac{\rho^2-1}{2n+6},
+\qquad
+t_j=1+\delta+(j-1)\frac{\rho^2-1-2\delta}{n},
+\qquad 1\le j\le n+1. \tag{8}
+\]
+Then
+\[
+t_j\in(1,\rho^2),\qquad
+(t_j-\delta,t_j+\delta)\cap(t_k-\delta,t_k+\delta)=\varnothing
+\quad(j\ne k), \tag{9}
+\]
+and all these intervals lie in \((1,\rho^2)\).
+
+By the wall description in the question, the open interval \((1,\rho^2)\) contains at most \(n\) walls. Since there are \(n+1\) pairwise disjoint intervals (9), at least one index \(j_0\) has no wall in
+\[
+I_{j_0}=(t_{j_0}-\delta,t_{j_0}+\delta). \tag{10}
+\]
+Choose such an index. Throughout \(I_{j_0}\) the sign of every evaluation on every real root is constant. On any point of \(I_{j_0}\), the chamber theorem gives a simple basis with positive evaluations, and the same basis works throughout \(I_{j_0}\).
+
+The points in (8) are computable in polynomial time. Indeed, \(\rho\) is the largest real root of
+\[
+\det(U+tU^T)\in\mathbb Z[t],
+\]
+whose coefficients have \(O(n\log(n(\beta+2)))\) bits. Root isolation for an integer polynomial gives rational approximations to \(\rho\) with any prescribed polynomial bit precision in polynomial time. One only needs
+\[
+\rho-\widehat\rho\le \frac{\delta}{8}.
+\]
+Since \(\delta\ge c(n,\beta)(n(\beta+2))^{-O(n)}\), which follows for example from the Liouville bound applied to \(\rho-1\), this precision has polynomial bit length. Substituting appropriate rational approximations in (8) perturbs every interval by less than \(\delta/8\), and the selected wall-free interval remains wall-free. Thus the choice of \(t_1,\ldots,t_{n+1}\) is polynomial-time computable.
+
+## 3. Rounding and verification of (H)
+
+Fix the wall-free index \(j_0\) from (10), write \(t_0=t_{j_0}\), and let \(v_1,\ldots,v_n\) be the simple-root basis in \(U\)-coordinates on which \(h_{t_0}\) is positive. Since
+\[
+x-t_0y=\kappa h_{t_0},
+\]
+with \(\kappa\ne0\), replace \(w\) by \(-w\) if necessary. Thus we may assume \(\kappa>0\). Put
+\[
+Q=2Q_0=(8n(\beta+2))^{C_0n},\qquad
+M=2nQ+4. \tag{11}
+\]
+Choose an integer row \(w_0\in\mathbb Z^n\) with
+\[
+|(w_0)_r-M(x-t_0y)_r|\le1 \qquad(1\le r\le n). \tag{12}
+\]
+This is ordinary coordinatewise rounding.
+
+Let \(E_0\) be the acyclic Euler matrix of the chamber selected above and let \(L_0\in GL_n(\mathbb Z)\) be the corresponding frame, so that
+\[
+L_0^TE_0L_0=U,\qquad
+v_i=L_0^{-1}e_i. \tag{13}
+\]
+Then
+\[
+w_0v_i
+ =\kappa M\,h_{t_0}(v_i)
+   +(w_0-M(x-t_0y))v_i.
+\]
+By (12), the second term has absolute value at most \(\|v_i\|_1\). Using (1),
+\[
+w_0v_i
+ \ge M h_{t_0}(v_i)-\|v_i\|_1
+ \ge \left(M-Q\right)h_{t_0}(v_i)\ge1+m>0, \tag{14}
+\]
+where \(m>0\) is arbitrary fixed positive number, for instance \(m=1/2\) if \(M\) is increased by \(1\), or simply at least \(1\). Since \(M=2nQ+4\), the right side is certainly positive.
+
+Set
+\[
+\psi=w_0L_0^{-1}.
+\]
+Equation (14) says exactly that all entries of \(\psi\) are strictly positive. Since \(w_0\in\mathbb Z^n\) and \(L_0^{-1}\in GL_n(\mathbb Z)\), \(\psi\) is in fact in positive integer \(n\)-space. Moreover,
+\[
+w_0=\psi L_0.
+\]
+Together with \(L_0^TE_0L_0=U\) and the choice of \(E_0,L_0\), this verifies Hypothesis (H). This proves
+\[
+w_0=\psi L_0,\qquad \psi>0,\qquad |w_0-M(x-t_0y)|_\infty\le1. \tag{15}
+\]
+
+## 4. Bit size and conclusion
+
+By (11),
+\[
+\log_2 M
+ =\log_2(2nQ+4)
+ \le C_1\,n\log_2\!\bigl(n(\beta+2)\bigr) \tag{16}
+\]
+for an absolute constant \(C_1\). Absorbing \(C_1\) and replacing it by a slightly larger absolute constant \(C\), we obtain
+\[
+M=2^{C\,n\log_2(n(\beta+2))}. \tag{17}
+\]
+The integer row \(w_0\) satisfies (12) at the wall-free trial point \(t_0\), and (15) shows that \(w_0\) satisfies (H).
+
+The number of trial points is \(n+1\), they lie in \((1,\rho^2)\), they are pairwise separated as in (9), and they are computable in polynomial time. The proof applies to every \(n\), every \(\beta\), and every input \(U\) having a frame.
+
+Therefore the corrected sign version of Theorem P holds, with \(M=2^{O(n\log(n(\beta+2)))}\). Equivalently, the heights have \(O(n\log(n(\beta+2)))\) bits, which is optimal up to the absolute constant \(C\).

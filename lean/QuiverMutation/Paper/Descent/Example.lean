@@ -5,9 +5,10 @@ import QuiverMutation.Paper.Cert.Intro
 # Paper §5.1: Example 5.3, and the three-step table of §1.2 (for every `m ≥ 1`)
 
 `U = U_m`, `w = (1, -(4m+5), 4m+1)`. Lean labels `0, 1, 2` are the paper's labels `1, 2, 3`. The run is
-`S0 → S1 → S2 → S3 → done W_m`: three interrupted sweeps (two reflections and one division with `k = m`).
+`S0 → S1 → S2 → S3 → done W_m`: three crossings (two reflections and one division with `k = m`).
 The first chosen second label is `y = 2` (paper: label 2) when `bl(4m+5) = bl(4m+1)` and `y = 3` (paper:
-label 3) when `4m+5` has one more binary digit, as for `m = 1, 3, 7`.
+label 3) when `4m+5` has one more binary digit, as for `m = 1, 3, 7`. In the first case there are three
+sweeps of one crossing each; in the second the first sweep crosses labels 2 and 3 (paper labels).
 -/
 
 namespace QuiverMutation.Paper
@@ -80,14 +81,13 @@ lemma crossCand_eq {S : DState n} {p q u v : Fin n} (hu : crossU w S p q = u)
     {vv : Fin n → Vec n} (hvv : crossVecs U w S u v = vv) : crossCand U w S p q = ⟨sl, vv⟩ := by
   simp only [crossCand, hu, hv, hsl, hvv]
 
-lemma moveRes_eq_stop {S S' : DState n} {t g z : Fin n} (hne : S.pos t ≠ g)
+lemma moveRes_eq_next {S S' : DState n} {t g z : Fin n} (hne : S.pos t ≠ g)
     (hz : S.slot (nbSlot (S.pos t) g) = z) (hc : 0 < S.con U t z)
-    (hcr : crossing U w S t z = some S') (hl : BitLoss w S S') : moveRes U w t g S = .stop S' := by
+    (hcr : crossing U w S t z = some S') : moveRes U w t g S = .next S' := by
   unfold moveRes
   rw [if_neg hne]
   simp only [hz]
   rw [if_neg (by omega), if_neg (by omega), hcr]
-  simp [hl]
 
 end Helpers
 
@@ -201,7 +201,7 @@ lemma bl_e : 1 < bitLen (2 * m + 1) := by
 
 /-! #### The three moves -/
 
-lemma move1 (y : Fin 3) (hy : y ≠ 0) : moveRes (Um m) (wm m) 0 y (S0 m) = .stop (S1 m) := by
+lemma move1 (y : Fin 3) (hy : y ≠ 0) : moveRes (Um m) (wm m) 0 y (S0 m) = .next (S1 m) := by
   have hht := S0_ht hm
   have hu : crossU (wm m) (S0 m) 0 1 = 0 := by
     unfold crossU; rw [hht, hht]; simp; omega
@@ -219,7 +219,7 @@ lemma move1 (y : Fin 3) (hy : y ≠ 0) : moveRes (Um m) (wm m) 0 y (S0 m) = .sto
     · rfl
     rw [crossVecs_refl hnd, heta, one_smul, S0_con01 hm, S0_v hm]
     funext ℓ; fin_cases ℓ <;> (ext i; fin_cases i) <;> simp [S1] <;> ring
-  refine moveRes_eq_stop (z := 1) ?_ ?_ (S0_con hm 0 1) ?_ ⟨1, ?_⟩
+  refine moveRes_eq_next (z := 1) ?_ ?_ (S0_con hm 0 1) ?_
   · rw [S0_pos]; exact hy.symm
   · rw [S0_pos]; simp only [S0, initState, Equiv.Perm.coe_one, id]
     fin_cases y <;> simp at hy ⊢ <;> decide
@@ -227,7 +227,6 @@ lemma move1 (y : Fin 3) (hy : y ≠ 0) : moveRes (Um m) (wm m) 0 y (S0 m) = .sto
     · rw [hht, hht, S0_con01 hm]; refine ⟨?_, ?_⟩ <;> simp <;> nlinarith
     · rw [S1_ht]; simp
     · rw [S1_ht]; simp; omega
-  · rw [S1_ht, hht]; simp; have := bl_a hm; omega
 
 omit hm in
 lemma S1_pos : (S1 m).pos 0 = 1 ∧ (S1 m).pos 1 = 0 ∧ (S1 m).pos 2 = 2 := by
@@ -237,7 +236,7 @@ omit hm in
 lemma S2_pos : (S2 m).pos 0 = 2 ∧ (S2 m).pos 1 = 0 ∧ (S2 m).pos 2 = 1 := by
   refine ⟨?_, ?_, ?_⟩ <;> rfl
 
-lemma move2 : moveRes (Um m) (wm m) 0 2 (S1 m) = .stop (S2 m) := by
+lemma move2 : moveRes (Um m) (wm m) 0 2 (S1 m) = .next (S2 m) := by
   have hht := S1_ht (m := m)
   obtain ⟨c01, c02, c12⟩ := S1_con (m := m)
   obtain ⟨p0, p1, p2⟩ := S1_pos (m := m)
@@ -257,16 +256,15 @@ lemma move2 : moveRes (Um m) (wm m) 0 2 (S1 m) = .stop (S2 m) := by
     · rfl
     rw [crossVecs_refl hnd, heta, one_smul, c02]
     funext ℓ; fin_cases ℓ <;> (ext i; fin_cases i) <;> simp [S1, S2] <;> ring
-  refine moveRes_eq_stop (z := 2) ?_ ?_ (by rw [c02]; omega) ?_ ⟨2, ?_⟩
+  refine moveRes_eq_next (z := 2) ?_ ?_ (by rw [c02]; omega) ?_
   · rw [p0]; decide
   · rw [p0]; rfl
   · refine crossing_eq hu hv ?_ hcand ?_ ?_
     · rw [hht, hht, c02]; refine ⟨?_, ?_⟩ <;> simp <;> nlinarith
     · rw [S2_ht]; simp
     · rw [S2_ht]; simp; omega
-  · rw [S2_ht, hht]; simp; have := bl_b hm; omega
 
-lemma move3 : moveRes (Um m) (wm m) 2 0 (S2 m) = .stop (S3 m) := by
+lemma move3 : moveRes (Um m) (wm m) 2 0 (S2 m) = .next (S3 m) := by
   have hht := S2_ht (m := m)
   obtain ⟨c01, c02, c12⟩ := S2_con (m := m)
   have c21 : (S2 m).con (Um m) 2 1 = 2 := by rw [con_comm]; exact c12
@@ -287,16 +285,13 @@ lemma move3 : moveRes (Um m) (wm m) 2 0 (S2 m) = .stop (S3 m) := by
     · rfl
     rw [crossVecs_div (by decide) hd, hk]
     funext ℓ; fin_cases ℓ <;> (ext i; fin_cases i) <;> simp [S2, S3, Function.update_apply] <;> ring
-  refine moveRes_eq_stop (z := 1) ?_ ?_ (by rw [c21]; omega) ?_ ⟨1, ?_⟩
+  refine moveRes_eq_next (z := 1) ?_ ?_ (by rw [c21]; omega) ?_
   · rw [p2]; decide
   · rw [p2]; rfl
   · refine crossing_eq hu hv ?_ hcand ?_ ?_
     · rw [hht, hht, c21]; refine ⟨?_, ?_⟩ <;> simp <;> nlinarith
     · rw [S3_ht]; simp
     · rw [S3_ht]; simp
-  · rw [S3_ht, hht]; simp
-    have := bl_e hm; have := bl_d hm
-    rw [bitLen_one]; omega
 
 /-! #### Contact tables -/
 
@@ -416,7 +411,11 @@ lemma noPartner_S3 : ∀ y, ¬ HasPartner (Um m) (wm m) (S3 m) y := by
 
 /-! #### The run -/
 
-lemma reach_S1 : Reach (Um m) (wm m) (.choose (S1 m)) := by
+/-- The first sweep: if `y = 1` it ends after one crossing at `S1` (step 2 follows); if `y = 2` the traveller
+`0` is at `S1` in the middle of its sweep towards slot `2` (the sweep is not interrupted). -/
+lemma reach_S1 :
+    (bitLen (4 * m + 5) = bitLen (4 * m + 1) ∧ Reach (Um m) (wm m) (.choose (S1 m))) ∨
+    (bitLen (4 * m + 5) = bitLen (4 * m + 1) + 1 ∧ Reach (Um m) (wm m) (.sweep (S1 m) 0 2)) := by
   have hht := S0_ht hm
   have h0 : Reach (Um m) (wm m) (.choose (S0 m)) := Relation.ReflTransGen.refl
   have htr : ∀ y : Fin 3, y ≠ 0 → trav (wm m) (S0 m) 0 y = 0 := by
@@ -424,25 +423,32 @@ lemma reach_S1 : Reach (Um m) (wm m) (.choose (S1 m)) := by
   have hgl : ∀ y : Fin 3, y ≠ 0 → goalL (wm m) (S0 m) 0 y = y := by
     intro y hy; unfold goalL; rw [hht, hht]; fin_cases y <;> simp at hy ⊢ <;> omega
   have key : ∀ y : Fin 3, y ≠ 0 → Chosen (Um m) (wm m) (S0 m) 0 y →
-      Reach (Um m) (wm m) (.choose (S1 m)) := by
+      Reach (Um m) (wm m) (.sweep (S1 m) 0 y) := by
     intro y hy hch
     have hne : (S0 m).ht (wm m) 0 ≠ (S0 m).ht (wm m) y := by
       rw [hht, hht]; fin_cases y <;> simp at hy ⊢ <;> omega
     have h1 := h0.tail ⟨_, Step.start _ _ _ hch hne⟩
     rw [htr y hy, hgl y hy, S0_pos] at h1
-    exact h1.tail ⟨_, Step.moveStop _ _ _ _ (move1 hm y hy)⟩
-  rcases chosen_S0 hm with ⟨-, h⟩ | ⟨-, h⟩
-  · exact key 1 (by decide) h
-  · exact key 2 (by decide) h
+    exact h1.tail ⟨_, Step.moveNext _ _ _ _ (move1 hm y hy)⟩
+  rcases chosen_S0 hm with ⟨hb, h⟩ | ⟨hb, h⟩
+  · refine Or.inl ⟨hb, (key 1 (by decide) h).tail ⟨_, Step.complete _ _ _ ?_⟩⟩
+    exact moveRes_arrive_iff.2 (S1_pos (m := m)).1
+  · exact Or.inr ⟨hb, key 2 (by decide) h⟩
 
-lemma reach_S2 : Reach (Um m) (wm m) (.choose (S2 m)) := by
+/-- In both cases the sweep of `0` towards slot `2` passes `S1`. -/
+lemma reach_S1_sweep : Reach (Um m) (wm m) (.sweep (S1 m) 0 2) := by
   have hht := S1_ht (m := m)
-  have htr : trav (wm m) (S1 m) 0 2 = 0 := by unfold trav; rw [hht, hht]; simp; omega
-  have hgl : goalL (wm m) (S1 m) 0 2 = 2 := by unfold goalL; rw [hht, hht]; simp; omega
-  have hne : (S1 m).ht (wm m) 0 ≠ (S1 m).ht (wm m) 2 := by rw [hht, hht]; simp; omega
-  have h1 := (reach_S1 hm).tail ⟨_, Step.start _ _ _ (chosen_S1 hm) hne⟩
-  rw [htr, hgl, (S1_pos (m := m)).2.2] at h1
-  exact h1.tail ⟨_, Step.moveStop _ _ _ _ (move2 hm)⟩
+  rcases reach_S1 hm with ⟨-, h⟩ | ⟨-, h⟩
+  · have htr : trav (wm m) (S1 m) 0 2 = 0 := by unfold trav; rw [hht, hht]; simp; omega
+    have hgl : goalL (wm m) (S1 m) 0 2 = 2 := by unfold goalL; rw [hht, hht]; simp; omega
+    have hne : (S1 m).ht (wm m) 0 ≠ (S1 m).ht (wm m) 2 := by rw [hht, hht]; simp; omega
+    have h1 := h.tail ⟨_, Step.start _ _ _ (chosen_S1 hm) hne⟩
+    rwa [htr, hgl, (S1_pos (m := m)).2.2] at h1
+  · exact h
+
+lemma reach_S2 : Reach (Um m) (wm m) (.choose (S2 m)) :=
+  ((reach_S1_sweep hm).tail ⟨_, Step.moveNext _ _ _ _ (move2 hm)⟩).tail
+    ⟨_, Step.complete _ _ _ (moveRes_arrive_iff.2 (S2_pos (m := m)).1)⟩
 
 lemma reach_S3 : Reach (Um m) (wm m) (.choose (S3 m)) := by
   have hht := S2_ht (m := m)
@@ -452,7 +458,8 @@ lemma reach_S3 : Reach (Um m) (wm m) (.choose (S3 m)) := by
     intro x y hch htr hgl hne
     have h1 := (reach_S2 hm).tail ⟨_, Step.start _ _ _ hch hne⟩
     rw [htr, hgl, (S2_pos (m := m)).2.1] at h1
-    exact h1.tail ⟨_, Step.moveStop _ _ _ _ (move3 hm)⟩
+    exact (h1.tail ⟨_, Step.moveNext _ _ _ _ (move3 hm)⟩).tail
+      ⟨_, Step.complete _ _ _ (moveRes_arrive_iff.2 (show (S3 m).pos 2 = 0 from rfl))⟩
   rcases chosen_S2 hm with ⟨-, h⟩ | ⟨-, h⟩
   · refine key 1 2 h ?_ ?_ ?_
     · unfold trav; rw [hht, hht]; simp
@@ -483,11 +490,13 @@ end Run
 (Lean labels `0, 1, 2` = paper labels `1, 2, 3`). The initial vectors are `e₁, -e₂, e₃` with heights
 `1, 4m+5, 4m+1` and contacts `c(1,2) = 2m+2`, `c(1,3) = 2m`, `c(2,3) = 2`. Step 2 chooses `y = 2` when
 `bl(4m+5) = bl(4m+1)` and `y = 3` when `4m+5` has one more binary digit (as for `m = 1, 3, 7`); label `1` is
-the traveller either way. Its first move is a reflection of `v₂` in `v₁`, of height `2m+3` (one binary digit
-fewer, so the sweep is interrupted), and the slots read `2, 1, 3`. Next `c(1,2) = -(2m+2)` and `c(2,3) < 0`,
-the pair is `(1, 3)`: one more reflection, of height `2m+1`, and the slots read `2, 3, 1`. Now the only positive
-contact is `c(2,3) = 2`, with heights `2m+3` and `2m+1`; the sweep is one division with `k = m`, and all three
-heights become `1`. No positive contact is left, and the output is `W = W_m`. -/
+the traveller either way. The run has three crossings. The first is a reflection of `v₂` in `v₁`, of height
+`2m+3`, and the slots read `2, 1, 3`. If `y = 2` the sweep ends there, step 2 chooses `(1, 3)`
+(`c(1,2) = -(2m+2)`, `c(2,3) < 0`); if `y = 3` the sweep goes on (it is not interrupted by the bit loss).
+Either way the traveller `1` next crosses label `3`: a reflection of height `2m+1`, after which the slots read
+`2, 3, 1` and step 2 follows. Now the only positive contact is `c(2,3) = 2`, with heights `2m+3` and `2m+1`;
+the sweep is one division with `k = m`, and all three heights become `1`. No positive contact is left, and the
+output is `W = W_m`. -/
 theorem ex_5_3 (m : ℤ) (hm : 1 ≤ m) :
     (S0 m).v = ![![1, 0, 0], ![0, -1, 0], ![0, 0, 1]] ∧
     (∀ ℓ, (S0 m).ht (wm m) ℓ = ![1, 4 * m + 5, 4 * m + 1] ℓ) ∧
@@ -495,49 +504,60 @@ theorem ex_5_3 (m : ℤ) (hm : 1 ≤ m) :
     ((bitLen (4 * m + 5) = bitLen (4 * m + 1) ∧ Chosen (Um m) (wm m) (S0 m) 0 1) ∨
       (bitLen (4 * m + 5) = bitLen (4 * m + 1) + 1 ∧ Chosen (Um m) (wm m) (S0 m) 0 2)) ∧
     (∀ m' ∈ ({1, 3, 7} : Finset ℤ), bitLen (4 * m' + 5) = bitLen (4 * m' + 1) + 1) ∧
-    -- the first sweep
-    Reach (Um m) (wm m) (.choose (S1 m)) ∧
+    -- the first crossing (either goal slot)
+    (∀ y : Fin 3, y ≠ 0 → moveRes (Um m) (wm m) 0 y (S0 m) = .next (S1 m)) ∧
     (S1 m).v 1 = (S0 m).v 1 - (2 * m + 2) • (S0 m).v 0 ∧ (S1 m).ht (wm m) 1 = 2 * m + 3 ∧
     bitLen (2 * m + 3) + 1 = bitLen (4 * m + 5) ∧ (∀ a, (S1 m).slot a = ![1, 0, 2] a) ∧
-    -- the second sweep
-    (S1 m).con (Um m) 0 1 = -(2 * m + 2) ∧ (S1 m).con (Um m) 1 2 < 0 ∧ Chosen (Um m) (wm m) (S1 m) 0 2 ∧
+    -- `y = 2`: the first sweep ends, step 2 chooses `(1, 3)`; `y = 3`: the first sweep goes on
+    (S1 m).con (Um m) 0 1 = -(2 * m + 2) ∧ (S1 m).con (Um m) 1 2 < 0 ∧
+    ((bitLen (4 * m + 5) = bitLen (4 * m + 1) ∧ Reach (Um m) (wm m) (.choose (S1 m)) ∧
+        Chosen (Um m) (wm m) (S1 m) 0 2) ∨
+      (bitLen (4 * m + 5) = bitLen (4 * m + 1) + 1 ∧ Reach (Um m) (wm m) (.sweep (S1 m) 0 2))) ∧
+    -- the second crossing; its sweep is completed
+    moveRes (Um m) (wm m) 0 2 (S1 m) = .next (S2 m) ∧
     Reach (Um m) (wm m) (.choose (S2 m)) ∧ (S2 m).v 2 = (S1 m).v 2 - (2 * m) • (S1 m).v 0 ∧
     (S2 m).ht (wm m) 2 = 2 * m + 1 ∧ (∀ a, (S2 m).slot a = ![1, 2, 0] a) ∧
-    -- the third sweep: one division with `k = m`
+    -- the last sweep: one division with `k = m`
     (S2 m).con (Um m) 1 2 = 2 ∧ (S2 m).con (Um m) 0 1 < 0 ∧ (S2 m).con (Um m) 0 2 < 0 ∧
     (S2 m).ht (wm m) 1 = 2 * m + 3 ∧ IsDiv (2 * m + 1) (2 * m + 3) 2 ∧
     (2 * m + 1) / ((2 * m + 3) - (2 * m + 1)) = m ∧
+    moveRes (Um m) (wm m) 2 0 (S2 m) = .next (S3 m) ∧
     Reach (Um m) (wm m) (.choose (S3 m)) ∧ (∀ ℓ, (S3 m).ht (wm m) ℓ = 1) ∧
     -- the end
     (∀ a b, a ≠ b → (S3 m).con (Um m) a b ≤ 0) ∧ outW (S3 m) = Wm m ∧
     Outputs (Um m) (wm m) (Wm m) := by
-  refine ⟨S0_v hm, S0_ht hm, S0_con01 hm, S0_con02 hm, S0_con12 hm, chosen_S0 hm, ?_, reach_S1 hm,
-    ?_, by rw [S1_ht]; simp, bl_a hm, ?_, S1_con.1, by rw [S1_con.2.2]; nlinarith, chosen_S1 hm,
+  refine ⟨S0_v hm, S0_ht hm, S0_con01 hm, S0_con02 hm, S0_con12 hm, chosen_S0 hm, ?_, move1 hm,
+    ?_, by rw [S1_ht]; simp, bl_a hm, ?_, S1_con.1, by rw [S1_con.2.2]; nlinarith, ?_, move2 hm,
     reach_S2 hm, ?_, by rw [S2_ht]; simp, ?_, S2_con.2.2, by rw [S2_con.1]; omega,
     by rw [S2_con.2.1]; omega, by rw [S2_ht]; simp, ⟨rfl, by omega⟩,
-    by rw [show 2 * m + 3 - (2 * m + 1) = 2 by ring]; omega, reach_S3 hm, S3_ht,
+    by rw [show 2 * m + 3 - (2 * m + 1) = 2 by ring]; omega, move3 hm, reach_S3 hm, S3_ht,
     ?_, outW_S3, outputs_Wm hm⟩
   · intro m' hm'; simp at hm'; rcases hm' with rfl | rfl | rfl <;> decide
   · rw [S0_v hm]; ext i; fin_cases i <;> simp [S1]
   · intro a; fin_cases a <;> rfl
+  · rcases reach_S1 hm with ⟨hb, h⟩ | ⟨hb, h⟩
+    · exact Or.inl ⟨hb, h, chosen_S1 hm⟩
+    · exact Or.inr ⟨hb, h⟩
   · ext i; fin_cases i <;> simp [S1, S2]
   · intro a; fin_cases a <;> rfl
   · intro a b hab; rw [S3_conT]; fin_cases a <;> fin_cases b <;> simp at hab ⊢
 
 /-- **The three-step table of §1.2**, for every `m ≥ 1`: the heights of the three basis vectors in slot
 order are `1, 4m+5, 4m+1` at the start, `2m+3, 1, 4m+1` after step 1, `2m+3, 2m+1, 1` after step 2 and
-`1, 1, 1` after step 3; every state is reached by the run, and the resulting basis is exactly the list of
+`1, 1, 1` after step 3; every state is the state of a configuration reached by the run (`S0`, `S2`, `S3` at
+step 2; `S1` at step 2 or in the middle of the first sweep), and the resulting basis is exactly the list of
 columns of `W_m`. -/
 theorem sec_1_2_table (m : ℤ) (hm : 1 ≤ m) :
     (fun a => (S0 m).ht (wm m) ((S0 m).slot a)) = ![1, 4 * m + 5, 4 * m + 1] ∧
     (fun a => (S1 m).ht (wm m) ((S1 m).slot a)) = ![2 * m + 3, 1, 4 * m + 1] ∧
     (fun a => (S2 m).ht (wm m) ((S2 m).slot a)) = ![2 * m + 3, 2 * m + 1, 1] ∧
     (fun a => (S3 m).ht (wm m) ((S3 m).slot a)) = ![1, 1, 1] ∧
-    Reach (Um m) (wm m) (.choose (S0 m)) ∧ Reach (Um m) (wm m) (.choose (S1 m)) ∧
+    Reach (Um m) (wm m) (.choose (S0 m)) ∧
+    (∃ c, Reach (Um m) (wm m) c ∧ c.state = some (S1 m)) ∧
     Reach (Um m) (wm m) (.choose (S2 m)) ∧ Reach (Um m) (wm m) (.choose (S3 m)) ∧
     outW (S3 m) = Wm m ∧ Outputs (Um m) (wm m) (Wm m) := by
-  refine ⟨?_, ?_, ?_, ?_, Relation.ReflTransGen.refl, reach_S1 hm, reach_S2 hm, reach_S3 hm, outW_S3,
-    outputs_Wm hm⟩
+  refine ⟨?_, ?_, ?_, ?_, Relation.ReflTransGen.refl, ⟨_, reach_S1_sweep hm, rfl⟩, reach_S2 hm,
+    reach_S3 hm, outW_S3, outputs_Wm hm⟩
   · funext a; rw [S0_ht hm]; fin_cases a <;> rfl
   · funext a; rw [S1_ht]; fin_cases a <;> rfl
   · funext a; rw [S2_ht]; fin_cases a <;> rfl

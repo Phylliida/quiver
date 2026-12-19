@@ -154,13 +154,9 @@ theorem cand_reached {st : DState n} {t g : Fin n} (hr : Reach U w (.sweep st t 
       (st.pos t).val = (st.pos (st.slot (nbSlot (st.pos t) g))).val + 1 := by
     rw [pos_slot]; exact nbSlot_adj hg
   have hcr := crossing_ok hU hfr hψ hwψ hr rfl htz hadj hcon
-  by_cases hb : BitLoss w st (crossCand U w st t (st.slot (nbSlot (st.pos t) g)))
-  · have hm : moveRes U w t g st = .stop (crossCand U w st t (st.slot (nbSlot (st.pos t) g))) := by
-      simp only [moveRes, hg, if_false, not_lt.2 hcon.le, hcon.ne', hcr, hb, if_true]
-    exact ⟨_, hr.tail ⟨_, Step.moveStop st _ t g hm⟩, rfl⟩
-  · have hm : moveRes U w t g st = .next (crossCand U w st t (st.slot (nbSlot (st.pos t) g))) := by
-      simp only [moveRes, hg, if_false, not_lt.2 hcon.le, hcon.ne', hcr, hb, if_false]
-    exact ⟨_, hr.tail ⟨_, Step.moveNext st _ t g hm⟩, rfl⟩
+  have hm : moveRes U w t g st = .next (crossCand U w st t (st.slot (nbSlot (st.pos t) g))) := by
+    simp only [moveRes, hg, if_false, not_lt.2 hcon.le, hcon.ne', hcr]
+  exact ⟨_, hr.tail ⟨_, Step.moveNext st _ t g hm⟩, rfl⟩
 
 end Run
 

@@ -1,0 +1,319 @@
+Prover output for P7-UNINTERRUPTED-DESCENT.md (pasted by the user, 2026-12-19). Verbatim.
+
+**Both U1 and U2 hold.** An explicit bound for U1, including a possible failing sweep, is
+\[
+\boxed{\displaystyle
+\left(1+\binom n2\right)
+\left(1+\sum_{\ell=1}^n
+\bigl(\operatorname{bl}(|w_\ell|)-1\bigr)\right).}
+\]
+
+For U2, the invariant that allows a sweep to continue after bit losses is that every remaining label has nonnegative contact with the traveller, **and every remaining label shorter than the traveller has contact at most two**.
+
+## 1. Proof of U1
+
+Put
+\[
+\Phi=\sum_\ell\bigl(\operatorname{bl}(h_\ell)-1\bigr),
+\qquad
+\Phi_0=\sum_\ell\bigl(\operatorname{bl}(|w_\ell|)-1\bigr).
+\]
+By the crossing table, \(\Phi\) is nonnegative and nonincreasing. Call a successful sweep *marked* if at least one of its crossings decreases a bit length. Each marked sweep decreases \(\Phi\) by at least one, so there are at most \(\Phi_0\) marked sweeps.
+
+Consider a consecutive block of successful unmarked sweeps. Throughout this block the priorities are fixed. Every sweep in it obeys exactly the rules of a completed, uninterrupted sweep of D.
+
+For clarity, the no-repetition argument applies to such a block starting in any state, as follows.
+
+In an unmarked sweep, the anatomy lemma gives \(t=x\), and the vectors that change belong to \(y\) or to labels of higher priority. At the end of the sweep,
+\[
+v_y\longleftarrow v_y-c(x,y)v_x,
+\qquad c_{\rm new}(x,y)=-c_{\rm old}(x,y)<0.
+\]
+Consequently the chosen \(y\)'s are nondecreasing in priority throughout the block.
+
+Suppose that \((x,y)\) is the first pair to repeat. All intervening sweeps have the same \(y\), and their partners are distinct labels different from \(x\). All labels below \(y\) have fixed vectors and pairwise nonpositive contacts.
+
+Let \(p\) be an intervening partner. If \(c(x,p)<0\), then \(x\) and \(p\) cannot cross each other in a successful sweep, so their relative order is fixed. Immediately after the first \((x,y)\) sweep, \(x\) and \(y\) are adjacent, hence on the same side of \(p\). Immediately before the second \((x,y)\) sweep they must again be on the same side of \(p\), since otherwise \(x\) would have to cross \(p\) at negative contact.
+
+But \(p\) passes \(y\) exactly once between these two moments. This is impossible. Thus every intervening partner satisfies \(c(x,p)=0\). Its update to \(v_y\) preserves \(c(x,y)\), which therefore remains negative, contradicting the second choice of \((x,y)\).
+
+Each unmarked block consequently contains at most \(\binom n2\) sweeps.
+
+There are at most \(\Phi_0+1\) such blocks, at most \(\Phi_0\) marked sweeps, and at most one failing sweep. The resulting bound is
+\[
+(\Phi_0+1)\binom n2+\Phi_0+1
+=(\Phi_0+1)\left(\binom n2+1\right).
+\]
+The same count applies to every finite successful prefix, ruling out an infinite run. This proves U1. \(\square\)
+
+## 2. Root and route facts for U2
+
+Assume (H). Write \(h(P)\) for the height of a vector \(P\), and use \((P,Q)\) for its symmetric contact with \(Q\).
+
+We will use the gap and route lemmas also in auxiliary bases obtained by signed exchanges. We first specify their applicability.
+
+By the proved completeness of D, there exists an obtuse output basis \(B\) with \(wB\) strictly positive. We may work in the coordinates of this basis, with Euler matrix and height row
+\[
+E_0=B^{\mathsf T}UB,\qquad \psi_0=wB.
+\]
+Thus \(E_0\) is an acyclic Euler matrix and height is a strictly positive functional on its simple roots.
+
+Every crossing is a composition of signed exchanges. For the division, put
+\[
+\delta=v-u,\qquad f_j=u-j\delta,
+\]
+so \(f_{-1}=v,\ f_0=u\). Consecutive terms have contact two and
+\[
+s_{f_j}(f_{j-1})=-f_{j+1}.
+\]
+Starting with \((u,v)\), successive signed exchanges give the ordered pairs \((f_{j+1},f_j)\). After \(k+1\) exchanges and the appropriate sign change, the result is
+\[
+(-f_{k+1},f_k)=(v',u').
+\]
+The reverse order works by reversing these ordered pairs.
+
+In particular, reversing the run of D from \(B\) shows that the initial basis, and hence every basis obtained from it by signed exchanges, consists of real roots in these coordinates. Every real root has coordinates of one sign, so its height is nonzero and its positive-height orientation is a positive real root.
+
+We have the following two facts throughout this exchange orbit.
+
+* **Gap.** For positive roots in the basis with contact \(c>0\) and heights \(a,b\),
+  \[
+  a\ne b,\qquad a^2+b^2>cab.
+  \tag{1}
+  \]
+* **Route.** In a positive-height ordered basis, if \(P,Q\) have positive contact and \(R\) lies strictly between them in slot order, then
+  \[
+  \begin{aligned}
+  h(P)<h(Q)&\implies (P,R)\ge0,\\
+  h(Q)<h(P)&\implies (Q,R)\ge0.
+  \end{aligned}
+  \tag{2}
+  \]
+
+The first is the proved gap lemma. To recall why the route lemma applies to auxiliary exchanges as well, signed exchanges preserve the ordered product of reflections. The positive roots therefore give an exceptional sequence for \(E_0\) by the Igusa–Schiffler characterization, since their reflection product equals that of the ordered simples. [Igusa–Schiffler, Theorem 4.1](https://arxiv.org/abs/0901.2590)
+
+Indeed, if \(P\) precedes \(Q\) and \((P,Q)>0\), there is a nonzero forward map between the corresponding exceptional modules. By Happel–Ringel it is monic or epic. If \(P\) is shorter, positivity of the height functional forces it to be monic. Heredity then gives a surjection
+\[
+\operatorname{Ext}^1(Q,R)\twoheadrightarrow
+\operatorname{Ext}^1(P,R)
+\]
+whose source vanishes by exceptionality. If \(Q\) is shorter, the map is epic and one uses
+\[
+\operatorname{Ext}^1(R,P)\twoheadrightarrow
+\operatorname{Ext}^1(R,Q).
+\]
+This gives (2) in both cases. [Happel–Ringel lemma, as used in Buan–Reiten–Thomas](https://arxiv.org/abs/1005.0276)
+
+We will repeatedly use the following immediate consequence of (2). Whenever three roots occur in order \(A,P,Q\) or \(Q,P,A\), with arbitrary other roots between them,
+\[
+\boxed{\quad
+(A,P)<0,\quad(P,Q)<0
+\quad\Longrightarrow\quad
+(A,Q)\le0.
+\quad}
+\tag{3}
+\]
+Indeed, a positive contact between the endpoints would contradict (2) for whichever endpoint is shorter.
+
+Finally, (1) and nonvanishing of real-root heights ensure that every positive-contact crossing succeeds. In a reflection the reflected root has nonzero height, and the prescribed sign makes it positive. In a division, with \(a<b\) and \(D=b-a\), the two new heights are
+\[
+r=a-kD,\qquad D-r.
+\]
+Here \(0\le r<D\), and \(r\ne0\) since \(f_k\) is a real root. Both heights are therefore positive.
+
+It remains to rule out negative contacts along the route.
+
+## 3. A three-root lemma
+
+**Lemma.** Suppose three roots occur in order \(A,P,Q\) or \(Q,P,A\) in a positive-height basis in the signed-exchange orbit. Suppose
+\[
+(A,P)=-d,\qquad (A,Q)=-e,
+\qquad d,e\in\mathbb Z_{>0},\qquad d\le 2e.
+\]
+If \(h(P)>h(Q)\), then
+\[
+(P,Q)\le2.
+\tag{4}
+\]
+
+**Proof.** Suppose there is a counterexample, and choose one with \(h(P)\) minimal among all such triples in the exchange orbit. Write
+\[
+c=(P,Q)\ge3,\qquad p=h(P)>q=h(Q).
+\]
+
+We may make \(P,Q\) adjacent while retaining all three specified vectors. Move \(Q\) towards \(P\), reflecting each intervening vector through \(Q\) and orienting the resulting root to positive height. These are signed exchanges. The order of the specified triple is preserved.
+
+Now exchange \(P,Q\), replacing \(P\) by the positive-height orientation of \(P-cQ\). The number \(p-cq\) is nonzero.
+
+**Case \(p>cq\).** Put \(R=P-cQ\). The triple now occurs in order \(A,Q,R\) or \(R,Q,A\), and
+\[
+(A,Q)=-e<0,\qquad (Q,R)=-c<0,
+\]
+whereas
+\[
+(A,R)=-d+ce\ge(c-2)e>0.
+\]
+This contradicts (3).
+
+**Case \(p<cq\).** Put \(R=cQ-P\). By (1),
+\[
+0<h(R)=cq-p<\frac{q^2}{p}<q.
+\]
+The new triple has contacts
+\[
+(A,Q)=-e,\qquad
+(A,R)=-(ce-d),\qquad
+(Q,R)=c.
+\]
+Moreover,
+\[
+ce-d\ge(c-2)e\ge e>0.
+\]
+Thus the triple \(A,Q,R\), in one order or its reverse, satisfies the hypotheses of the lemma with
+\[
+d'=e,\qquad e'=ce-d,\qquad d'\le2e'.
+\]
+It is a counterexample with middle-root height \(q<p\), contradicting minimality.
+
+Both cases are impossible. \(\square\)
+
+In particular, the lemma gives the implication
+\[
+\boxed{
+\begin{gathered}
+(A,P)\in\{-1,-2\},\qquad (A,Q)<0,\\
+P\text{ lies between }A\text{ and }Q,\qquad h(P)>h(Q)
+\end{gathered}
+\quad\Longrightarrow\quad (P,Q)\le2 .
+}
+\tag{5}
+\]
+
+## 4. The invariant of an uninterrupted sweep
+
+Fix any sweep of D′. Write \(T\) for its current traveller vector. Let \(S\) be the set of labels still to be passed in that sweep, including the destination label \(g\) until it is passed. Identify these labels with their current vectors.
+
+We prove throughout the sweep the invariant
+\[
+\boxed{
+\begin{aligned}
+(T,Q)&\ge0 &&\text{for every }Q\in S,\\
+(T,Q)&\le2 &&\text{for every }Q\in S
+                         \text{ with }h(Q)<h(T).
+\end{aligned}}
+\tag{6}
+\]
+
+### Initialization
+
+The selected endpoint pair has positive contact, and (1) gives distinct heights. The traveller is its shorter endpoint. The route lemma gives the first line of (6) for every intermediate, and the destination itself has positive contact.
+
+For the second line, use the priorities at the beginning of the sweep. Call labels below \(y\) in priority low. Every low intermediate \(Q\) has contact zero with \(T\).
+
+* If \(t=x\), this follows from pairwise nonpositive contacts among low labels, together with the first line of (6).
+* If \(t=y\), a low intermediate with positive contact would be a nearer partner of \(y\) than \(x\).
+
+Put
+\[
+H=2^{\operatorname{bl}(h_y)-1}.
+\]
+Both endpoint heights are less than \(2H\), since \(x\) has lower priority than \(y\). Every intermediate that is higher in priority than \(y\) has height at least \(H\).
+
+Consequently, if \(Q\in S\) is shorter than the traveller and has positive contact with it, then
+\[
+H\le h(Q)<h(T)<2H.
+\]
+By the gap lemma,
+\[
+(T,Q)<
+\frac{h(T)}{h(Q)}+\frac{h(Q)}{h(T)}
+<3.
+\]
+The contact is an integer, so it is at most two. This proves (6) initially.
+
+### Preservation
+
+Suppose (6) holds, and let \(Z\) be the next label to pass. Its contact with the traveller is nonnegative, so this move cannot fail on a negative contact. If the contact is positive, the crossing succeeds by the root and gap facts of §2.
+
+If the traveller vector is unchanged, both lines of (6) hold immediately for the remaining labels.
+
+Suppose therefore that the traveller changes. Denote its new vector by \(T'\), and denote the new vector of the passed label by \(A\).
+
+We claim that
+\[
+\begin{gathered}
+T=\alpha A+\beta T',
+\qquad \alpha,\beta\in\mathbb Z_{>0},\\
+(A,T')\in\{-1,-2\},
+\qquad h(T')<h(T).
+\end{gathered}
+\tag{7}
+\]
+
+For a reflection that changes the traveller, \(T\) must be the taller vector. By (6),
+\[
+c=(T,Z)\le2.
+\]
+The crossing table rules out an \(\eta=-1\) reflection, since such a reflection requires \(c\ge3\). Therefore
+\[
+A=Z,\qquad T'=T-cZ,\qquad
+T=cA+T',\qquad (A,T')=-c.
+\]
+This gives (7).
+
+For a division, the inverse of the crossing formulas is
+\[
+u=(k+1)u'+kv',\qquad
+v=(k+2)u'+(k+1)v'.
+\]
+The new contact is \((u',v')=-2\). Thus, according as the traveller was \(u\) or \(v\), we have
+\[
+T=kA+(k+1)T'
+\quad\text{or}\quad
+T=(k+2)A+(k+1)T'.
+\]
+Since \(k\ge1\), both decompositions have strictly positive coefficients. The crossing table gives the strict height decrease. This establishes (7) in all cases.
+
+Now fix any remaining vector \(Q\) after this move. The new slot order places \(T'\) between \(A\) and \(Q\), in either direction of travel. By bilinearity,
+\[
+(T,Q)=\alpha(A,Q)+\beta(T',Q).
+\tag{8}
+\]
+
+**Preservation of nonnegativity.** If \((T',Q)<0\), the old invariant and (8) imply \((A,Q)>0\). But
+\[
+(A,T')<0,\qquad (T',Q)<0,
+\]
+contradicting (3). Hence \((T',Q)\ge0\).
+
+**Preservation of the bound for shorter labels.** Suppose \(h(Q)<h(T')\). By (7), also \(h(Q)<h(T)\), so the old invariant gives
+\[
+(T,Q)\le2.
+\]
+If \((T',Q)\ge3\), equation (8) yields
+\[
+\alpha(A,Q)
+=(T,Q)-\beta(T',Q)
+\le2-3\beta<0.
+\]
+Thus \((A,Q)<0\). Together with
+\[
+(A,T')\in\{-1,-2\},\qquad h(T')>h(Q),
+\]
+this contradicts the three-root lemma in the form (5).
+
+Hence \((T',Q)\le2\) whenever \(Q\) is shorter than \(T'\). Both lines of (6) are preserved.
+
+The induction applies through every move of the sweep, regardless of how many bit lengths decrease.
+
+## 5. Conclusion of U2
+
+Under (H), every selected positive pair has distinct heights by the gap lemma. The invariant (6) rules out a negative contact at every move of every sweep. The gap inequality and nonvanishing of real-root heights rule out all other crossing failures.
+
+Thus D′ never fails. By U1 it terminates after finitely many sweeps.
+
+At termination there is no label with a partner. Since priority is a strict total order, every positive contact between distinct labels would supply such a partner. All distinct contacts are therefore nonpositive. Upper unitriangularity is preserved by the exchanges, so the output satisfies
+\[
+\boxed{W^{\mathsf T}UW\ \text{is obtuse}.}
+\]
+This proves U2. \(\square\)

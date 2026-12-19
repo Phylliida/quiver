@@ -96,6 +96,7 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms reach_inv
 #print axioms lemma_5_7
 #print axioms thm_5_8
+#print axioms omega_le_old
 #print axioms terminates
 #print axioms neg_w
 #print axioms HypH
@@ -104,6 +105,9 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms pair_L
 #print axioms lemma_5_9
 #print axioms lemma_5_10
+#print axioms lemma_5_10_b
+#print axioms lemma_5_10_c
+#print axioms inv6_of_reach
 #print axioms thm_5_11
 #print axioms prop_5_12
 #print axioms prop_5_12_neg

@@ -6,7 +6,8 @@ import QuiverMutation.Paper.Descent.Fuel
 * `chosen_unique`, `step_det`: Algorithm 5.2 is deterministic;
 * `terminates`: on every input the run reaches `done W` or `fail` (strong induction on the potential `Φ`);
 * entry and contact bounds along the run (`entry_bound`, `cand_bound`, `contact_bound`);
-* `thm_5_8`; `neg_w`: replacing `w` by `-w` negates all vectors and changes nothing else.
+* `thm_5_8` with `Ω = (1 + Σ_ℓ (bl(w_ℓ) - 1))(n(n-1)/2 + 1)` (`Omega`); `omega_le_old`: this is at most the
+  bound `(1 + Σ_ℓ bl(w_ℓ))(n(n-1)/2 + 1)` (`OmegaOld`) of the interrupted descent.
 -/
 
 namespace QuiverMutation.Paper
@@ -66,25 +67,16 @@ theorem step_det {c c1 c2 : Cfg n} {e1 e2 : Ev} (h1 : Step U w c e1 c1) (h2 : St
     | complete => exact ⟨rfl, rfl⟩
     | moveFail _ _ _ hm' => rw [hm] at hm'; cases hm'
     | moveNext _ _ _ _ hm' => rw [hm] at hm'; cases hm'
-    | moveStop _ _ _ _ hm' => rw [hm] at hm'; cases hm'
   | moveFail st t g hm =>
     cases h2 with
     | complete _ _ _ hm' => rw [hm] at hm'; cases hm'
     | moveFail => exact ⟨rfl, rfl⟩
     | moveNext _ _ _ _ hm' => rw [hm] at hm'; cases hm'
-    | moveStop _ _ _ _ hm' => rw [hm] at hm'; cases hm'
   | moveNext st st' t g hm =>
     cases h2 with
     | complete _ _ _ hm' => rw [hm] at hm'; cases hm'
     | moveFail _ _ _ hm' => rw [hm] at hm'; cases hm'
     | moveNext _ _ _ _ hm' => rw [hm] at hm'; cases hm'; exact ⟨rfl, rfl⟩
-    | moveStop _ _ _ _ hm' => rw [hm] at hm'; cases hm'
-  | moveStop st st' t g hm =>
-    cases h2 with
-    | complete _ _ _ hm' => rw [hm] at hm'; cases hm'
-    | moveFail _ _ _ hm' => rw [hm] at hm'; cases hm'
-    | moveNext _ _ _ _ hm' => rw [hm] at hm'; cases hm'
-    | moveStop _ _ _ _ hm' => rw [hm] at hm'; cases hm'; exact ⟨rfl, rfl⟩
 
 /-- `done` and `fail` are terminal. -/
 lemma terminal_done {W : Mat n} {e : Ev} {c : Cfg n} : ¬ Step U w (.done W) e c := by
@@ -122,31 +114,32 @@ theorem terminates_from (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) :
     induction M with
     | zero =>
       intro j st' hj hpath
-      have := sinv_len_le (sinv_path hch heq hpos hpath); omega
+      have := pinv_len_le (pinv_path hpath); omega
     | succ M ihM =>
       intro j st' hj hpath
       have hreach' : Reach U w (.sweep st' (trav w st x y) (st.pos (goalL w st x y))) :=
         sweepPath_reach hpath (hr.tail ⟨_, Step.start st x y hch heq⟩)
-      rcases hm : moveRes U w (trav w st x y) (st.pos (goalL w st x y)) st' with _ | _ | st'' | st''
+      rcases hm : moveRes U w (trav w st x y) (st.pos (goalL w st x y)) st' with _ | _ | st''
       · -- arrive: a completed sweep
-        have hcs : CompSweep U w st (x, y) st' := ⟨hch, heq, j, hpath, hm⟩
-        have hcr' := compRun_append hcr hcs
-        have hlen := compRun_length hU hw hcr' hrb
-        have hbl := (sweep_complete hch heq hpos hpath hm).2.2.2.2.2.2.2.2.2.2
-        have hb : bsum w st' = bsum w st := by unfold bsum; congr 1; ext ℓ; exact hbl ℓ
-        have hphi := phi_complete (p := (x, y)) hb hlen
-        obtain ⟨c, hc, hrc⟩ := IH _ (by omega) st' stb (blk ++ [(x, y)]) rfl
-          (compSweep_reach hcs hr) hrb hcr'
-        exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.complete _ _ _ hm⟩ hrc⟩
+        have hr' : Reach U w (.choose st') := hreach'.tail ⟨_, Step.complete _ _ _ hm⟩
+        obtain ⟨hp1, hp2⟩ := sweepPath_ht hpath hpos
+        have hble := bsum_le_of hp1 hp2
+        by_cases hb : bsum w st ≤ bsum w st'
+        · -- unmarked
+          have hcs : CompSweep U w st (x, y) st' := ⟨hch, heq, j, nlpath_of_bsum hpath hpos hb, hm⟩
+          have hcr' := compRun_append hcr hcs
+          have hlen := compRun_length hU hw hcr' hrb
+          have hphi := phi_complete (p := (x, y)) (show bsum w st' = bsum w st by omega) hlen
+          obtain ⟨c, hc, hrc⟩ := IH _ (by omega) st' stb (blk ++ [(x, y)]) rfl hr' hrb hcr'
+          exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.complete _ _ _ hm⟩ hrc⟩
+        · -- marked
+          have hphi := phi_interrupt (blk := blk) (show bsum w st' < bsum w st by omega) (bsum_ge st' hp1)
+          obtain ⟨c, hc, hrc⟩ := IH _ (by omega) st' st' [] rfl hr' hr' (CompRun.nil _)
+          exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.complete _ _ _ hm⟩ hrc⟩
       · exact ⟨_, Or.inl rfl, Relation.ReflTransGen.single ⟨_, Step.moveFail _ _ _ hm⟩⟩
       · have hj' : n ≤ (j + 1) + M := by omega
         obtain ⟨c, hc, hrc⟩ := ihM (j + 1) st'' hj' (hpath.step hm)
         exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.moveNext _ _ _ _ hm⟩ hrc⟩
-      · obtain ⟨hb, hpos'⟩ := bsum_interrupt hpath hpos hm
-        have hphi := phi_interrupt (blk := blk) hb (bsum_ge st'' hpos')
-        have hr'' : Reach U w (.choose st'') := hreach'.tail ⟨_, Step.moveStop _ _ _ _ hm⟩
-        obtain ⟨c, hc, hrc⟩ := IH _ (by omega) st'' st'' [] rfl hr'' hr'' (CompRun.nil _)
-        exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.moveStop _ _ _ _ hm⟩ hrc⟩
   obtain ⟨c, hc, hrc⟩ := inner n 0 st (by omega) SweepPath.refl
   exact ⟨c, hc, Relation.ReflTransGen.head ⟨_, Step.start st x y hch heq⟩ hrc⟩
 
@@ -306,24 +299,12 @@ theorem entry_inv (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s m
       cases hst
       obtain ⟨hh, hb⟩ := ih rfl
       obtain ⟨hpos, -⟩ := reach_inv hU hw hreach rfl
-      refine ⟨fun ℓ => (moveRes_ht_le (Or.inl hm) ℓ).trans (hh ℓ), ?_⟩
+      refine ⟨fun ℓ => (moveRes_ht_le hm ℓ).trans (hh ℓ), ?_⟩
       rcases moveRes_cases hm with ⟨-, h1⟩ | ⟨hg, h1⟩
       · cases h1
-      rcases h1 with ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨hc, ⟨-, h2⟩ | ⟨st'', hcr, ⟨-, h2⟩ | ⟨-, h2⟩⟩⟩ <;> cases h2
+      rcases h1 with ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨hc, ⟨-, h2⟩ | ⟨st'', hcr, h2⟩⟩ <;> cases h2
       · intro ℓ i
         exact (hb ℓ i).trans (pow_le_pow_right₀ hB (Nat.le_succ m))
-      · obtain ⟨hgap, rfl, -, -⟩ := crossing_some hcr
-        intro ℓ i
-        rw [pow_succ, mul_comm]
-        exact cand_bound_step (nb_ne hg) (by positivity) hpos hh hb hc hgap ℓ i
-    | moveStop st0 st' t g hm =>
-      cases hst
-      obtain ⟨hh, hb⟩ := ih rfl
-      obtain ⟨hpos, -⟩ := reach_inv hU hw hreach rfl
-      refine ⟨fun ℓ => (moveRes_ht_le (Or.inr hm) ℓ).trans (hh ℓ), ?_⟩
-      rcases moveRes_cases hm with ⟨-, h1⟩ | ⟨hg, h1⟩
-      · cases h1
-      rcases h1 with ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨hc, ⟨-, h2⟩ | ⟨st'', hcr, ⟨-, h2⟩ | ⟨-, h2⟩⟩⟩ <;> cases h2
       · obtain ⟨hgap, rfl, -, -⟩ := crossing_some hcr
         intro ℓ i
         rw [pow_succ, mul_comm]
@@ -336,12 +317,21 @@ theorem entry_inv (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s m
     | complete st0 t g => cases hst; exact ih rfl
     | moveFail => exact absurd rfl he2
     | moveNext => exact absurd rfl he2
-    | moveStop => exact absurd rfl he2
 
 /-! ### Theorem 5.8 -/
 
-/-- `Ω = (1 + Σ_ℓ bl(w_ℓ)) (n(n-1)/2 + 1)`. -/
-def Omega (w : Vec n) : ℕ := (1 + ∑ ℓ, bitLen (w ℓ)) * (n * (n - 1) / 2 + 1)
+/-- `Ω = (1 + Σ_ℓ (bl(w_ℓ) - 1)) (n(n-1)/2 + 1)`. -/
+def Omega (w : Vec n) : ℕ := (1 + ∑ ℓ, (bitLen (w ℓ) - 1)) * (n * (n - 1) / 2 + 1)
+
+/-- The bound `(1 + Σ_ℓ bl(w_ℓ)) (n(n-1)/2 + 1)` of the interrupted descent. -/
+def OmegaOld (w : Vec n) : ℕ := (1 + ∑ ℓ, bitLen (w ℓ)) * (n * (n - 1) / 2 + 1)
+
+/-- The new `Ω` is at most the old one. -/
+lemma omega_le_old (w : Vec n) : Omega w ≤ OmegaOld w := by
+  unfold Omega OmegaOld
+  apply Nat.mul_le_mul_right
+  have : ∑ ℓ, (bitLen (w ℓ) - 1) ≤ ∑ ℓ, bitLen (w ℓ) := Finset.sum_le_sum fun ℓ _ => Nat.sub_le _ _
+  omega
 
 lemma phi0_le (w : Vec n) : Phi0 w + 1 ≤ Omega w := by
   unfold Phi0 Phi Omega
@@ -350,7 +340,11 @@ lemma phi0_le (w : Vec n) : Phi0 w + 1 ≤ Omega w := by
   unfold Kn
   set S := ∑ ℓ, bitLen (w ℓ)
   set K := n * (n - 1) / 2
-  have : (S - n + 1) * (K + 1) ≤ (1 + S) * (K + 1) := Nat.mul_le_mul_right _ (by omega)
+  have hS : S ≤ ∑ ℓ, (bitLen (w ℓ) - 1) + n := by
+    have : S ≤ ∑ ℓ : Fin n, ((bitLen (w ℓ) - 1) + 1) := Finset.sum_le_sum fun ℓ _ => by omega
+    rw [Finset.sum_add_distrib] at this; simpa using this
+  have : (S - n + 1) * (K + 1) ≤ (1 + ∑ ℓ, (bitLen (w ℓ) - 1)) * (K + 1) :=
+    Nat.mul_le_mul_right _ (by omega)
   have e : (S - n + 1) * (K + 1) = (S - n) * (K + 1) + K + 1 := by ring
   omega
 
@@ -379,8 +373,10 @@ lemma size_mul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := 
 /-- **Theorem 5.8** (`thm:fuel`, running time). On every input (`U` upper unitriangular, `w` an integer row
 without zero entry, `ū` bounding the entries of `U` (the paper takes `ū ≥ 1`; not needed), `h̄ = max |w_ℓ|`),
 Algorithm 5.2 stops (outputs
-some `W` or fails), after at most `Ω = (1 + Σ_ℓ bl(w_ℓ))(n(n-1)/2 + 1)` sweeps, each with at most `n - 1`
-moves (`RunC` counts started sweeps `s`, moves `m` and moves `k` of the current sweep, along every run).
+some `W` or fails), after at most `Ω = (1 + Σ_ℓ (bl(w_ℓ) - 1))(n(n-1)/2 + 1)` sweeps (a failing last sweep
+included), each with at most `n - 1` moves (`RunC` counts started sweeps `s`, moves `m` and moves `k` of the
+current sweep, along every run). Proof: `Σ_ℓ (bl(h_ℓ) - 1)` never increases and drops at every marked sweep;
+between two marked sweeps there are at most `n(n-1)/2` unmarked ones (Lemma 5.7).
 Heights are positive integers at most `h̄`. Every entry of every vector the algorithm computes (the states
 of the run, and the vectors formed by a crossing that passes (5.1)) is at most `(2h̄+3)^((n-1)Ω)` in
 absolute value, and every contact at most `2ūn²(2h̄+3)^(2(n-1)Ω)`. In particular all these integers have
@@ -436,11 +432,10 @@ theorem thm_5_8 (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) (ub : ℕ) (hUb : 
     obtain ⟨hposs, -⟩ := reach_inv hU hw hc rfl
     -- the move is counted: `m + 1 ≤ (n - 1) s`
     have hstep : ∃ c', Step U w (.sweep st t g) .move c' := by
-      rcases hm : moveRes U w t g st with _ | _ | st'' | st''
+      rcases hm : moveRes U w t g st with _ | _ | st''
       · exact absurd (moveRes_arrive_iff.1 hm) hg
       · exact ⟨_, Step.moveFail _ _ _ hm⟩
       · exact ⟨_, Step.moveNext _ _ _ _ hm⟩
-      · exact ⟨_, Step.moveStop _ _ _ _ hm⟩
     obtain ⟨c', hs'⟩ := hstep
     obtain ⟨hs1, -, hm1⟩ := runC_bounds hU hw (hr.move hs')
     have hm' : m + 1 ≤ (n - 1) * Omega w := hm1.trans (Nat.mul_le_mul_left _ (by omega))
@@ -448,7 +443,8 @@ theorem thm_5_8 (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) (ub : ℕ) (hUb : 
     have := cand_bound_step (nb_ne hg) (by positivity) hposs hh hb hpos' hgap ℓ i
     rw [← pow_succ'] at this
     exact this.trans (pow_le_pow_right₀ hB hm')
-  · unfold Omega
+  · refine (omega_le_old w).trans ?_
+    unfold OmegaOld
     have h1 : ∑ ℓ, bitLen (w ℓ) ≤ n * Nat.size (hbar w) := by
       have : ∀ ℓ, bitLen (w ℓ) ≤ Nat.size (hbar w) := fun ℓ => by
         unfold bitLen

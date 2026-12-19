@@ -30,8 +30,7 @@ The cost is the `cost` field of the `Costed` monad (`DecideCost.lean`); `bits a 
   (a height, a coefficient `k`, `k+1`, `k+2`, `c ≤ h̄`, or a sign);
 * addition, subtraction (`LinAlg.addC`, `LinAlg.subC`) and comparison (`ltT`, `eqT`) of `a, b`:
   `bits a + bits b + 1`; comparing `|a|` with a cap `K`: `bits a + size K + 1`;
-* bit lengths: computing `bl(h)` costs `bits h + 1`; the bit-loss test of a move compares `bl(h'_ℓ)` with `bl(h_ℓ)`
-  for every label: `2 (bits h_ℓ + bits h'_ℓ + 1)` each (`lossC`);
+* bit lengths: computing `bl(h)` costs `bits h + 1`;
 * step 2 (choosing the pair, `chooseC`): for each ordered pair `(x, y)` of labels, the sign test of `c(x, y)`,
   the priorities `(bl(h_x), x)`, `(bl(h_y), y)` and their comparison, and the slot distance (numbers of at most
   `bits h + size n` bits); three passes: `chooseBill = 3 Σ_{x,y} (bits c(x,y) + bits h_x + bits h_y + 2 size n + 3)`;
@@ -221,10 +220,6 @@ def capAllC (cap : Option ℕ) (T : TSt n) : Costed Bool :=
 
 /-! ### One move -/
 
-/-- The bit-loss test: does some height lose a binary digit? -/
-def lossC (h h' : Fin n → ℤ) : Costed Bool :=
-  ⟨decide (∃ ℓ, bitLen (h' ℓ) < bitLen (h ℓ)), ∑ ℓ, 2 * (bits (h ℓ) + bits (h' ℓ) + 1)⟩
-
 /-- The result of one costed move. -/
 inductive MResC (n : ℕ) where
   | arrive
@@ -232,11 +227,10 @@ inductive MResC (n : ℕ) where
   /-- the cap of Remark 8.4 was exceeded -/
   | abandon
   | next (T : TSt n)
-  | stop (T : TSt n)
 
 /-- **One move** of the traveller `t` towards the slot `g` (step 3 of Algorithm 5.2): pass the label `z` in the
-next slot; fail if `c(t, z) < 0`, interchange if `c(t, z) = 0`, cross if `c(t, z) > 0`; a crossing that decreases
-a bit length interrupts the sweep. -/
+next slot; fail if `c(t, z) < 0`, interchange if `c(t, z) = 0`, cross if `c(t, z) > 0`; the sweep goes on after
+every crossing (no interruption). -/
 def moveC (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) (T : TSt n) : Costed (MResC n) := do
   tick (4 * (Nat.size n + 1))
   if T.st.pos t = g then pure .arrive else
@@ -250,13 +244,10 @@ def moveC (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) (T : TSt n
         | none => pure .fail
         | some T' => do
           let ok ← capChkC cap T' t z
-          if ok then
-            let loss ← lossC T.h T'.h
-            if loss then pure (.stop T') else pure (.next T')
-          else pure .abandon
+          if ok then pure (.next T') else pure .abandon
 
 /-- **Step 3, a sweep** of the traveller `t` to the goal slot `g`, with fuel `f` (moves). `some T`: return to
-step 2 (completed or interrupted sweep); `none`: the procedure fails (or is abandoned). -/
+step 2 (completed sweep); `none`: the procedure fails (or is abandoned). -/
 def sweepC (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) : ℕ → TSt n → Costed (Option (TSt n))
   | 0, _ => pure none
   | f + 1, T => do
@@ -264,7 +255,6 @@ def sweepC (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (t g : Fin n) : ℕ →
     match r with
     | .arrive => pure (some T)
     | .next T' => sweepC mb cap t g f T'
-    | .stop T' => pure (some T')
     | .fail => pure none
     | .abandon => pure none
 

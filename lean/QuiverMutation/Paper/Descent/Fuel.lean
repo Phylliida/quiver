@@ -5,11 +5,12 @@ import QuiverMutation.DyadicDescent.Fuel
 # Paper §5.2: Theorem 5.8 (running time on every input) — preparations
 
 * `moveRes_cases`: the shape of one move;
-* heights never increase along moves; an interrupted sweep lowers `bsum = Σ_ℓ bl(h_ℓ)`;
+* heights never increase along moves; a marked sweep lowers `bsum = Σ_ℓ bl(h_ℓ)`, and a sweep path along which
+  `bsum` stays is unmarked (`nlpath_of_bsum`);
 * `prioN`: priority as a natural number (`LowerPrio ↔ prioN <`), `exists_chosen` (step 2 always chooses a pair
   when some label has a partner);
 * the potential `Phi st blk = (bsum - n)(K + 1) + (K - |blk|)`, `K = n(n-1)/2`, where `blk` lists the pairs
-  completed since the last interruption (ghost data, not part of the algorithm).
+  completed unmarked since the last marked sweep (ghost data, not part of the algorithm).
 -/
 
 namespace QuiverMutation.Paper
@@ -29,8 +30,7 @@ lemma moveRes_cases {t g : Fin n} {st : DState n} {r : MRes n} (h : moveRes U w 
           r = .next (st.swapSlots t (st.slot (nbSlot (st.pos t) g)))) ∨
        (0 < st.con U t (st.slot (nbSlot (st.pos t) g)) ∧
         ((crossing U w st t (st.slot (nbSlot (st.pos t) g)) = none ∧ r = .fail) ∨
-         ∃ st'', crossing U w st t (st.slot (nbSlot (st.pos t) g)) = some st'' ∧
-          ((BitLoss w st st'' ∧ r = .stop st'') ∨ (¬ BitLoss w st st'' ∧ r = .next st'')))))) := by
+         ∃ st'', crossing U w st t (st.slot (nbSlot (st.pos t) g)) = some st'' ∧ r = .next st'')))) := by
   subst h
   unfold moveRes
   by_cases hg : st.pos t = g
@@ -49,10 +49,7 @@ lemma moveRes_cases {t g : Fin n} {st : DState n} {r : MRes n} (h : moveRes U w 
   refine ⟨by omega, ?_⟩
   rcases hcr : crossing U w st t (st.slot (nbSlot (st.pos t) g)) with _ | st''
   · left; exact ⟨rfl, rfl⟩
-  · right; refine ⟨st'', rfl, ?_⟩
-    by_cases hl : BitLoss w st st''
-    · left; exact ⟨hl, by simp [hl]⟩
-    · right; exact ⟨hl, by simp [hl]⟩
+  · right; exact ⟨st'', rfl, rfl⟩
 
 lemma nb_ne {t g : Fin n} {st : DState n} (hg : st.pos t ≠ g) : t ≠ st.slot (nbSlot (st.pos t) g) := by
   intro e
@@ -62,31 +59,13 @@ lemma nb_ne {t g : Fin n} {st : DState n} (hg : st.pos t ≠ g) : t ≠ st.slot 
   simp
 
 /-- Heights never increase along moves. -/
-lemma moveRes_ht_le {t g : Fin n} {st st' : DState n}
-    (h : moveRes U w t g st = .next st' ∨ moveRes U w t g st = .stop st') :
+lemma moveRes_ht_le {t g : Fin n} {st st' : DState n} (h : moveRes U w t g st = .next st') :
     ∀ ℓ, st'.ht w ℓ ≤ st.ht w ℓ := by
-  have key : ∀ r, moveRes U w t g st = r → (r = .next st' ∨ r = .stop st') →
-      ∀ ℓ, st'.ht w ℓ ≤ st.ht w ℓ := by
-    intro r hr hr'
-    rcases moveRes_cases hr with ⟨-, rfl⟩ | ⟨hg, h1⟩
-    · rcases hr' with h | h <;> cases h
-    rcases h1 with ⟨-, rfl⟩ | ⟨-, rfl⟩ | ⟨hc, ⟨-, rfl⟩ | ⟨st'', hcr, ⟨-, rfl⟩ | ⟨-, rfl⟩⟩⟩
-    · rcases hr' with h | h <;> cases h
-    · rcases hr' with h | h <;> cases h; intro ℓ; exact le_refl _
-    · rcases hr' with h | h <;> cases h
-    · rcases hr' with h | h <;> cases h
-      exact (lemma_5_5 (nb_ne hg) hc hcr).2.2.2.1
-    · rcases hr' with h | h <;> cases h
-      exact (lemma_5_5 (nb_ne hg) hc hcr).2.2.2.1
-  exact key _ rfl h
-
-/-- An interruption is a bit loss. -/
-lemma moveRes_stop_loss {t g : Fin n} {st st' : DState n} (h : moveRes U w t g st = .stop st') :
-    BitLoss w st st' := by
-  rcases moveRes_cases h with ⟨-, h1⟩ | ⟨-, h1⟩
+  rcases moveRes_cases h with ⟨-, h1⟩ | ⟨hg, h1⟩
   · cases h1
-  rcases h1 with ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨-, ⟨-, h2⟩ | ⟨st'', -, ⟨hl, h2⟩ | ⟨-, h2⟩⟩⟩ <;> cases h2
-  exact hl
+  rcases h1 with ⟨-, h2⟩ | ⟨-, h2⟩ | ⟨hc, ⟨-, h2⟩ | ⟨st'', hcr, h2⟩⟩ <;> cases h2
+  · exact fun _ => le_refl _
+  · exact (lemma_5_5 (nb_ne hg) hc hcr).2.2.2.1
 
 /-! ### The bit-length sum -/
 
@@ -121,17 +100,21 @@ lemma sweepPath_ht {t g : Fin n} {st0 st : DState n} {j : ℕ} (hp : SweepPath U
   induction hp with
   | refl => exact ⟨hpos, fun _ => le_refl _⟩
   | step _ hm ih =>
-    exact ⟨moveRes_pos ih.1 (Or.inl hm), fun ℓ => (moveRes_ht_le (Or.inl hm) ℓ).trans (ih.2 ℓ)⟩
+    exact ⟨moveRes_pos ih.1 hm, fun ℓ => (moveRes_ht_le hm ℓ).trans (ih.2 ℓ)⟩
 
-/-- An interrupted sweep lowers `bsum`. -/
-lemma bsum_interrupt {t g : Fin n} {st0 st st' : DState n} {j : ℕ} (hp : SweepPath U w t g st0 j st)
-    (hpos : ∀ ℓ, 0 < st0.ht w ℓ) (hs : moveRes U w t g st = .stop st') :
-    bsum w st' < bsum w st0 ∧ ∀ ℓ, 0 < st'.ht w ℓ := by
-  obtain ⟨hp1, hp2⟩ := sweepPath_ht hp hpos
-  have hpos' := moveRes_pos hp1 (Or.inr hs)
-  have h1 := bsum_lt_of hpos' (moveRes_ht_le (Or.inr hs)) (moveRes_stop_loss hs)
-  have h2 := bsum_le_of hp1 hp2
-  exact ⟨by omega, hpos'⟩
+/-- A sweep path along which `bsum` does not decrease is unmarked: no move of it decreases a bit length. -/
+lemma nlpath_of_bsum {t g : Fin n} {st0 st : DState n} {j : ℕ} (hp : SweepPath U w t g st0 j st)
+    (hpos : ∀ ℓ, 0 < st0.ht w ℓ) (hb : bsum w st0 ≤ bsum w st) : NLPath U w t g st0 j st := by
+  induction hp with
+  | refl => exact .refl
+  | @step j st st' hp hm ih =>
+    obtain ⟨hp1, hp2⟩ := sweepPath_ht hp hpos
+    have hpos' := moveRes_pos hp1 hm
+    have h1 := bsum_le_of hpos' (moveRes_ht_le hm)
+    have h2 := bsum_le_of hp1 hp2
+    have hno : ¬ BitLoss w st st' := fun hl => by
+      have := bsum_lt_of hpos' (moveRes_ht_le hm) hl; omega
+    exact (ih (by omega)).step hm hno
 
 /-! ### Priorities as numbers; existence of the chosen pair -/
 
@@ -240,7 +223,7 @@ lemma compRun_length (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {st st' : DSt
 
 /-! ### The potential -/
 
-/-- `Φ = (bsum - n)(K + 1) + (K - |blk|)`. -/
+/-- `Φ = (bsum - n)(K + 1) + (K - |blk|)`; here `bsum - n = Σ_ℓ (bl(h_ℓ) - 1)`. -/
 def Phi (w : Vec n) (st : DState n) (blk : List (Fin n × Fin n)) : ℕ :=
   (bsum w st - n) * (Kn n + 1) + (Kn n - blk.length)
 
@@ -262,7 +245,7 @@ lemma phi_interrupt {st0 st1 : DState n} {blk : List (Fin n × Fin n)}
 
 /-! ### Lengths of sweeps -/
 
-lemma sinv_len_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : SInv U w st0 t goal j st) :
+lemma pinv_len_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : PInv st0 t goal j st) :
     j ≤ n - 1 := by
   have h1 := hI.len
   have h2 := posZ_lt st0 t
@@ -272,9 +255,19 @@ lemma sinv_len_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : SInv U w 
     unfold dirZ at h1; split_ifs at h1 <;> push_cast at h1 ⊢ <;> omega
   omega
 
-lemma sinv_next_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : SInv U w st0 t goal j st)
+lemma pinv_next_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : PInv st0 t goal j st)
     (hne : st.pos t ≠ goal) : j + 1 ≤ n - 1 := by
-  obtain ⟨hlen1, -⟩ := hI.next hne
+  have hlen1 : (j + 1 : ℤ) ≤ dirZ st0 t goal * ((goal : ℕ) - posZ st0 t) := by
+    have hlen := hI.len
+    have hpost := hI.post
+    have hne' : posZ st t ≠ (goal : ℕ) := by
+      intro e; apply hne; apply Fin.ext; unfold posZ at e; exact_mod_cast e
+    have := posZ_lt st t
+    have := posZ_nonneg st t
+    unfold dirZ at hlen hpost ⊢
+    split_ifs at hlen hpost ⊢ with h
+    · simp only [one_mul] at hlen hpost ⊢; omega
+    · simp only [neg_one_mul, neg_mul] at hlen hpost ⊢; omega
   have h2 := posZ_lt st0 t
   have h3 := posZ_nonneg st0 t
   have h4 : ((goal : Fin n) : ℕ) < n := goal.isLt
@@ -287,7 +280,7 @@ lemma sinv_next_le {st0 st : DState n} {t goal : Fin n} {j : ℕ} (hI : SInv U w
 /-- `Φ₀ = Φ(initial state, [])`. -/
 def Phi0 (w : Vec n) : ℕ := Phi w (initState w) []
 
-/-- The counting invariant (ghost data: the block of completed sweeps since the last interruption). -/
+/-- The counting invariant (ghost data: the block of completed unmarked sweeps since the last marked one). -/
 def GoodC (U : Mat n) (w : Vec n) : Cfg n → ℕ → ℕ → ℕ → Prop
   | .choose st, s, m, k => Reach U w (.choose st) ∧ k ≤ n - 1 ∧ m ≤ (n - 1) * s ∧
       ∃ stb blk, Reach U w (.choose stb) ∧ CompRun U w stb blk st ∧ s + Phi w st blk ≤ Phi0 w
@@ -327,11 +320,9 @@ theorem goodC_run (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s m
     cases hs with
     | moveFail st t g hm =>
       obtain ⟨st0, x, y, stb, blk, hr0, -, -, hs1, hphi, hch, hne, rfl, rfl, hp, hmk⟩ := ih
-      obtain ⟨hpos, -⟩ := reach_inv hU hw hr0 rfl
-      have hI := sinv_path hch hne hpos hp
       have hng : st.pos (trav w st0 x y) ≠ st0.pos (goalL w st0 x y) := by
         intro e; rw [moveRes_arrive_iff.2 e] at hm; cases hm
-      have hk := sinv_next_le hI hng
+      have hk := pinv_next_le (pinv_path hp) hng
       refine ⟨by omega, ?_, by omega⟩
       have : (n - 1) * (s - 1) + (n - 1) = (n - 1) * s := by
         rw [← Nat.mul_succ]; congr 1; omega
@@ -339,19 +330,6 @@ theorem goodC_run (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s m
     | moveNext st st' t g hm =>
       obtain ⟨st0, x, y, stb, blk, hr0, hrb, hcr, hs1, hphi, hch, hne, rfl, rfl, hp, hmk⟩ := ih
       exact ⟨st0, x, y, stb, blk, hr0, hrb, hcr, hs1, hphi, hch, hne, rfl, rfl, hp.step hm, by omega⟩
-    | moveStop st st' t g hm =>
-      obtain ⟨st0, x, y, stb, blk, hr0, -, -, hs1, hphi, hch, hne, rfl, rfl, hp, hmk⟩ := ih
-      obtain ⟨hpos, -⟩ := reach_inv hU hw hr0 rfl
-      have hI := sinv_path hch hne hpos hp
-      have hng : st.pos (trav w st0 x y) ≠ st0.pos (goalL w st0 x y) := by
-        intro e; rw [moveRes_arrive_iff.2 e] at hm; cases hm
-      have hk := sinv_next_le hI hng
-      obtain ⟨hb, hpos'⟩ := bsum_interrupt hp hpos hm
-      have hphi' := phi_interrupt (blk := blk) hb (bsum_ge st' hpos')
-      have hr' : Reach U w (.choose st') := hreach.tail ⟨_, Step.moveStop _ _ _ _ hm⟩
-      have : (n - 1) * (s - 1) + (n - 1) = (n - 1) * s := by
-        rw [← Nat.mul_succ]; congr 1; omega
-      exact ⟨hr', by omega, by omega, st', [], hr', CompRun.nil _, by omega⟩
   | @other c c' e s m k hr hs he1 he2 ih =>
     have hreach := runC_reach hr
     cases hs with
@@ -363,22 +341,27 @@ theorem goodC_run (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s m
     | complete st t g harr =>
       obtain ⟨st0, x, y, stb, blk, hr0, hrb, hcr, hs1, hphi, hch, hne, rfl, rfl, hp, hmk⟩ := ih
       obtain ⟨hpos, -⟩ := reach_inv hU hw hr0 rfl
-      have hI := sinv_path hch hne hpos hp
-      have hk := sinv_len_le hI
-      have hcs : CompSweep U w st0 (x, y) st := ⟨hch, hne, k, hp, harr⟩
-      have hcr' := compRun_append hcr hcs
-      have hlen := compRun_length hU hw hcr' hrb
-      have hbl := (sweep_complete hch hne hpos hp harr).2.2.2.2.2.2.2.2.2.2
-      have hb : bsum w st = bsum w st0 := by unfold bsum; congr 1; ext ℓ; exact hbl ℓ
-      have hphi' := phi_complete (p := (x, y)) hb hlen
+      have hk := pinv_len_le (pinv_path hp)
       have : (n - 1) * (s - 1) + (n - 1) = (n - 1) * s := by
         rw [← Nat.mul_succ]; congr 1; omega
-      exact ⟨compSweep_reach hcs hr0, hk, by
+      have hmk' : m ≤ (n - 1) * s := by
         have : (n - 1) * (s - 1) + k ≤ (n - 1) * s := by omega
-        omega, stb, blk ++ [(x, y)], hrb, hcr', by omega⟩
+        omega
+      have hreach' : Reach U w (.choose st) := hreach.tail ⟨_, Step.complete _ _ _ harr⟩
+      obtain ⟨hp1, hp2⟩ := sweepPath_ht hp hpos
+      have hble := bsum_le_of hp1 hp2
+      by_cases hb : bsum w st0 ≤ bsum w st
+      · -- an unmarked sweep: one more pair in the block
+        have hcs : CompSweep U w st0 (x, y) st := ⟨hch, hne, k, nlpath_of_bsum hp hpos hb, harr⟩
+        have hcr' := compRun_append hcr hcs
+        have hlen := compRun_length hU hw hcr' hrb
+        have hphi' := phi_complete (p := (x, y)) (show bsum w st = bsum w st0 by omega) hlen
+        exact ⟨hreach', hk, hmk', stb, blk ++ [(x, y)], hrb, hcr', by omega⟩
+      · -- a marked sweep: `bsum` decreases, a new block starts
+        have hphi' := phi_interrupt (blk := blk) (show bsum w st < bsum w st0 by omega) (bsum_ge st hp1)
+        exact ⟨hreach', hk, hmk', st, [], hreach', CompRun.nil _, by omega⟩
     | moveFail => exact absurd rfl he2
     | moveNext => exact absurd rfl he2
-    | moveStop => exact absurd rfl he2
 
 /-- Counters along every run: `s ≤ Φ₀ + 1` sweeps, `k ≤ n - 1` moves in the current sweep, `m ≤ (n-1)s`
 moves in total. -/
@@ -391,8 +374,7 @@ theorem runC_bounds (hU : IsUnitri U) (hw : ∀ ℓ, w ℓ ≠ 0) {c : Cfg n} {s
     exact ⟨by omega, hk, hm⟩
   | sweep st t g =>
     obtain ⟨st0, x, y, stb, blk, hr0, -, -, hs1, hphi, hch, hne, rfl, rfl, hp, hmk⟩ := hg
-    obtain ⟨hpos, -⟩ := reach_inv hU hw hr0 rfl
-    have hk := sinv_len_le (sinv_path hch hne hpos hp)
+    have hk := pinv_len_le (pinv_path hp)
     have : (n - 1) * (s - 1) + (n - 1) = (n - 1) * s := by
       rw [← Nat.mul_succ]; congr 1; omega
     exact ⟨by omega, hk, by omega⟩

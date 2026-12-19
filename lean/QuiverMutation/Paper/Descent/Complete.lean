@@ -1,4 +1,5 @@
 import QuiverMutation.Paper.Descent.NegW
+import QuiverMutation.Paper.Descent.Roots
 import QuiverMutation.Paper.Cert.Certificate
 import QuiverMutation.DyadicDescent.Gap
 import QuiverMutation.DyadicDescent.Route
@@ -8,7 +9,11 @@ import QuiverMutation.Comb.DualSign
 # Paper §5.3: success when the heights are positive on a frame
 
 * `HypH`: Hypothesis (H): `U` has a frame `(E, L)` and `w = ψL` or `w = -ψL` with `ψ > 0` (real);
-* `lemma_5_9` (gap), `lemma_5_10` (route), from the library `strict_gap`, `route_lemma`;
+* `lemma_5_9` (gap), `lemma_5_10` (route), `lemma_5_10_b`, `lemma_5_10_c` (three-root lemma): in
+  `Paper/Descent/Roots.lean`;
+* the invariant (6) of a sweep (`Inv6`, `Ahead`): initialization `inv6_start` (route and gap lemmas, Lemma 5.6
+  (a), (b)), preservation `inv6_step` (the decomposition (7) `trav_decomp`, (8), Lemma 5.10 (b), (c)),
+  `inv6_of_reach`;
 * `thm_5_11` (completeness), `prop_5_12` (endpoint).
 -/
 
@@ -19,138 +24,6 @@ open QuiverMutation.DyadicDescent (bitLen)
 
 variable {n : ℕ}
 
-/-! ### Real roots of an Euler matrix and positive functionals -/
-
-section Roots
-
-variable {E : Mat n} (hE : IsEuler E)
-include hE
-
-lemma ev_ne_zero_of_root {ψ : Fin n → ℝ} (hψ : ∀ i, 0 < ψ i) {r : Vec n}
-    (hr : IsRealRoot (E + Eᵀ) r) : ev ψ r ≠ 0 := by
-  have hs := realRoot_sign hE hr
-  have hne : r ≠ 0 := by
-    intro h0; apply hs.2; subst h0; exact ⟨fun _ => le_refl _, fun _ => le_refl _⟩
-  rcases hs.1 with h | h
-  · exact ne_of_gt (ev_pos_of_nonneg hψ h hne)
-  · have : Nonneg (-r) := fun i => by simp only [Pi.neg_apply]; linarith [h i]
-    have := ev_pos_of_nonneg hψ this (neg_ne_zero.2 hne)
-    rw [ev_neg] at this; linarith
-
-lemma ev_pos_of_root {ψ : Fin n → ℝ} (hψ : ∀ i, 0 < ψ i) {r : Vec n}
-    (hr : IsRealRoot (E + Eᵀ) r) (hn : Nonneg r) : 0 < ev ψ r := by
-  have hne : r ≠ 0 := by
-    intro h0; have := (realRoot_sign hE hr).2; apply this; subst h0
-    exact ⟨fun _ => le_refl _, fun _ => le_refl _⟩
-  exact ev_pos_of_nonneg hψ hn hne
-
-lemma nonneg_of_ev_pos' {ψ : Fin n → ℝ} (hψ : ∀ i, 0 < ψ i) {r : Vec n}
-    (hr : IsRealRoot (E + Eᵀ) r) (hpos : 0 < ev ψ r) : Nonneg r := by
-  rcases (realRoot_sign hE hr).1 with h | h
-  · exact h
-  · exfalso
-    have : Nonneg (-r) := fun i => by simp only [Pi.neg_apply]; linarith [h i]
-    by_cases h0 : -r = 0
-    · have : r = 0 := neg_eq_zero.1 h0
-      subst this; simp [ev] at hpos
-    · have := ev_pos_of_nonneg hψ this h0
-      rw [ev_neg] at this; linarith
-
-/-- **Lemma 5.9** (`lem:gapR`, gap). Let `u, v` be linearly independent positive real roots of `E` with
-`c = (u, v)_E > 0`, `ψ > 0`, `a = ψ(u)`, `b = ψ(v)`. Then `a² + b² > c a b`; in particular `a ≠ b`.
-(For `c = 1`, `a ≠ b` does not follow from the inequality; it holds since `v - u = s_u(v)` is a real root.) -/
-theorem lemma_5_9 {u v : Vec n} (hu : IsRealRoot (E + Eᵀ) u) (hv : IsRealRoot (E + Eᵀ) v)
-    (hup : Nonneg u) (hvp : Nonneg v) (hind : LinearIndependent ℤ ![u, v]) {ψ : Fin n → ℝ}
-    (hψ : ∀ i, 0 < ψ i) (hc : 0 < pair E u v) :
-    (pair E u v : ℝ) * ev ψ u * ev ψ v < ev ψ u ^ 2 + ev ψ v ^ 2 ∧ ev ψ u ≠ ev ψ v := by
-  have hS : IsCartanLike (E + Eᵀ) := hE.cartanLike
-  have hu' : IsRealRoot (cartan (Eᵀ - E)) u := by rw [hE.cartan_eq]; exact hu
-  have hv' : IsRealRoot (cartan (Eᵀ - E)) v := by rw [hE.cartan_eq]; exact hv
-  have hbil : bil (cartan (Eᵀ - E)) u v = pair E u v := by rw [hE.cartan_eq]; rfl
-  have hA := ev_pos_of_root hE hψ hu hup
-  have hB := ev_pos_of_root hE hψ hv hvp
-  have hind' : ∀ a b : ℤ, a • v + b • u = 0 → b = 0 := by
-    intro a b h
-    have := (LinearIndependent.pair_iff.1 hind) b a (by rw [add_comm]; exact h)
-    exact this.1
-  have hgap := QuiverMutation.DyadicDescent.strict_gap hE.skew hu' hv' hψ hA hB (by rw [hbil]; exact hc)
-    hind'
-  rw [hbil] at hgap
-  refine ⟨hgap, fun hab => ?_⟩
-  by_cases hc1 : pair E u v = 1
-  · -- `v - u = s_u(v)` is a real root, so its `ψ`-value is not `0`
-    have hw : IsRealRoot (E + Eᵀ) (v - u) := by
-      have := (hu.reflMat_isW hS).isRealRoot hv
-      rw [reflMat_mulVec] at this
-      rwa [show bil (E + Eᵀ) u v = 1 from hc1, one_smul] at this
-    have := ev_ne_zero_of_root hE hψ hw
-    rw [sub_eq_add_neg, ev_add, ev_neg, hab] at this
-    exact this (by ring)
-  · have hc2 : (2 : ℝ) ≤ pair E u v := by
-      have : 2 ≤ pair E u v := by omega
-      exact_mod_cast this
-    rw [hab] at hgap
-    nlinarith [sq_nonneg (ev ψ v), mul_pos hB hB]
-
-omit hE in
-/-- In a family with upper unitriangular χ-matrix, two distinct members are linearly independent. -/
-lemma linIndep_of_gram {U : Mat n} {F : Fin n → Vec n} (hF : IsUnitri (gram U F)) {a b : Fin n}
-    (hab : a ≠ b) : LinearIndependent ℤ ![F a, F b] := by
-  rw [LinearIndependent.pair_iff]
-  intro s t hst
-  have h1 : ∀ x, chi U (s • F a + t • F b) x = 0 := by intro x; rw [hst]; simp [chi]
-  have h2 : ∀ x, chi U x (s • F a + t • F b) = 0 := by intro x; rw [hst]; simp [chi]
-  have haa : chi U (F a) (F a) = 1 := hF.diag a
-  have hbb : chi U (F b) (F b) = 1 := hF.diag b
-  rcases lt_or_gt_of_ne hab with h | h
-  · have hba : chi U (F b) (F a) = 0 := hF.lower b a h
-    have e1 := h1 (F a)
-    rw [chi_add_left, chi_smul_left, chi_smul_left, haa, hba] at e1
-    have hs : s = 0 := by linarith
-    have e2 := h1 (F b)
-    rw [chi_add_left, chi_smul_left, chi_smul_left, hbb, hs] at e2
-    exact ⟨hs, by linarith⟩
-  · have hab' : chi U (F a) (F b) = 0 := hF.lower a b h
-    have e1 := h1 (F b)
-    rw [chi_add_left, chi_smul_left, chi_smul_left, hbb, hab'] at e1
-    have ht : t = 0 := by linarith
-    have e2 := h1 (F a)
-    rw [chi_add_left, chi_smul_left, chi_smul_left, haa, ht] at e2
-    exact ⟨by linarith, ht⟩
-
-/-- **Lemma 5.10** (`lem:route`). Let `γ_1, …, γ_n` be positive real roots of `E` (a basis of `ℤⁿ`, which is
-implied by the next hypothesis) with `(χ_E(γ_p, γ_q))` upper unitriangular, let `i < k < j` with
-`χ_E(γ_i, γ_j) > 0`, and let `γ` be the one of `γ_i, γ_j` with the smaller `ψ`-value (they differ).
-Then `(γ, γ_k)_E ≥ 0`. -/
-theorem lemma_5_10 {γ : Fin n → Vec n} (hroot : ∀ a, IsRealRoot (E + Eᵀ) (γ a))
-    (hpos : ∀ a, Nonneg (γ a)) (hgram : IsUnitri (gram E γ)) {ψ : Fin n → ℝ} (hψ : ∀ i, 0 < ψ i)
-    {i k j : Fin n} (hik : i < k) (hkj : k < j) (hc : 0 < chi E (γ i) (γ j)) :
-    ev ψ (γ i) ≠ ev ψ (γ j) ∧
-      (ev ψ (γ i) < ev ψ (γ j) → 0 ≤ pair E (γ i) (γ k)) ∧
-      (ev ψ (γ j) < ev ψ (γ i) → 0 ≤ pair E (γ j) (γ k)) := by
-  have hroot' : ∀ a, IsRealRoot (cartan (Eᵀ - E)) (γ a) := fun a => by rw [hE.cartan_eq]; exact hroot a
-  have hgram' : IsUnitri (Matrix.of fun a b => bil (companion (Eᵀ - E)) (γ a) (γ b)) := by
-    rw [hE.companion_eq]; exact hgram
-  have hc' : 0 < bil (companion (Eᵀ - E)) (γ i) (γ j) := by rw [hE.companion_eq]; exact hc
-  obtain ⟨r1, r2⟩ := QuiverMutation.DyadicDescent.route_lemma hE.skew hE.upper hroot' hpos hgram' hψ
-    hik hkj hc'
-  rw [hE.companion_eq] at r1 r2
-  have hij : i < j := lt_trans hik hkj
-  have hpij : pair E (γ i) (γ j) = chi E (γ i) (γ j) := by
-    rw [pair_eq_chi_add]; have := hgram.lower j i hij; simp only [gram_apply] at this; rw [this]; ring
-  refine ⟨(lemma_5_9 hE (hroot i) (hroot j) (hpos i) (hpos j)
-      (linIndep_of_gram hgram (ne_of_lt hij)) hψ (by rw [hpij]; exact hc)).2,
-    fun h => ?_, fun h => ?_⟩
-  · have := r1 h
-    rw [pair_eq_chi_add]
-    have := hgram.lower k i hik; simp only [gram_apply] at this; rw [this]
-    simp only [bil] at *; unfold chi; linarith
-  · have := r2 h
-    rw [pair_eq_chi_add]
-    have := hgram.lower j k hkj; simp only [gram_apply] at this; rw [this]
-    simp only [bil] at *; unfold chi; linarith
-
-end Roots
 
 /-! ### The endpoint lemma (matrix part) -/
 
@@ -228,6 +101,173 @@ theorem perm_of_nonneg {A V R : Mat n} (hAu : IsUnitri A) (hVu : IsUnitri V)
   · rw [h]; have := hπ1 (σ a); rwa [hπσ] at this
   · apply hπ0
     intro ha; apply h; rw [ha, hσπ]
+
+/-! ### One move of a sweep: geometry and the decomposition (7) -/
+
+section Move
+
+variable {U : Mat n} {w : Vec n}
+
+/-- `ℓ` is still to be passed by the traveller `t` on its way to the slot `g` (in the current slot order; the
+label in slot `g` included). -/
+def Ahead (st : DState n) (t g ℓ : Fin n) : Prop :=
+  (st.pos t < st.pos ℓ ∧ st.pos ℓ ≤ g) ∨ (g ≤ st.pos ℓ ∧ st.pos ℓ < st.pos t)
+
+/-- **The invariant (6)** of an uninterrupted sweep: every label still to be passed has contact `≥ 0` with the
+traveller, and contact `≤ 2` if it is shorter than the traveller. -/
+def Inv6 (U : Mat n) (w : Vec n) (st : DState n) (t g : Fin n) : Prop :=
+  ∀ ℓ, Ahead st t g ℓ → 0 ≤ st.con U t ℓ ∧ (st.ht w ℓ < st.ht w t → st.con U t ℓ ≤ 2)
+
+lemma nbSlot_cases {p g : Fin n} (hne : p ≠ g) :
+    (p.val < g.val ∧ (nbSlot p g).val = p.val + 1) ∨ (g.val < p.val ∧ (nbSlot p g).val + 1 = p.val) := by
+  have hne' : p.val ≠ g.val := fun e => hne (Fin.ext e)
+  unfold nbSlot
+  split_ifs with h1 h2
+  · exact Or.inl ⟨h1, rfl⟩
+  · right; refine ⟨h2, ?_⟩; show p.val - 1 + 1 = p.val; omega
+  · omega
+
+/-- The label met next is still to be passed. -/
+lemma ahead_next {st : DState n} {t g : Fin n} (hne : st.pos t ≠ g) :
+    Ahead st t g (st.slot (nbSlot (st.pos t) g)) := by
+  have hz : st.pos (st.slot (nbSlot (st.pos t) g)) = nbSlot (st.pos t) g := by simp
+  unfold Ahead
+  rw [hz, Fin.lt_def, Fin.le_def, Fin.le_def, Fin.lt_def]
+  rcases nbSlot_cases hne with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> omega
+
+/-- After a move (the slots of `t` and of the label `z` met are interchanged), the labels still to be passed
+are those of before except `z`, they keep their slots, and the traveller lies between `z` and each of them. -/
+lemma ahead_move {st st' : DState n} {t g : Fin n} (hne : st.pos t ≠ g)
+    (hslot : st'.slot = (st.swapSlots t (st.slot (nbSlot (st.pos t) g))).slot) (ℓ : Fin n)
+    (hℓ : Ahead st' t g ℓ) :
+    ℓ ≠ t ∧ ℓ ≠ st.slot (nbSlot (st.pos t) g) ∧ Ahead st t g ℓ ∧ st'.pos ℓ = st.pos ℓ ∧
+      ((st'.pos (st.slot (nbSlot (st.pos t) g)) < st'.pos t ∧ st'.pos t < st'.pos ℓ) ∨
+        (st'.pos ℓ < st'.pos t ∧ st'.pos t < st'.pos (st.slot (nbSlot (st.pos t) g)))) := by
+  set z := st.slot (nbSlot (st.pos t) g) with hzdef
+  have hz : st.pos z = nbSlot (st.pos t) g := by simp [z]
+  have htz : t ≠ z := nb_ne hne
+  have hp' : ∀ a, st'.pos a = (st.swapSlots t z).pos a := fun a => by simp [DState.pos, hslot]
+  have hPt : st'.pos t = st.pos z := by rw [hp', pos_swapSlots_left]
+  have hPz : st'.pos z = st.pos t := by rw [hp', pos_swapSlots_right]
+  have hnb := nbSlot_cases hne
+  rw [← hz] at hnb
+  unfold Ahead at hℓ ⊢
+  rw [Fin.lt_def, Fin.le_def, Fin.le_def, Fin.lt_def] at hℓ
+  rw [Fin.lt_def, Fin.le_def, Fin.le_def, Fin.lt_def, Fin.lt_def, Fin.lt_def, Fin.lt_def, Fin.lt_def,
+    hPt, hPz]
+  by_cases hℓt : ℓ = t
+  · subst hℓt; rw [hPt] at hℓ; omega
+  by_cases hℓz : ℓ = z
+  · subst hℓz; rw [hPt, hPz] at hℓ; omega
+  have hPo : st'.pos ℓ = st.pos ℓ := by rw [hp', pos_swapSlots_other st hℓt hℓz]
+  rw [hPt, hPo] at hℓ
+  rw [hPo]
+  refine ⟨hℓt, hℓz, by omega, rfl, by omega⟩
+
+/-- A crossing of `t` and `z` changes no other vector. -/
+lemma crossing_other {st st' : DState n} {t z : Fin n} (htz : t ≠ z) (hcr : crossing U w st t z = some st')
+    {ℓ : Fin n} (h1 : ℓ ≠ t) (h2 : ℓ ≠ z) : st'.v ℓ = st.v ℓ := by
+  obtain ⟨-, rfl, -, -⟩ := crossing_some hcr
+  obtain ⟨-, -, hO⟩ := crossVecs_heights (U := U) (w := w) (st := st) (crossU_ne_crossV w st htz)
+  show crossVecs U w st _ _ ℓ = _
+  rcases crossUV_cases w st (p := t) (q := z) with ⟨hu, hv⟩ | ⟨hu, hv⟩
+  · exact hO ℓ (by rw [hu]; exact h1) (by rw [hv]; exact h2)
+  · exact hO ℓ (by rw [hu]; exact h2) (by rw [hv]; exact h1)
+
+lemma pair_comb (x y q : Vec n) (α β : ℤ) : pair U (α • x + β • y) q = α * pair U x q + β * pair U y q := by
+  rw [pair_comm, pair_add_right, pair_smul_right, pair_smul_right, pair_comm U q x, pair_comm U q y]
+
+/-- **(7)**: if a crossing of the traveller `t` with the label `z` changes the vector of `t` (and the contact
+`c(t, z)` is at most `2` when `z` is the shorter one), then the old vector of `t` is `α A + β T'` with
+`α, β > 0`, where `A`, `T'` are the new vectors of `z` and `t`, `(A, T') ∈ {-1, -2}`, and the height of `t`
+drops. -/
+lemma trav_decomp {st st' : DState n} {t z : Fin n} (htz : t ≠ z)
+    (hnorm : ∀ ℓ, pair U (st.v ℓ) (st.v ℓ) = 2) (hpos : ∀ ℓ, 0 < st.ht w ℓ)
+    (hc : 0 < st.con U t z) (hcr : crossing U w st t z = some st')
+    (hle2 : st.ht w z < st.ht w t → st.con U t z ≤ 2) (hch : st'.v t ≠ st.v t) :
+    ∃ α β : ℤ, 0 < α ∧ 0 < β ∧ st.v t = α • st'.v z + β • st'.v t ∧
+      (st'.con U z t = -1 ∨ st'.con U z t = -2) ∧ st'.ht w t < st.ht w t := by
+  have h55 := lemma_5_5 htz hc hcr
+  obtain ⟨hD, hRm, hRp, -, -⟩ := h55
+  obtain ⟨hg, rfl, -, -⟩ := crossing_some hcr
+  have hcv : (crossCand U w st t z).v = crossVecs U w st (crossU w st t z) (crossV w st t z) := rfl
+  have hTT := hnorm t
+  have hZZ := hnorm z
+  have hTZ : pair U (st.v t) (st.v z) = st.con U t z := rfl
+  have hZT : pair U (st.v z) (st.v t) = st.con U t z := by rw [pair_comm]; rfl
+  have hzt : st.con U z t = st.con U t z := con_comm U st z t
+  set T := st.v t
+  set Z := st.v z
+  rcases crossUV_cases w st (p := t) (q := z) with ⟨hu, hv⟩ | ⟨hu, hv⟩
+  · -- `u = t`, `v = z`
+    rw [hu, hv] at hD hRm hRp hcv hg
+    by_cases hd : IsDiv (st.ht w t) (st.ht w z) (st.con U t z)
+    · set k := st.ht w t / (st.ht w z - st.ht w t) with hk
+      rw [crossVecs_div htz hd] at hcv
+      have hvt : (crossCand U w st t z).v t = (k + 1) • T - k • Z := by
+        rw [hcv, Function.update_of_ne htz, Function.update_self]
+      have hvz : (crossCand U w st t z).v z = (k + 1) • Z - (k + 2) • T := by
+        rw [hcv, Function.update_self]
+      have hk1 : 1 ≤ k := by
+        have hab := hg.1
+        have hb2 := hd.2
+        have e : (st.ht w z - st.ht w t) * k + st.ht w t % (st.ht w z - st.ht w t) = st.ht w t :=
+          Int.mul_ediv_add_emod _ _
+        have h1 := Int.emod_lt_of_pos (st.ht w t) (show 0 < st.ht w z - st.ht w t by omega)
+        by_contra hk0
+        push Not at hk0
+        have : (st.ht w z - st.ht w t) * k ≤ 0 :=
+          Int.mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega)
+        omega
+      obtain ⟨-, ha', -, -, -⟩ := hD hd
+      refine ⟨k, k + 1, by omega, by omega, ?_, Or.inr ?_, ha'⟩
+      · rw [hvt, hvz]; ext i; simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+      · unfold DState.con
+        rw [hvt, hvz]
+        simp only [pair_sub_left, pair_sub_right, pair_smul_left, pair_smul_right, hTT, hZZ, hTZ, hZT, hd.1]
+        ring
+    · exfalso; apply hch
+      rw [hcv, crossVecs_refl hd, Function.update_of_ne htz]
+  · -- `u = z`, `v = t`
+    rw [hu, hv, hzt] at hD hRm hRp
+    rw [hu, hv] at hcv hg
+    rw [hzt] at hg
+    have hzt' : z ≠ t := Ne.symm htz
+    by_cases hd : IsDiv (st.ht w z) (st.ht w t) (st.con U t z)
+    · set k := st.ht w z / (st.ht w t - st.ht w z) with hk
+      rw [crossVecs_div hzt' (by rw [hzt]; exact hd)] at hcv
+      have hvt : (crossCand U w st t z).v t = (k + 1) • T - (k + 2) • Z := by
+        rw [hcv, Function.update_self]
+      have hvz : (crossCand U w st t z).v z = (k + 1) • Z - k • T := by
+        rw [hcv, Function.update_of_ne hzt', Function.update_self]
+      have hk0 : 0 ≤ k := Int.ediv_nonneg (hpos z).le (by have := hg.1; omega)
+      obtain ⟨-, -, hb', hb2, -⟩ := hD hd
+      refine ⟨k + 2, k + 1, by omega, by omega, ?_, Or.inr ?_, by have := hpos z; omega⟩
+      · rw [hvt, hvz]; ext i; simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+      · unfold DState.con
+        rw [hvt, hvz]
+        simp only [pair_sub_left, pair_sub_right, pair_smul_left, pair_smul_right, hTT, hZZ, hTZ, hZT, hd.1]
+        ring
+    · have hc2 : st.con U t z ≤ 2 := hle2 hg.1
+      have heta : eta (st.ht w z) (st.ht w t) (st.con U t z) = 1 := by
+        unfold eta; split_ifs with h
+        · rfl
+        · exfalso
+          have := (hRm hd (by unfold eta; rw [if_neg h])).1
+          omega
+      obtain ⟨-, hb', hlt, -⟩ := hRp hd heta
+      rw [crossVecs_refl (by rw [hzt]; exact hd), hzt, heta, one_smul] at hcv
+      have hvt : (crossCand U w st t z).v t = T - st.con U t z • Z := by
+        rw [hcv, Function.update_self]
+      have hvz : (crossCand U w st t z).v z = Z := by
+        rw [hcv, Function.update_of_ne hzt']
+      refine ⟨st.con U t z, 1, hc, one_pos, ?_, ?_, hlt⟩
+      · rw [hvt, hvz, one_smul]; abel
+      · unfold DState.con
+        rw [hvt, hvz, pair_sub_right, pair_smul_right, hZT, hZZ]
+        omega
+
+end Move
 
 /-! ### Hypothesis (H) -/
 
@@ -460,9 +500,182 @@ theorem crossing_ok {c : Cfg n} (hc : Reach U w c) {st : DState n} (hst : c.stat
   rw [if_pos hg, if_pos ⟨lt_of_le_of_ne hu0 (Ne.symm (hne0 _)), lt_of_le_of_ne hv0 (Ne.symm (hne0 _))⟩]
 
 include hU hfr hψ hwψ in
+/-- The vectors of a reached state, in slot order and in the coordinates of the frame, form a positive basis
+(positive real roots of `E` with upper unitriangular `χ_E`-matrix); pairings are contacts, `ψ`-values are
+heights. -/
+lemma posBasis_of_reach {c : Cfg n} (hc : Reach U w c) {st : DState n} (hst : c.state = some st) :
+    ∃ γ : Fin n → Vec n, PosBasis E γ ∧
+      (∀ ℓ ℓ', pair E (γ (st.pos ℓ)) (γ (st.pos ℓ')) = st.con U ℓ ℓ') ∧
+      (∀ ℓ, ev ψ (γ (st.pos ℓ)) = st.ht w ℓ) := by
+  have hw := w_ne_zero hfr hψ hwψ
+  have hval := valid_of_reach hU hfr hψ hwψ hc hst
+  have hgramU := (descent_inv hU (famOf_reach hw hc hst)).1
+  refine ⟨fun a => L *ᵥ famOf st a, ⟨fun a => (hval _).1, fun a => (hval _).2, ?_⟩, fun ℓ ℓ' => ?_,
+    fun ℓ => ?_⟩
+  · have : gram E (fun a => L *ᵥ famOf st a) = gram U (famOf st) := by
+      ext a b; simp only [gram_apply, chi_L hfr]
+    rw [this]; exact hgramU
+  · simp only [famOf_pos]; exact pair_L hfr _ _
+  · simp only [famOf_pos]; rw [← ht_eq_ev hwψ]; rfl
+
+include hU hfr hψ hwψ in
+/-- Lemma 5.10 (b) on a reached state. -/
+lemma con_nonpos_of_reach {c : Cfg n} (hc : Reach U w c) {st : DState n} (hst : c.state = some st)
+    {i k j : Fin n}
+    (hbet : (st.pos i < st.pos k ∧ st.pos k < st.pos j) ∨ (st.pos j < st.pos k ∧ st.pos k < st.pos i))
+    (hik : st.con U i k < 0) (hkj : st.con U k j < 0) : st.con U i j ≤ 0 := by
+  obtain ⟨γ, ⟨hroot, hpos, hgram⟩, hpair, -⟩ := posBasis_of_reach hU hfr hψ hwψ hc hst
+  have := lemma_5_10_b hfr.1 hψ hroot hpos hgram hbet (by rw [hpair]; exact hik) (by rw [hpair]; exact hkj)
+  rwa [hpair] at this
+
+include hU hfr hψ hwψ in
+/-- Lemma 5.10 (c) on a reached state, in the form (5): `(A, P) ∈ {-1, -2}`, `(A, Q) < 0`, `P` between `A`
+and `Q`, `h(P) > h(Q)` give `(P, Q) ≤ 2`. -/
+lemma con_le_two_of_reach {c : Cfg n} (hc : Reach U w c) {st : DState n} (hst : c.state = some st)
+    {a p q : Fin n}
+    (hbet : (st.pos a < st.pos p ∧ st.pos p < st.pos q) ∨ (st.pos q < st.pos p ∧ st.pos p < st.pos a))
+    (hap : st.con U a p = -1 ∨ st.con U a p = -2) (haq : st.con U a q < 0)
+    (hpq : st.ht w q < st.ht w p) : st.con U p q ≤ 2 := by
+  obtain ⟨γ, ⟨hroot, hpos, hgram⟩, hpair, hev⟩ := posBasis_of_reach hU hfr hψ hwψ hc hst
+  have := lemma_5_10_c hfr.1 hψ hroot hpos hgram hbet (d := -st.con U a p) (e := -st.con U a q)
+    (by rw [hpair]; ring) (by rw [hpair]; ring) (by omega) (by omega)
+    (by rw [hev, hev]; exact_mod_cast hpq)
+  rwa [hpair] at this
+
+include hU hfr hψ hwψ in
+/-- **Initialization of (6)**: at the start of a sweep. -/
+theorem inv6_start {st0 : DState n} (hr : Reach U w (.choose st0)) {x y : Fin n}
+    (hch : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y) :
+    Inv6 U w st0 (trav w st0 x y) (st0.pos (goalL w st0 x y)) := by
+  have hw := w_ne_zero hfr hψ hwψ
+  obtain ⟨hpos, -⟩ := reach_inv hU hw hr rfl
+  have hlt := ht_trav_lt hxy
+  have hcxy : 0 < st0.con U (trav w st0 x y) (goalL w st0 x y) := by
+    rcases trav_cases (w := w) st0 x y with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2]
+    · exact hch.1.2
+    · rw [con_comm]; exact hch.1.2
+  have hbt := hch.bitLen_trav
+  have hty : trav w st0 x y = y ∨ goalL w st0 x y = y := by
+    rcases trav_cases (w := w) st0 x y with ⟨-, h2⟩ | ⟨h1, -⟩
+    · exact Or.inr h2
+    · exact Or.inl h1
+  intro ℓ hℓ
+  by_cases hℓg : ℓ = goalL w st0 x y
+  · rw [hℓg]; exact ⟨hcxy.le, fun h => absurd h (not_lt.2 hlt.le)⟩
+  have hpg : st0.pos ℓ ≠ st0.pos (goalL w st0 x y) := fun e => hℓg (st0.slot.symm.injective e)
+  have hb : Between st0 (trav w st0 x y) (goalL w st0 x y) ℓ := by
+    unfold Between
+    rw [posZ_lt_iff, posZ_lt_iff, posZ_lt_iff, posZ_lt_iff]
+    rcases hℓ with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl ⟨h1, lt_of_le_of_ne h2 hpg⟩
+    · exact Or.inr ⟨lt_of_le_of_ne h1 (Ne.symm hpg), h2⟩
+  have h0 := route_start hU hfr hψ hwψ hr hch hxy hb
+  refine ⟨h0, fun hlt' => ?_⟩
+  by_contra h3
+  push Not at h3
+  have hℓt : ℓ ≠ trav w st0 x y := by
+    intro e; rw [e] at hlt'; exact lt_irrefl _ hlt'
+  have hℓy : ℓ ≠ y := by
+    rcases hty with h | h
+    · rw [← h]; exact hℓt
+    · rw [← h]; exact hℓg
+  rcases lowerPrio_total w st0 hℓy with hlow | hhigh
+  · have := anat_b hch hlow hb; omega
+  · have hbl : bitLen (st0.ht w (trav w st0 x y)) ≤ bitLen (st0.ht w ℓ) :=
+      hbt.trans (lowerPrio_bitLen_le hhigh)
+    have h2 : st0.ht w (trav w st0 x y) < 2 * st0.ht w ℓ := by
+      by_contra hh
+      push Not at hh
+      have := QuiverMutation.DyadicDescent.bitLen_lt_of_two_mul_le (hpos ℓ) hh
+      omega
+    have hgap := (gap_of_reach hU hfr hψ hwψ hr rfl (Ne.symm hℓt) (by omega)).2
+    nlinarith [mul_nonneg (mul_nonneg (by omega : (0 : ℤ) ≤ st0.con U (trav w st0 x y) ℓ - 3)
+      (hpos ℓ).le) (hpos (trav w st0 x y)).le,
+      mul_pos (by omega : (0 : ℤ) < st0.ht w (trav w st0 x y) - st0.ht w ℓ)
+        (by omega : (0 : ℤ) < 2 * st0.ht w ℓ - st0.ht w (trav w st0 x y))]
+
+include hU hfr hψ hwψ in
+/-- **Preservation of (6)** by one move of a sweep (any number of bit losses). -/
+theorem inv6_step {st st' : DState n} {t g : Fin n} (hr : Reach U w (.sweep st t g))
+    (hI : Inv6 U w st t g) (hm : moveRes U w t g st = .next st') : Inv6 U w st' t g := by
+  have hw := w_ne_zero hfr hψ hwψ
+  obtain ⟨hne, hslot⟩ := moveRes_next_slot hm
+  have hzA := ahead_next (t := t) hne
+  have hA := ahead_move hne hslot
+  set z := st.slot (nbSlot (st.pos t) g) with hz
+  have htz : t ≠ z := nb_ne hne
+  have hr' : Reach U w (.sweep st' t g) := hr.tail ⟨_, Step.moveNext _ _ _ _ hm⟩
+  obtain ⟨hpos, hnorm⟩ := reach_inv hU hw hr rfl
+  rcases moveRes_cases hm with ⟨h1, -⟩ | ⟨-, h1⟩
+  · exact absurd h1 hne
+  rcases h1 with ⟨-, h2⟩ | ⟨h0, h2⟩ | ⟨hc, ⟨-, h2⟩ | ⟨st'', hcr, h2⟩⟩
+  · cases h2
+  · -- an interchange: no vector changes
+    cases h2
+    intro ℓ hℓ
+    obtain ⟨-, -, hℓA, -, -⟩ := hA ℓ hℓ
+    exact hI ℓ hℓA
+  · cases h2
+  · cases h2
+    intro ℓ hℓ
+    obtain ⟨hℓt, hℓz, hℓA, -, hbet⟩ := hA ℓ hℓ
+    have hvl : st'.v ℓ = st.v ℓ := crossing_other htz hcr hℓt hℓz
+    have hhl : st'.ht w ℓ = st.ht w ℓ := by unfold DState.ht; rw [hvl]
+    obtain ⟨h6a, h6b⟩ := hI ℓ hℓA
+    by_cases hvt : st'.v t = st.v t
+    · -- the traveller keeps its vector
+      have hht : st'.ht w t = st.ht w t := by unfold DState.ht; rw [hvt]
+      have hcl : st'.con U t ℓ = st.con U t ℓ := by unfold DState.con; rw [hvt, hvl]
+      rw [hcl, hhl, hht]
+      exact ⟨h6a, h6b⟩
+    · -- (7) and (8)
+      obtain ⟨α, β, hα, hβ, hdec, hAT, hdrop⟩ :=
+        trav_decomp htz hnorm hpos hc hcr (fun h => (hI z hzA).2 h) hvt
+      have hcomb : st.con U t ℓ = α * st'.con U z ℓ + β * st'.con U t ℓ := by
+        unfold DState.con
+        rw [hdec, pair_comb, hvl]
+      have hzt : st'.con U z t < 0 := by rcases hAT with h | h <;> omega
+      constructor
+      · by_contra hneg
+        push Not at hneg
+        have hzl : 0 < st'.con U z ℓ := by
+          by_contra h'
+          push Not at h'
+          nlinarith [mul_nonpos_of_nonneg_of_nonpos hα.le h', mul_neg_of_pos_of_neg hβ hneg]
+        have := con_nonpos_of_reach hU hfr hψ hwψ hr' rfl hbet hzt hneg
+        omega
+      · intro hlt
+        have hlt0 : st.ht w ℓ < st.ht w t := by rw [← hhl]; exact lt_trans hlt hdrop
+        have h2 := h6b hlt0
+        by_contra h3
+        push Not at h3
+        have hzl : st'.con U z ℓ < 0 := by
+          by_contra h'
+          push Not at h'
+          nlinarith [mul_nonneg hα.le h']
+        have := con_le_two_of_reach hU hfr hψ hwψ hr' rfl hbet hAT hzl hlt
+        omega
+
+include hU hfr hψ hwψ in
+/-- **The invariant (6)** holds at every configuration of the run in the middle of a sweep. -/
+theorem inv6_of_reach {c : Cfg n} (hc : Reach U w c) :
+    ∀ st t g, c = .sweep st t g → Inv6 U w st t g := by
+  induction hc with
+  | refl => intro st t g h; simp [initCfg] at h
+  | @tail c c' hr hs ih =>
+    intro st t g hc'
+    obtain ⟨e, hs⟩ := hs
+    cases hs with
+    | stop => cases hc'
+    | startFail => cases hc'
+    | start st0 x y hch hne => cases hc'; exact inv6_start hU hfr hψ hwψ hr hch hne
+    | complete => cases hc'
+    | moveFail => cases hc'
+    | moveNext st1 st2 t1 g1 hm => cases hc'; exact inv6_step hU hfr hψ hwψ hr (ih _ _ _ rfl) hm
+
+include hU hfr hψ hwψ in
 /-- Under (H) with `w = ψL`, no configuration of the run is `fail`. -/
 theorem no_fail {c : Cfg n} (hc : Reach U w c) : c ≠ .fail := by
-  have hw := w_ne_zero hfr hψ hwψ
   induction hc with
   | refl => simp [initCfg]
   | @tail c c' hr hs ih =>
@@ -472,46 +685,24 @@ theorem no_fail {c : Cfg n} (hc : Reach U w c) : c ≠ .fail := by
     | start => simp
     | complete => simp
     | moveNext => simp
-    | moveStop => simp
     | startFail st x y hch heq =>
       exact absurd heq (gap_of_reach hU hfr hψ hwψ hr rfl hch.x_ne hch.1.2).1
     | moveFail st t g hm =>
       exfalso
-      obtain ⟨s, m, k, hrc⟩ := reach_runC hr
-      obtain ⟨st0, x, y, stb, blk, hr0, -, -, -, -, hch, hxy, rfl, rfl, hp, -⟩ := goodC_run hU hw hrc
-      have hpos0 := (reach_inv hU hw hr0 rfl).1
-      have hI := sinv_path hch hxy hpos0 hp
+      have hI := inv6_of_reach hU hfr hψ hwψ hr st t g rfl
       rcases moveRes_cases hm with ⟨-, h1⟩ | ⟨hg, h1⟩
       · cases h1
-      obtain ⟨hlen1, hz0, hzt, hnp, hzs⟩ := hI.next hg
-      have hvz := hI.unp _ hzt hnp
-      have hcon : st.con U (trav w st0 x y) (st.slot (nbSlot (st.pos (trav w st0 x y))
-          (st0.pos (goalL w st0 x y)))) = st0.con U (trav w st0 x y)
-          (st.slot (nbSlot (st.pos (trav w st0 x y)) (st0.pos (goalL w st0 x y)))) := by
-        simp only [DState.con, hI.vt, hvz]
-      rcases h1 with ⟨hneg, -⟩ | ⟨-, h2⟩ | ⟨hc, ⟨hcr, -⟩ | ⟨st'', -, ⟨-, h2⟩ | ⟨-, h2⟩⟩⟩
-      · -- a negative contact: impossible by the route lemma
-        rw [hcon] at hneg
-        by_cases hzg : st.slot (nbSlot (st.pos (trav w st0 x y)) (st0.pos (goalL w st0 x y))) =
-            goalL w st0 x y
-        · rw [hzg] at hneg
-          have : 0 < st0.con U (trav w st0 x y) (goalL w st0 x y) := by
-            rcases trav_cases (w := w) st0 x y with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1, h2]
-            · exact hch.1.2
-            · rw [con_comm]; exact hch.1.2
-          omega
-        · have hb := between_of_next (trav_ne_goal hxy) hz0 hlen1 hzg
-          have := route_start hU hfr hψ hwψ hr0 hch hxy hb
-          omega
+      rcases h1 with ⟨hneg, -⟩ | ⟨-, h2⟩ | ⟨hc, ⟨hcr, -⟩ | ⟨st'', -, h2⟩⟩
+      · -- a negative contact: impossible by (6)
+        have := (hI _ (ahead_next hg)).1
+        omega
       · cases h2
       · -- a failing crossing: impossible
-        have hz : st.pos (st.slot (nbSlot (st.pos (trav w st0 x y)) (st0.pos (goalL w st0 x y)))) =
-            nbSlot (st.pos (trav w st0 x y)) (st0.pos (goalL w st0 x y)) := by simp
+        have hz : st.pos (st.slot (nbSlot (st.pos t) g)) = nbSlot (st.pos t) g := by simp
         have hadj := nbSlot_adj hg
         rw [← hz] at hadj
         rw [crossing_ok hU hfr hψ hwψ hr rfl (nb_ne hg) hadj hc] at hcr
         cases hcr
-      · cases h2
       · cases h2
 
 include hU hfr hψ hwψ in
@@ -568,7 +759,9 @@ theorem prop_5_12 {W : Mat n} (hW : Outputs U w W) :
 end H
 
 /-- **Theorem 5.11** (`thm:complete`, completeness). Under (H) (and `U` upper unitriangular),
-Algorithm 5.2 does not fail; it outputs `W` with `WᵀUW` obtuse. -/
+Algorithm 5.2 (the uninterrupted descent) does not fail; it outputs `W` with `WᵀUW` obtuse. Proof: the
+invariant (6) (`inv6_of_reach`) excludes a negative contact at every move, the gap lemma and the nonvanishing
+of heights of real roots exclude every other failure, and Theorem 5.8 gives termination. -/
 theorem thm_5_11 {U : Mat n} {w : Vec n} (hU : IsUnitri U) (hH : HypH U w) :
     ¬ Fails U w ∧ ∃ W, Outputs U w W ∧ IsObtuse (Wᵀ * U * W) := by
   obtain ⟨E, L, ψ, hfr, hψ, hwψ | hwψ⟩ := hH

@@ -137,8 +137,9 @@ def capBill (cap : Option ℕ) (n Z K : ℕ) : ℕ :=
   | none => 0
   | some K₀ => n * (6 * (K + 2 * Z + 4) + 6 * (Nat.size K₀ + 1))
 
-/-- **The bill of one move**: slot bookkeeping, the sign of the contact, the crossing, the cap test and the
-bit-loss test. -/
+/-- **The bill of one move**: slot bookkeeping, the sign of the contact, the crossing and the cap test. The last
+summand `n (6Z + 6)` paid for the bit-loss test of the interrupted descent; the uninterrupted descent has no
+such test, and the summand is kept as slack so that the bounds stated with this bill are unchanged. -/
 def moveBill (mb : ℕ → ℕ → ℕ) (cap : Option ℕ) (n Z K : ℕ) : ℕ :=
   4 * (Nat.size n + 1) + 2 * (K + 1) + (2 * Z + 1) + crossBill mb n Z K + capBill cap n Z K + n * (6 * Z + 6)
 
@@ -156,13 +157,6 @@ lemma cost_capChkC_le (cap : Option ℕ) {T : TSt n} {Z K : ℕ} (hv : ∀ ℓ i
           have := hv p i; have := hv q i; have := hC p i; have := hC q i; have := hC i p; have := hC i q
           omega
       _ = _ := by simp
-
-lemma cost_lossC_le {h h' : Fin n → ℤ} {Z : ℕ} (hh : ∀ ℓ, bits (h ℓ) ≤ Z) (hh' : ∀ ℓ, bits (h' ℓ) ≤ 2 * Z + 2) :
-    (lossC h h').cost ≤ n * (6 * Z + 6) := by
-  simp only [lossC]
-  calc ∑ ℓ, 2 * (bits (h ℓ) + bits (h' ℓ) + 1) ≤ ∑ _ℓ : Fin n, (6 * Z + 6) := by
-        apply Finset.sum_le_sum; intro ℓ _; have := hh ℓ; have := hh' ℓ; omega
-    _ = _ := by simp
 
 /-- **The cost of one move** from the kept state of a basis `st`. -/
 theorem cost_moveC_le {U : Mat n} {w : Vec n} {mb : ℕ → ℕ → ℕ} (hmb : MonoBill mb) (cap : Option ℕ)
@@ -189,13 +183,9 @@ theorem cost_moveC_le {U : Mat n} {w : Vec n} {mb : ℕ → ℕ → ℕ} (hmb : 
   simp only [Costed.cost_bind]
   rcases hr : (crossC mb (liftT U w st) t z).val with _ | T'
   · simp only [Costed.cost_pure]; omega
-  obtain ⟨hh', hv', hC'⟩ := hout T' hr
+  obtain ⟨-, hv', hC'⟩ := hout T' hr
   have hcap := cost_capChkC_le cap hv' hC' t z
-  have hloss := cost_lossC_le (h := (liftT U w st).h) hS.hb hh'
   simp only [Costed.cost_bind, Costed.val_bind]
-  split_ifs
-  · simp only [Costed.cost_bind]
-    split_ifs <;> simp only [Costed.cost_pure] <;> omega
-  · simp only [Costed.cost_pure]; omega
+  split_ifs <;> simp only [Costed.cost_pure] <;> omega
 
 end QuiverMutation.Paper

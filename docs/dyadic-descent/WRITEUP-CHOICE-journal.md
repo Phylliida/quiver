@@ -238,3 +238,37 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-18 PAPF FAILED (prompt too long). WIP committed (all Time/ files but CostMain.lean, which has errors/sorry). Launching PAPF2 to finish CostMain (rowBound, runC_cost, algCB/components cost, thm_8_3, thm_1_1_time, capped variant rem_8_4_capped(_time), Index, CheckAxioms, Main index update) from PAPF.md.
 - 2026-12-18 PAPF2 committed 13a8cd27: thm_8_3 (≤ 6·10²¹ n²⁷λ⁴, O(N^17.5); ≤ 5·10¹² n²⁶λ⁴ indefinite), thm_1_1_time, capped variant (n^19 / n^18), global index 178 checks. Paper status §8.4 rewritten (only proved facts); component cost O(n^4λ). quiver-writeups 83a05d9. PAPH resumed for phase 2.
 - 2026-12-18 PAPH phase 2 committed a72af966 (rem_8_4_fast). Paper index has NO PENDING entries. Paper status updated + HvdH ref (quiver-writeups). WHOLE PAPER FORMALIZED. Agents: none running.
+- 2026-12-18 USER: asks (1) what cuts to reach ~16 pp, (2) did we formalize all the stuff we mentioned (survey REPORT items?). Checking QUEUE/REPORT status + page layout.
+- 2026-12-18 Answered user: survey REPORT status — all §1–§4 items DONE except: WIKI (§0 fixes + root imports, coordinator),
+  BN72(b) ESC C-entries→∞, DWZ 4.15 corrected D-form + part 2, Kac (c) parked, V35 blocked on (★), FPCONJ/FPTOP research
+  partial, MIRA2-S partial. Cuts proposal (main text pp1–20 → ~16): move proofs of Prop 2.6, Thm 8.3, Lemma 6.2 (+§6.2),
+  anatomy/route to appendix; shorten Ex 1.2; condense §4.2–4.3; move Rem 7.4 to §8.4. Multiplicity ≤2 test is gone (leaf).
+- 2026-12-18 USER: total size matters, not page count; goal = simplify where possible (moving to appendix not useful). Reading leaf/CITE-SURVEY.md + appendix proof sizes to propose real simplifications.
+- 2026-12-18 Simplification options assessed: editorial (Ex 1.2 cert subsection 393w, Rem 7.4 143w, Prop 3.1 via dlPT/Ringel risky, NZ (2.9)); real: P7 uninterrupted descent (drops lem:tworounds 361w + parts of anatomy, Alg 5.2 simpler), shorter Thm 4.8 proof (712w, longest; Lean used heavy select_exists_lambda_cls, no shorter known), Lemma 7.2 citation search (642w). Asked user which.
+- 2026-12-18 USER clarifies: 'did we formalize all the representation theory stuff we planned on?' — checking which cited rep-theory results (paper refs) are in Lean.
+- 2026-12-18 Answered rep-theory question: module-level in Lean = ST/ (reps over Q, Hom/Ext1, exc seqs, HR mono_or_epi, IS, Hurwitz), Gabriel/ (BGP, Gabriel), Kac/ (a,b), QP/ (DWZ I), BMR via exceptional-sequence noncrossing families; CK, sign-coherence (scattering diagrams), positivity, Lemma 7.2 all by combinatorial routes. NOT formalized: cluster categories / CT objects (paper's §7 appendix route; old axiomatized model archived), AR theory/tilting/derived cats, HR81 Lemma 3.1, CB §4 as module classification, Kac (c), DWZ II. Asked whether to do cluster-category route (est 25–50k).
+- 2026-12-18 USER: 'if it simplifies it' → rewrite paper Lemma 7.2 proof via leaf-row route (Lean's), drop cluster categories (BMRRT, HRc, CL, CK Cor 2/3, CB §4 module part). NOT the 25–50k cluster-category formalization. Reading LEAN-ROUTE.md + LEAFLEAN.md.
+- 2026-12-18 Assessing leaf-row paper proof: needs (1) leaf row=3·row i of C, (2) d_a dual basis, q(d_a)=1 from D^T E D=U^{-T}, roots of one sign [CB §4] in psd case, row criterion d_v=±E^{-T}e_i, (3) re-rooting: full source round prefix ⇒ d ↦ τ_D d (Φ except −P_i↦P_i) [Comb/Reroot], (4) orbit lemma. Reading Reroot docstrings for paper-level proof of (3).
+- 2026-12-18 Conclusion: leaf-row route in paper does NOT simplify — needs re-rooting Theorem F2 (Lean Comb/Reroot+RerootA+DualSign ≈1.6k lines; left-end formula + Lemma D sign form), our own unpublished result, ≥1–2 pp. Keep cluster-category citation proof. Told user; offered dropping Rem 7.4 instead.
+- 2026-12-18 USER: drop Rem 7.4. Doing: remove rem:leafrow, fix status sentence, drop NZ/DWZ refs if unused.
+- 2026-12-18 Rem 7.4 dropped, NZ+DWZ refs removed, status sentence reworded; build clean; committed quiver-writeups.
+- 2026-12-18 USER: 'only if they simplify'. NZ identity: no (adds NZ+DWZ back, replaces 5-line proof) → skip. Checking intro certificate vs Ex 2.8/5.3 duplication.
+- 2026-12-18 Intro step table cut (duplicate of Ex 5.3), committed. NZ identity skipped (would not simplify).
+- 2026-12-19 USER pasted P7 prover response (U1+U2 claimed; U1 bound (1+C(n,2))(1+Σ(bl|w|−1)); U2 via invariant (6) + three-root lemma). Saving to docs/prover-prompts-2026-12-18/P7-RESPONSE.md; my reading: U1 OK (block argument = old no-repeat between marked sweeps), three-root lemma OK, invariant preservation OK. Next: exact numeric check of invariant (6) + U1 bound.
+- 2026-12-19 USER: yes — switch paper + Lean to D′ (uninterrupted descent) once the check passes.
+- 2026-12-19 P7 check PASSED (p7_check.py, 4 seeds × 300 s): 841,501 (H)-inputs, 0 failures, invariant (6) held before every
+  move, outputs obtuse, ≤ 43 sweeps; 841,501 arbitrary inputs all within U1 bound (max ratio 0.04). Plan: (1) Lean agent PAPU
+  phase 1 = in-place switch of Paper/Descent to D′ (backup old to lean/old/PaperD/); phase 2 (later agent) = downstream
+  TimeD/Remark84/Time/TimeFast/Main/Heights. Old Ω ≥ new Ω′ so cost constants unchanged. (2) I rewrite paper §5 + appendix;
+  need Ex 5.3 trace under D′.
+- 2026-12-19 D′ paper plan (keeps numbering): Alg 5.2 drop interruption; Ex 5.3 trace (same 3 crossings; for m=2^k−1 sweep 1
+  crosses labels 2 and 3); Lemma 5.6 (c) "until a crossing decreases a bit length", (d) "unmarked sweep"; Lemma 5.7 "between two
+  marked sweeps no pair is chosen for two unmarked sweeps" (old proof, interrupted→marked); Thm 5.8 Ω=(1+Σ(bl(w)−1))(C(n,2)+1);
+  Lemma 5.10 gets (b) two-negatives corollary and (c) three-root lemma (prover §3, min counterexample; min exists since
+  ψ-values of positive roots ≥ min ψ_i, finitely many below any bound); Thm 5.11 proof = invariant (6). Launching Lean agent PAPU.
+- 2026-12-19 PAPU launched (Lean D′ switch, phases 1–2). Now rewriting paper §5 + appendix myself (backup in final/old/draft5-pre-Dprime/).
+- 2026-12-19 Paper §5 switched to D′ (commit in quiver-writeups); descent.py → D′, check_examples OK m=1..11. §8.4 status text to update after PAPU finishes.
+- 2026-12-19 USER pointed to prover-output-2.txt; reading.
+- 2026-12-19 prover-output-2 = answer to P8 (heights precision). Reviewing: Lemma 1 proof invalid ('≤ n coupled sweeps' false; contact bound (5) unjustified/false; (4) not derived from gap; normalization via matrix-tree unjustified; garbled '?' text). Prover also caught MY sign typo in P8 (h_u = a+ub should be a−ub). Checking whether McMullen ρ≥Lehmer could replace Liouville ρ−1 bound in §6.
+- 2026-12-19 PAPU msg: sec_1_2_table restated (S1 is mid-sweep state when y=3, now ∃ c, Reach c ∧ c.state = some (S1 m)); ex_5_3 restated to match paper's new Ex 5.3. Consistent with paper (intro table already cut). Full build green per agent; awaiting final report, then review loop. Do NOT message the agent.
+- 2026-12-19 PAPU finished (D′ in Lean, build green per agent). Running review loop.

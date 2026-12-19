@@ -141,12 +141,24 @@ end AB
 
 /-! ### The loop of a sweep -/
 
-/-- `st` is reached from `st0` by `j` moves of the traveller `t` towards the slot `goal` that neither fail
-nor interrupt the sweep (the configurations `sweep st t goal` of the run). -/
+/-- `st` is reached from `st0` by `j` moves of the traveller `t` towards the slot `goal` that do not fail
+(the configurations `sweep st t goal` of the run). -/
 inductive SweepPath (U : Mat n) (w : Vec n) (t goal : Fin n) (st0 : DState n) : ℕ → DState n → Prop
   | refl : SweepPath U w t goal st0 0 st0
   | step {j : ℕ} {st st' : DState n} : SweepPath U w t goal st0 j st →
       moveRes U w t goal st = .next st' → SweepPath U w t goal st0 (j + 1) st'
+
+/-- An *unmarked* piece of a sweep: `j` moves that do not fail, none of which decreases a bit length. -/
+inductive NLPath (U : Mat n) (w : Vec n) (t goal : Fin n) (st0 : DState n) : ℕ → DState n → Prop
+  | refl : NLPath U w t goal st0 0 st0
+  | step {j : ℕ} {st st' : DState n} : NLPath U w t goal st0 j st →
+      moveRes U w t goal st = .next st' → ¬ BitLoss w st st' → NLPath U w t goal st0 (j + 1) st'
+
+lemma NLPath.sweepPath {U : Mat n} {w : Vec n} {t goal : Fin n} {st0 st : DState n} {j : ℕ}
+    (h : NLPath U w t goal st0 j st) : SweepPath U w t goal st0 j st := by
+  induction h with
+  | refl => exact .refl
+  | step _ hm _ ih => exact ih.step hm
 
 /-- The direction of the sweep. -/
 def dirZ (st0 : DState n) (t goal : Fin n) : ℤ := if (st0.pos t).val < goal.val then 1 else -1
@@ -317,6 +329,62 @@ lemma cross_noloss_z {st st'' : DState n} {z : Fin n} (htz : t ≠ z) (hc : 0 < 
       rw [hv, Function.update_of_ne hℓ]; rfl
   · rw [h1, h2] at hlt; omega
 
+/-- After a move that does not fail and does not arrive, the slots of `t` and of the next label are
+interchanged. -/
+lemma moveRes_next_slot {st st' : DState n} (hm : moveRes U w t goal st = .next st') :
+    st.pos t ≠ goal ∧ st'.slot = (st.swapSlots t (st.slot (nbSlot (st.pos t) goal))).slot := by
+  unfold moveRes at hm
+  by_cases hg : st.pos t = goal
+  · rw [if_pos hg] at hm; cases hm
+  rw [if_neg hg] at hm
+  simp only at hm
+  refine ⟨hg, ?_⟩
+  by_cases h1 : st.con U t (st.slot (nbSlot (st.pos t) goal)) < 0
+  · rw [if_pos h1] at hm; cases hm
+  rw [if_neg h1] at hm
+  by_cases h2 : st.con U t (st.slot (nbSlot (st.pos t) goal)) = 0
+  · rw [if_pos h2] at hm; cases hm; rfl
+  rw [if_neg h2] at hm
+  rcases hcr : crossing U w st t (st.slot (nbSlot (st.pos t) goal)) with _ | st''
+  · rw [hcr] at hm; cases hm
+  · rw [hcr] at hm; cases hm
+    obtain ⟨-, rfl, -, -⟩ := crossing_some hcr
+    rfl
+
+/-- The positional part of the loop invariant; it holds along every sweep path (marked or not). -/
+structure PInv (st0 : DState n) (t goal : Fin n) (j : ℕ) (st : DState n) : Prop where
+  len : (j : ℤ) ≤ dirZ st0 t goal * ((goal : ℕ) - posZ st0 t)
+  post : posZ st t = posZ st0 t + dirZ st0 t goal * j
+
+lemma pinv_step {j : ℕ} {st st' : DState n} (hI : PInv st0 t goal j st)
+    (hm : moveRes U w t goal st = .next st') : PInv st0 t goal (j + 1) st' := by
+  obtain ⟨hne, hslot⟩ := moveRes_next_slot hm
+  have hne' : posZ st t ≠ (goal : ℕ) := by
+    intro e; apply hne; apply Fin.ext; unfold posZ at e; exact_mod_cast e
+  have hpt : posZ st' t = ((nbSlot (st.pos t) goal : Fin n) : ℕ) := by
+    rw [posZ_eq_of_slot hslot]; simp [posZ, pos_swapSlots_left]
+  have hlen := hI.len
+  have hpost := hI.post
+  have hp : posZ st t = ((st.pos t : Fin n) : ℕ) := rfl
+  constructor
+  · unfold dirZ at hlen hpost ⊢
+    split_ifs at hlen hpost ⊢ with h
+    · simp only [one_mul] at hlen hpost ⊢; push_cast; omega
+    · simp only [neg_one_mul, neg_mul] at hlen hpost ⊢; push_cast; omega
+  · rw [hpt]
+    unfold nbSlot dirZ
+    unfold dirZ at hlen hpost
+    split_ifs at hlen hpost ⊢ with h1 h2 h3 h3 <;> push_cast <;>
+      simp only [one_mul, neg_one_mul, neg_mul] at hlen hpost ⊢ <;> omega
+
+/-- The positional invariant along every sweep path. -/
+lemma pinv_path {j : ℕ} {st : DState n} (hp : SweepPath U w t goal st0 j st) : PInv st0 t goal j st := by
+  induction hp with
+  | refl =>
+    refine ⟨?_, by simp⟩
+    unfold dirZ posZ; split_ifs with h <;> push_cast <;> omega
+  | step _ hm ih => exact pinv_step ih hm
+
 end Step
 
 /-! ### The sweep of the chosen pair -/
@@ -388,7 +456,8 @@ lemma Chosen.bitLen_met (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w 
 theorem sinv_step (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y) (hpos : ∀ ℓ, 0 < st0.ht w ℓ)
     {j : ℕ} {st st' : DState n}
     (hI : SInv U w st0 (trav w st0 x y) (st0.pos (goalL w st0 x y)) j st)
-    (hm : moveRes U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st = .next st') :
+    (hm : moveRes U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st = .next st')
+    (hloss : ¬ BitLoss w st st') :
     SInv U w st0 (trav w st0 x y) (st0.pos (goalL w st0 x y)) (j + 1) st' := by
   set t := trav w st0 x y
   set goal := st0.pos (goalL w st0 x y)
@@ -413,11 +482,8 @@ theorem sinv_step (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y) (hp
   rcases hcr : crossing U w st t z with _ | st''
   · rw [hcr] at hm; cases hm
   rw [hcr] at hm
-  simp only at hm
-  by_cases hloss : BitLoss w st st''
-  · rw [if_pos hloss] at hm; cases hm
-  rw [if_neg hloss] at hm
-  cases hm
+  simp only [MRes.next.injEq] at hm
+  subst hm
   have hle : bitLen (st.ht w t) ≤ bitLen (st.ht w z) := by
     rw [show st.ht w t = st0.ht w t by simp [ht, hI.vt], show st.ht w z = st0.ht w z by simp [ht, hvz]]
     exact h.bitLen_met hxy hpos hz0 hlen1 hzt (by rw [← hcon]; exact hc)
@@ -433,11 +499,11 @@ theorem sinv_step (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y) (hp
 /-- The invariant along the sweep. -/
 theorem sinv_path (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y) (hpos : ∀ ℓ, 0 < st0.ht w ℓ)
     {j : ℕ} {st : DState n}
-    (hp : SweepPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st) :
+    (hp : NLPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st) :
     SInv U w st0 (trav w st0 x y) (st0.pos (goalL w st0 x y)) j st := by
   induction hp with
   | refl => exact sinv_start
-  | step _ hm ih => exact sinv_step h hxy hpos ih hm
+  | step _ hm hl ih => exact sinv_step h hxy hpos ih hm hl
 
 end Sweep
 
@@ -454,7 +520,7 @@ lemma moveRes_arrive_iff {t goal : Fin n} {st : DState n} :
   · intro h; by_contra hne; rw [if_neg hne] at h
     simp only at h
     split_ifs at h
-    · split at h <;> [cases h; split_ifs at h]
+    · split at h <;> cases h
   · intro h; rw [if_pos h]
 
 /-- At arrival, the passed labels are those strictly between `t` and `g` at the start, and `g`. -/
@@ -482,7 +548,7 @@ lemma passed_arrive {t g : Fin n} {j : ℕ} {st1 : DState n} (htg : t ≠ g)
 /-- **A completed sweep** (Lemma 5.6(d)), with all the facts used later. -/
 theorem sweep_complete (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y)
     (hpos : ∀ ℓ, 0 < st0.ht w ℓ) {j : ℕ} {st1 : DState n}
-    (hp : SweepPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st1)
+    (hp : NLPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st1)
     (harr : moveRes U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st1 = .arrive) :
     trav w st0 x y = x ∧ goalL w st0 x y = y ∧
     (∀ ℓ, LowerPrio w st0 ℓ y → st1.v ℓ = st0.v ℓ) ∧
@@ -583,10 +649,12 @@ a state `st0` with positive heights, let `t` be the traveller and `g` the goal l
 the sweep fails at once). Low = lower priority than `y`, high = higher priority than `y`.
 (a) Any two distinct low labels have contact `≤ 0`.
 (b) Every low label strictly between `t` and `g` has `c(t, z) ≤ 0`.
-(c) Along the sweep (`SweepPath`: `j` moves that neither fail nor interrupt), the vector of `t` and the
-vectors of the labels not yet passed keep their values from the start; in particular `t` passes a low label
-other than `g` only if their contact is `0` (the move is then an interchange).
-(d) If the sweep is completed, then `t = x`, only `y` and high labels change their vectors, the last change is
+(c) Until `t` meets `g`, or the sweep fails, or a crossing decreases a bit length (`NLPath`: `j` moves that
+do not fail and decrease no bit length), the vector of `t` and the vectors of the labels not yet passed keep
+their values from the start; in particular `t` passes a low label other than `g` only if their contact is `0`
+(the move is then an interchange).
+(d) If the sweep is completed and *unmarked* (no crossing of it decreases a bit length: an `NLPath` ending
+with the arrival of `t`), then `t = x`, only `y` and high labels change their vectors, the last change is
 `v_y ← v_y - c v_x` with `c = c(x, y)`, after which `c(x, y) = -c < 0` (when `(v_x, v_x) = 2`, which holds
 along every run, `norm_two_of_reach`); the slot order changes only by moving `x` from its slot to the slot
 just beyond `y`; and no priority changes. -/
@@ -598,7 +666,7 @@ theorem lemma_5_6 (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y)
     (∀ z, LowerPrio w st0 z y → Between st0 (trav w st0 x y) (goalL w st0 x y) z →
       st0.con U (trav w st0 x y) z ≤ 0) ∧
     -- (c)
-    (∀ j st, SweepPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st →
+    (∀ j st, NLPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st →
       st.v (trav w st0 x y) = st0.v (trav w st0 x y) ∧
       (∀ ℓ, ℓ ≠ trav w st0 x y → ¬ Passed st0 (trav w st0 x y) (st0.pos (goalL w st0 x y)) j ℓ →
         st.v ℓ = st0.v ℓ) ∧
@@ -609,7 +677,7 @@ theorem lemma_5_6 (h : Chosen U w st0 x y) (hxy : st0.ht w x ≠ st0.ht w y)
         st.con U (trav w st0 x y)
           (st.slot (nbSlot (st.pos (trav w st0 x y)) (st0.pos (goalL w st0 x y)))) = 0)) ∧
     -- (d)
-    (∀ j st1, SweepPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st1 →
+    (∀ j st1, NLPath U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st0 j st1 →
       moveRes U w (trav w st0 x y) (st0.pos (goalL w st0 x y)) st1 = .arrive →
       trav w st0 x y = x ∧
       (∀ ℓ, st1.v ℓ ≠ st0.v ℓ → ℓ = y ∨ LowerPrio w st0 y ℓ) ∧
