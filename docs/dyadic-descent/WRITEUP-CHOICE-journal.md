@@ -230,3 +230,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   rem_8_4 bound) + value/cost lemmas; PAPF adds the capped variant algorithm (correctness: good run never exceeds bound by
   rem_8_4) + its cost theorem. (iii) queued as PAPH after one finishes: fast-multiplication bill
   (e.g. (a+b)·log(a+b), Harvey–van der Hoeven model, a definition, not an axiom) and the Õ(n^23 λ^3) theorem.
+- 2026-12-18 PAPG interface fixed (HANDOFF in agents/PAPG.md): mulBill, descentC/descentVC/descentCapC/checkC + _val/_cost; descentBound = A n^9 Z^4 + B n^5 Z^2 (s+1); rem_8_4_cost goodBound C n^5 Z^3. Note: step 6 should use descentVC (V from kept contacts) + checkC V, else forming WᵀUW costs 16 n^11 Z^4. Forwarded to PAPF.
+- 2026-12-18 PAPG: all interface theorems proved; descentBound = 70000 n^9 Z^4 + 1700 n^5 Z^2 (s+1); capBound = 700 n^5 (Z+size K0+size n+3)^3 + 6n^2(s+1); rem_8_4_cost ≤ 17000 n^5 Z63^3; descentG_cost_le for any MonoBill. Next: runCheckC (per-row step 6), Index, CheckAxioms.
+- 2026-12-18 PAPG committed (16 headlines). checkC elimination charged by Plane.Bit.pivotBill (~n^11, not mulBill). Launching PAPH now (slot free): fast bill + descent under it; whole-algorithm Õ(n^23 λ^3) after PAPF.
