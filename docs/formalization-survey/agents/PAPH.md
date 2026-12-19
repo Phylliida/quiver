@@ -15,6 +15,41 @@ cites Ann. of Math. 193 (2021)). Õ(X) := C·X·(log₂(nλ)+1)^k, explicit C, k
   PAPF's `Paper/Time/` has no costed code yet (only values/correctness: Run, Correct*, …) ⇒ stopped, Phase 2
   waits. Resume from "Plan (Phase 2)" below.
 
+- 2026-12-18 (later): RESUMED for Phase 2 (main: PAPF done, commit 13a8cd27; `algMainCB mb`, CostGen.lean
+  `algCB_cost`/`algCB_cost_indef`/`componentsCB_cost`, `ndBill_mono_bill`, `psdBill_mono_bill`, CostRun2 `runCB_cost`,
+  `lam n β := Nat.size (n*(β+2))`, `Zrow_le`, `size_beta_le_lam`; Thm83.lean = mulBill instance). Target
+  `rem_8_4_fast`; then replace the fast-multiplication PENDING line in Paper/Main/Index.lean + Main/CheckAxioms.lean.
+
+- 2026-12-18: PHASE 2 DONE. `rem_8_4_fast` proved (axioms: propext, Classical.choice, Quot.sound). Own Index (57) /
+  CheckAxioms (23) updated; Transfer 115, FastAlg 321 lines. Main/Index.lean: import TimeFast.Index, docstring
+  (pending note replaced, TimeFast in per-section list), PENDING line → `#check @fastBill`, `#check @rem_8_4_fast`;
+  Main/CheckAxioms.lean: `#print axioms rem_8_4_fast`. `lake build QuiverMutation.Paper.Main.CheckAxioms
+  QuiverMutation.Paper.TimeFast.CheckAxioms` OK. ALL GOALS DONE.
+
+## Phase 2 design (2026-12-18, decided)
+- ndBill under fastBill: PAPF has only `ndBill_mono_bill` (pointwise) and `ndBill_le` (mulBill ≤ 2e12 n¹⁵λ³).
+  fastBill is not pointwise ≤ c·mulBill (log of large args). TRANSFER via φ(t) := 2t(⌊log₂t⌋+2) (`phiB`), `Tr x y :=
+  x ≤ φ y`: closure rules Tr.add (φ superadditive), Tr.mul_left/right (kφ(a) ≤ φ(ka)), Tr.refl (t ≤ φ t),
+  tr_fastBill (a,b ≥ 1: (a+b)(log(a+b)+1) ≤ 2ab(log(ab)+2)), tr_opB, tr_hvalStep; `tr_ndBill`: unfold all bills except
+  opB/hvalStep and run tactic `repeat' (first | refl(reducible) | tr_opB | tr_hvalStep | Tr.add | Tr.mul_left |
+  Tr.mul_right)` ⇒ ndBill fast ≤ φ(ndBill mul) ≤ φ(2e12 n¹⁵Λ³) ≤ 2.28e14 n¹⁵Λ³G (G = log₂(nΛ)+1). Same for psdBill.
+- Row: rowF n β := fastDescentBound n (Zrow) (size β) + checkBound n (size β+1+40n⁴Zrow²) ≤ 2.472e11 n²¹Λ³G
+  (fastDescentBound_lam + checkBound_lam, Zrow_le, size_beta_le_lam).
+- Mirror PAPF CostMain/Thm83: runF_cost (runCB_cost monoBill_fastBill), algF_cost_indef (n²²), algF_cost (leaf:
+  lam_leaf_le, (n+1)²² ≤ 2²²n²², Λ' ≤ 2Λ, G' ≤ 3G ⇒ n²³), componentsCB_cost with g k = C k²³ (Λ³G) global Λ, G;
+  nsplit_le. Headline `rem_8_4_fast` (conjunctions like thm_8_3). File plan: TimeFast/Transfer.lean, TimeFast/Main.lean.
+
+- DONE (build OK) `TimeFast/Transfer.lean`: phiB, Tr (+refl/add/mul_left/mul_right/le_right), tr_fastBill,
+  tr_opB, tr_hvalStep, macro tr_tac (ALL alternatives under `with_reducible`, else whnf timeout), `tr_ndBill`,
+  `tr_psdBill`. NEXT: `TimeFast/FastAlg.lean`: ndFast_le, psdFast_le, rowF + rowF_le, runF_cost, algF_cost_indef,
+  algF_cost, algMainF_cost, rem_8_4_fast.
+
+- DONE (build OK) `TimeFast/FastAlg.lean`: lgF, lgF_mono, log_bound, lgF_leaf, ndFast_le (2.32e14 n¹⁵λ³G),
+  psdFast_le (12544 n⁵λ²G), rowF + rowF_le (2.472e11 n²¹λ³G), runCheckFast_cost_le, arith_runF, arith_leafF,
+  runF_cost(_le) (2.33e14 n²²), algF_cost_indef (2.34e14 n²²λ³G), algF_cost (2.4e22 n²³λ³G), algMainF_cost
+  (2.5e22 n²³λ³G), `rem_8_4_fast` (4 conjuncts; (a) includes value iff MutationAcyclic). Paper claim CONFIRMED.
+  NEXT: own Index/CheckAxioms, Main/Index.lean + Main/CheckAxioms.lean PENDING line replacement.
+
 ## Plan (Phase 2, after PAPF's costed `algMainC mb` exists)
 0. Read PAPF HANDOFF: the form of the general-bill cost lemma for steps 1–5 (and components/leaf driver). Needed:
    `algMainC mb` with every product/division charged by `mb`, step 6 through a general-bill row run (PAPF can use

@@ -11,3 +11,13 @@ import QuiverMutation.Paper.TimeFast.Index
 #print axioms QuiverMutation.Paper.runCheckFast_cost
 #print axioms QuiverMutation.Paper.step6Fast_cost
 #print axioms QuiverMutation.Paper.step6Fast_lam
+#print axioms QuiverMutation.Paper.tr_ndBill
+#print axioms QuiverMutation.Paper.tr_psdBill
+#print axioms QuiverMutation.Paper.ndFast_le
+#print axioms QuiverMutation.Paper.psdFast_le
+#print axioms QuiverMutation.Paper.rowF_le
+#print axioms QuiverMutation.Paper.runF_cost_le
+#print axioms QuiverMutation.Paper.algF_cost_indef
+#print axioms QuiverMutation.Paper.algF_cost
+#print axioms QuiverMutation.Paper.algMainF_cost
+#print axioms QuiverMutation.Paper.rem_8_4_fast

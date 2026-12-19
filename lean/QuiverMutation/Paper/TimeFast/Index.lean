@@ -1,4 +1,4 @@
-import QuiverMutation.Paper.TimeFast.Step6
+import QuiverMutation.Paper.TimeFast.FastAlg
 
 /-!
 # Index of Paper/TimeFast — Remark 8.4, last claim (fast multiplication) — agent PAPH
@@ -7,8 +7,8 @@ Paper: "Recognizing mutation-acyclic quivers in polynomial time" (draft 4), Rema
 "Fast integer multiplication lowers the bound for the algorithm as stated to `Õ(n²³λ³)`."
 Cost model: PAPG's costed Algorithm 5.2 (`Paper/TimeD/`) with every multiplication and division charged by
 `fastBill a b = (a + b)(⌊log₂(a + b)⌋ + 1)` (Harvey–van der Hoeven, Ann. of Math. 193 (2021)) instead of the
-schoolbook `mulBill a b = a b`. `Õ(X)` means `C · X · (⌊log₂(nλ)⌋ + 1)^k` with explicit `C`, `k` (here `k = 1`).
-Phase 1 (descent and step 6) below; Phase 2 (all of Algorithm 8.1, leaf runs) PENDING on PAPF's `Paper/Time/`.
+schoolbook `mulBill a b = a b`. `Õ(X)` means `C · X · (⌊log₂(nλ)⌋ + 1)^k` with explicit `C`, `k` (here `k = 1`),
+`λ = lam n β = size (n(β + 2))`. The whole algorithm is PAPF's `algMainCB fastBill` (`Paper/Time/`).
 -/
 
 open QuiverMutation.Paper
@@ -33,3 +33,25 @@ open QuiverMutation.Paper
 -- `≤ 5·10¹¹ n²² λ³ (⌊log₂(nλ)⌋ + 1)`
 #check @step6Fast_cost
 #check @step6Fast_lam
+-- steps 1–5 and step 2's test: transfer of PAPF's schoolbook bills, `X(fastBill) ≤ φ(X(mulBill))`,
+-- `φ(t) = 2t(⌊log₂ t⌋ + 2)`; hence `ndBill fastBill ≤ 2.32·10¹⁴ n¹⁵λ³G`, `psdBill fastBill ≤ 12544 n⁵λ²G`
+-- (`G = ⌊log₂(nλ)⌋ + 1`)
+#check @phiB
+#check @tr_fastBill
+#check @tr_ndBill
+#check @tr_psdBill
+#check @ndFast_le
+#check @psdFast_le
+-- one row of step 6 (rows of `Zrow ≤ 29n⁴λ` bits): `≤ 2.472·10¹¹ n²¹λ³G`
+#check @rowF
+#check @rowF_le
+#check @runCheckFast_cost_le
+-- a run `≤ 2.33·10¹⁴ n²²λ³G`; Algorithm 8.1 on a connected quiver: `S` indefinite `≤ 2.34·10¹⁴ n²²λ³G`,
+-- every connected quiver (leaf runs of step 2) `≤ 2.4·10²² n²³λ³G`; every quiver `≤ 2.5·10²² n²³λ³G`
+#check @runF_cost
+#check @runF_cost_le
+#check @algF_cost_indef
+#check @algF_cost
+#check @algMainF_cost
+-- Remark 8.4, last claim: `Õ(n²³λ³)` (and `Õ(n²²λ³)` for connected input with `S` indefinite)
+#check @rem_8_4_fast

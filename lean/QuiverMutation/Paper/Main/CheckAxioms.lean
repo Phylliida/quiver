@@ -185,3 +185,4 @@ open QuiverMutation QuiverMutation.Paper
 #print axioms rem_8_4_cost
 #print axioms rem_8_4_capped
 #print axioms rem_8_4_capped_time
+#print axioms rem_8_4_fast

@@ -8,17 +8,19 @@ import QuiverMutation.Paper.Main.Intro
 import QuiverMutation.Paper.Main.Thm82
 import QuiverMutation.Paper.Remark84.Index
 import QuiverMutation.Paper.Time.Index
+import QuiverMutation.Paper.TimeFast.Index
 
 /-!
 # Global index: "Recognizing mutation-acyclic quivers in polynomial time" (2026-12-18)
 
 Every numbered statement and every claim of the text, in paper order, with its Lean name (namespace
 `QuiverMutation.Paper`). Axiom check: `Paper/Main/CheckAxioms.lean` (only `propext`, `Classical.choice`,
-`Quot.sound`). Per-section indices: `Paper/{Cert,Spectral,Order,Descent,Heights,Leaf,Remark84,Time,TimeD}/Index.lean`.
+`Quot.sound`). Per-section indices:
+`Paper/{Cert,Spectral,Order,Descent,Heights,Leaf,Remark84,Time,TimeD,TimeFast}/Index.lean`.
 
 Bit operations (Theorem 8.3, the bit bound of Theorem 1.1, the capped variant of Remark 8.4): `Paper/Time/Index.lean`
-(cost model: the `Costed` monad, schoolbook bill `mulBill`). Not formalized (pending): the fast-multiplication
-bound `Õ(n²³λ³)` of Remark 8.4. Statements without mathematical content:
+(cost model: the `Costed` monad, schoolbook bill `mulBill`); the fast-multiplication bound `Õ(n²³λ³)` of Remark 8.4:
+`Paper/TimeFast/Index.lean` (fast bill `fastBill`). Statements without mathematical content:
 Remark 7.4 (an alternative proof of Lemma 7.2), §8.4 (what has been checked by computer).
 -/
 
@@ -348,7 +350,11 @@ open QuiverMutation QuiverMutation.Paper
 #check @algCapC
 #check @rem_8_4_capped
 #check @rem_8_4_capped_time
--- Remark 8.4, `Õ(n²³λ³)` with fast multiplication: PENDING (PAPH)
+-- Remark 8.4, last claim: with fast multiplication (`fastBill a b = (a+b)(⌊log₂(a+b)⌋+1)`, Harvey–van der Hoeven)
+-- Algorithm 8.1 as stated (`algMainCB fastBill`, no cap) uses `≤ 2.5·10²²·n²³λ³(⌊log₂(nλ)⌋+1)` bit operations
+-- (`Õ(n²³λ³)`), `≤ 2.34·10¹⁴·n²²λ³(⌊log₂(nλ)⌋+1)` on a connected input with `S` indefinite (PAPH)
+#check @fastBill
+#check @rem_8_4_fast
 -- Remark 8.4, entry bound of the good run: the frame `(E', L')` of the proof of Theorem 6.3 (simple-root heights
 -- `≥ 𝓗^{2n+3}`, entries of `L'⁻¹` `≤ 𝓗^{2n+3}`); every vector `v` of the run (crossing candidates included) has
 -- `L'v` a positive real root of `E'` of height `≤ |w_j| ≤ 3𝓗^{4n+6}`, entries `≤ 3n𝓗^{4n+6}`, contacts
