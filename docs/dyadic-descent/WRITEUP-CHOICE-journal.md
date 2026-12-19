@@ -215,3 +215,12 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-18 PAPD: Alg 8.1 step 6 imprecision (rounded w_j may have zero entry; Alg 5.2 requires none). Paper fixed: run only for w_j with no zero entry. (H) rows have no zero entry (ψL, ψ>0, L columns nonzero... w = ψL entries = heights of e_ℓ images, positive).
 - 2026-12-18 PAPD committed 430b7833 (Thm 8.2 both branches, thm_1_1 correctness ∀ skew B, global index 166 checks, all standard axioms). Paper fixes: step 3 'no real root > 1 ⇒ no'; intro m=1 edge disappears. PENDING: Thm 8.3 cost (user's cost-model choice), Rem 8.4 entry bound (needs Heights to export the (E',L') frame + 2 bounds).
 - 2026-12-18 PAPE committed 94a6db06. Paper Rem 8.4: frame normalized w_j=ψL' (sign fix), entries ≤ 3𝓗^{4n+6} (sharp form, proved). ONLY PENDING: Thm 8.3 + Rem 8.4 cost claims (user's cost model). Agents: none running.
+- 2026-12-18 USER: "bit costed is fine" (Thm 8.3 in Plane/Bit Costed schoolbook model), "uncapped algorithm specifically
+  cause it's cleaner" (main theorem stays uncapped; Rem 8.4 variants stay remarks), "you can commit any/all drafts".
+  (I wrongly replied "No response requested" to that message; acting now.) Plan: commit quiver-writeups manuscript
+  drafts; fix main.tex date; launch Thm 8.3 Lean (split: steps 1–5 computable+cost / descent cost).
+- 2026-12-18 Committed drafts: quiver-writeups 87506d5 (final/ incl. old/draft1–4, draft4-pre-leaf; date → Draft 5).
+  Launching Thm 8.3 Lean as two agents: PAPG = computable Costed Alg 5.2 (= Step relation outcome) + per-run cost
+  (every input, Thm 5.8 sizes) + Rem 8.4(i) good-run cost; dir Paper/TimeD. PAPF = computable Costed steps 1–5 + leaf
+  loop + assembly (algC, correctness via per-input Choices C_B trick + thm_8_2) + Thm 8.3 + Thm 1.1 bit bound; dir
+  Paper/Time. Rem 8.4 (ii) abandon-variant and (iii) fast multiplication: ask user whether to keep in paper.
