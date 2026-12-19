@@ -144,4 +144,4 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 | PAPG | Thm 8.3 part: computable Costed Alg 5.2 + per-run cost + Rem 8.4(i) | `Paper/TimeD` | DONE |
 | PAPF | Thm 8.3: computable Costed steps 1–5, leaf loop, assembly, Thm 8.3, Thm 1.1 bit bound | `Paper/Time` | out of context; WIP 59926d50 |
 | PAPF2 | finish Thm 8.3 assembly (CostMain), thm_8_3, thm_1_1_time, capped variant, indexes | `Paper/Time` | DONE (13a8cd27) |
-| PAPH | Rem 8.4 (iii): fast-multiplication cost model + Õ(n²³λ³) for the uncapped algorithm | `Paper/TimeFast` | phase 1 DONE; phase 2 **RUNNING** |
+| PAPH | Rem 8.4 (iii): fast-multiplication cost model + Õ(n²³λ³) for the uncapped algorithm | `Paper/TimeFast` | DONE |
