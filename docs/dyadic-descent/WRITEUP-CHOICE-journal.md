@@ -466,3 +466,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover: p11_transjective.py ready (comparisons(B, order) → verdict True/False/None). Comparing vs exact TLP (n=4) and depth TLP (n=5).
 - p11_transjective n=4 exact: 60 wild inputs, 940 classes: 251 True=TLP, 655 False=nonTLP, 34 None (all TLP), 0 errors. n=5 depth 5 running.
 - TLP2 M2 reviewed: tlp_acyclic_iff (IsSkew, IsAcyclic; global h ∈ {0,1}), tearing form, online = lookahead for acyclic; 26/26 axioms clean. Committed. Prover: P11-TRANSJECTIVE.md written — reviewing next; n=5 transjective run in bg.
+- P11-TRANSJECTIVE read (structure); n=5 1,220 classes no wrong verdict. Recorded P10-RESULTS item 18 (computed; forcing step not line by line); open → 19.

@@ -186,7 +186,22 @@ missing argument; **[open]**.
    given variables (Cao–Li); plus our selection theorem for the reference seed with D < 0 < F. Numerical
    (`checks/p11_heights_check.py`): Perron order unique for each t and itself TLP; spread ≤ 1 in all checks: n = 4
    exact TLP (`tlp_rank4`), 80 wild inputs, 758 class × g checks; n = 5 depth-5 TLP, 30 inputs, 388 checks.
-18. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A, affine D
+18. **[computed; proof read for structure, forcing step not verified line by line] Transjective comparisons in the
+   wild case** (`P11-TRANSJECTIVE.md`, `checks/p11_transjective.py`, `comparisons`): with T the labels where the two
+   Perron kernel vectors have opposite signs (transjective) and R the rest (regular), heights relative to the
+   preprojective Perron order g: every TLP order has (1) p ∈ {0,1}, (2) p_r ≤ p_x for r ∈ R, x ∈ T, (3) p_x ≤ p_y for
+   x, y ∈ T whenever (cˢU⁻ᵀ)_yx > 0 for some 0 ≤ s < n (Y leads to X in the transjective component); conversely, if
+   p is constant on R, (1)–(3) suffice (the class is a section seed order), and the listed comparisons are exactly
+   the forced ones involving T. So TLP is decided in polynomial time when |R| ≤ 1; orders with unequal regular
+   heights stay undecided (verdict None). Read: (1)–(2) from item 17 applied to both Perron orders via the section
+   formula g_Σ = g + Δq_Σ (sink rerooting, exception exactly at X = P_k), the path criterion via χ(Y, τˢX) and
+   Cayley–Hamilton, the converse via section seed orders. The forcing of (3) (support-tilting completion on supp X,
+   block inversion (4), sweep to z → x) uses derived-category/AR facts, support tilting and Cao–Li, and was not
+   checked line by line. Numerical (`checks/p11_transjective_compare.py`), no wrong verdict: n = 4 against exact TLP,
+   60 wild inputs, 940 classes (251 True, all TLP; 655 False, none TLP; 34 None, all TLP); n = 5 against depth-5 TLP,
+   25 inputs, 1,220 classes (164 True, 1,045 False, 11 None; no True outside depth-TLP, no False inside it).
+19. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
+   heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
