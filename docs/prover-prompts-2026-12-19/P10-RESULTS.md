@@ -105,13 +105,15 @@ missing argument; **[open]**.
    sets on random words with backtracking: 2,542/2,542 steps agree in the set of classes, stalls and endpoint test
    (n = 4: 1,759 steps; n = 5: 783 steps; `checks/p10_projection_compare.py`). So the prefix state is (matrix, table)
    with a table from a finite set; what remains is quantifying over all words (the matrices are unbounded).
-11. **[checked in part] Weight-one pentagon comparison** (`P10-PROOF.md`, "Comparing the two routes through a
+11. **[checked] Weight-one pentagon comparison** (`P10-PROOF.md`, "Comparing the two routes through a
    weight-one pentagon"): for a → b of weight 1, the routes (a, b) and (b, a, b) + exchange of a, b reach the same
    matrix, and if both have lifts their endpoint sets M, N intersect, with M ∩ N = M ∩ {h₃ ≤ h₀ + 1} = N ∩ {h₂ ≥ h₁}.
    Independent brute force (`checks/p10_pentagon_check.py`): same matrix in all 1,200 cases (n = 3, 4, 5), and
    M ∩ N ≠ ∅ in all 1,131 cases where both routes have lifts; neither set contains the other in general (M ⊋ N in 136
-   cases, N ⊋ M in 334). The exact height formulas were read by hand but not recomputed independently (the prover
-   reports 6,035 checks). In the item 8(d) example the short route (1, 3) has two endpoint classes and the long route
+   cases, N ⊋ M in 334). Height formulas (signs s = 0 plus, 1 minus): short route (h₀ + s₁, h₁ + s₂), long route
+   (h₁ − 1 + s₁ + s₃, h₀ + s₂). Independent sign-tracked brute force written from the statement
+   (`checks/p10_pentagon_heights.py`), 1,144 cases with lifts on both routes (n = 3, 4, 5): heights → labelled endpoint
+   class is well defined and injective on both routes jointly, M ∩ N ≠ ∅, and both identities hold, with no failure. In the item 8(d) example the short route (1, 3) has two endpoint classes and the long route
    (3, 1, 3) one; only the extra short-route class continues at 0 to a linearly proper endpoint (exact). So route
    choice matters for lookahead TLP even between pentagon-equivalent words.
 12. **[open]** Polynomial recognition of TLP for n ≥ 5.
