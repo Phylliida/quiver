@@ -400,3 +400,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-20 prover claim (proof being written): pentagon common-continuation — if both routes realize a fixed suffix to an LP endpoint, some class in M∩N does. Testing numerically (p10_pentagon_suffix.py) while waiting.
 - common-continuation numerics: n=4 suffix ≤4: 51,005/51,005; n=5 suffix ≤3: 9,273/9,273. Prover wrote sink lemma + theorem; reviewing.
 - common-continuation theorem + sink lemma reviewed (hand) + numerics (60,278 suffix tests; 160/160 sinks). P10-RESULTS item 12; open → 13.
+- prefix counterexample to common continuation with prefix lifts: exact (all table entries). Guarded __main__ in p10_pentagon_check/suffix.py.

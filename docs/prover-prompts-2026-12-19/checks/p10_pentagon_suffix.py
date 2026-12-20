@@ -13,25 +13,26 @@ def realizes(Bt, c, w):
         st = {s for (B_, a_) in st for s in moves(B_, a_, k)}
         if not st: return False
     return any(lin_proper(*s) for s in st)
-seed, cnt, n, maxw = map(int, sys.argv[1:5]); rng = random.Random(seed)
-st = {'cases': 0, 'tests': 0, 'both_succeed': 0, 'common_ok': 0, 'FAIL': 0}
-while st['cases'] < cnt:
-    B = rand_acyclic(rng, n, wmax=rng.choice([1, 2]))
-    for _ in range(rng.randint(0, 5)): B = mut(B, rng.randrange(n))
-    pairs = [(a, b) for a in range(n) for b in range(n) if B[a][b] == 1]
-    Os = [O for O in itertools.permutations(range(n)) if tp_ok(B, list(O))]
-    if not pairs or not Os: continue
-    a, b = rng.choice(pairs); O = rng.choice(Os); alpha = orient(B, O)
-    S1 = run(B, alpha, (a, b)); S2 = run(B, alpha, (b, a, b))
-    if not S1 or not S2: continue
-    st['cases'] += 1
-    B1 = next(iter(S1))[0]
-    M = {c for _, c in S1}; N = {swap_cls(c, a, b) for _, c in S2}
-    for L in range(0, maxw + 1):
-        for w in itertools.product(range(n), repeat=L):
-            st['tests'] += 1
-            if any(realizes(B1, c, w) for c in M) and any(realizes(B1, c, w) for c in N):
-                st['both_succeed'] += 1
-                if any(realizes(B1, c, w) for c in M & N): st['common_ok'] += 1
-                else: st['FAIL'] += 1; print('FAIL', B, O, (a, b), w, flush=True)
-print(seed, n, maxw, st)
+if __name__ == '__main__':
+    seed, cnt, n, maxw = map(int, sys.argv[1:5]); rng = random.Random(seed)
+    st = {'cases': 0, 'tests': 0, 'both_succeed': 0, 'common_ok': 0, 'FAIL': 0}
+    while st['cases'] < cnt:
+        B = rand_acyclic(rng, n, wmax=rng.choice([1, 2]))
+        for _ in range(rng.randint(0, 5)): B = mut(B, rng.randrange(n))
+        pairs = [(a, b) for a in range(n) for b in range(n) if B[a][b] == 1]
+        Os = [O for O in itertools.permutations(range(n)) if tp_ok(B, list(O))]
+        if not pairs or not Os: continue
+        a, b = rng.choice(pairs); O = rng.choice(Os); alpha = orient(B, O)
+        S1 = run(B, alpha, (a, b)); S2 = run(B, alpha, (b, a, b))
+        if not S1 or not S2: continue
+        st['cases'] += 1
+        B1 = next(iter(S1))[0]
+        M = {c for _, c in S1}; N = {swap_cls(c, a, b) for _, c in S2}
+        for L in range(0, maxw + 1):
+            for w in itertools.product(range(n), repeat=L):
+                st['tests'] += 1
+                if any(realizes(B1, c, w) for c in M) and any(realizes(B1, c, w) for c in N):
+                    st['both_succeed'] += 1
+                    if any(realizes(B1, c, w) for c in M & N): st['common_ok'] += 1
+                    else: st['FAIL'] += 1; print('FAIL', B, O, (a, b), w, flush=True)
+    print(seed, n, maxw, st)

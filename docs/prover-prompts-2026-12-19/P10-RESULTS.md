@@ -127,6 +127,11 @@ missing argument; **[open]**.
    every random suffix (n = 4, length ≤ 4: 51,005/51,005; n = 5, length ≤ 3: 9,273/9,273;
    `checks/p10_pentagon_suffix.py`); sink-last seed order found for 160/160 sinks (n = 4, 5;
    `checks/p10_sink_last_check.py`).
+   **[checked] The fixed starting order is essential** (`P10-PROOF.md`, "A prefix can require different lifts"):
+   B = [[0,5,−3,3,1],[−5,0,2,0,−2],[3,−2,0,−1,1],[−3,0,1,0,0],[−1,2,−1,0,0]], order (2,0,4,1,3), prefix (4) (two
+   lifts), pentagon on a = 3, b = 2, suffix (4,1): the short route succeeds only after the minus prefix, the long route
+   only after the plus prefix, and no common endpoint class succeeds. Exact: mutation-acyclic ((4,3,2,3,4,3,2,3,1,3)
+   gives the stated acyclic quiver), windings, all cut sets of the table, success/failure of each class.
 13. **[open]** Polynomial recognition of TLP for n ≥ 5.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
