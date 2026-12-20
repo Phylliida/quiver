@@ -1,0 +1,49 @@
+# TLP1 journal
+
+## Goal
+Formalize the foundations of totally linearly proper (TLP) orders in `lean/QuiverMutation/TLP/` (namespace
+`QuiverMutation.TLP`). Mathematical source: `docs/prover-prompts-2026-12-19/P10-PROOF.md`, sections
+"The cyclic class", "Simultaneous properness (L2)", "A difference-inequality description …" and
+"A bounded table for the set of lifts of a prefix"; definitions in `docs/prover-prompts-2026-12-19/P10-TLP-ORDERS.md`
+§1; the original definitions are in Neville–Thomas `docs/papers/spth.tex` (Def 1.9, 1.15, Prop 1.18, Def 1.19, 1.23).
+Status of each result (all checked by hand and numerically): `docs/prover-prompts-2026-12-19/P10-RESULTS.md`,
+items 3, 5 (difference polytope) and 10.
+
+Milestones (in order; each headline unconditional apart from `IsSkew B` / `MutationAcyclic B`):
+- **M1 definitions** (`TLP/Defs.lean`): linear wiggles and wiggle equivalence of linear orders
+  (`Equiv.Perm (Fin n)` as in `COQ/`), conditions (+)_i / (−)_i, `LinProper`, the proper mutations μ_i^± on
+  linearly ordered matrices (well defined up to wiggles), `TLP` (NT Def 1.23: for every word, signs/wiggles may
+  depend on the whole word) and `TLPOnline` (signs chosen step by step). Prove TLP depends only on the wiggle class,
+  and `TLPOnline → TLP`. Cut degrees d ∈ {0,1}; wiggle class ↔ degree assignment.
+- **M2 cyclic class** (`TLP/Cyclic.lean`): `tlp_cyclic_totallyProper`: the cyclic closure of a TLP order is
+  `COQ.TotallyProper` (this is the missing proof of NT Prop 1.27). Reuse `COQ/TotallyProper.lean` (`fn_thm_14_3`,
+  `PMStep`, `IsProperAt`, `IsLinProperAt`, `WEquiv`) and FN Thm 2.14 if present in `COQ/`.
+- **M3 Theorem L2** (`TLP/L2.lean`): for mutation-acyclic B, every TLP class contains a tearing of a vertex-proper
+  cyclic ordering in the totally proper cyclic class (winding inequality 2w(C) + b(C) ≥ 1 for nonempty closed
+  walks; acyclic comparison graph). Uses `COQ.neville_thm_1_1`, `COQ.fn_thm_14_3`, chordless windings.
+- **M4 difference polytope** (`TLP/Polytope.lean`): the one-move degree rules; for a fixed word, the initial
+  height vectors realizing it with an LP endpoint are exactly the integral solutions of the shortest-path
+  difference system; TLP classes = {p : p_i − p_j ≤ D_ij}; closure under pointwise min/max (`tlp_inf`, `tlp_sup`).
+- **M5 forward update** (`TLP/Projection.lean`): the exact one-letter update of item 10 (stall criterion, update
+  formulas, normalization, endpoint test) and `tlp_iff_no_stall`: TLP ⇔ along every word the update never stalls
+  and the endpoint test passes.
+- `TLP/Index.lean` listing headlines; `TLP/CheckAxioms.lean`.
+
+## Rules
+Read `docs/formalization-survey/COMMON.md` fully first; it applies except: at most **two** agents run at a time (you
+and BM, which works in `lean/QuiverMutation/BarotMarsh/`). Additional:
+- Do not read conversation logs/transcripts or `*.output` files.
+- Think in short steps. After writing any file, check it is non-empty (`wc -l`) before building.
+- Toolchain: `export PATH=/home/bepis/math/.toolchains/lean-4.30.0-rc2-linux/bin:$PATH`; build with
+  `timeout 2400 lake build QuiverMutation.TLP.<File>` (background for long builds).
+- Never edit `lean/QuiverMutation/Spec/`, never run `scripts/spec_gate.sh`; do not touch the CollatzCycle WIP files
+  or `lean/scratch-*`.
+- If a milestone statement is false as written, stop and report with evidence (do not weaken silently).
+
+## Current state
+Not started.
+
+## Plan
+M1 → M5 in order. Report to the coordinator after each milestone.
+
+## Log

@@ -436,3 +436,12 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   key inequalities, NOT line by line. Re-running rank 5 with the tightened code (seed 77) → p10_affine_d_n5b.txt.
 - affine D rank-5 rerun with tightened code (seed 77): 874/874 agree (208 T, 666 F), no raises. Rank-6 run still going.
 - affine D rank 6: 786/786 (old code). Total 2,314/2,314. P10-RESULTS item 16 tagged [computed; proof read, not line by line]; open → 17.
+- 2026-12-20 Danielle: 'any more quiver theory we could formalize?' Surveying Lean gaps (QUEUE open rows, P10 TLP results, REPORT leftovers).
+- Formalization menu for Danielle (2026-12-20): Lean has nothing on NT linear orders/TLP (grep LinearlyProper/TLP: 0);
+  Surfaces/ has flip = mutation; FeST classification DONE; Barot–Marsh, maximal green sequences, cluster
+  categories/AR/tilting, Caldero–Chapoton: not in Lean. Proposed: A) P10 TLP results (A1 defs + cyclic-class + L2 +
+  difference polytope + forward update; A2 acyclic char + star 2^k+1 incl. NT Thm 5.2; A3 barrier examples; A4 rank ≤ 4;
+  A5 types A/D/Ã/D̃ on Surfaces/); B) Barot–Marsh, KACPAR, cluster categories, MGS (lit check); C) leftovers BN72b,
+  DWZ 4.15 D-form, MIRA2-S, cost work. Waiting for her pick.
+- 2026-12-20 Danielle: yes → launching TLP1 (A1) + BM (Barot–Marsh); TLP2 (A2) queued. Briefs agents/TLP1.md, agents/BM.md; QUEUE updated.
+- launched TLP1 (TLP/) and BM (BarotMarsh/), both Opus, background. 2/2 slots used. TLP2 waits for a free slot after TLP1 M1.

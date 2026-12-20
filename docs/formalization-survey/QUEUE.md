@@ -146,3 +146,10 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 | PAPF2 | finish Thm 8.3 assembly (CostMain), thm_8_3, thm_1_1_time, capped variant, indexes | `Paper/Time` | DONE (13a8cd27) |
 | PAPH | Rem 8.4 (iii): fast-multiplication cost model + Õ(n²³λ³) for the uncapped algorithm | `Paper/TimeFast` | DONE |
 | PAPU | switch Paper/Descent + downstream to the uninterrupted descent D′ (prover-output-1: U1, U2) | `Paper/**` | DONE (Descent 4874 l, new Roots.lean; 313 axiom checks standard) |
+
+## Batch 2026-12-20 (user: "yes" to A1 → A2 + Barot–Marsh; at most 2 Opus agents)
+| ID | item | dir | state |
+|---|---|---|---|
+| TLP1 | P10 foundations: NT definitions (wiggles, (±)_i, LP, μ^±, TLP lookahead/online), cyclic class (NT Prop 1.27 proof), Theorem L2, difference polytope + lattice, exact forward update (`agents/TLP1.md`) | `TLP/` | RUNNING |
+| BM | Barot–Marsh (arXiv:1112.2300) main theorem, quiver case: W(B) ≅ W(Δ) for B mutation-Dynkin (`agents/BM.md`) | `BarotMarsh/` | RUNNING |
+| TLP2 | queued after TLP1 M1: acyclic characterization (P10-RESULTS item 4, incl. NT Thm 5.2 propagation) + star 2^k+1 counterexample to NT Cor 1.31 (items 1–2) | `TLP/` | QUEUED |
