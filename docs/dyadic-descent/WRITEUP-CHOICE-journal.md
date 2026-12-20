@@ -412,3 +412,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   TLP order); (ii) type D criterion (punctured polygon, checks/p10_punctured.py, "All ranks of type D"). Not reviewed yet.
 - type D compare n=4: 316/316 agree (161 T, 155 F). Starting n=5 D.
 - type A prover impl: 954/954 (n=3,4,5). P10-RESULTS item 13 (type A) checked; open → 14. Type D n=5 run in progress.
+- 2026-12-20 prover: affine A criterion sketch (bridges, peripheral polygons; spread ≤ 1, peripheral ≤ bridge heights, equality within boundaries with ≥ 4 marks). No proof/code yet; prover still checking cases.
+- type D n=5 (15 quivers, depth 6): 346/346 agree (125 T, 221 F). Total type D 662/662. Reading the type D proof.
+- type D proof reviewed by hand (face chains, flips incl. folded, necessity cases, sufficiency); 662/662. P10-RESULTS item 14 checked; open → 15.

@@ -143,7 +143,18 @@ missing argument; **[open]**.
    from the statement (`checks/p10_typeA_check.py`) agrees with brute-force TLP on 511/511 classes (N = 5–8, up to
    rank 5); the prover's implementation including reconstruction agrees on 954/954 classes of random relabelled type A
    quivers of rank 3–5 (`checks/p10_polygon_compare.py`).
-14. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (type D claimed by the prover, being checked).
+14. **[checked] Type D in all ranks** (`P10-PROOF.md`, "All ranks of type D"; `checks/p10_punctured.py`,
+   `tlp_type_d`): punctured n-gon, peripheral arcs (a,b) with 2 ≤ b − a < n, radii (a, a+n) (two tags, incomparable at
+   equal coordinates), T(i,j) = (i+n, j+n), p(Tu) = p(u) + 1; every face x → y → z → x satisfies x ≤ y ≤ z ≤ Tx, and
+   TLP ⇔ p(u) − p(v) ≤ min{s : u ≤ Tˢv} for all pairs (s ∈ {0,1,2}); online strategy when it passes; reconstruction
+   O(n⁶). Hand-checked: the face chains (interval faces, ab → r_a → r_b → ab, the two-spoke 4-cycle and the folded
+   flip with x ≤ Tz ≤ Tx), necessity for two spokes (directed two-path through a sector base), two tags
+   (|Δ| ≤ 1), arcs via folding at a chosen vertex (disjoint ab, cd: fold at a gives p(ab) ≤ p(cd), fold at c gives
+   p(cd) ≤ p(ab) + 1), and sufficiency by the monotone periodic extension as in type A. Numerical: the prover's
+   implementation including reconstruction agrees with brute-force TLP on 662/662 classes of random relabelled type D
+   quivers (rank 4: 316, depth 7; rank 5: 346, depth 6; `checks/p10_punctured_compare.py`).
+15. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (types A and D done; affine A claimed by the prover,
+   no written proof yet).
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.
