@@ -495,3 +495,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover K example: proj/inj + translates of ⊥X∩Y⊥ miss the unique K = S₂ (regular). Checked: ⊥S₁ ⇔ K_0→K_1 iso, S₃^⊥ ⇔ K_3→K_4 iso (my first reading was wrong; resolution computation confirms prover); regularity numerics; uniqueness by Happel–Ringel (my class search finds non-Schur real roots too, as expected). Recorded; committed.
 - prover special case Y=τ²X ⇒ K=τX unique: proof read (AR formula, Coxeter duality signs, Happel–Ringel). Recorded under item 19; committed.
 - TLP3 M3 reviewed: tlp_rank4_iff (IsSkew, MutationAcyclic, n≤4; InLambda + two-letter words), _fpok, online=lookahead; 10 axiom checks clean; 4,086 lines. Committed.
+- TLPSURF2 progress: DMat (face-sum polyD; old backed up in lean/old/TLPSurf), DGeom, DQuad, DCompl, DFlip (dflip involution) — no headline yet; committing intermediate files as backup.

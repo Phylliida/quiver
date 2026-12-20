@@ -31,9 +31,38 @@ and TLP3, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-Not started (2026-12-20). Resume from TLPSURF.md's handoff.
+2026-12-20 session 1: `DMat.lean` rewritten (face-sum `polyD`, `Sits` with shifts `Sh n s` ∈ {0,n,2n,3n,4n},
+window `[0,5n)`; old ArrD version backed up in `lean/old/TLPSurf/DMat_ArrD.lean`). `DGeom.lean` (~430 l)
+builds: sits lemmas, `folded_rad`, `noncross_fin/spoke`, translations `edgeF/S_add/sub`, maximality
+`edge_of_free` (chords starting in `[n,4n)`), `exists_inner`, `spoke_tag`, `spoke_of_free`, `QuadD`,
+`exists_quad_per` (peripheral label at lift `+2n` has a quad, `x = ac` or `x = bd`, `d` may be `∞`).
+`DQuad.lean` (107 l, `exists_sector`), `DCompl.lean` (392 l: constraint lemmas, two-completion lemmas
+`compl_fin_ac/bd`, `compl_inf_ac/bd`, `compl_S2`, `compl_S1`), `DFlip.lean` (563 l: `FlipData`,
+`FlipData.isDTri`, `FlipData.eq`, per-configuration `flipData_fin_ac/bd`, `flipData_inf_ac/bd`,
+`flipData_S2`, `flipData_S1`, `exists_flipData` (n ≥ 2), `dflipArc`, `dflip`, `dflipArc_eq`,
+`isDTri_dflip`, `dflip_dflip`) build.
+**Next**: `DFaces.lean`: face uniqueness/locality and `polyD_dflip : polyD n (dflip n T k) = mutate k
+(polyD n T)` via `faceSet T' = faceSet T \ {F1,F2} ∪ {G1,G2}` (types Q) and the special S1/S2 change.
 
 ## Plan
 M2: DFace → flips (three types) with flip = mutation → gauges → sufficiency → necessity → `tlp_typeD_iff`. Then M3.
+
+**Design decisions (TLPSURF2, 2026-12-20).**
+- Lifted points in ℕ, translations by explicit `0, n, 2n` only (omega cannot do `s * n`); geometry is done
+  for chords with first endpoint `< 3n`, faces normalized to lowest vertex `< n`.
+- LChord `ℕ × Option ℕ` (`none` = puncture). `lift T x s` (existing): spoke `(a+s, none)` in spoke form,
+  else `(a+s, some (b+s))` (folded radius = base chord). `Sits T i c` := `c = lift (T i) 0 ∨ … n ∨ … 2n`.
+  `EdgeL T c` := side `(u, some (u+1))` ∨ `∃ i, Sits T i c`.
+- **Matrix = sum over faces** (textbook `B = Σ_Δ B^Δ`, avoids multiplicity issues of the Prop `ArrD`):
+  `IsFace T (u,v,w)`: `u < v < w` (`w = none` ok), three sides edges; `faceSet T` = faces with `u < n`
+  (box `range n × range 2n × (range 2n).insertNone`); face weight: arrows `uv → uw → vw → uv` between labels
+  sitting on the sides; `polyD T i j = Σ_F (w_F i j - w_F j i)`.
+- Flip: `flipD T k` := choice of `y ≠ T k` with `IsDTri (update T k y)`; uniqueness ⇒ `flip_flip`. Core
+  lemmas: (K1) every label has a quad `a<b<c<d` (`d` may be `∞`; peripheral: inner apex + minimal
+  containing edge, or spokes at both ends; spoke with ≥3 spokes: neighbouring spokes) or is a radius in
+  the 2-radius situation (S); (K2/K3) two completions: a valid arc compatible with all other labels is
+  `x` or `y`. Faces change locally: `faces T' = faces T - {F1,F2} + {G1,G2}`; local ind identity.
+- Gauge: face lemma `mD(T i, T j) = position value (0,0,1) + shift_j - shift_i` for sides of a face; the
+  dstep identity follows from face values in F1,F2,G1,G2.
 
 ## Log
