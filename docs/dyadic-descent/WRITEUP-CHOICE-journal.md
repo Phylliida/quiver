@@ -479,3 +479,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - word_test n=4: 5,328/5,328 incl. 1,680/1,680 on verdict-None orders. Recorded P10-RESULTS item 19; open → 20.
 - prover: occurrence elimination ((n+2)² bits summary; transitive close through slot before reuse) added to P11-REGULAR + p11_regular.py; claims same counts. Re-running both comparisons myself.
 - my rerun after elimination: 5,328/5,328 and 2,904/2,904 reproduced (outputs *_elim.txt; the bg wrapper exited 1 only because of a bad 'tail -1 f1 f2'). Item 19 updated; committed.
+- prover next target: relation on pairs of compatible regular variables (link connectedness ⇒ any start cluster containing the pair; reduce witnesses to comparisons via intermediates compatible with both). Waiting.
+- TLPSURF M1 reviewed: tlp_typeA_iff matches item 13 (lift form reduces to base pairs since mT = min over ℤ, mT_spec; p(Tx)=p(x)+1 shift-covariant), own coordinate model; 5 axiom checks clean. Committed.

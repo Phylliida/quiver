@@ -43,9 +43,38 @@ and TLP3, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, or the surface library forces a different model, stop and report with evidence.
 
 ## Current state
-Not started.
+2026-12-20: M1 in progress. Built: `Deg.lean` (dstep, exists_step, family_run/tlpOnline), `PolyGeom.lean`
+(chords, IsTri, apexes, Quad, flipD/flip, isTri_flip, eq_flipD_of_isTri, flip_flip), `PolyMat.lean` (ArrE, polyB,
+gref, arr_to/from_ac/bd neighbour lemmas, arr_update_ac). `PolyMut.lean` built (polyB_flip, dstep_gref_ac/bd, flip_cases). `PolyReach.lean` built (flipSeq, exists_insert(_list), exists_fan, fan_topological).
+`TypeASuff.lean`, `TypeA.lean` built: **`tlp_typeA_iff`, `tlpOnline_typeA`, `tlp_iff_tlpOnline_typeA` proved**,
+axioms [propext, Classical.choice, Quot.sound] (`CheckAxioms.lean`). M1 core DONE 2026-12-20.
+Next: `LiftSpec.lean` (mT = min{r : x ≤ T^r y} with T an Equiv.Perm of ℤ×ℤ and zpow), `Index.lean`, report M1,
+then M2 (type D).
 
 ## Plan
 M1 → M3 (→ M4).
 
+**M1 design (own coordinate model, not the `Surfaces/` gluings: the test is coordinate based).**
+- Polygon `N`, diagonals numbered pairs `(a,b) : ℕ × ℕ`, `a < b < N`; labelled triangulation
+  `T : Fin n → ℕ × ℕ` (`IsTri N T`: diagonals, injective, pairwise noncrossing, maximal).
+  `Edge T z` = side or diagonal of `T`. Arrows `Arr T x y` (three shapes: `ab→ac`, `ac→bc`, `bc→ab`,
+  third side an edge); `polyB N T i j = 1/-1/0`; `gref T i j = [ (T j).1 < (T i).1 ]` (lex cut degrees).
+  `mT N x y = 0 if x ≤ y, 1 if x ≤ T y = (y.2, y.1+N), else 2`.
+- General (`Deg.lean`): `dstep B k D s` (degrees after a move with sign s); one step from a totally proper
+  order with degrees `D` when `dstep` is `{0,1}` on new arrows (`exists_plusAt/minusAt`, `hasDeg_mutPlus/Minus`);
+  family lemma ⇒ `TLPOnline` + states along any word; LRun tracking lemma for necessity.
+- Geometry (`PolyGeom.lean`): inner/outer apex existence and uniqueness (from noncrossing + maximality).
+- Flip (`PolyFlip.lean`): config F (`T k = ac`, quad a<b<c<d → `bd`) / config R (`T k = bd` → `ac`);
+  flip is a triangulation, unique, involutive.
+- Matrix (`PolyMat.lean`): neighbours of `T k` are the quad sides; `polyB (flip) = mutate k polyB`;
+  gauge identity: `dstep (gref + δq) s = gref' + δ(update q k (q k + s + c))`, `c = 0` (F) / `-1` (R).
+- Reach (`PolyReach.lean`): insertion of a noncrossing diagonal keeping labels not crossing it
+  (flip the face at one end); fan at 0 reachable; fan has a topological order with `gref = 0`.
+- `TypeA.lean`: `phat y = max_i (p i - mT (T i) y)`; sufficiency via family; reference totally proper
+  order for every `T` (from the fan with p = 0); necessity by insertion (common end / disjoint / nested).
+
 ## Log
+- 2026-12-20: Deg, PolyGeom (503 l), PolyMat (294 l) build clean.
+- 2026-12-20: TypeA builds; M1 headline theorems proved.
+- 2026-12-20: PolyMut builds (indicator `ind` avoids Decidable-instance mismatch in `ite`; 25-case identity
+  via rcases + simp only, not simp_all).
