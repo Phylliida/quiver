@@ -397,3 +397,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-20 prover: weight-one pentagon comparison (end of P10-PROOF.md): for a→b weight 1, endpoint sets M of (a,b) and N of (b,a,b)+label exchange; if both nonempty, M∩N nonempty = M∩{h3≤h0+1} = N∩{h2≥h1}. Reviewing; plan independent check via Projection on random weight-1 pairs.
 - pentagon comparison: matrices 1,200/1,200, M∩N≠∅ 1,131/1,131 (n=3,4,5), example exact; height formulas hand-read only. P10-RESULTS item 11; open → 12.
 - pentagon height formulas: independent sign-tracked check 1,144/1,144 (map well-defined+injective, M∩N≠∅, both identities). Item 11 → checked. (Did not run prover's /tmp/p10_signed_pentagon.py.)
+- 2026-12-20 prover claim (proof being written): pentagon common-continuation — if both routes realize a fixed suffix to an LP endpoint, some class in M∩N does. Testing numerically (p10_pentagon_suffix.py) while waiting.
+- common-continuation numerics: n=4 suffix ≤4: 51,005/51,005; n=5 suffix ≤3: 9,273/9,273. Prover wrote sink lemma + theorem; reviewing.
+- common-continuation theorem + sink lemma reviewed (hand) + numerics (60,278 suffix tests; 160/160 sinks). P10-RESULTS item 12; open → 13.

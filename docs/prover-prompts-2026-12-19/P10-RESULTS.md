@@ -116,7 +116,18 @@ missing argument; **[open]**.
    class is well defined and injective on both routes jointly, M ∩ N ≠ ∅, and both identities hold, with no failure. In the item 8(d) example the short route (1, 3) has two endpoint classes and the long route
    (3, 1, 3) one; only the extra short-route class continues at 0 to a linearly proper endpoint (exact). So route
    choice matters for lookahead TLP even between pentagon-equivalent words.
-12. **[open]** Polynomial recognition of TLP for n ≥ 5.
+12. **[checked] Pentagon common continuation** (`P10-PROOF.md`, "Placing a sink last", "Common continuations"): if both
+   routes of a weight-one pentagon realize a fixed suffix to a linearly proper endpoint, one common endpoint (in M ∩ N)
+   does. Ingredients: (i) sink lemma: every sink b of a mutation-acyclic matrix is last in some TLP seed order (re-root
+   at initial sinks; while c_b > 0 the right Euler dual d is nonnegative and moves by s_k, and one round acts by
+   −E⁻¹Eᵀ, giving d = −f ≤ 0, a contradiction; so c_b turns negative); (ii) in the only bad case, short pair (1,2) and
+   long pair (0,1), b is a sink (an out-arrow b → u would close a directed triangle u → b → a → u with all arrows
+   forward before the last short move); (iii) the suffix-realizing classes form a difference polytope, so (1,1) passes
+   all bounds once the sink-last order witnesses central difference 0. Hand-checked. Numerical: common continuation on
+   every random suffix (n = 4, length ≤ 4: 51,005/51,005; n = 5, length ≤ 3: 9,273/9,273;
+   `checks/p10_pentagon_suffix.py`); sink-last seed order found for 160/160 sinks (n = 4, 5;
+   `checks/p10_sink_last_check.py`).
+13. **[open]** Polynomial recognition of TLP for n ≥ 5.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

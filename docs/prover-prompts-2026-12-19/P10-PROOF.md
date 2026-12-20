@@ -450,4 +450,61 @@ Finally, if some pair in $M$ misses the bound $h_3\le h_0+1$, then $h_1=h_2=h_0+
 
 The height pairs can also be read directly from the mutation signs. Put $s_i=0$ for plus and $s_i=1$ for minus at the $i$-th letter of the chosen route. The short route gives $(h_0+s_1,h_1+s_2)$. Each step backwards with formal minus adds $s_i-1$ to the replaced height, so the long route gives $(h_1-1+s_1+s_3,h_0+s_2)$ after the period shift. Thus a short lift has an endpoint outside the intersection precisely when $a\to b$ is initially cut and the second sign is minus. A long lift has an endpoint outside the intersection precisely when its first and third signs are both plus. These statements concern height pairs, hence also endpoint classes if there is an exterior vertex in the component.
 
+### Placing a sink last
+
+**Lemma.** For any sink $b$ of a mutation-acyclic matrix there is a TLP seed order placing $b$ last.
+
+**Proof.** Use a word $W$ from an acyclic initial quiver to the given matrix. Write $E$ for the initial Euler matrix, $C$ for the c-matrix and $G=C^T E C$ for its Gram matrix. We use the noncrossing order and its sign rules as in the acyclic proposition above. All columns are primitive since the signed updates are unimodular. Throughout this proof labels are retained when reordering.
+
+We give the change of initial seed explicitly. The calculation parallels the frame reflection in [the proof of P9](P9-PROOF.md). Reverse an initial sink $k$, then follow the letter $k$ and the old word, giving the same final exchange matrix. Set $e=e_k$ and $s x=x-(e^T(E+E^T)x)e$. The new initial Euler matrix is $E'=s^TEs$ by multiplication, with $s^2=I$. The new c-matrix at each corresponding prefix is $sC$ except when some $c_i=-e$. In this exceptional case it is $C$ with just that column replaced by $e$.
+
+To check the exception, when $c_i=-e$, every other column has $k$-coordinate zero. For a column $j$ before $i$ this follows from $0=G_{ij}=-(c_j)_k$. Later columns are negative and $G_{ij}=-(c_j)_k\le0$, giving the same conclusion. In particular $i$ can be placed last. In exchange entries at the current seed, writing $a_j$ for the sum of the other coordinates of $c_j$ weighted by their initial incidences with $k$, we have $b_{ij}=a_j$ in this case and $b_{ij}=-a_j$ when $c_i=e$. This follows from $B=G^T-G$.
+
+Induct on the old word to verify the change formula. At the empty prefix, mutation of the new initial source $k$ gives $sI$. In an ordinary step at $l$ with $c_l\ne e$, the two signs agree since $s$ changes only coordinate $k$ and both columns have one sign. Thus the two updates intertwine by $s$. A new column $-e$ at $j\ne l$ could arise only by adding a positive multiple of $c_l$ to $c_j$. The exceptional observation after this step gives $(c_l)_k=0$. Sign coherence of the old $c_j$ then forces $c_l$ positive. Thus $b_{lj}>0$ before the step, giving $j\to l$ afterwards, impossible since the new $j$ can be placed last and both new columns are negative.
+
+If $c_l=e$, the old update at $l$ creates the exception. For $j\ne l$ the zero-coordinate observation gives $(c_j)_k=-[b_{lj}]_+$. Hence $(s c_j)_k=-(c_j)_k+a_j=[-b_{lj}]_+$. The update at the new column $-e$ subtracts exactly this from the $k$-coordinate. Thus the two updated matrices agree except for opposite signs at $l$, as claimed. The reverse transition follows by involutivity. Finally, while $c_i=-e$, a step at $l\ne i$ keeps that column fixed in both updates. Indeed $b_{li}=-a_l$ has sign opposite to $c_l$ or is zero. The other columns keep coordinate $k$ zero. This completes the induction.
+
+Let $d=E^{-T}C^{-T}e_b$ and $f=E^{-1}C^{-T}e_b$ be the right and left Euler duals. Whenever $c_b$ is positive, both $d$ and $f$ are nonzero and nonnegative. For $f=C G^{-1}e_b$, this follows by back substitution on the positive block, whose strict upper triangle is nonpositive. For $d=C G^{-T}e_b$, forward substitution starts at $b$ with coefficient one. The later positive columns have coefficient zero since $G_{bj}\ge0$ by the sink property and $G_{bj}\le0$ within the same sign. The later negative columns have nonpositive coefficients, inductively using $G_{bj}\ge0$ and the nonpositive off-diagonal entries within the negative block. This proves the assertion.
+
+Reverse the initial sinks in reverse topological order, re-rooting the word as above. While $c_b$ is positive, the vector $d$ changes to $s d$. This follows immediately in the ordinary case. In the exceptional case $i\ne b$, the row $e_b^T C^{-1}$ vanishes in coordinate $k$ since $c_i=-e_k$. Changing the sign of column $i$ preserves that row, which is also fixed by right multiplication by $s$. Thus $E'=s^TEs$ gives the same transformation of $d$.
+
+One full round acts by $-E^{-1}E^T$ in the original topological numbering. Indeed each reflection changes only its own coordinate. In reverse order the coordinates already updated give the strictly upper triangular terms of $E$ and the others give the strictly lower triangular terms of $E^T$, so input $x$ and output $y$ satisfy $Ey=-E^Tx$. If $c_b$ stayed positive, the final right dual would therefore be $-f$, contradicting nonnegativity. At a stage with $c_b$ negative every incoming arrow at $b$ is forward by the sign rules. Move $b$ to the end by wiggles and apply seed propagation. $\square$
+
+### Common continuations
+
+**Theorem.** Fix any suffix in the matched labels, requiring linear properness at its end. If each pentagon route admits the suffix starting at the given order, the two routes have a common endpoint from which one and the same lift realizes the suffix.
+
+**Proof.** Translate to $h_0=0$. Take successful pairs on the two routes. If either pair belongs to the intersection, use that pair. Otherwise the short pair is $(1,2)$ and $h_1=1$. The long pair has $h_2<1$, so it is $(0,0)$ or $(0,1)$ by the sign formulas and the central comparison. The pair $(1,1)$ belongs to the intersection by the lowering argument. The difference-inequality description for the suffix gives upper bounds on pairwise differences among the exterior potentials and the two heights $h_2,h_3$. The pair $(1,1)$ satisfies the bounds involving exterior potentials since each coordinate lies between the two successful values and the exterior potentials agree. It suffices to witness central difference zero, allowing arbitrary exterior potentials for that witness. A long pair $(0,0)$ already does so.
+
+Suppose the long pair is $(0,1)$. In the matched matrix the central arrow is $a\to b$, cut at both successful pairs. We claim $b$ is a sink. If $b\to u$ for an exterior $u$, this arrow must be cut at $(0,1)$, since increasing the two heights by one lowers its degree by one. Hence $a,u$ are nonadjacent, as the triangle winding excludes two successive cuts. Just before the final mutation of the short route, the vertices form a directed triangle $u\to b\to a\to u$. This follows by undoing $b$ on the path $a\to b\to u$. Both short moves used minus. The first move reverses the initial cut $a\to b$ to a forward arrow and puts every new outgoing arrow of $a$ forward. The second requires every incoming arrow of $b$ forward. All three arrows in the intermediate triangle would therefore be forward, a contradiction.
+
+By the lemma, the matched matrix has a TLP order with $b$ last. This order admits the chosen suffix and witnesses central difference zero. Thus $(1,1)$ satisfies the remaining bounds, as required. $\square$
+
 For the preceding five-vertex example with cuts $1\to2,1\to3$, take $a=1,b=3$. Use $h_0=0,h_1=1$ and all exterior potentials zero. The short route gives $(1,1)$ and $(1,2)$. The long route gives only $(1,1)$. This follows from the two displays and the exterior intervals. Exchanging the centers on the long route matches the matrices, while the excluded pair $(1,2)$ is the lift on the short route that can continue at 0 to a linearly proper endpoint.
+
+### A prefix can require different lifts for the two routes
+
+**Proposition.** A single optional letter before the pentagon suffices to give a counterexample to the common-continuation statement with an arbitrary set of prefix lifts.
+
+**Proof.** Start in order $(2,0,4,1,3)$ on
+
+$$ B=\begin{pmatrix}
+0&5&-3&3&1\\
+-5&0&2&0&-2\\
+3&-2&0&-1&1\\
+-3&0&1&0&0\\
+-1&2&-1&0&0
+\end{pmatrix}. $$
+
+The word $(4,3,2,3,4,3,2,3,1,3)$ gives the acyclic arrows $01,02,04,14,23,34$ of weights $1,1,1,2,1,1$ respectively, writing $ij$ for $i\to j$. The starting cuts $12,32$ give the prescribed windings. Indeed the chordless cycles are the triangles on $012,014,023,024,124$. The cuts also give linear properness.
+
+Take prefix $(4)$ and then the pentagon on $a=3,b=2$. The matrix after the prefix has arrows $01,03,14,20,32,40,42$ of weights $7,3,2,3,1,1,1$. Write $M$ for $(3,2)$ and $N$ for $(2,3,2)$ followed by exchanging 2 and 3. The matched matrix has arrows $01,14,24,30,32,40,43$ of weights $7,2,1,3,1,1,1$. Use suffix $(4,1)$. The complete sets of reachable cut sets at the matched matrix are given below. Each entry in bold admits the suffix with a linearly proper endpoint.
+
+| Prefix sign | After prefix | After $M$ | After $N$ |
+|---|---|---|---|
+| Plus | $\{32,40,42\}$ | $\{40,43\}$ | $\{40,43\}$, $\{24,30,40\}$, **$\{30,32,40\}$** |
+| Minus | $\{14,32\}$ | $\{14,24\}$, **$\{14,32\}$** | $\{14,24\}$ |
+
+These entries follow by the degree update. For additional detail, after the first step of $M$ the two rows have $\{40,42\}$ and $\{14\}$ respectively. The first two steps of $N$ give $\{40\}$ then $\{40\}$ or $\{32,40\}$ in the plus row, and $\{14,24\}$ then $\{14,24\}$ or $\{14,24,32\}$ in the minus row, before the final move and exchange.
+
+At the matched matrix either $\{40,43\}$ or $\{14,24\}$ gives just $\{03,20,43\}$ after the suffix, with consecutive cuts at 0. The set $\{24,30,40\}$ stalls at 4. From $\{30,32,40\}$ one can finish with $\{20,31\}$ and from $\{14,32\}$ with $\{03,42,43\}$. Thus the two words each succeed. The successful short route requires the minus prefix and the successful long route requires the plus prefix. Every endpoint class common to the two routes fails on the suffix. $\square$
