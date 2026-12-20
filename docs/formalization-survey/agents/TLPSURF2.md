@@ -1,4 +1,4 @@
-# TLPSURF2 journal (successor of TLPSURF: type D, then affine A)
+# TLPSURF2 journal (successor of TLPSURF: type D, then affine A) — also the journal of successor TLPSURF3
 
 ## Goal
 Continue the formalization in `lean/QuiverMutation/TLPSurf/` started by TLPSURF. Type A (M1) is done and committed
@@ -31,33 +31,39 @@ and TLP3, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-2026-12-20 session 1: `DMat.lean` rewritten (face-sum `polyD`, `Sits` with shifts `Sh n s` ∈ {0,n,2n,3n,4n},
-window `[0,5n)`; old ArrD version backed up in `lean/old/TLPSurf/DMat_ArrD.lean`). `DGeom.lean` (~430 l)
-builds: sits lemmas, `folded_rad`, `noncross_fin/spoke`, translations `edgeF/S_add/sub`, maximality
-`edge_of_free` (chords starting in `[n,4n)`), `exists_inner`, `spoke_tag`, `spoke_of_free`, `QuadD`,
-`exists_quad_per` (peripheral label at lift `+2n` has a quad, `x = ac` or `x = bd`, `d` may be `∞`).
-`DQuad.lean` (107 l, `exists_sector`), `DCompl.lean` (392 l: constraint lemmas, two-completion lemmas
-`compl_fin_ac/bd`, `compl_inf_ac/bd`, `compl_S2`, `compl_S1`), `DFlip.lean` (563 l: `FlipData`,
-`FlipData.isDTri`, `FlipData.eq`, per-configuration `flipData_fin_ac/bd`, `flipData_inf_ac/bd`,
-`flipData_S2`, `flipData_S1`, `exists_flipData` (n ≥ 2), `dflipArc`, `dflip`, `dflipArc_eq`,
-`isDTri_dflip`, `dflip_dflip`) build.
-`DFaces.lean` (~330 l) builds: `fadd`, `sits_add`, `edgeL_add`, `isFace_add`, `fw_add`, `fadd_mul_iff`,
-`normT`, `normF`, `normF_mem`, `eq_normF`, `isFace_fadd_of_mem`, `face_ac`, `face_bd` (faces on the
-diagonals of a quad).
-`DMut.lean` (~560 l) builds: `quad_ind_identity`, `sum_surgery`, `KSide`, `sits_inj`, `sits_congr`,
-`transfer`, `polyD_split`, `rem_k`, **`polyD_flip_of_local`** (abstract flip = mutation from local face
-contributions), `lift_add`, `kside_shift`, `sits_sub`, `sum_two_faces`, `sits_two`, `sits_same`,
-`one_of_five`, `qF1/qF2/qG1/qG2`, `local_quad`, **`polyD_update_ac`** (flip of the diagonal `ac` of a quad,
-`d` finite or `∞`, is the mutation).
-`DMutS.lean` (~600 l) builds: `NoRad`, `transfer_rad`, `polyD_flip_of_split`, `face_base`,
-`sum_one_face`, `sF/sG1/sG2`, `local_S1`, **`polyD_dflip_S1`** (flipping a folded radius is the mutation).
-`DFlipMut.lean` (~220 l) builds: `folded_iff_per`, `not_folded_of_tag`, `quadD_update`,
-`flipData_back`, `update_back`, **`polyD_dflip`** (every flip is the mutation; axioms [propext,
-Classical.choice, Quot.sound], in `CheckAxioms.lean`). FLIP = MUTATION DONE (2026-12-20).
-**Next (gauge + sufficiency)**: `DGauge.lean`: `mD n x y` (0/1/2: `x ≤ y`, `x ≤ Ty`, else; tagged order:
-equal coordinates with different tags incomparable); face lemma (sides of a face in arrow position:
-`mD = pos value + shift_j - shift_i`); `dstep` identity for each flip (via the four faces); then `DSuff`
-(p̂ over DArcs with shifts, family over `{T // IsDTri n T}` with `dflip`, `family_tlpOnline`).
+2026-12-20, end of session 1 (TLPSURF2). Everything below builds; no sorry/axioms; `CheckAxioms.lean`
+prints [propext, Classical.choice, Quot.sound] for `isDTri_dflip`, `dflip_dflip`, `polyD_dflip`.
+Files (lines): DMat 115 (face-sum `polyD`, `Sh`, `Sits`, `EdgeL`, `IsFace`, `faceSet`, `fw`), DGeom 438,
+DQuad 107, DCompl 392, DFlip 563, DFaces 331, DMut 577, DMutS 577, DFlipMut 221, DGauge 63 (`mD`, `cnt`,
+`cnt_cases`, `mD_nonneg/le_two/self`, `mD_eq`); Index/CheckAxioms updated (Index has an `example` for
+the D flip results). Old ArrD-based DMat backed up in `lean/old/TLPSurf/DMat_ArrD.lean`.
+**DONE for M2**: model, flips (`dflip`, `isDTri_dflip`, `dflip_dflip`, uniqueness `FlipData.eq`),
+**flip = mutation `polyD_dflip`** (all 6 configurations).
+**EXACT NEXT STEP**: in `DGauge.lean`, the face lemma `face_mD`: for `IsFace n T (u,v,w)` and labels
+`i, j` sitting (shifts `si, sj ∈ Sh`) on sides in arrow position 12 / 23 / 31, `mD n (T i) (T j) =
+v + cnt n sj - cnt n si` with `v = 0, 0, 1` (use `mD_eq`; side coordinates `(u,v)`, `(u,w*)`, `(v,w*)`,
+`w* = w` or `u+n`/`v+n` at ∞; distinct numbered coordinates: sides of a face are never translates —
+needs: finite edges have length ≤ n, length n only for base chords (folded), no spoke faces with
+`v = u+n`). Then the local neighbour formula `polyD T i k = ind PA + ind PC - ind PB - ind PD` for
+config ac (extract from the `hBk` step of `polyD_flip_of_local` / `hL` in `polyD_update_ac`; config bd
+by negation via `dflip_dflip`), then the dstep identities, then `DSuff`.
+
+**Next (gauge + sufficiency), detailed plan** (`DGauge.lean`, `DSuff.lean`):
+- `mD n x y := if x.a ≤ y.a ∧ x.b ≤ y.b ∧ (x.a = y.a ∧ x.b = y.b → x.t = y.t) then 0 else if
+  x.a ≤ y.a + n ∧ x.b ≤ y.b + n then 1 else 2` (= min {r : x ≤ T^r y} for numbered arcs, tags
+  incomparable at equal coordinates). Shift count `cnt s` (0..4 for s ∈ Sh).
+- Coordinates of a lift: `(T i).a + s, (T i).b + s` (spokes: `(u, u+n)`). Face lemma: for a face
+  `(u,v,w)` the side coordinates `s1=(u,v)`, `s2=(u,w*)`, `s3=(v,w*)` (`w* = w`, or `u+n`/`v+n` for ∞)
+  satisfy `s1 ≤ s2 ≤ s3 ≤ T s1`; for i→j in position 12/23/31: `mD(Ti,Tj) = v + cnt sj - cnt si`,
+  `v = 0/0/1` (coordinates distinct, so tags irrelevant).
+- Gauge (dstep) per config via position values: new arrows `ab→ad` (0=0+0), `cd→bc` (1=1+0); reversed:
+  `v_G(Y→J) = 1 - v_F(J→X)`, `v_G(I→Y) = -v_F(X→I)`; sign `s = P(Y) - P(X)` with a lift `Y` of the
+  new arc in `[X, TX]` (`P = p̂ + cnt`): ac: Y = bd; bd: Y = T(ac); S1: Y = spoke lift; S2: Y = T(other tag).
+  Neighbour signs from the local formula `polyD T i k = ind PA + ind PC - ind PB - ind PD` (extract
+  from `polyD_flip_of_local`'s `hBk`).
+- `phatD T₀ p x = sup_i (p i - mD (T₀ i) x)`; monotone along lifts (`p̂ x + cnt s ≤ p̂ y + cnt t` when
+  `x+s ≤ y+t`), `≤ +1` under `T`; `= p` on `T₀` when the test passes. Family over `{T // IsDTri n T}`
+  with `dflip` (`polyD_dflip`), `family_tlpOnline`.
 
 ## Plan
 M2: DFace → flips (three types) with flip = mutation → gauges → sufficiency → necessity → `tlp_typeD_iff`. Then M3.
@@ -81,5 +87,8 @@ M2: DFace → flips (three types) with flip = mutation → gauges → sufficienc
   dstep identity follows from face values in F1,F2,G1,G2.
 
 ## Log
+- 2026-12-20 (end of session 1): DGauge started (`mD`, `mD_eq`); Index/CheckAxioms updated;
+  final report sent. Remaining for M2: gauge, sufficiency (p̂ family), reference order (folded fan
+  reachability), necessity (folding constructions), `tlp_typeD_iff`; M3 not started.
 - 2026-12-20: DMat (face sum), DGeom, DQuad, DCompl, DFlip, DFaces, DMut, DMutS, DFlipMut build;
   `polyD_dflip` proved (flip = mutation for all labels of every tagged triangulation, n ≥ 2).

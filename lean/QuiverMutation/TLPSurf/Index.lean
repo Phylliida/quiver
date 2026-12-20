@@ -1,5 +1,6 @@
 import QuiverMutation.TLPSurf.TypeA
 import QuiverMutation.TLPSurf.LiftSpec
+import QuiverMutation.TLPSurf.DGauge
 
 /-!
 # TLPSURF: TLP criteria for surface-type mutation classes (index)
@@ -19,6 +20,11 @@ change by formal plus/minus); `exists_insert(_list)` (insertion of chords by fli
 
 **M1 (`TypeASuff`, `TypeA`, `LiftSpec`)**: `mT` (`= min {r : x ≤ T^r y}`, `mT_spec`), `phat`,
 `exists_ref`, `test_of_tlp`, **`tlp_typeA_iff`**, **`tlpOnline_typeA`**, `tlp_iff_tlpOnline_typeA`.
+
+**M2 type D, in progress (`DModel`, `DMat`, `DGeom`, `DQuad`, `DCompl`, `DFlip`, `DFaces`, `DMut`,
+`DMutS`, `DFlipMut`, `DGauge`)**: tagged triangulations `IsDTri n T` of the once-punctured `n`-gon in
+periodic coordinates; `polyD n T` (sum over faces); flips `dflip` with `isDTri_dflip`, `dflip_dflip`
+and **`polyD_dflip`** (every flip is the mutation); the bound `mD` (`mD_eq`).
 -/
 
 namespace QuiverMutation.TLP.Polygon
@@ -51,3 +57,15 @@ example {T : Fin n → ℕ × ℕ} (hT : IsTri N T) (k : Fin n) :
     polyB N (flip N T k) = mutate k (polyB N T) := polyB_flip hT k
 
 end QuiverMutation.TLP.Polygon
+
+namespace QuiverMutation.TLP.Punctured
+
+open QuiverMutation
+
+/-- M2 (in progress): flips of tagged triangulations are mutations. -/
+example {n m : ℕ} {T : Fin m → DArc} (hT : IsDTri n T) (hn : 2 ≤ n) (k : Fin m) :
+    IsDTri n (dflip n T k) ∧ dflip n (dflip n T k) k = T ∧
+      polyD n (dflip n T k) = mutate k (polyD n T) :=
+  ⟨isDTri_dflip hT hn k, dflip_dflip hT hn k, polyD_dflip hT hn k⟩
+
+end QuiverMutation.TLP.Punctured
