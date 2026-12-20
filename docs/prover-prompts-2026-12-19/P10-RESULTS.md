@@ -33,8 +33,23 @@ missing argument; **[open]**.
    vertex shortens the obstruction; length 2 violates linear properness. Hand-checked; exact data: 40/40 (n = 4,
    depth 5) and 15/15 (n = 5, depth 4) acyclic quivers with TLP(d) equal to the tearings (`checks/p10_acyc*.txt`).
    This also gives a linear-time test for acyclic B.
-5. **[open] Question Q** (polynomial test and exact set for general mutation-acyclic B). "Prescribed windings and no
-   consecutive backward arrows" is not sufficient (tree 3 → 1 ⇒ 2 ⇒ 0, order 0 ≺ 1 ≺ 2 ≺ 3).
+5. **Question Q** (general mutation-acyclic B). "Prescribed windings and no consecutive backward arrows" is not
+   sufficient (tree 3 → 1 ⇒ 2 ⇒ 0, order 0 ≺ 1 ≺ 2 ≺ 3).
+   * **[checked] Difference polytope** (`P10-PROOF.md`, "A difference-inequality description"): fix a reference order
+     in the totally proper cyclic class with degrees g; every order of the class has degrees g_ij + p_j − p_i, and
+     the TLP classes are exactly the integral p with p_i − p_j ≤ D_ij, where D_ij = min over words of the shortest-
+     path bounds of a difference-constraint system along the word; at most n(n − 1) words suffice. Hand-checked;
+     consequence "TLP classes closed under pointwise min/max of potentials" held on 40 random inputs, 18,540 pairs
+     (`checks/p10_lattice_check.py`). So the TLP classes form a distributive lattice.
+   * **[open]** Computing the table D (bounding the lengths of the n(n − 1) words) in polynomial time.
+   * **[checked] Seed orders are not enough.** A: 0 → 1 → 2, 0 → 2 (weights 2), B = μ_0μ_1A: 0 →(2) 1 →(10) 2 →(6) 0.
+     The class of 1, 2, 0 is TLP but is not the noncrossing order of any seed reached from an acyclic initial seed
+     (`P10-PROOF.md`, last section: unique reduced path from acyclic seeds, sign dominance (p, q, −r) along source
+     steps). Exact: TLP up to depth 12 = 3 classes, seed orders (words ≤ 10) = 2 classes, missing exactly 1, 2, 0.
+     Random n = 4: seed orders ⊊ TLP for 4 of 30 inputs, persisting to TLP depth 11 (`checks/p10_seedorders_all.py`).
+   * **[data] Free transport overshoots.** Transporting the tearings of an acyclic A along a word to B with every legal
+     sign choice gives a superset of TLP(B), strictly larger for 16 of 40 random n = 4 inputs, never smaller
+     (`checks/p10_transport_check.py`).
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

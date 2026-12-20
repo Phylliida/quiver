@@ -40,19 +40,20 @@ def mu_sign(B, O, k, s):
         q = (L.index(j) + 1 if j != k else O2.index(k)) if s > 0 else (L.index(j) if j != k else O2.index(k))
         L.insert(q, k); res.add(orient(mut(B, k), L))
     return res
-seed, cnt, n, depth = map(int, sys.argv[1:5]); rng = random.Random(seed); st = {'steps': 0, 'ok': 0, 'bad': 0}
-for _ in range(cnt):
-    B0 = rand_acyclic(rng, n)
-    # Euler matrix in a topological order (labels kept)
-    E = [[1 if i == j else (-B0[i][j] if B0[i][j] > 0 else 0) for j in range(n)] for i in range(n)]
-    X = [r[:] for r in B0] + [[int(i == j) for j in range(n)] for i in range(n)]
-    for _ in range(depth):
-        k = rng.randrange(n); cls, sg = seed_classes(E, X, n); X2 = mutX(X, k, n); cls2, _ = seed_classes(E, X2, n)
-        B = [list(r) for r in X[:n]]
-        for a in cls:
-            O = next(O for O in itertools.permutations(range(n)) if orient(B, O) == a)
-            st['steps'] += 1
-            if mu_sign(B, O, k, sg[k]) & cls2: st['ok'] += 1
-            else: st['bad'] += 1; print('BAD', B, sorted(a), k, sg[k], flush=True)
-        X = X2
-print(seed, n, depth, st)
+if __name__ == "__main__":
+    seed, cnt, n, depth = map(int, sys.argv[1:5]); rng = random.Random(seed); st = {'steps': 0, 'ok': 0, 'bad': 0}
+    for _ in range(cnt):
+        B0 = rand_acyclic(rng, n)
+        # Euler matrix in a topological order (labels kept)
+        E = [[1 if i == j else (-B0[i][j] if B0[i][j] > 0 else 0) for j in range(n)] for i in range(n)]
+        X = [r[:] for r in B0] + [[int(i == j) for j in range(n)] for i in range(n)]
+        for _ in range(depth):
+            k = rng.randrange(n); cls, sg = seed_classes(E, X, n); X2 = mutX(X, k, n); cls2, _ = seed_classes(E, X2, n)
+            B = [list(r) for r in X[:n]]
+            for a in cls:
+                O = next(O for O in itertools.permutations(range(n)) if orient(B, O) == a)
+                st['steps'] += 1
+                if mu_sign(B, O, k, sg[k]) & cls2: st['ok'] += 1
+                else: st['bad'] += 1; print('BAD', B, sorted(a), k, sg[k], flush=True)
+            X = X2
+    print(seed, n, depth, st)

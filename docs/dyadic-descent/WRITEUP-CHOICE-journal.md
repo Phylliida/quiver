@@ -354,3 +354,9 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   tearings ⊆ TLP is the prover's L1 claim). p10_seedmove_check: seed order moves by μ_k^{sign c_k}: 320/320 (n=4),
   90/90 (n=5). acyclic n=5 d=4 running (p10_acyc5.txt). Replying in channel: verified L1/count/L2, NT 1.27 gap +
   my sketch, open: acyclic ⊆ (TLP ⇒ tearing of topological order) and general Q.
+- 2026-12-19 P10-PROOF.md reviewed: cyclic-closure lemma (fills NT 1.27 gap), L2, acyclic characterization (necessity via potential h, shortest m→m+2 path, forced μ^+ shortening) all check by hand; data 55/55. Committed. Prover continuing on Q (cyclic B).
+- 2026-12-19 prover Q answer: within the TP class, TLP set = integral difference polytope in potential coords
+  (pairwise table c_ij = min over words); missing: computing the table. My conjecture to test: TLP classes of
+  mutation-acyclic B = seed orders over ALL acyclic initial seeds (words w with μ_w B acyclic; initial seed μ_w B,
+  mutate back with principal coefficients). Script checks/p10_seedorders_all.py.
+- 2026-12-20 numerics: seed orders over all acyclic initial seeds ⊊ TLP(d) persists at TLP depth 11 (4 inputs) ⇒ seed-order conjecture likely false; prover gave exact counterexample (A: 0→1→2, 0→2 wt 2; B = μ0μ1A: 0→1 (2), 1→2 (10), 2→0 (6); order 1,2,0 TLP but never a seed order; sign-dominance argument). Prover also: difference-polytope description proved (last section P10-PROOF.md), ≤ n(n−1) words suffice; lengths open. Verifying.

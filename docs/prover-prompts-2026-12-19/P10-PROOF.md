@@ -45,3 +45,57 @@ For clarity, the c-vector update at a positive vertex replaces $c_k$ by $-c_k$ a
 Now split a topological order of $B$ into prefix $P$ and suffix $Q$. Start with the acyclic quiver obtained by reversing all arrows between the two sets, topologically ordered $Q,P$. Mutate the vertices of $P$ in reverse prefix order. Each is a sink at its turn with positive standard column, so it negates only its own column and the plus move leaves the order fixed. At the end the quiver is $B$ and the order is $Q,P$. The propagation just proved makes this tearing TLP. $\square$
 
 For $k$ incoming leaves and one outgoing leaf, with arbitrary positive multiplicities, any subset of incoming leaves may be placed after the center together with the outgoing leaf. These $2^k$ classes tear topological orders. Putting every leaf before the center gives one more tearing. Any other class has an incoming and an outgoing cut at the center, violating linear properness. The count is exactly $2^k+1$, exponential in $n=k+2$. For $k=2$ these are precisely the five classes of L1. A single cyclic ordering has only four tearings in that case, disproving NT Corollary 1.31.
+
+## A difference-inequality description for general mutation-acyclic matrices
+
+The following describes the family for a fixed $B$. The computation of its bounds uniformly in polynomial time remains open here.
+
+Choose any reference order with the prescribed windings, writing $g_{ij}$ for its degree on each arrow $i\to j$. The existence follows from NT Theorem 5.1 and the cyclic-class lemma. The reference can be the candidate order after checking its windings. This check takes polynomial time. Split each fundamental cycle of a spanning forest along chords until only chordless cycles remain, then check the prescribed values for the resulting lists. Each split preserves the sum of the cycle lengths minus two per cycle, so the lists have polynomial total size. Comparing to an existing totally proper class, agreement on these lists gives agreement on all fundamental cycles, hence on all cycles.
+
+In this cyclic class every order has degrees $d_{ij}=g_{ij}+p_j-p_i$ for integers $p_i$ unique up to a common additive constant per component. Conversely if all these numbers are in $\{0,1\}$ they give an order. Indeed the comparison graph is acyclic by the winding inequality in L2, even without adding extra comparisons. The same argument with extra comparisons shows that a particular index $k$ can be made proper as soon as it has no two successive cut arrows through it. Just add the comparisons for the two-paths through $k$. A plus move is available exactly when every outgoing degree is zero. A minus move is available exactly when every incoming degree is zero.
+
+**Proposition.** For any finite mutation word the initial classes in this cyclic class that can realize it with a linearly proper endpoint are given by inequalities $p_i-p_j\le D_{ij}$ with integer bounds for pairs within components. Once the intermediate matrices are known the bounds can be computed by a shortest path calculation of size polynomial in $n$ and the word length. The same form with at most $n(n-1)$ bounds describes the TLP classes.
+
+**Proof.** First consider an actual move at $k$. Write $s=0$ for plus, $s=1$ for minus. For each arrow $k\to j$ the new degree on $j\to k$ is $s-d_{kj}$, and for each $i\to k$ the new degree on $k\to i$ is $1-s-d_{ik}$. These follow by noting which neighbors the moved vertex crosses. In particular $s$ is legal exactly when all these numbers are zero or one. Surviving comparisons off $k$ are unchanged. A new arrow $i\to j$ from $i\to k\to j$ has degree $d_{ik}+d_{kj}$ by the right turn. This holds also if an old arrow $j\to i$ is overcome, since the winding of the triangle was one. When an arrow in the old direction survives we simply keep its degree.
+
+Propagate a formal integer array $g$ for the entire word using the same formulas with $s=0$ regardless of legality. For arrows off $k$ use the old degree if the same directed edge survives and the two-path sum for any new direction. Introduce one potential per vertex at the start and one fresh potential $p'_k$ at each mutation, retaining $p'_j=p_j$ for $j\ne k$. Impose the following constraints.
+
+* At every time, for each current arrow, require $0\le g_{ij}+p_j-p_i\le1$.
+* At each mutation require $0\le p'_k-p_k\le1$.
+* At the endpoint require $g_{ik}+g_{kj}+p_j-p_i\le1$ on every directed two-path $i\to k\to j$.
+
+Every realization gives an integral solution by putting $p'_k=p_k+s$. Conversely these constraints give a realization by induction. Take $s=p'_k-p_k$. On a reversed outgoing arrow the new expression is $-g_{kj}+p'_k-p_j=s-d_{kj}$, and on a reversed incoming arrow it is $1-g_{ik}+p_i-p'_k=1-s-d_{ik}$. The edge bounds thus ensure the chosen sign is legal. For a new off-index arrow the old potential at $k$ cancels in the two-path sum. The computed degrees consequently agree with the proper mutation, whose cyclic class stays totally proper by the cyclic-class lemma and the definition of total properness. The last inequalities are exactly linear properness at the endpoint. This argument allows the signs to depend on the entire word.
+
+Use an arc $i\to j$ of cost $c$ for each inequality $p_i-p_j\le c$. The full system is feasible for some initial potentials by NT Theorem 5.1. Hence it has no negative cycle. In each component let $D_{ij}$ be the directed shortest distance between initial variables. These distances are finite since the initial edge bounds use both directions, and every new variable has two arcs to its predecessor. They are the exact projected bounds. Necessity follows by summation along paths. Given integral initial potentials satisfying them, extend to any variable $x$ by
+
+$$p_x=\min_{j\text{ initial in its component}}\bigl(\operatorname{dist}(x,j)+p_j\bigr).$$
+
+The triangle inequality verifies each constraint and the initial values are preserved. The graph has at most $n+$ (word length) vertices. The formal degrees grow in absolute value by at most $M\mapsto 2M+1$ per step, so the costs have polynomial bit length in that length.
+
+For each ordered pair take the minimum of $D_{ij}$ over all finite words, including the empty word. Every such distance is at most $n-1$ by the initial edge constraints. An initial TLP solution exists and has $|p_i-p_j|\le n-1$ within components, so the distances are at least $-(n-1)$. Thus each minimum is attained. Intersecting the word conditions gives exactly these pairwise minima as a table describing all TLP orders. $\square$
+
+In particular at most $n(n-1)$ test words suffice for a fixed $B$, by choosing one attaining each minimum. This bounds the number of words but gives no uniform bound on their lengths or the running time needed to find them.
+
+## A TLP class missed by all acyclic seed orders
+
+Take $A$ with $0\to1$, $1\to2$, $0\to2$ all of weight two. Let $B=\mu_0\mu_1 A$, with arrows
+
+$$0\xrightarrow{2}1\xrightarrow{10}2\xrightarrow{6}0.$$
+
+The order $1,2,0$ is TLP and no seed obtained from principal coefficients at any acyclic quiver gives this noncrossing order at $B$.
+
+**Mutation paths.** In the mutation class of $A$, every acyclic triple is transitive with weights two. Every cyclic triple has all weights at least two and a unique largest weight, and only mutation opposite that largest weight reduces the maximum. To see this, start at $A$ and cancel adjacent repetitions in a mutation word. Source and sink steps preserve transitivity and the three weights. A middle step produces an oriented triangle with weights $2,2,6$, in which the largest edge is opposite the last mutation. If $c$ is the unique largest weight, a reduced continuation replaces a different weight $a$ by $bc-a>c$, with $b\ge2$. This again gives a cyclic triangle and the new largest edge is opposite the new letter. Induction proves all the assertions. In particular every reduced path from an acyclic seed to the labelled $B$ ends with the same two steps from $A$, by undoing the unique largest edges first at vertex 0, then at vertex 1. Relabellings can be transported to the start.
+
+The graph therefore stays complete. The totally proper cyclic order exists by Neville Theorem 1.1. On a cyclic triple it follows the arrows and on a transitive triple it follows the topological order, by the windings. With complete support there are no wiggles. Every tearing of either cyclic order is linearly proper. Indeed every two-path turns right, so it has at most one cut arrow and the required comparison holds in that tearing. At each step either available linear move closes to the proper cyclic move, giving another such tearing. This proves TLP for all three tearings, including $1,2,0$.
+
+**Signs along all acyclic beginnings.** Cancel equal adjacent mutations on the entire extended matrix, using involutivity. The reduced acyclic part consists of source steps only or sink steps only since changing direction would immediately repeat a vertex. In the changing topological order, after a nonempty sequence of source steps the columns have the form $(p,q,-r)$ with $p,q\ge r\ge0$ componentwise and each column nonzero. The first step on the standard basis gives this pattern. Each further source step sends it to
+
+$$ (q+2p,\ 2p-r,\ -p), $$
+
+preserving the inequalities. On a sink sequence the first three steps negate standard columns one by one, forming a negative prefix and reaching the negative identity in the original order. Thereafter reversing the topological order and negating all columns gives the source recurrence, since reversing the arrows and negating the coefficient rows commutes with extended mutation. Thus after more than three sink steps the triple is $(r,-q,-p)$ with the same bounds.
+
+Write $(x_0,x_1,x_2)$ for the columns upon arrival at $A$. Whenever $x_1$ is negative we have $x_0\le -x_1$ by the preceding cases. If $x_1$ is positive, $\mu_1$ negates it and the subsequent $\mu_0$ can add only a nonpositive vector to that column, since $1\to0$ at the intermediate quiver. If $x_1$ is negative, $\mu_1$ makes column 0 equal to $x_0+2x_1\le x_1$, a negative vector. Then $\mu_0$ gives column 1 equal to
+
+$$ -x_1+2(x_0+2x_1)=2x_0+3x_1\le x_1.$$
+
+In both cases column 1 at $B$ is negative. The prescribed order cuts $0\to1$, forcing column 1 positive in a noncrossing order. This proves the exclusion. $\square$
