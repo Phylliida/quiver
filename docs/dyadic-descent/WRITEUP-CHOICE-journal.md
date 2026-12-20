@@ -283,3 +283,55 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-19 p9_moves_check seed1: 299/299 (input,v) pairs reach unit row, every move keeps frame+sign rule+B, d'=s_k d. Seeds 2-4 running. Now: paper rewrite of lem:avoid.
 - 2026-12-19 P9 proof verified by hand (all steps) + p9_moves_check seed1 299/299. USER implicitly wants it used (simplifies: no cluster categories). Rewriting lem:avoid proof (appendix), psd idea, drop Lemma 7.1(b) (unused), intro PSD bullet, abstract, refs CK/BMRRT/HRc/CL. Backup final/old/draft6-pre-P9/.
 - 2026-12-19 Draft 7 committed (quiver-writeups): new elementary lem:avoid proof, 4 refs removed, 31 pp (+~500 words vs draft 6). p9_moves_check total 1,262/1,262 (seeds 1-4). Lean Index comments renumbered 7.1(c)->(b). Lean proof of 7.2 still the d-vector route; statement unchanged.
+- 2026-12-19 USER: 'any other ambitious things to simplify? I'd rather use dependencies than rederive (rederiving burdens reader)'. Note: Draft 7 lem:avoid rederives — offer revert to Draft 6 proof. Surveying sections for big simplifications.
+- 2026-12-19 '.' resume. Disk: Draft 8 (uncommitted, not by me) reverts lem:avoid to cited cluster-category proof (draft7 saved in old/draft7). Memory cite-literature-freely already records the dependency rule. Now: survey rederivations of literature results (word counts per proof) for ambitious-simplification answer.
+- 2026-12-19 Ambitious-simplification candidates (dependency-first), sent to user:
+  A. §4 via FN Alg sigma-Q (Prop pr:sigma-Q: outputs σ_Q wiggle-equiv to any totally proper ordering; LP Thm 2.16) +
+     Neville Thm 1.1: try the n cuts of σ_Q with the sign test. Cuts-up-to-linear-wiggles closed under cyclic wiggles
+     (swap last/first = rotate + linear wiggle), so Thm 4.8's slope-reference order is a wiggle of a cut. Drops period/
+     compatible defs, M(t), Lemma 4.3, Ex 4.4, Prop 4.7, Ex 4.9 (~1,000 words); thm:select keeps sink-round part.
+     Costs: LP + chordless spanning set (FN leaves 'choose' unspecified), ≤ n descents (n^28), Lean redo of §4 + LP.
+  B. Prop 2.6 proof (366 w) → cite NT Prop 2.11 + Thm 5.2 directly (unpublished manuscript caveat).
+  C. Thm 8.3 explicit exponent accounting (~700 w + Rem 8.4) → short polynomiality proof; exponent in a remark (Lean).
+  D. Lemma 6.2 sizes (338 w) → textbook bounds (Mignotte/Yap), numbers to verify.
+  Not viable: §3 Perron/walls via dlPT/Ringel (published dlPT bipartite only; positivity of η, ξ is our sharpened form).
+  Draft 8 on disk (revert to cited Lemma 7.2 proof) is uncommitted, not by me — asked user whether to commit.
+- 2026-12-19 USER: commit Draft 8; do A, B, C, D. Plan: (0) commit Draft 8; (B) Prop 2.6 → cite NT (verify numbers in spth.tex);
+  (D) lem:sizes → textbook citations (verify); (C) Thm 8.3 → polynomial + remark; (A) design: algorithm runs the
+  indefinite pipeline on B and on every leaf B̂_v (n+1 quivers) and, for each, on every cut of FN's σ (n cuts):
+  no branch decision on S needed (YES is certified), so Lemma 4.3 congruence/compatible/M(t)/U_* all go; Lemma 7.2
+  hypothesis becomes G_E PSD (no congruence step). Thm 4.8' = some cut passes sign test + frame. Check FN Thm 2.16
+  form (difference constraints? → Bellman–Ford, no general LP) and existing Lean (COQ, WindingOrder).
+- 2026-12-19 B result: NT covers only 'seed ⇒ frame' and needs mapping 'noncrossing' to the sign condition (unpublished) — not adopted. Instead B = cite NZ (2.9) [D B_t = Cᵀ DB C, under sign-coherence (1.8)] for eq:top; sign-coherence from Thm 2.5(i) + real roots one sign. Saves the induction.
+- B done: eq:top now cites NZ (2.9) (+bibitem, intro list). Next D: lem:sizes.
+- 2026-12-19 A FLAW: 'n cuts of σ_Q' is wrong — linear-wiggle classes of linear orders = acyclic orientations of K_Q; a cyclic wiggle across the cut is NOT rotation+linear wiggle (I mis-verified earlier). Tree counterexample: path a–b–c, σ_Q=(a,b,c) cuts miss orientation (c,b,a). FN gives one compatible order O0; still need the gauge lemma (4.3) + Perron signs to pick U_*. Checking NT 'totally linearly proper, ≤ n classes' for a repaired A'.
+- NT Cor 1.31 states 'at most n totally linearly proper orderings up to wiggles, represented by tearing the cyclic ordering of Thm 1.29' WITHOUT proof, and tearings depend on the representative (path a-b-c: (a,b,c) vs (a,c,b) give different orientation sets). So A needs a new theorem (seed/slope-reference orders are tearings of ONE computable cyclic ordering) → stop A, tell user, offer numeric test + prover target. Doing C now.
+- 2026-12-19 Draft 9 committed (B: NZ citation; C: Thm 8.3 polynomial + Rem 8.4 counts via Lean). 30 pp, −500 words vs Draft 8. D assessed: not worth (Liouville proof is 1 line 'norm is nonzero integer'; rest specific). A: halted, reported flaw.
+- 2026-12-19 USER chose option 2 (prover target for A). Before writing it I found it is not meaningful as stated:
+  wild acyclic star l1→c←l2, c→l3 (weights 2, G indefinite). For acyclic B the Perron kernel z of E+ρEᵀ is one-signed,
+  so U_* = ½(S−B) = companion of B's topological class {l1,l2 before c, l3 after c} (Prop 4.7: the ONLY passing class,
+  all orders of a tree are compatible). Trees: every cyclic ordering is wiggle-equivalent, so FN may return
+  σ = (c,l1,l2,l3), whose 4 cuts miss that class. Any representative that works must encode B-specific data that
+  FN's LP does not see; making it canonical = new math ≥ Lemma 4.3 + Prop 4.7 (what A was meant to remove). Also
+  NT Cor 1.31 'represented by tearing the cyclic ordering' fails for this representative. Recommend dropping A; no prompt sent.
+- 2026-12-19 USER: "do the new mathematics" (correct NT Cor 1.31 / canonical cyclic representative); post separately or
+  for NT's writeup. Step 1 (me): numeric exploration — for fixed B, collect 'seed orders' (orders O s.t. some seed t with
+  B_t ≅ B has C_tᵀEC_t upper unitriangular in O + sign condition), their linear-wiggle classes (= acyclic orientations
+  of K_B), count vs n, and whether ONE cyclic ordering's n cuts contain them all. Script:
+  docs/prover-prompts-2026-12-19/checks/seed_orders.py. Then P10 prompt.
+- 2026-12-19 seed_orders.py (BFS depth 7, sign-condition orders of seeds realizing B): acyclic wild star l1,l2→c→l3:
+  4 classes = {topological, sink l3 moved to front, source l1 or l2 moved to back}; NO single cyclic ordering's cuts
+  cover all 4. μ_c(star): 5 classes (> n = 4). So 'seed orders' ⊄ (n tearings of one σ). Next: NT's own notions
+  (linearly proper / TLP / noncrossing) may be stricter — read spth.tex defs, compute TLP classes, then formulate a
+  corrected Cor 1.31 and prompt P10. (Lesson: last turn wrongly ended 'No response requested'.)
+- 2026-12-19 tlp_orders.py (NT Defs 1.9/1.15/Prop 1.18/Def 1.19/1.23, depth-d game): star 5 TLP classes (stable d=4..8)
+  > n=4; star with 3 in-leaves (n=5): 9 > 5. => NT Cor 1.31 FALSE (count and tearing). tlp_conj.py: CONJECTURE T:
+  TLP classes = tearings of cyclic orderings in which every vertex is proper (right turns, no wiggles) — equal on 4/4
+  examples. Running random batch (tlp_batch.py) next.
+- tlp_batch: n=3 40/40 equal; n=4 d=5: 31 equal, 9 with TLP ⊊ predicted, never TLP ⊄ predicted; star3in d=6: 9 (stable).
+  Fix candidate: restrict to vertex-proper σ with the totally-proper windings (FN Cor 14.10) — testing on the 9.
+- tlp2.py (literal NT reading: ∀ sequence ∃ realization, final linearly proper): same numbers (star 5, μ_c star 5).
+  Conjecture T '⇐' FALSE: B = path 3→1→2⇉0 (weights 1,2,2): order (0,1,2,3) is a tearing of a vertex-proper σ but μ_1
+  already gets stuck (vertex 2's neighbours wrap around the cut; a max/min wiggle would be needed). TLP ⊆ tearings of
+  vertex-proper totally-proper σ held in all tests (≈90). Rewriting P10: (i) prove star counterexample to NT Cor 1.31,
+  (ii) find + prove the right characterization, (iii) count (2^k+1 for k-in-star?). Implication for paper: A dead.
