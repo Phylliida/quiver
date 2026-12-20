@@ -41,8 +41,23 @@ builds: sits lemmas, `folded_rad`, `noncross_fin/spoke`, translations `edgeF/S_a
 `FlipData.isDTri`, `FlipData.eq`, per-configuration `flipData_fin_ac/bd`, `flipData_inf_ac/bd`,
 `flipData_S2`, `flipData_S1`, `exists_flipData` (n ≥ 2), `dflipArc`, `dflip`, `dflipArc_eq`,
 `isDTri_dflip`, `dflip_dflip`) build.
-**Next**: `DFaces.lean`: face uniqueness/locality and `polyD_dflip : polyD n (dflip n T k) = mutate k
-(polyD n T)` via `faceSet T' = faceSet T \ {F1,F2} ∪ {G1,G2}` (types Q) and the special S1/S2 change.
+`DFaces.lean` (~330 l) builds: `fadd`, `sits_add`, `edgeL_add`, `isFace_add`, `fw_add`, `fadd_mul_iff`,
+`normT`, `normF`, `normF_mem`, `eq_normF`, `isFace_fadd_of_mem`, `face_ac`, `face_bd` (faces on the
+diagonals of a quad).
+`DMut.lean` (~560 l) builds: `quad_ind_identity`, `sum_surgery`, `KSide`, `sits_inj`, `sits_congr`,
+`transfer`, `polyD_split`, `rem_k`, **`polyD_flip_of_local`** (abstract flip = mutation from local face
+contributions), `lift_add`, `kside_shift`, `sits_sub`, `sum_two_faces`, `sits_two`, `sits_same`,
+`one_of_five`, `qF1/qF2/qG1/qG2`, `local_quad`, **`polyD_update_ac`** (flip of the diagonal `ac` of a quad,
+`d` finite or `∞`, is the mutation).
+`DMutS.lean` (~600 l) builds: `NoRad`, `transfer_rad`, `polyD_flip_of_split`, `face_base`,
+`sum_one_face`, `sF/sG1/sG2`, `local_S1`, **`polyD_dflip_S1`** (flipping a folded radius is the mutation).
+`DFlipMut.lean` (~220 l) builds: `folded_iff_per`, `not_folded_of_tag`, `quadD_update`,
+`flipData_back`, `update_back`, **`polyD_dflip`** (every flip is the mutation; axioms [propext,
+Classical.choice, Quot.sound], in `CheckAxioms.lean`). FLIP = MUTATION DONE (2026-12-20).
+**Next (gauge + sufficiency)**: `DGauge.lean`: `mD n x y` (0/1/2: `x ≤ y`, `x ≤ Ty`, else; tagged order:
+equal coordinates with different tags incomparable); face lemma (sides of a face in arrow position:
+`mD = pos value + shift_j - shift_i`); `dstep` identity for each flip (via the four faces); then `DSuff`
+(p̂ over DArcs with shifts, family over `{T // IsDTri n T}` with `dflip`, `family_tlpOnline`).
 
 ## Plan
 M2: DFace → flips (three types) with flip = mutation → gauges → sufficiency → necessity → `tlp_typeD_iff`. Then M3.
@@ -66,3 +81,5 @@ M2: DFace → flips (three types) with flip = mutation → gauges → sufficienc
   dstep identity follows from face values in F1,F2,G1,G2.
 
 ## Log
+- 2026-12-20: DMat (face sum), DGeom, DQuad, DCompl, DFlip, DFaces, DMut, DMutS, DFlipMut build;
+  `polyD_dflip` proved (flip = mutation for all labels of every tagged triangulation, n ≥ 2).

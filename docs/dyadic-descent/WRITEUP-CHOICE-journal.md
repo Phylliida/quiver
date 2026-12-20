@@ -498,3 +498,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLPSURF2 progress: DMat (face-sum polyD; old backed up in lean/old/TLPSurf), DGeom, DQuad, DCompl, DFlip (dflip involution) — no headline yet; committing intermediate files as backup.
 - TLP3 decidability reviewed: tlpRank4Test computable (my #eval on path 0→1→2: rotations true, reversal false, as tearing characterization predicts); tlpRank4Test_iff hyps IsSkew, MutationAcyclic, n≤4; 13 axiom checks clean. Committed (scratch with sorry is in lean/old, outside build).
 - TLP3 finished (final report): M2+M3 done; M1, M4 not. tlpRank4Test pseudo-polynomial. Slot free; TLPSURF2 running. Ask Danielle whether to start TLP4 (M1+M4) or something else.
+- TLPSURF2: polyD_dflip (flip = mutation, all three flip types, every label, n ≥ 2) reviewed, axioms clean. Committed. Next gauges/sufficiency/necessity.
