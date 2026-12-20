@@ -222,6 +222,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
    the rerun with the eliminating `word_test` reproduces both counts (`p11_regular_n4_elim.txt`,
    `p11_regular_n5_elim.txt`). The exchange matrices along a word remain unbounded.
+   *Fixed-variable lemma* (section "Keeping one regular variable fixed"; read, relies on Cao–Li link connectedness
+   and Hom(B, A) from the tilting description): for compatible regular X, Y, some word avoiding X stalls every
+   initial class with p_X > p_Y iff Y is reachable from X in G_X (arcs A → B when X, A, B share a cluster and
+   Hom(B, A) ≠ 0); symmetric with Y fixed; terminal comparisons handled. G_X ranges over infinitely many regular
+   variables, so this is not yet a decision procedure. Example checked by brute force
+   (`checks/p11_stall_example_check.py`): on the 8(d) matrix with order (0,2,3,4,1), (3,1,3,0) has no LP endpoint and
+   (3,1,3,0,4) stalls; among the totally proper classes, all 3 with p₂ − p₁ equal to the given order's stall, and
+   4 of the 5 with p₂ − p₁ one lower have a lift ending linearly proper.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

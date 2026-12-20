@@ -42,3 +42,31 @@ Indeed, eliminating $k$ preserves reachability on the surviving vertices. A simp
 The stored graph takes at most $(n+2)^2$ bits. Given the cluster data, one elimination and insertion of current comparisons take $O(n^2)$ Boolean operations, and the endpoint takes $O(n^3)$. One can test several endpoints on the same prefix by doing the terminal operations on a copy. The space bound here concerns the graph. The exchange entries needed to compute new clusters can grow along the word.
 
 The function `word_test(B, order, word)` uses this elimination for the binary inputs above. On other orders in the prescribed cyclic class it uses the difference-table update. For orders outside that class it checks each sign by adding the required out-neighbor versus in-neighbor precedences, taking a linear extension when possible, and keeping all successor wiggle classes. Components admit independent lifts since moves in different components commute. [Implementation](checks/p11_regular.py) · [Comparison with direct lifts](checks/p11_regular_compare.py)
+
+## Keeping one regular variable fixed
+
+Fix distinct regular variables $X,Y$ in a cluster. Consider the comparison $p_X\le p_Y$ by itself, with the initial heights at the other labels free. We first ask when some word avoiding $X$ admits no proper lift from **any** initial class with $p_X>p_Y$. At the final cluster of this question the only requirement is that the last requested move was legal. Call such a word a **stall witness**. The distinction from an LP endpoint matters when the last matrix has a blocked direction which the word has yet to request.
+
+Form the directed graph $G_X$ on regular variables occurring in clusters containing $X$, including $X$ itself. Put an arc $A\to B$ between distinct vertices if $X,A,B$ occur in a common cluster and $\operatorname{Hom}(B,A)\ne0$. Repeated names in the common-cluster requirement are identified.
+
+**Fixed-variable lemma.** A stall witness avoiding $X$ exists exactly when $Y$ is reachable from $X$ in $G_X$. A stall witness avoiding $Y$ exists exactly when $Y$ is reachable from $X$ in $G_Y$.
+
+**Proof.** For a given word, use the occurrence graph with just the first rule. This is the graph for legality of all the requested moves, by the proof of the proposition. If there is no path between the two specified initial occurrences, assign height one to all regular occurrences reachable from the initial occurrence of $X$ and zero to all other regular occurrences. Assign height one on transjectives. This defines a valid initial class by the degree bounds, with $p_X=1$ and $p_Y=0$, and gives a proper lift. Conversely a path forces $p_X\le p_Y$ among all lifts, even if other heights take arbitrary integer values. With $X$ fixed, recording each occurrence by its variable takes any such path to a walk in $G_X$. The analogous assertion holds with $Y$ fixed.
+
+For the converse take a simple path $X=A_0\to A_1\to\cdots\to A_m=Y$ in $G_X$. For each arc choose a witnessing cluster $C_i$ containing $X,A_{i-1},A_i$. Visit $C_m,C_{m-1},\ldots,C_1$ in this order. Reach $C_m$ from the initial cluster keeping $X,Y$, and pass from $C_i$ to $C_{i-1}$ keeping $X,A_{i-1}$. Each of these connecting words exists by connectedness of the seeds containing specified variables. Thus every interior path vertex survives between the two uses of its comparison. Every lift would impose $p_X\le p_{A_1}\le\cdots\le p_Y$ on those occurrences. For $G_Y$ visit $C_1,\ldots,C_m$ in forward order, retaining $Y,A_i$ from $C_i$ to $C_{i+1}$. This also proves that the result is independent of the choice of initial cluster containing the two specified variables. $\square$ [Cao–Li, connectedness](https://arxiv.org/abs/1803.05281)
+
+**Terminal comparisons.** For an endpoint inequality from $i\to k\to j$ of reference sum one, with $i,j$ both regular, the comparison $j\to i$ is already in the transitive closure of $G_X$ whenever $k$ differs from the fixed variable. Indeed if the endpoints are adjacent, the triangle winding gives degree one on $i\to j$ or degree zero on $j\to i$, so $j$ precedes $i$. If they are nonadjacent, mutation at $k$ creates $i\to j$ with degree one while retaining $X$. In either case apply the first-rule Hom description. This proves the same reachability criterion when requiring properness at every *other* direction at the endpoint. For the additional terminal comparisons through $X$, a path can be chosen to use at most one. If $i\to X$ has degree one, $X$ precedes $i$ already. Otherwise $i\to X$ has degree zero and $X\to j$ degree one. All arcs of the latter kind form a complete directed bipartite graph from these $j$ to these $i$, so one arc shortcuts from the tail of the first such arc to the head of the last. This gives the stated simplification for paths starting at $X$.
+
+### The four-letter failure and a five-letter stall
+
+Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-all-example-verified-exactly), with order $(0,2,3,4,1)$. Use its acyclic root obtained by $(1,2)$, with arrows $03,04,12,14,24,31$ of weights $2,3,1,1,1,1$, respectively. Labels $2$ and $1$ initially carry regular variables $X$ and $Y$ with heights one and zero. The word $(3,1,3,0,4)$ retains $X$. In the table, birth time zero denotes an initial variable. The vector coordinates follow the acyclic root's numerical labels.
+
+| Variable | Label | Birth time | Dimension vector |
+|---|---:|---:|---|
+| $X$ | 2 | 0 | $(0,0,1,0,0)$ |
+| $A$ | 4 | 5 | $(3,0,1,6,1)$ |
+| $B$ | 1 | 2 | $(0,0,0,1,0)$ |
+| $C$ | 3 | 1 | $(0,1,1,1,0)$ |
+| $Y$ | 1 | 0 | $(0,1,1,0,0)$ |
+
+The path is $X\to A\to B\to C\to Y$. The comparisons occur at times $5,5,2,1$, respectively. The four Hom dimensions are $1,6,1,1$ by the Euler form. For direct verification, start with principal coefficients at the acyclic root and first use $(2,1)$ to reach the example. The vectors in the table are the indicated columns of $-E^{-T}C_t^{-T}$ at their birth times, with $C_t$ the coefficient matrix. At time four the reference two-path $1\to4\to2$ has sum one, which already imposes $p_X\le p_B$ for an LP endpoint. At time five the two comparisons through $A$ impose it by incidence degrees alone.

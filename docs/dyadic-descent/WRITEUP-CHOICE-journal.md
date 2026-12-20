@@ -481,3 +481,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - my rerun after elimination: 5,328/5,328 and 2,904/2,904 reproduced (outputs *_elim.txt; the bg wrapper exited 1 only because of a bad 'tail -1 f1 f2'). Item 19 updated; committed.
 - prover next target: relation on pairs of compatible regular variables (link connectedness ⇒ any start cluster containing the pair; reduce witnesses to comparisons via intermediates compatible with both). Waiting.
 - TLPSURF M1 reviewed: tlp_typeA_iff matches item 13 (lift form reduces to base pairs since mT = min over ℤ, mT_spec; p(Tx)=p(x)+1 shift-covariant), own coordinate model; 5 axiom checks clean. Committed.
+- TLPSURF asked M2/M3 scope (D est. 3–4k lines, Ã similar; proposed stopping after M1). Replied: write M2/M3 design + handoff to journal first, then continue M2; stop at a building state + final report if near limit; successor from journal.
+- prover: 'Keeping one regular variable fixed' added to P11-REGULAR (G_X criterion for a word avoiding X; example (3,1,3,0,4) stalls). Reading + checking example.
+- fixed-variable lemma read; example verified by brute force (3/3 stall at same diff; 4/5 survive one lower). Recorded under item 19. Asked prover: G_X infinite → finite reduction?
