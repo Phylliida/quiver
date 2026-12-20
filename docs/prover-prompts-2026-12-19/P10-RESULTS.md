@@ -97,7 +97,15 @@ missing argument; **[open]**.
    online TLP fails at depth 3, lookahead TLP holds at depths 1–5 (`checks/tlp_orders.good` vs `checks/tlp2.tlp2`).
    Argument: realize each word by the c-signs of one of two acyclic seeds, chosen by whether 2 or 4 is mutated
    first. In rank ≤ 4 and for acyclic B the two notions coincide (the proofs above are online).
-10. **[open]** Polynomial recognition of TLP for n ≥ 5.
+10. **[checked] Exact forward update for the set of all lifts of a prefix** (`P10-PROOF.md`, "A bounded table for the
+   set of lifts of a prefix"; `checks/p10_projection.py`): a reachable reference plus a normalized table of tight
+   difference bounds in [0, n − 1]; one letter costs O(n²) operations (append one variable to a difference system and
+   project), a letter stalls exactly when some a → k → b has both arrows cut in every lift, and a linearly proper
+   endpoint is a shortest-path feasibility test. Hand-checked; independent comparison with brute-force reachable-state
+   sets on random words with backtracking: 2,542/2,542 steps agree in the set of classes, stalls and endpoint test
+   (n = 4: 1,759 steps; n = 5: 783 steps; `checks/p10_projection_compare.py`). So the prefix state is (matrix, table)
+   with a table from a finite set; what remains is quantifying over all words (the matrices are unbounded).
+11. **[open]** Polynomial recognition of TLP for n ≥ 5.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

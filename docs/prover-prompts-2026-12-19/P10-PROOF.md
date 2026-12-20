@@ -367,3 +367,40 @@ $$
 $$
 
 The last two cuts through 4 preclude linear properness there. $\square$
+
+## A bounded table for the set of lifts of a prefix
+
+Work on a connected component of size $n$, with a starting order in the totally proper cyclic class. After a prefix keep **all** lifts performing the requested proper moves, allowing linear properness to fail at other vertices. The following update computes their exact endpoint classes. It uses $O(n^2)$ operations per letter, in addition to the matrix mutation, and $O(n^2\log(n+1))$ bits for the order data independent of the length of the prefix. [Implementation](checks/p10_projection.py)
+
+Use the degree convention of the difference-inequality section. For a nonempty set of lifts store reference degrees $g$ of one reachable order, and the exact upper bounds $D_{ij}$ on $p_i-p_j$ in this gauge. The reachable classes are precisely the integral potentials satisfying these bounds, modulo translations. Start with the given degrees and $D=0$.
+
+For mutation at $k$, write $J$ for its closed neighborhood and set
+
+$$
+ l_k=0,\qquad l_i=g_{ik}\ (i\to k),\qquad l_i=-g_{ki}\ (k\to i).
+$$
+
+Introduce the new height $y$ at $k$. In the formal plus gauge the constraints for this step are exactly
+
+$$ p_i-y\le l_i,\qquad y-p_i\le1-l_i\quad(i\in J). $$
+
+Indeed the two constraints at $k$ allow $s=y-p_k\in\{0,1\}$. The others say exactly that each reversed incidence has degree zero or one. This makes the sign legal, so the other degrees are automatically valid by proper mutation. The shortcut rule supplies the new formal degrees.
+
+Put
+
+$$ A_i=\min_{j\in J}(D_{ij}+l_j),\qquad H_i=\min_{j\in J}(1-l_j+D_{ji}). $$
+
+The step stalls for every lift exactly when $A_j+1-l_j<0$ for some $j\in J$. Otherwise drop the old coordinate $k$ and put
+
+$$
+ D'_{ik}=A_i,\quad D'_{ki}=H_i\quad(i\ne k),\qquad D'_{kk}=0,\qquad
+ D'_{ij}=\min(D_{ij},A_i+H_j)\quad (i,j\ne k).
+$$
+
+To prove the formulas use the complete directed graph with arc lengths $D_{ij}$ and append the single vertex $y$ with the displayed constraints. The old distances are exact and satisfy the triangle inequalities. A simple negative cycle must visit $y$, so the test enumerates its possible costs minimized over the old portion. In the feasible case shortest paths can be chosen simple. Paths to or from $y$ give $A_i,H_i$. A path between old vertices may visit $y$ once, giving the displayed minimum. Projection onto the new coordinates preserves exactly these constraints by the shortest-path extension proof above. The bounds are attained since for each $j$ the column $(D'_{ij})_i$ satisfies the constraints and has entry zero at $j$.
+
+There is an equivalent description of stalling. Just before the request, some $a\to k\to b$ has **both arrows cut in every reachable class**. Indeed at an old feasible point the quantities $p_i-l_i$ equal $p_k-d_{ik}$ on incoming incidences, $p_k+d_{ki}$ on outgoing incidences and $p_k$ at $k$. A negative cycle gives a fixed pair $j,i$ with $D_{ji}+l_i+1-l_j<0$, hence $(p_i-l_i)-(p_j-l_j)\ge2$ at every such point. This forces the two cuts $j\to k$ and $k\to i$. The converse follows from the two sign conditions.
+
+For normalization choose the least label $r$ and use $q_i=D'_{ir}$ as the new reference potential. Add $q_j-q_i$ to each new formal degree on $i\to j$ and to each entry $D'_{ij}$. The reference is reachable. The normalized table has nonnegative entries since it admits zero. On each edge the difference between two reachable degrees has absolute value at most one. Summing along a shortest undirected path bounds every normalized entry by $n-1$. The normalization is canonical since $q$ simultaneously maximizes every height after fixing height zero at $r$. Hence two prefixes yielding the same labelled matrix and this same table and reference have identical sets of possible continuations. The formulas use minima of $O(n)$ integers for each of the $2n$ values $A_i,H_i$ and constant work per remaining entry.
+
+To test the endpoint, for each $i\to k\to j$ impose $p_j-p_i\le1-g_{ik}-g_{kj}$ on the current table. Feasibility is equivalent to a linearly proper endpoint by L2. This endpoint check takes $O(n^3)$ integer operations. It is applied to a copy of the table so a later request can still use any lift of the prefix. $\square$

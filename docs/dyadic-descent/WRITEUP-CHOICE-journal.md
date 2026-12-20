@@ -392,3 +392,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-20 genfamily-MA two-index brute comparison (depth 12) was killed at the 30-min background limit with no output; not restarted (rank-4 coverage by 1,912 + 1,708 comparisons; depth-12 brute on 5-vertex family too slow).
 - 2026-12-20 prover: order passing shortest-path closure of all frozen-pair inequalities yet failing literal TLP: B=[[0,0,0,2,3],[0,0,1,1,-2],[0,-1,0,0,1],[-2,-1,0,0,2],[-3,2,-1,-2,0]], order (0,2,3,4,1), word (3,1,3,0). Reviewing (end of P10-PROOF.md).
 - closure-passing non-TLP example verified (hand + exact). P10-RESULTS 8(d).
+- 2026-12-20 prover: exact forward update (reference + tight difference table, O(n^2)/letter), checks/p10_projection.py, end of P10-PROOF.md. Reviewing + independent comparison vs brute-force reachable-state sets.
+- projection update verified: 2,542/2,542 steps (sets, stalls, accepts) vs brute force; P10-RESULTS item 10; open → 11.
