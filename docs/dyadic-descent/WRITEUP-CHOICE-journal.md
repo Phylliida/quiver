@@ -488,3 +488,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover: all-length proof (last subsection of P11-REGULAR) + regularity of the five witness modules; reading/checking.
 - P11-REGULAR endpoint-components proof checked (minima, Phi e1/e2 reproduced). TLPSURF finished (M1 full; M2 started: DModel/DMat build). Committing; launching TLPSURF2 for type D from the journal.
 - launched TLPSURF2 (successor, type D then Ã). Running: TLP3, TLPSURF2 (2/2).
+- TLP3 M2 (width) reviewed: Allowed = ∀ words avoiding i,j, PTest at transported gauge; width hyps IsSkew, MutationAcyclic, IsRef, n ≤ 4; 5 axiom checks clean. Committed.

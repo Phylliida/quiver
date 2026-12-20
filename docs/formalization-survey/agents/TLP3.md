@@ -42,9 +42,43 @@ and TLPSURF, which works in `lean/QuiverMutation/TLPSurf/`). Additional:
 - If a statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-Not started.
+2026-12-20: **M2 done** (width lemma). Files (all build, axioms clean): `Frozen.lean`, `Line.lean`,
+`Seq.lean`, `ZLine.lean`, `Tests.lean`, `WidthLine.lean`, `WidthZero.lean`, `Width.lean`,
+`CheckAxioms.lean` (+ `scratch/` test files, not part of the build target list).
+Headlines: `width` (n ≤ 4, mutation-acyclic B, IsRef B g, x ≠ y ⇒ ∃ m, Allowed m ∧ Allowed (m+1)),
+`allowed_edge_iff`, `allowed_dir_iff`, `fpok_of_twoIndex` (necessity), `Allowed.mutate` (covariance).
+Next: M3 — `Triangle.lean` (acyclic exact table; cyclic component cases; TriLemma), `Main.lean`
+(Helly via median of 3, extension across one mutation, strategy, `tlp_rank4_iff`), then decidability.
 
 ## Plan
-M1 → M4.
+Order: M3 first (headline; M1's procedure is not a prerequisite), then decidability, then M1/M4.
+Architecture (all in namespace QuiverMutation.TLP, dir TLPRank4/):
+1. `Frozen.lean`: `ftrans` (fold of `fstep`), coboundary linearity `fstep (g+δp) = fstep g + δp`;
+   `PTest B g i j δ` = path tests (edge, directed two-paths, eliminated centre) for δ = p_i - p_j;
+   `Allowed B g i j` = {δ | ∀ words w avoiding i,j, PTest (μ_w B) (ftrans B g w) i j δ};
+   `FPOK B g` = ∀ i≠j, 0 ∈ Allowed; necessity (two-index pass ⇒ FPOK via run_iff_sol);
+   windings of ftrans at every position (via a TLP order o₀ + gauge).
+2. Width lemma (M2): ∃ m, m, m+1 ∈ Allowed x y (n ≤ 4). Proof plan: ℤ-line of the two centres,
+   recurrence X(t+1)=r[X t]₊-X(t-1); costs Λ_u(slot) with relations (R1) within a time,
+   (R2) same slot across a step, (R3) Λ(s+2)=Λ(s)-[X s<0]; key fact D=Λ_x-Λ_y takes ≤2
+   consecutive values (r≥2: ≤1 negative block; r=1: period 5); directed paths have interval
+   [min,max] of D at slots s,s±2; edge x–y: interval = directed-path interval whenever one occurs,
+   otherwise persistent. r=0 / n<4: finite cases.
+3. Triangle lemma (for δ∈A(i,j) ∃ y∈A(k,j), y-δ∈A(k,i)): B acyclic → exact formula C∈{0,1}
+   (upper: tests incl. P4 shortcut; lower: tearings, `tlpOnline_of_tear`); B with cyclic component
+   (n≤4 ⇒ rest ≤ 1 isolated vertex): common-neighbour triples / triangle+leaf triple, via width +
+   exactness (edge, directed two-path).
+4. Main: 1-D Helly (median of 3 convex sets), extension across one mutation (mixed: edges;
+   source/sink: width in μ_k B + triangle), strategy S = TP ∧ FPOK ⇒ TLPOnline; `tlp_rank4_iff`.
+5. Decidability: computable FPOK check (positions |t| ≤ T, T from transient bound; r≤1 periodic).
 
 ## Log
+- Width-lemma refined plan (r ≥ 1): ℤ-line (Bt t, Gt t), c t = a/b by parity, Gt(t+1) =arr fstep;
+  negative side via bwd steps `cob (fstep ..) e_c` (double step = cob (-e_c)). X_u(t)=Bt t u (c t),
+  κ_t=cost to c t, κ'_t = cost to c(t+1). Λ_u(s) := κ_s if X s ≠ 0 else κ'_{s-1}; Inc(s) := X s≠0 ∨
+  X(s-2)≠0; BS(t) := X t<0 ∧ X(t-1)≥0. Local: Inc σ ∧ Inc(σ+1) → Λ(σ+1)=Λσ-[BS(σ-1)];
+  Inc σ ∧ ¬Inc(σ+1) → Λ(σ+2)=Λσ-[BS σ]. Count: Λ s - Λ(s+m) = #BS in [s-1, s+m-2].
+  r≥2: ≤1 BS; r=1: period 5, one BS per window ⇒ D=Λx-Λy has diameter ≤1 ⇒ S := max.
+  Directed path at slot s ⇒ D(s±2) = D s ± 1 ⇒ interval [S-1,S]. Edge: = directed interval at times
+  with a directed path; unchanged across steps without one. r=0: interval at each centre constant;
+  link by triangles / chordless square (winding 0 ⇒ D_a = D_b).
