@@ -11,14 +11,27 @@ from p10_projection import Projection
 from p11_transjective import _data, ma
 
 
+def _forget(arcs, k):
+    """Eliminate one occurrence while preserving reachability among the others."""
+    incoming_bit = 1 << k
+    successors = arcs[k] & ~incoming_bit
+    for i, row in enumerate(arcs):
+        if row & incoming_bit:
+            arcs[i] = (row & ~incoming_bit) | successors
+    arcs[k] = 0
+
+
 def _regular_test(matrix, heights, word):
-    """Track each occurrence from insertion to removal, including both end clusters."""
+    """Use a bit matrix on current occurrences and the two fixed height values."""
     n = len(matrix)
-    initial = _data(matrix)[1]
-    reached = {i for i in initial if heights[i]}
-    low = initial - reached
-    current = list(range(n))
-    arcs = [set() for _ in range(n)]
+    high, low = n, n + 1
+    arcs = [0] * (n + 2)
+    for i in _data(matrix)[1]:
+        if heights[i]:
+            arcs[high] |= 1 << i
+        else:
+            arcs[i] |= 1 << low
+
     for step in range(len(word) + 1):
         _, regular, _, edges, forced = _data(matrix)
         last = step == len(word)
@@ -26,23 +39,16 @@ def _regular_test(matrix, heights, word):
         # precisely the reversed two-path comparisons from the LP test.
         for i, j in (forced if last else edges):
             if i in regular and j in regular:
-                arcs[current[i]].add(current[j])
+                arcs[i] |= 1 << j
         if last:
             break
         k = word[step]
-        current[k] = len(arcs)
-        arcs.append(set())
+        _forget(arcs, k)
         matrix = tuple(map(tuple, ma.mutate(matrix, k)))
 
-    queue = list(reached)
-    while queue:
-        i = queue.pop()
-        for j in arcs[i] - reached:
-            if j in low:
-                return False
-            reached.add(j)
-            queue.append(j)
-    return True
+    for k in regular:
+        _forget(arcs, k)
+    return not (arcs[high] & (1 << low))
 
 
 def _representative(matrix, edges, k, plus):

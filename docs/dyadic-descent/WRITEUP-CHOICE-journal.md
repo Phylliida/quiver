@@ -477,3 +477,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - p11_regular word_test vs brute (lookahead lifts) n=4 L≤6: 2,700/2,700 agree. Rerunning n=4,5 tracking verdict-None (mixed regular) orders separately (bg).
 - word_test n=5: 2,904/2,904 agree incl. 720/720 on 12 verdict-None orders (60 words each, L≤6). n=4 run crashed on non-wild input (comparisons raises) — fixed filter, rerunning.
 - word_test n=4: 5,328/5,328 incl. 1,680/1,680 on verdict-None orders. Recorded P10-RESULTS item 19; open → 20.
+- prover: occurrence elimination ((n+2)² bits summary; transitive close through slot before reuse) added to P11-REGULAR + p11_regular.py; claims same counts. Re-running both comparisons myself.
+- my rerun after elimination: 5,328/5,328 and 2,904/2,904 reproduced (outputs *_elim.txt; the bg wrapper exited 1 only because of a bad 'tail -1 f1 f2'). Item 19 updated; committed.

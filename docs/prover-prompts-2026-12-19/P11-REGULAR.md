@@ -30,3 +30,15 @@ It remains to prove that the prescribed heights give an available sign at every 
 A bit zero requires all old outgoing arrows at $k$ forward and a bit one requires all incoming arrows forward. These conditions follow from the nonnegativity of the prescribed reversed degrees $s-d_{kj}$ and $1-s-d_{ik}$. The legal step produces exactly the prescribed degrees on the new cluster. Induction gives the lift. [Degree rules](P11-TLP-GENERAL.md#31-the-cyclic-class-and-linear-properness-proved)
 
 Finally the strict upper triangular supports of $U-I$ and $U^{-1}-I$ have the same transitive closure by finite geometric inversion in each direction. On an ordered edge between different types the regular variable comes first. Thus all vertices on a precedence path between regular endpoints are regular. The same transitive-closure identity holds within the regular block, where $(U^{-1})_{xy}=\dim\operatorname{Hom}(Y,X)$ by the tilting formula. This proves the assertion about the first rule. $\square$
+
+## Eliminating occurrences as they end
+
+Add two fixed vertices $a,b$ representing heights $1,0$, with arcs from $a$ to the initial high regular occurrences and from the initial low regular occurrences to $b$. The obstruction is a directed path from $a$ to $b$.
+
+At every step add the comparisons of the current cluster. Just before changing label $k$, insert $u\to v$ for each pair of arcs $u\to k$ and $k\to v$, with $u,v\ne k$, then erase all arcs incident to $k$. Reuse slot $k$ for the incoming occurrence. In the last cluster add the endpoint comparisons as well and eliminate the remaining occurrences. Accept precisely when the arc $a\to b$ is absent.
+
+Indeed, eliminating $k$ preserves reachability on the surviving vertices. A simple path through $k$ uses it once and can use the inserted arc. Conversely each inserted arc expands to a walk through $k$. Every future arc of the full occurrence graph has both ends among the surviving or future occurrences, so the same argument applies with any fixed continuation. This proves the update by induction and explains the fresh slot even for an immediate repetition of a letter.
+
+The stored graph takes at most $(n+2)^2$ bits. Given the cluster data, one elimination and insertion of current comparisons take $O(n^2)$ Boolean operations, and the endpoint takes $O(n^3)$. One can test several endpoints on the same prefix by doing the terminal operations on a copy. The space bound here concerns the graph. The exchange entries needed to compute new clusters can grow along the word.
+
+The function `word_test(B, order, word)` uses this elimination for the binary inputs above. On other orders in the prescribed cyclic class it uses the difference-table update. For orders outside that class it checks each sign by adding the required out-neighbor versus in-neighbor precedences, taking a linear extension when possible, and keeping all successor wiggle classes. Components admit independent lifts since moves in different components commute. [Implementation](checks/p11_regular.py) · [Comparison with direct lifts](checks/p11_regular_compare.py)
