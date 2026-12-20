@@ -460,3 +460,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   completion CGY Def 4.8/Thm 4.14 incl. sign conversion, (c) Cao–Li connectedness; plus our selection theorem for (1).
   Result = necessary condition only (binary heights rel. Perron order), not the full criterion.
 - P11-HEIGHTS n=5 depth 5: 30 inputs, 388 checks, 0 spread>1; Perron unique, Perron orders TLP. Recorded P10-RESULTS item 17 (checked modulo literature a–c); open → 18.
+- TLP2 M1 reviewed: nt_thm_5_2 (seed order LP, positives first), seedOrder_tlp (TLPOnline+TLP), exists_tlp_of_mutationAcyclic (IsSkew+MutationAcyclic); 16/16 axioms clean. Committed. tlp_diff_bounds now unconditional for mutation-acyclic B via this.

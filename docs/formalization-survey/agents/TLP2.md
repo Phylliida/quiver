@@ -42,9 +42,44 @@ and TLP1). Additional:
 - If a statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-Not started.
+**M1 DONE** (2026-12-20): `TLP/Seed.lean` (~620 lines, no sorry, no warnings), `TLP/CheckAxiomsSeed.lean`; all
+headlines depend only on propext, Classical.choice, Quot.sound. Build:
+`lake build QuiverMutation.TLP.CheckAxiomsSeed`.
+Headlines: `gram_plus`, `gram_minus`, `lwEquiv_iff_vgram`, `SeedGram.linProper`, `SeedGram.step`,
+`isStrategy_seedOrd`, `SeedOrd.tlpOnline`, `exists_tlp_of_mutationAcyclic` (NT Thm 5.1, skew-symm.),
+`exists_tlpOnline_of_mutationAcyclic`, `nt_thm_5_2`, `isGramOrder_linProper`, `isGramOrder_plus/minus`,
+`isGramOrder_lwEquiv_iff`, `isGramOrder_tlpOnline`, `seedOrder_tlp`.
+Next: M2 (`TLP/Acyc.lean`). M2 plan:
+- Sufficiency (no acyclicity needed): `h ∈ {0,1}`, `cutDeg o i j = h j - h i` on arrows ⇒ SeedGram for `o` with
+  `h = 1 ⇒ c ≥ 0`, by induction on #{h = 0}: p := first h=0 vertex in o is a source; B'' := μ_p B (p sink),
+  h'' := h[p↦1]; IH; then plus-move at the sink p of B'' (c_p ≥ 0, mutPlus at sink = same order), μ_p B'' = B.
+  Base: all h = 1 ⇒ o topological ⇒ initial seed with Q0 = relabel o B, π = o.
+- Necessity: potential p from `tlp_wEquiv_of_totallyProper` + `neville_rem_1_2` (topological o₀) +
+  `exists_isHeight`; minimal bad walk (p w - p u ≥ 2, Nat.find on length) is an induced path with cut first/last
+  arrows and uncut interior; obstruction induction in the full quiver: m=2 not_cut_cut; m≥3 forced plus at x_1
+  (`tlp_forced_plus`), then drop x_1 (x_1→x_2: new cut arrow x_0→x_2) or drop x_0 (x_2→x_1: k→x_2 now cut).
+  Normalize h i := p i - min{p j | j connected to i}.
+Tactic tip: sign case splits closed by `simp only [pos, max_def, ...] <;> (try split_ifs) <;> first | ring1 |
+(exfalso; omega)` (omega handles → and ↔ hyps; `ring` would fall back to ring_nf, use `ring1`).
 
 ## Plan
-M1 → M3.
+M1 (`TLP/Seed.lean`):
+- `vgram B o i j := if i = j then 1 else if opos o i < opos o j then -B i j else 0` (vertex-indexed
+  companion). `gram_plus`/`gram_minus` (pure algebra): if `bil E (c i) (c j) = vgram B o i j` and `PlusAt B o k`,
+  then with `c' j = c j + [b_kj]₊ c_k`, `c' k = -c k`, the Gram is `vgram (mutate k B) (mutPlus B o k)`;
+  minus: `[-b_kj]₊`, `MinusAt`, `mutMinus`. Case analysis (P10-PROOF Sufficiency para 2).
+- `vgram` determines orientation on joined pairs ⇒ Gram orders form one LW class; LW-closed.
+- `SeedOrd B o := ∃ Q0 ks π, IsSkew Q0 ∧ UpperLabelled Q0 ∧ mutateSeq ks Q0 = relabel π B ∧
+  ∀ i j, bil (companion Q0) (c i) (c j) = vgram B o i j` with `c i = (seedOf Q0 ks).cvec (π.symm i)`
+  (π needed for NT Thm 5.1 via `exists_acyclic_seed`).
+- Facts: InLambda (thmP + `InLambda.of_relabel`); cut arrow i→j ⇒ c_j nonneg ∧ ¬nonneg c_i (from `seedOrder`
+  σ: StOk + positives first; transported by same orientation); hence no cut-cut ⇒ LinProper
+  (`linProper_iff_not_cut_cut`). Sign of c_k (`NZ.cvec_signCoherent`) chooses ±: positive k ⇒ no outgoing cut,
+  and LinProper gives a wiggle with PlusAt (MinusAt impossible if an incoming cut exists, else IsLinProperAt).
+- Strategy `S := SeedOrd` ⇒ `TLPOnline`, `TLP`; `exists_tlp_of_mutationAcyclic` (NT Thm 5.1).
+M2 (`TLP/Acyc.lean`), M3 (`TLP/Star.lean`) after M1.
 
 ## Log
+- 2026-12-20: read brief, COMMON, P10-PROOF L1 section, TLP/Defs, Cyclic, L2 headers, SeedOrder, Swap,
+  Compatible. Plan above.
+- M1 finished: Seed.lean + CheckAxiomsSeed.lean build; axioms clean.
