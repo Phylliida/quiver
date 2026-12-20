@@ -360,3 +360,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   mutation-acyclic B = seed orders over ALL acyclic initial seeds (words w with μ_w B acyclic; initial seed μ_w B,
   mutate back with principal coefficients). Script checks/p10_seedorders_all.py.
 - 2026-12-20 numerics: seed orders over all acyclic initial seeds ⊊ TLP(d) persists at TLP depth 11 (4 inputs) ⇒ seed-order conjecture likely false; prover gave exact counterexample (A: 0→1→2, 0→2 wt 2; B = μ0μ1A: 0→1 (2), 1→2 (10), 2→0 (6); order 1,2,0 TLP but never a seed order; sign-dominance argument). Prover also: difference-polytope description proved (last section P10-PROOF.md), ≤ n(n−1) words suffice; lengths open. Verifying.
+- 2026-12-20 prover: rank-4 family (a→b 2; b→x m+1, x→a m; b→y m+3, y→a m+2) where class (x,a,b,y) fails TLP only at word length ~2m (exponential in bits). Checking min failing depth for m=1..6.
