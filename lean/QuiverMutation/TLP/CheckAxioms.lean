@@ -1,4 +1,4 @@
-import QuiverMutation.TLP.Polytope
+import QuiverMutation.TLP.Index
 
 open QuiverMutation.TLP
 
@@ -29,3 +29,12 @@ open QuiverMutation.TLP
 #print axioms sol_iff_satAll
 #print axioms tlp_diff_bounds
 #print axioms tlp_iff_test_words
+#print axioms inSet_newD_iff
+#print axioms closed_newD
+#print axioms upd_spec
+#print axioms runAlg_spec
+#print axioms stall_iff_cut_cut
+#print axioms runAlg_bounds
+#print axioms Describes.same_classes
+#print axioms tlp_iff_no_stall
+#print axioms tlp_iff_totallyProper_and_no_stall

@@ -41,7 +41,12 @@ and BM, which works in `lean/QuiverMutation/BarotMarsh/`). Additional:
 - If a milestone statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-M1–M4 done (Polytope.lean 755 lines, axioms clean). M5 in progress (`TLP/Projection.lean`).
+M1–M5 DONE (2026-12-20). All files build with no warnings; `TLP/CheckAxioms.lean`: 36 headline/key theorems,
+only propext / Classical.choice / Quot.sound. Build: `lake build QuiverMutation.TLP.Index QuiverMutation.TLP.CheckAxioms`.
+Files: Defs 676, Cyclic 328, L2 429, Polytope 747, Projection 783, Index 72, CheckAxioms 40 lines.
+Not done: |D_ij| ≤ n−1 for the M4 table (M5 normalized tables are bounded, `runAlg_bounds`); shortest-path /
+Bellman–Ford form of projection and endpoint feasibility (stated as feasibility; elimination used instead);
+operation counts (O(n²) per letter) not formalized; M5 assumes `IsConnected B` (as the source does).
 
 ## Plan
 M1 → M5 in order. Report to the coordinator after each milestone.
@@ -100,3 +105,18 @@ M5 plan: `Reach B o ks g q := ∃ o', LRun B o ks o' ∧ HasDeg (mutateSeq ks B)
  Set(D') = image exactly (no closedness of D' needed for ⊆/⊇ except D closed), D' closed iff no stall,
  stall ⇒ Set(D') = ∅. (iii) stall ⇔ ∃ a→k→b both cut in all lifts. (iv) normalization q_i = D'_{i r}, r = 0.
  (v) endpoint test = feasibility of D ∪ endCons; `tlp_iff_no_stall`.
+- M5 design detail (2026-12-20): assume `IsConnected B` (Spectral.lean; P10 works on a connected component;
+  `isConnected_mutate` in ConnMut.lean) so heights are unique up to a global constant. `Describes B L st` :=
+  Closed st.2 ∧ ∀ q, (∃ o' ∈ L, HasDeg B o' st.1 q) ↔ InSet st.2 q. One-letter lemma `upd_spec`; then
+  `runAlg` by induction (head recursion, generalizing L). Table algebra: A_i ≤ D_im + A_m, H_j ≤ H_m + D_mj,
+  no stall ⇒ A_m + H_m ≥ 0; exactness: x := min_j (q'_j + D_kj) recovers the old height.
+- M5 table algebra done (Projection.lean ~290 lines builds): Jset, lval, LocalOK, InSet, Closed, Aval, Hval,
+  Stall, newD (+ newD_kk/k_left/k_right/off), `inSet_newD_iff` (exactness), `closed_newD`, normalization
+  (normG, normD, hasDeg_normG, inSet_normD, normD_col_nonneg). Next: semantic part (Describes, upd_spec,
+  runAlg spec, tlp_iff_no_stall, stall_iff_cut_cut). NB: `subst i` (not `subst ei`) keeps k's name.
+- M5 core done (Projection.lean ~650 lines builds): `liftStep_iff`, `upd`, `upd_spec`, `runAlg`, `runAlg_spec`,
+  `describes_init`, `linProper_iff_endOK`, `EndTest`, **`tlp_iff_no_stall`**, `stall_iff_cut_cut`. Next: bounds
+  (normalized table in [0, n−1] via 1-Lipschitz image-is-interval + card argument; reference degrees in {0,1}),
+  canonicity (`describes_same`), then Index.lean, CheckAxioms, final report.
+- M5 done: bounds (`Describes.bounds`, `runAlg_bounds`: reference degrees ∈ {0,1}, table ∈ [0, n−1]),
+  canonicity `Describes.same_classes`, `tlp_iff_totallyProper_and_no_stall`. Index.lean restates headlines.
