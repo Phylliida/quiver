@@ -7,6 +7,7 @@ sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/prover-prompts-2026-12
 sys.path.insert(0, '/home/bepis/math/quiver-mutation')
 import numpy as np
 from tlp_orders import mut, orient, tlp_classes, good
+from tlp2 import tlp2_classes
 from tlp_conj2 import tp_ok
 from p10_check import rand_acyclic
 def degrees(B, alpha):
@@ -59,7 +60,7 @@ if __name__ == '__main__':
         if rho is None: continue
         st['wild'] += 1
         if n <= 4: T = [a for a, O in classes if tlp_rank4(B, list(O))]
-        else: good.cache_clear(); T = list(tlp_classes(B, d))
+        else: T = list(tlp2_classes(B, d))  # lookahead (NT Def 1.23), a superset of TLP
         st['tlp_classes'] += len(T)
         for gc in perr:
             if len(gc) != 1: st['perron_not_unique'] += 1; print('PERRON count', len(gc), B, flush=True); continue

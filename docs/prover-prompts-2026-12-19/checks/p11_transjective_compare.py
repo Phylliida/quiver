@@ -4,6 +4,7 @@
 import itertools, random, sys
 sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/prover-prompts-2026-12-19/checks')
 from tlp_orders import mut, orient, tlp_classes, good
+from tlp2 import tlp2_classes
 from tlp_conj2 import tp_ok
 from p10_check import rand_acyclic
 from p10_alternating import tlp_rank4
@@ -23,7 +24,7 @@ while st['inputs'] < cnt:
     except ValueError: st['raised_input'] += 1; continue
     st['inputs'] += 1
     if n <= 4: T = {a for a, O in classes if tp_ok(B, list(O)) and tlp_rank4(B, list(O))}
-    else: good.cache_clear(); T = set(tlp_classes(B, d))
+    else: T = set(tlp2_classes(B, d))  # lookahead (NT Def 1.23), a superset of TLP
     for a, O in classes:
         st['classes'] += 1
         v = comparisons(B, list(O))['verdict']; t = a in T

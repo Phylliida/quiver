@@ -1,6 +1,7 @@
 # Compare tlp_type_d (prover, p10_punctured.py) with brute-force TLP(d) on random type D_n quivers
 # (random mutations of a randomly oriented D_n Dynkin quiver, random relabelling).
 import itertools, random, sys
+TLP_MODE = sys.argv[5] if len(sys.argv) > 5 else 'online'
 sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/prover-prompts-2026-12-19/checks')
 from tlp_orders import mut, orient, tlp_classes, good
 from p10_punctured import tlp_type_d
@@ -13,7 +14,7 @@ for _ in range(cnt):
         s = rng.choice([1, -1]); B[i][j] = s; B[j][i] = -s
     for _ in range(rng.randint(0, 3 * n)): B = mut(B, rng.randrange(n))
     perm = list(range(n)); rng.shuffle(perm); B = [[B[perm[i]][perm[j]] for j in range(n)] for i in range(n)]
-    st['quivers'] += 1; good.cache_clear(); T = tlp_classes(B, d); seen = set()
+    st['quivers'] += 1; good.cache_clear(); T = tlp_classes(B, d) if TLP_MODE == 'online' else __import__('tlp2').tlp2_classes(B, d); seen = set()
     for O in itertools.permutations(range(n)):
         a = orient(B, O)
         if a in seen: continue

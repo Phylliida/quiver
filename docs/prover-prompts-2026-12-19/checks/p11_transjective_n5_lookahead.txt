@@ -1,0 +1,1 @@
+102 5 5 {'inputs': 25, 'raised_input': 0, 'classes': 1220, 'T_T': 164, 'F_F': 1045, 'None_T': 9, 'None_F': 2, 'ERR_True_notTLP': 0, 'ERR_False_TLP': 0}

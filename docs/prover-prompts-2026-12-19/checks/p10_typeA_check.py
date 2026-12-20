@@ -3,6 +3,7 @@
 # reference g = 1 only on bc -> ab. For an order, d = g + Δp; lift T(a,b) = (b, a+N) with p(Tx) = p(x) + 1.
 # Claim: TLP iff p is weakly increasing for the coordinatewise order on all lifted diagonals.
 import itertools, random, sys
+TLP_MODE = sys.argv[5] if len(sys.argv) > 5 else 'online'
 sys.path.insert(0, '/home/bepis/math/quiver-mutation/docs/prover-prompts-2026-12-19/checks')
 from tlp_orders import orient, tlp_classes, good
 from tlp_conj2 import tp_ok
@@ -49,7 +50,7 @@ if __name__ == '__main__':
     for _ in range(cnt):
         diags, tris = triangulation(N, rng); B, g = quiver(N, diags, tris); n = len(diags)
         if n < 2: continue
-        st['triangulations'] += 1; good.cache_clear(); T = tlp_classes(B, d); seen = set()
+        st['triangulations'] += 1; good.cache_clear(); T = tlp_classes(B, d) if TLP_MODE == 'online' else __import__('tlp2').tlp2_classes(B, d); seen = set()
         for O in itertools.permutations(range(n)):
             a = orient(B, O)
             if a in seen or not tp_ok(B, list(O)): continue

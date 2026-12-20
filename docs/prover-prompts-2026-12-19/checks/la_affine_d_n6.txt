@@ -1,0 +1,1 @@
+76 6 5 {'quivers': 8, 'classes': 786, 'agree_T': 95, 'agree_F': 691, 'ERR_T': 0, 'ERR_F': 0, 'raised': 0}

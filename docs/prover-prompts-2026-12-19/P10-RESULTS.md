@@ -186,6 +186,15 @@ missing argument; **[open]**.
    given variables (Cao–Li); plus our selection theorem for the reference seed with D < 0 < F. Numerical
    (`checks/p11_heights_check.py`): Perron order unique for each t and itself TLP; spread ≤ 1 in all checks: n = 4
    exact TLP (`tlp_rank4`), 80 wild inputs, 758 class × g checks; n = 5 depth-5 TLP, 30 inputs, 388 checks.
+**Correction (2026-12-20): online vs lookahead in the numerical checks.** All rank-≥5 comparisons in items 13–18 were
+first run against `tlp_orders.tlp_classes`, which tests *online* TLP to the given depth; NT's TLP is the lookahead
+version (item 9), and online depth-d TLP is not a superset of TLP. Every such comparison was rerun on the same inputs
+against lookahead depth-d TLP (`tlp2.tlp2_classes`, 5th argument `lookahead` of the compare scripts; outputs
+`checks/la_*.txt`, `checks/p11_*_lookahead.txt`), with identical agreement: type A N = 8 176/176, type A rank 5
+560/560, type D rank 5 346/346, affine A rank 5 492/492, affine D rank 5 874/874 and rank 6 786/786, item 17
+(n = 5) 394/394 checks over 197 lookahead classes (3 more than online), item 18 (n = 5) 1,220 classes, no wrong
+verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
+
 18. **[computed; proof read for structure, forcing step not verified line by line] Transjective comparisons in the
    wild case** (`P11-TRANSJECTIVE.md`, `checks/p11_transjective.py`, `comparisons`): with T the labels where the two
    Perron kernel vectors have opposite signs (transjective) and R the rest (regular), heights relative to the

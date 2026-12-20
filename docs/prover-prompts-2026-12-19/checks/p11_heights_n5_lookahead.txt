@@ -1,0 +1,1 @@
+92 5 5 {'inputs': 30, 'wild': 30, 'perron_found': 60, 'perron_not_unique': 0, 'tlp_classes': 197, 'checks': 394, 'SPREAD_GT_1': 0}
