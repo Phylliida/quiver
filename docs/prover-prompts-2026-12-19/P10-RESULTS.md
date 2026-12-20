@@ -21,12 +21,18 @@ missing argument; **[open]**.
    the totally proper windings. Proof: the winding inequality 2w(C) + b(C) ≥ 1 for every nonempty closed walk, then the
    graph G′ (class orientation plus z ≺ x for every 2-path x → y → z with exactly one backward arrow) is acyclic.
    Exact check: 2,012 (n = 5) and 526 (n = 6) classes, 0 failures (`checks/p10_check.py l2`).
-   **[gap]** The input "a TLP class has the prescribed windings" needs the cyclic closure of a TLP order to be totally
-   proper. [NT, Prop 1.27] states only "B TLP ⇒ B totally proper" and has no proof in the source. Sketch: FN Def 5.4
-   (properness in a wiggle class), Def 14.1, Prop 6.4 (proper mutation well defined up to wiggles), and linear
-   μ_i^± closes to FN's proper mutation. Asked the prover to write it out.
-4. **[open] Converse for acyclic B.** Data: for 40 random acyclic quivers with n = 4, the TLP classes up to depth 5
-   are exactly the tearings of topological orders (`checks/p10_acyc4.txt`); n = 5 in `checks/p10_acyc5.txt`.
+   The input "a TLP class has the prescribed windings" needs the cyclic closure of a TLP order to be totally proper
+   ([NT, Prop 1.27] states only "B TLP ⇒ B totally proper", without proof). **[checked]** Proved in `P10-PROOF.md`,
+   §"The cyclic class": linear μ_i^± closes to FN's proper mutation, two representatives proper at k give the same
+   cyclic wiggle class after mutation (degrees differ by a potential; FN Thm 2.14), so every class in the proper
+   mutation class is the closure of a TLP realization.
+4. **[checked] Acyclic B: TLP classes = tearings of topological orders** (`P10-PROOF.md`, Proposition), equivalently
+   d(i → j) = h_j − h_i with h ∈ {0, 1} on each component (d = 1 on arrows going backward). Necessity: windings 0, so
+   d integrates to a potential h; if its range is ≥ 2, a shortest path from level m to level m + 2 is an induced path
+   whose end arrows are cut along the traversal; TLP restricts to induced subquivers; the forced μ^+ at the second
+   vertex shortens the obstruction; length 2 violates linear properness. Hand-checked; exact data: 40/40 (n = 4,
+   depth 5) and 15/15 (n = 5, depth 4) acyclic quivers with TLP(d) equal to the tearings (`checks/p10_acyc*.txt`).
+   This also gives a linear-time test for acyclic B.
 5. **[open] Question Q** (polynomial test and exact set for general mutation-acyclic B). "Prescribed windings and no
    consecutive backward arrows" is not sufficient (tree 3 → 1 ⇒ 2 ⇒ 0, order 0 ≺ 1 ≺ 2 ≺ 3).
 
