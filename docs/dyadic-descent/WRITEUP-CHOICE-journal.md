@@ -389,3 +389,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - online vs lookahead verified on Y: online fails depth 3, lookahead holds depths 1-5; branches fail on (2) resp (0,4). P10-RESULTS item 9; open moved to 10.
 - 2026-12-20 prover: proof of lookahead TLP for Y + online obstruction written at end of P10-PROOF.md (corrected second acyclic seed table: vertex 3 sink). Reviewing.
 - Y lookahead proof reviewed: correct (hand + exact seeds/c-vectors/cut sets). P10-RESULTS item 9 → checked.
+- 2026-12-20 genfamily-MA two-index brute comparison (depth 12) was killed at the 30-min background limit with no output; not restarted (rank-4 coverage by 1,912 + 1,708 comparisons; depth-12 brute on 5-vertex family too slow).
+- 2026-12-20 prover: order passing shortest-path closure of all frozen-pair inequalities yet failing literal TLP: B=[[0,0,0,2,3],[0,0,1,1,-2],[0,-1,0,0,1],[-2,-1,0,0,2],[-3,2,-1,-2,0]], order (0,2,3,4,1), word (3,1,3,0). Reviewing (end of P10-PROOF.md).
+- closure-passing non-TLP example verified (hand + exact). P10-RESULTS 8(d).

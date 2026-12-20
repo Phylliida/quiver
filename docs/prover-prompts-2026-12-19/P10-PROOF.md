@@ -329,3 +329,41 @@ Let $E$ be the first initial Euler matrix and $\chi(x,y)=x^TEy$. At this point $
 $$ 0>\chi(c_4,c_2)=-3+8w_3. $$
 
 Hence $w_3=0$. The identity $\chi(c_4,c_4)=1$ now gives $w_0^2+w_1^2-3w_0w_1=0$. Its only integral solution is zero since the discriminant is five. Therefore $c_4=3e_2+8e_4$ and $\chi(c_4,c_j)=0$ for every $j\in P$ by the initial arrows. An incoming cut $j\to4$ would require this pairing to be positive. This excludes the final conflict. The rotated order has the totally proper windings, and the simultaneous-properness argument proves linear properness. All words are covered. $\square$
+
+## The shortest-path closure of all frozen-pair tests can miss a failure
+
+**Proposition.** Consider the matrix and order
+
+$$
+ B=\begin{pmatrix}
+ 0&0&0&2&3\\
+ 0&0&1&1&-2\\
+ 0&-1&0&0&1\\
+ -2&-1&0&0&2\\
+ -3&2&-1&-2&0
+ \end{pmatrix},\qquad (0,2,3,4,1).
+$$
+
+This order passes every frozen-pair inequality from paths of length one or two, hence also their shortest-path closure. It fails the TLP test on $(3,1,3,0)$.
+
+**Proof.** Use the reference cutting only $4\to1$. The given order cuts $1\to2$ and $1\to3$, with potential $p=(1,0,1,1,1)$ relative to this reference. Two seed orders supply the following witnesses. Apply the indicated word to $B$ and take that acyclic matrix with principal coefficients as initial seed. The middle column gives a topological order there. Follow the word backwards to obtain the c-vector matrix in the third column, with row and column labels in numerical order.
+
+| Word | Topological order | Matrix of c-vectors at $B$ | Potential |
+|---|---|---|---|
+| $(1,2)$ | $(0,3,1,2,4)$ | $\begin{pmatrix}1&0&0&0&0\\0&-1&0&0&2\\0&0&-1&0&1\\0&0&0&1&0\\0&0&0&0&1\end{pmatrix}$ | $(1,0,0,1,1)$ |
+| $(0,3,1,2,4)$ | $(0,1,2,3,4)$ | $\begin{pmatrix}-1&0&0&0&0\\0&0&0&-1&0\\0&1&-1&-1&0\\0&1&0&-1&0\\0&0&0&0&-1\end{pmatrix}$ | $(0,0,0,0,0)$ |
+
+The table follows by the c-vector update and Gram formula. The first seed cuts $1\to3$ and $2\to4$, and the second gives the reference itself. Both are TLP by propagation. On any pair excluding 1 the required difference equals that of the second seed. On any pair including 1 and excluding 2 it equals that of the first seed. This proves all the required bounds except for $\{1,2\}$.
+
+Freeze 1 and 2. Modulo two, the only edge within the remaining set is $0,4$. Row 1 on this set is supported on 3 modulo two, and row 2 has support contained in $\{0,4\}$ modulo two. These properties persist since a correction modulo two can be odd only along two odd edges. Thus the correction to $b_{12}$ is always even, and the direct edge persists. Its unit interval on $p_1-p_2$ remains constant. Indeed when its direction changes, the triangle winding and the shortcut formula replace its degree $d$ by $1-d$. Each two-path between the pair gives an interval containing this edge interval by the triangle winding. So the given potential passes all tests for this pair as well.
+
+The requested letters $(3,1,3,0)$ force signs $(+,-,-,+)$ in succession. In order, the cut sets after those letters are
+
+$$
+ \{1\to2,3\to0\},\quad
+ \{3\to0,3\to2\},\quad
+ \{1\to0,4\to2\},\quad
+ \{1\to3,1\to4,4\to2\}.
+$$
+
+The last two cuts through 4 preclude linear properness there. $\square$

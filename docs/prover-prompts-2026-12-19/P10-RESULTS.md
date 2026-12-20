@@ -79,6 +79,14 @@ missing argument; **[open]**.
    {0, 1, 3} are 8 and 22, invariant, and b₄₂ = 3 changes by multiples of 176) and every two-path interval contains
    the edge interval. Checked by hand; exact: C₁₄ computation, and C₂₄ = 1 over all words on {0, 1, 3} of length ≤ 7
    with induced path tests of length ≤ 3. So frozen-pair bounds are not the exact TLP table for n ≥ 5.
+   (d) Even their shortest-path closure is not enough (`P10-PROOF.md`, "The shortest-path closure …"):
+   B = [[0,0,0,2,3],[0,0,1,1,−2],[0,−1,0,0,1],[−2,−1,0,0,2],[−3,2,−1,−2,0]], order (0,2,3,4,1). For every pair other
+   than {1,2} the order's potential difference equals that of a seed order (acyclic initial seeds μ₁₂B and
+   μ_{0,3,1,2,4}B), so it passes that pair's tests; for {1,2} the edge persists (mod 2: row 1 on {0,3,4} is supported
+   on 3, row 2 on {0,4}, the only odd edge inside is 0–4, so b₁₂ stays odd). Yet the word (3,1,3,0) is forced
+   (+,−,−,+) and ends with the successive cuts 1 → 4 → 2. Hand-checked; exact: mutation-acyclic, windings, both seeds
+   (acyclic, c-vector matrices and seed-order cut sets as stated), the forced cut sets, lookahead TLP false at depth 4,
+   and no frozen-pair violation over all complement words of length ≤ 6.
 9. **[checked] Lookahead TLP ≠ online TLP from n = 5** (`P10-PROOF.md`, last section; hand-checked: the row formula
    b_ij = m_i (c_j)₃ along P-prefixes, the sign rule keeping 2 last / 4 first, the rejoin at the first 2 or 4, and the
    endpoint argument χ(c₄, c₂) = −3 + 8w₃ < 0, w₀² + w₁² − 3w₀w₁ = 0 ⇒ w = 0; exact: both acyclic seeds, their
