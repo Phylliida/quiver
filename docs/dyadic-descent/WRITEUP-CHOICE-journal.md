@@ -461,3 +461,8 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   Result = necessary condition only (binary heights rel. Perron order), not the full criterion.
 - P11-HEIGHTS n=5 depth 5: 30 inputs, 388 checks, 0 spread>1; Perron unique, Perron orders TLP. Recorded P10-RESULTS item 17 (checked modulo literature a–c); open → 18.
 - TLP2 M1 reviewed: nt_thm_5_2 (seed order LP, positives first), seedOrder_tlp (TLPOnline+TLP), exists_tlp_of_mutationAcyclic (IsSkew+MutationAcyclic); 16/16 axioms clean. Committed. tlp_diff_bounds now unconditional for mutation-acyclic B via this.
+- 2026-12-20 prover: transjective comparison criterion sketch (Y leads to X in transjective AR quiver ⇒ p_X ≤ p_Y forced; reachability via χ(Y,τ^s X)>0, s<n); writing proof + converse. Nothing to check yet.
+- prover: will add checks/p11_transjective.py comparisons(B, order); covers transjective–transjective pairs; mixed via the two binary tests; converse = sufficiency when regular heights constant; general regular case flagged. Waiting.
+- prover: p11_transjective.py ready (comparisons(B, order) → verdict True/False/None). Comparing vs exact TLP (n=4) and depth TLP (n=5).
+- p11_transjective n=4 exact: 60 wild inputs, 940 classes: 251 True=TLP, 655 False=nonTLP, 34 None (all TLP), 0 errors. n=5 depth 5 running.
+- TLP2 M2 reviewed: tlp_acyclic_iff (IsSkew, IsAcyclic; global h ∈ {0,1}), tearing form, online = lookahead for acyclic; 26/26 axioms clean. Committed. Prover: P11-TRANSJECTIVE.md written — reviewing next; n=5 transjective run in bg.

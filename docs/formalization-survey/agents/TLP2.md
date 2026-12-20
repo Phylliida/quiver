@@ -49,16 +49,11 @@ Headlines: `gram_plus`, `gram_minus`, `lwEquiv_iff_vgram`, `SeedGram.linProper`,
 `isStrategy_seedOrd`, `SeedOrd.tlpOnline`, `exists_tlp_of_mutationAcyclic` (NT Thm 5.1, skew-symm.),
 `exists_tlpOnline_of_mutationAcyclic`, `nt_thm_5_2`, `isGramOrder_linProper`, `isGramOrder_plus/minus`,
 `isGramOrder_lwEquiv_iff`, `isGramOrder_tlpOnline`, `seedOrder_tlp`.
-Next: M2 (`TLP/Acyc.lean`). M2 plan:
-- Sufficiency (no acyclicity needed): `h ∈ {0,1}`, `cutDeg o i j = h j - h i` on arrows ⇒ SeedGram for `o` with
-  `h = 1 ⇒ c ≥ 0`, by induction on #{h = 0}: p := first h=0 vertex in o is a source; B'' := μ_p B (p sink),
-  h'' := h[p↦1]; IH; then plus-move at the sink p of B'' (c_p ≥ 0, mutPlus at sink = same order), μ_p B'' = B.
-  Base: all h = 1 ⇒ o topological ⇒ initial seed with Q0 = relabel o B, π = o.
-- Necessity: potential p from `tlp_wEquiv_of_totallyProper` + `neville_rem_1_2` (topological o₀) +
-  `exists_isHeight`; minimal bad walk (p w - p u ≥ 2, Nat.find on length) is an induced path with cut first/last
-  arrows and uncut interior; obstruction induction in the full quiver: m=2 not_cut_cut; m≥3 forced plus at x_1
-  (`tlp_forced_plus`), then drop x_1 (x_1→x_2: new cut arrow x_0→x_2) or drop x_0 (x_2→x_1: k→x_2 now cut).
-  Normalize h i := p i - min{p j | j connected to i}.
+**M2 DONE** (2026-12-20): `TLP/Acyc.lean` (~690 lines): `IsTear`, `seedGram_of_tear`, `tlpOnline_of_tear`
+(sufficiency), `TLP.forced_plus`, `Obs`, `not_tlp_of_obs`, `IsWalk`, `height_range` (minimal bad walk ⇒ Obs),
+`exists_height_of_tlp`, `Conn`, `exists_tear_of_height`, **`tlp_acyclic_iff`**, `tlpOnline_iff_tlp_of_acyclic`,
+**`tlp_acyclic_iff_tearing`** (LW-equiv to `rotBy o₀ (· < m)`, o₀ topological). Axioms clean.
+Next: M3 (`TLP/Star.lean`).
 Tactic tip: sign case splits closed by `simp only [pos, max_def, ...] <;> (try split_ifs) <;> first | ring1 |
 (exfalso; omega)` (omega handles → and ↔ hyps; `ring` would fall back to ring_nf, use `ring1`).
 
@@ -83,3 +78,4 @@ M2 (`TLP/Acyc.lean`), M3 (`TLP/Star.lean`) after M1.
 - 2026-12-20: read brief, COMMON, P10-PROOF L1 section, TLP/Defs, Cyclic, L2 headers, SeedOrder, Swap,
   Compatible. Plan above.
 - M1 finished: Seed.lean + CheckAxiomsSeed.lean build; axioms clean.
+- M2 finished: Acyc.lean builds; CheckAxiomsSeed now imports Acyc; axioms clean.

@@ -1,4 +1,4 @@
-import QuiverMutation.TLP.Seed
+import QuiverMutation.TLP.Acyc
 
 open QuiverMutation.TLP
 
@@ -18,3 +18,13 @@ open QuiverMutation.TLP
 #print axioms isGramOrder_lwEquiv_iff
 #print axioms isGramOrder_tlpOnline
 #print axioms seedOrder_tlp
+#print axioms seedGram_of_tear
+#print axioms tlpOnline_of_tear
+#print axioms TLP.forced_plus
+#print axioms not_tlp_of_obs
+#print axioms height_range
+#print axioms exists_height_of_tlp
+#print axioms exists_tear_of_height
+#print axioms tlp_acyclic_iff
+#print axioms tlpOnline_iff_tlp_of_acyclic
+#print axioms tlp_acyclic_iff_tearing
