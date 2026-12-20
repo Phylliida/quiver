@@ -502,3 +502,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover support obstruction for K (simple X,Y with nested supports): proof read (Tits form negative on B∪A; full-subquiver restriction keeps rigidity since Ext¹ surjects). Recorded; committed. (Prover also mentioned updating 'openai-math' — its own environment, nothing to act on.)
 - prover rank test for simple endpoints: proof read (norm identity both e cases, signs using acyclicity i_u=i_s=j_u=j_r=b_s=0); 3,000/3,000 random witness checks; diamond charpoly+regularity ok. Recorded; committed.
 - TLPSURF2 session 1 ended (flip theory + flip = mutation; gauge started). Committed. Launching TLPSURF3 to continue from TLPSURF2.md (same journal).
+- launched TLPSURF3 (type D gauge → tlp_typeD_iff). Running: TLPSURF3 only (1/2). Free slot awaits Danielle's choice.
