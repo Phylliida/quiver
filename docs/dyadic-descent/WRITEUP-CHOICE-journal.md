@@ -363,3 +363,16 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-20 prover: rank-4 family (a→b 2; b→x m+1, x→a m; b→y m+3, y→a m+2) where class (x,a,b,y) fails TLP only at word length ~2m (exponential in bits). Checking min failing depth for m=1..6.
 - 2026-12-20 prover: proof of 'first failure exactly m+1 (m≥2)' added as last section of P10-PROOF.md. Reviewing.
 - P10 exponential-length proof reviewed: correct (B_m → B_{m−1} via D(t;tp−q,p); region invariant uv−w > max; support classification; all TP-winding classes LP on those supports). + exact m=1..6. Committed.
+- 2026-12-20 prover: partial acceleration for Q — words on ≤2 distinct indices testable in poly bit time (rank-2 recurrence x_{t+1} = r[x_t]_+ − x_{t−1} at exterior vertices; r=2 affine stable intervals; r>2 bit-linear; r=0,1 periods 4,10). I verified the recurrence from the mutation formula. Proof + implementation pending (prover writing). Full Q (all words) still open.
+- 2026-12-20 prover code checks/p10_alternating.py (alternating_obstruction(B, order); read it: pure Python, no I/O).
+  Writing independent brute-force comparator p10_alt_compare.py (moves()/lin_proper from tlp_orders, per ordered pair,
+  alternating word, set of reachable states, failure = no LP state), on random TP-winding classes + B_m family.
+- mismatches in alt-prefix comparison were on NON-mutation-acyclic inputs (decide → NO), outside precondition. Now p10_twoindex_compare.py (brute over all {f,s}^L) on MA inputs.
+- 2026-12-20 checks: all_two_index_words vs brute (all {f,s}^L, L≤9): 204/204 agree on random MA n=4 (192 T, 12 F).
+  Five-vertex 3-index example verified: MA ((4,2,0,3) → acyclic), TP windings, all two-index words pass (prover fn +
+  brute depth 10), word (4,1,3) fails. So two-index tables do not suffice for n ≥ 5. Prover claims rank-4 solution
+  (pair-freezing table C_ij, width ≥ 1, triangle inequalities) — writing up. genfamily-MA comparison still running.
+- 2026-12-20 prover sent rank-4 extension details (sources/sinks; width ≥ 1 via negative blocks of x_t; r=1 period 5) in chat only; no written section or implementation yet (asked). Two-index section in P10-PROOF.md read (long; consistent with numerics 204/204). genfamily-MA run still going.
+- tlp_rank4 = winding check + all_two_index_words (claim: in rank 4, TLP ⇔ TP windings ∧ two-index words). Comparing with TLP(d) (p10_rank4_compare.py).
+- rank4 compare seed 1: 938/938 classes agree with TLP(6) (250 TLP, 688 not), incl. B_1..B_5, 0 errors. Seed 2 running (p10_rank4_s2.txt).
+- rank4 compare seed 2 (depth 7, retest 10): 974/974 agree (309 TLP, 665 not). Total 1,912/1,912. genfamily-MA two-index run: no result line (killed at background limit?).
