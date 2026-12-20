@@ -1,4 +1,4 @@
-import QuiverMutation.TLP.Acyc
+import QuiverMutation.TLP.Star
 
 open QuiverMutation.TLP
 
@@ -28,3 +28,10 @@ open QuiverMutation.TLP
 #print axioms tlp_acyclic_iff
 #print axioms tlpOnline_iff_tlp_of_acyclic
 #print axioms tlp_acyclic_iff_tearing
+#print axioms cutPat_eq_iff
+#print axioms exists_order_of_height
+#print axioms star_tlp_pats
+#print axioms star_tlp_card
+#print axioms rot_iterate_period
+#print axioms nt_cor_1_31_false
+#print axioms not_ntCor131

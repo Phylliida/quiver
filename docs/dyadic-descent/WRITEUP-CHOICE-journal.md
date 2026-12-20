@@ -467,3 +467,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - p11_transjective n=4 exact: 60 wild inputs, 940 classes: 251 True=TLP, 655 False=nonTLP, 34 None (all TLP), 0 errors. n=5 depth 5 running.
 - TLP2 M2 reviewed: tlp_acyclic_iff (IsSkew, IsAcyclic; global h ∈ {0,1}), tearing form, online = lookahead for acyclic; 26/26 axioms clean. Committed. Prover: P11-TRANSJECTIVE.md written — reviewing next; n=5 transjective run in bg.
 - P11-TRANSJECTIVE read (structure); n=5 1,220 classes no wrong verdict. Recorded P10-RESULTS item 18 (computed; forcing step not line by line); open → 19.
+- prover: my n=5 comparisons used tlp_classes = ONLINE depth TLP, not lookahead (NT TLP). Online ⊆ lookahead, so 'superset of TLP' claim was wrong; False-verdict errors could hide. Fix: rerun with tlp2.tlp2. Also affects records of items 13–17 at n≥5 (compared vs online).
+- added optional 5th argv TLP_MODE (online default / lookahead) to typeA/polygon/punctured/affine/affine_d compare scripts; launching lookahead reruns at n=5 (+ affine D n=6) in background.
+- TLP2 M3 reviewed: star_tlp_card counts LW classes (cutPat ↔ LWEquiv), nt_cor_1_31_false concrete (n=4, linear wiggles, all σ), NTCor131 encoding ok (counterexample acyclic). 33/33 axioms. TLP2 DONE. No agents running; awaiting Danielle's pick for next.

@@ -53,7 +53,11 @@ Headlines: `gram_plus`, `gram_minus`, `lwEquiv_iff_vgram`, `SeedGram.linProper`,
 (sufficiency), `TLP.forced_plus`, `Obs`, `not_tlp_of_obs`, `IsWalk`, `height_range` (minimal bad walk ⇒ Obs),
 `exists_height_of_tlp`, `Conn`, `exists_tear_of_height`, **`tlp_acyclic_iff`**, `tlpOnline_iff_tlp_of_acyclic`,
 **`tlp_acyclic_iff_tearing`** (LW-equiv to `rotBy o₀ (· < m)`, o₀ topological). Axioms clean.
-Next: M3 (`TLP/Star.lean`).
+**M3 DONE** (2026-12-20): `TLP/Star.lean` (~375 lines): `cutPat`, `cutPat_eq_iff` (pattern = LW class),
+`exists_order_of_height`, `star`, `star_isSkew/isAcyclic/pos_iff`, `patS`, `pat1`, `starPats`, `card_starPats`,
+`star_tlp_pats`, **`star_tlp_card`** (ncard of TLP patterns = 2^k+1), `rot_iterate_period/mod`, `NTCor131`, `starNT`,
+**`nt_cor_1_31_false`**, `not_ntCor131`. CheckAxiomsSeed imports Star; 33 checks, all [propext, Classical.choice,
+Quot.sound]. ALL MILESTONES DONE.
 Tactic tip: sign case splits closed by `simp only [pos, max_def, ...] <;> (try split_ifs) <;> first | ring1 |
 (exfalso; omega)` (omega handles → and ↔ hyps; `ring` would fall back to ring_nf, use `ring1`).
 
@@ -79,3 +83,4 @@ M2 (`TLP/Acyc.lean`), M3 (`TLP/Star.lean`) after M1.
   Compatible. Plan above.
 - M1 finished: Seed.lean + CheckAxiomsSeed.lean build; axioms clean.
 - M2 finished: Acyc.lean builds; CheckAxiomsSeed now imports Acyc; axioms clean.
+- M3 finished: Star.lean builds; all 33 axiom checks clean. Final report sent.
