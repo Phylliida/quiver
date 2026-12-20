@@ -244,7 +244,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    for compatible regular X, Y with Hom(Y, X) = 0, a variable M with X → M → Y in a common cluster exists iff
    Hom(X, Y) = 0 and some exceptional K in ⊥X ∩ Y⊥ (hereditary of rank n − 2) has χ(X, K) = −b < 0, χ(K, Y) = −a < 0;
    then [M] = a[Y] + [K] + b[X]. Both examples, (a, b) = (3, 2) and (3, 22), checked (`checks/p11_twohom_check.py`:
-   class identity, Euler matrix on (X, K, Y), χ(M, M) = 1).
+   class identity, Euler matrix on (X, K, Y), χ(M, M) = 1). Deciding whether such K exists is open in general;
+   *projectives, injectives and their translates do not suffice* (prover, read): for 0→1→2→3→4 plus 0⇒4 (3),
+   X = S₁, Y = S₃, the category ⊥X ∩ Y⊥ is the contracted quiver 0→2→4, 0⇒4 (3), and the unique K is S₂ (nonzero
+   maps S₂ → K → S₂ when k₂ > k₀, k₄, then Happel–Ringel), which is regular there; regularity of S₁, S₂, S₃ and of the
+   contracted S₂ checked numerically (`checks/p11_K_example_check.py`). Longer G_X paths cannot be shortened to
+   one-cluster two-arc paths (the five-vertex stall: Hom(X, Y) ≠ 0).
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
