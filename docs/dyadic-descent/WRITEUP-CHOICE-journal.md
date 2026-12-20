@@ -383,3 +383,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   (1,828 0,−,0 blocks, 1,216 two-negative blocks, 296 r=1 lines). Next: direct C-table check (width ≥ 1, triangle
   inequalities, TLP ⇔ all C_ij ≥ 0 in own gauge) p10_ctable_check.py.
 - C-table check 1,708/1,708 (width, triangle, TLP⇔C≥0 = tlp_rank4); 5-vertex width-0 example verified (decide YES). P10-RESULTS items 6–9 added.
+- 2026-12-20 prover: rank-5 unrestricted frozen-pair table can violate triangle inequalities (explicit example pending, smaller bow tie). Sufficient condition for adjacent pair to keep unit interval: gcd(B_iS)·gcd(B_jS) ∤ b_ij (S = others): row gcds over S invariant under μ_k, k∈S (corrections multiples of b_ik), b_ij changes by multiples of the product ⇒ edge never vanishes. Checked by hand. Waiting for the example before recording in P10-RESULTS.
+- bow-tie triangle violation verified (C_14 ≤ 0 exact; C_24 = 1 over words ≤ 7 on {0,1,3}, paths ≤ 3; gcd argument by hand). P10-RESULTS 8(c).

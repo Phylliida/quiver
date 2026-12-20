@@ -73,7 +73,12 @@ missing argument; **[open]**.
    [[0,-13,0,-111,6],[13,0,6,-3,-2],[0,-6,0,-56,3],[111,3,56,0,-19],[-6,2,-3,19,0]], order (0,4,3,1,2) passes every
    two-index word (prover's function and brute force to depth 10) but (4,1,3) fails. (b) Frozen-pair widths can be 0:
    triangles 1→0→3→1 (3,3,1), 2→3→4→2 (8,22,3), cuts 0→3, 2→3; freezing 1, 2 gives p₁ − p₂ ∈ [−1,0] at the start and
-   [0,1] after μ₀, μ₄ (exact; mutation-acyclic by `mutation_acyclic.decide`).
+   [0,1] after μ₀, μ₄ (exact; mutation-acyclic by `mutation_acyclic.decide`). (c) The frozen-pair table violates
+   the triangle inequality on the same quiver: C₂₁ ≤ 0 by (b); C₁₄ ≤ 0 from the directed path 4 →(2) 3 → 1 after μ₂
+   (formal degree 1); C₂₄ = 1 because the edge 4 → 2 can never vanish under mutations at {0, 1, 3} (row gcds over
+   {0, 1, 3} are 8 and 22, invariant, and b₄₂ = 3 changes by multiples of 176) and every two-path interval contains
+   the edge interval. Checked by hand; exact: C₁₄ computation, and C₂₄ = 1 over all words on {0, 1, 3} of length ≤ 7
+   with induced path tests of length ≤ 3. So frozen-pair bounds are not the exact TLP table for n ≥ 5.
 9. **[open]** Polynomial recognition of TLP for n ≥ 5.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
