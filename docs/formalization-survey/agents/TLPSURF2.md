@@ -31,7 +31,11 @@ and TLP3, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-2026-12-20, end of session 1 (TLPSURF2). Everything below builds; no sorry/axioms; `CheckAxioms.lean`
+**TLPSURF3 (2026-12-20)**: sufficiency DONE (`tlpOnline_typeD` in `TypeDSuff.lean`, with
+`exists_refD`, `gauge_dflip`); remaining: necessity `TestD` ⇐ TLP, then `tlp_typeD_iff` in `TypeD.lean`.
+See "TLPSURF3 session" below for files and the necessity plan.
+
+Older state (TLPSURF2, end of session 1): Everything below builds; no sorry/axioms; `CheckAxioms.lean`
 prints [propext, Classical.choice, Quot.sound] for `isDTri_dflip`, `dflip_dflip`, `polyD_dflip`.
 Files (lines): DMat 115 (face-sum `polyD`, `Sh`, `Sits`, `EdgeL`, `IsFace`, `faceSet`, `fw`), DGeom 438,
 DQuad 107, DCompl 392, DFlip 563, DFaces 331, DMut 577, DMutS 577, DFlipMut 221, DGauge 63 (`mD`, `cnt`,
@@ -92,3 +96,33 @@ M2: DFace → flips (three types) with flip = mutation → gauges → sufficienc
   reachability), necessity (folding constructions), `tlp_typeD_iff`; M3 not started.
 - 2026-12-20: DMat (face sum), DGeom, DQuad, DCompl, DFlip, DFaces, DMut, DMutS, DFlipMut build;
   `polyD_dflip` proved (flip = mutation for all labels of every tagged triangulation, n ≥ 2).
+
+## TLPSURF3 session
+
+### Plan (TLPSURF3, 2026-12-20)
+- **DGauge.lean** (rewrite of the 63-line stub, old one backed up): `LCh x s y t` (lifted coordinates
+  `X = (x.a+s, x.b+s)`, `X ≤ Y ≤ X+n`, `Y ≠ X`, `Y ≠ X+n`); `mD_chain` (`mD x y = cnt t - cnt s`,
+  `mD y x = 1 + cnt s - cnt t`); tag-free `mD_cases`; abstract certificate `GCert B k g g' c`
+  (ha: in-nbrs `g j k + g' k j = 1+c`, hb: out-nbrs `g k i + g' i k = -c`, hd/hd': paths through k
+  old/new), `GCert.inv` (c ↦ -1-c), `dstep_of_gcert` (dstep = new degrees with `q' k = q k + s + c`).
+- **DNbr.lean**: neighbour formulas of `k` for config ac (`polyD T i k = ind PA + ind PC - ind PB - ind PD`)
+  and S1 (`ind (A,b) - ind (b,A+n)`) via `polyD_split`/`rem_k`/`sum_two_faces`/`sum_one_face`;
+  then `gcert_ac`, `gcert_S1`, and `gauge_dflip` (all 6 configs, inverses by `GCert.inv`) with a lift
+  relation `LCh` between old and new arc giving `s ∈ {0,1}` from a monotone `P = p̂ + cnt`.
+- **DSuff.lean**: `phatD`, monotonicity on lifts (`P` monotone, `+1` per period), arrow lemma (an arrow
+  lies in a face: `LCh` between the two lifts), family over `{T // IsDTri n T}` with `dflip`,
+  `tlpOnline_of_hdegD`.
+- Reference order: reach all-spokes? / folded fan; then necessity.
+
+### Log (TLPSURF3)
+- DGauge (207 l: + mD_of_ne, mD_cases, Num, LCh, mD_chain, GCert, GCert.inv, pos_of_mutate,
+  dstep_of_gcert), DNbr (337 l: polyD_ik, mDg, wst, sits_coord, nbr_ac, gcert_ac, nbr_S1, gcert_S1),
+  DGaugeFlip (193 l: GData, GData.inv, **gauge_dflip** for all six configurations) build.
+- DSuff (251 l: mD_lift_mono/succ, phatD, phatD_lch, TestD, phatD_eq, arrow_lch, phatD_arrow,
+  DTri, hdegD, typeD_step, tlpOnline_of_hdegD) builds.
+- DReach (376 l: dflipSeq, folded_of_spoke_flip, exists_folded, exists_fan_at (longest non-a arc
+  flips to an a-arc), exists_face_pos, fan_arrow, fanD_topological, **exists_refD**) builds.
+- TypeDSuff (124 l: exists_heightsD_of_tlp, **tlpOnline_typeD**, track_runD, nec_word, test_of_adj)
+  builds; CheckAxioms updated (all [propext, Classical.choice, Quot.sound]).
+- Next: necessity (`TestD` from TLP): needs a D-insertion lemma (words avoiding e, f reaching a
+  triangulation where e, f are adjacent or chained through z); see "Necessity plan" below.
