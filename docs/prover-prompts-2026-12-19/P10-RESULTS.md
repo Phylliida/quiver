@@ -233,8 +233,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    components* (prover, numbers checked in `checks/p11_quasisimple_check.py`): in that example X = e₂ and Y = e₁ + e₂
    are quasi-simple (Coxeter polynomial t⁵ − 25t⁴ − 15t³ − 15t² − 25t + 1; χ(U, τᵐV) > 0 for 2 ≤ m < 25 and all
    U, V ∈ {X, Y}; Euler norms of quasi-length 1, 2, 3, … are 1, 0, −15, … resp. 1, 0, −60, …, so only the mouth is
-   rigid), hence G_X meets their components only in X, Y, and the path X → A → B → C → Y must leave them. A
-   polynomial bound across components is open.
+   rigid), hence G_X meets their components only in X, Y, and the path X → A → B → C → Y must leave them. The
+   written proof (P11-REGULAR, "The two endpoint components do not contain a witnessing path") is checked: positivity
+   of a_m for all m ≥ 2 from the reciprocal recurrence (a₅ > a₄, a₆ > a₅, then 25a_{m+4} − a_m > a_{m+4}); regularity
+   of the five witness modules from Pv ≥ 0 and the monotone start P²v ≥ v, Pv, P³v ≥ P²v, P⁴v ≥ P³v for P = Φ^{±1}
+   (minima 1, 1, 22, 579 and 3, 3, 77, 1960, reproduced); X, Y quasi-length one from Φe₁ = (7,2,2,2,1),
+   Φe₂ = (5,1,0,1,1) (reproduced, zero-based labels); incompatibility of other translates from χ < 0. A polynomial
+   bound across components is open.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

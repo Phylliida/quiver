@@ -485,3 +485,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover: 'Keeping one regular variable fixed' added to P11-REGULAR (G_X criterion for a word avoiding X; example (3,1,3,0,4) stalls). Reading + checking example.
 - fixed-variable lemma read; example verified by brute force (3/3 stall at same diff; 4/5 survive one lower). Recorded under item 19. Asked prover: G_X infinite → finite reduction?
 - prover: no confinement to endpoint AR components (quasi-simple X,Y in the 8(d) example). Numbers checked (charpoly, a_m>0 m=2..24, norms 1,0,neg). Recorded under item 19; committed.
+- prover: all-length proof (last subsection of P11-REGULAR) + regularity of the five witness modules; reading/checking.
+- P11-REGULAR endpoint-components proof checked (minima, Phi e1/e2 reproduced). TLPSURF finished (M1 full; M2 started: DModel/DMat build). Committing; launching TLPSURF2 for type D from the journal.

@@ -70,3 +70,40 @@ Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-al
 | $Y$ | 1 | 0 | $(0,1,1,0,0)$ |
 
 The path is $X\to A\to B\to C\to Y$. The comparisons occur at times $5,5,2,1$, respectively. The four Hom dimensions are $1,6,1,1$ by the Euler form. For direct verification, start with principal coefficients at the acyclic root and first use $(2,1)$ to reach the example. The vectors in the table are the indicated columns of $-E^{-T}C_t^{-T}$ at their birth times, with $C_t$ the coefficient matrix. At time four the reference two-path $1\to4\to2$ has sum one, which already imposes $p_X\le p_B$ for an LP endpoint. At time five the two comparisons through $A$ impose it by incidence degrees alone.
+
+### The two endpoint components do not contain a witnessing path
+
+In this example every path from $X$ to $Y$ in $G_X$ visits an Auslander–Reiten component other than those of $X$ and $Y$. We prove this for the union of the two **entire** components.
+
+Use the Euler matrix $E$ of the acyclic root above and put $\Phi=-E^{-1}E^T$. Its characteristic polynomial is
+
+$$f(t)=t^5-25t^4-15t^3-15t^2-25t+1.$$
+
+First, the five vectors in the table represent regular modules. Here is an arithmetic check. For each column $v$ in the table and $P=\Phi,\Phi^{-1}$, direct multiplication gives $Pv\ge0$, $P^2v\ge v,Pv$ and $P^{k+1}v\ge P^kv$ for $k=2,3$. Indeed the smallest coordinate of each of the four differences $P^2v-v,P^2v-Pv,P^3v-P^2v,P^4v-P^3v$ is nonnegative. Since $f$ is reciprocal, in both directions
+
+$$P^{m+5}v=25P^{m+4}v+15P^{m+3}v+15P^{m+2}v+25P^{m+1}v-P^mv.$$
+
+Induction keeps all columns nonnegative. A preprojective or preinjective module would acquire a negative class when translated past its projective or injective boundary. The table entries come from cluster summands and have nonzero nonnegative class, so they are modules and the test proves regularity.
+
+Recall that a wild hereditary regular component has shape $\mathbb Z A_\infty$. For a mouth module $U$ the dimension vectors at quasi-length $l$ are precisely the translates of $\sum_{j=0}^{l-1}\Phi^j[U]$. Indeed additivity on the almost split sequences gives $v_{l+1}=v_l+\Phi v_l-\Phi v_{l-1}$ with $v_0=0$ and $v_1=[U]$, choosing the indexing along a ray. In our root there is an edge of weight three, so the quiver is wild. [Buan–Reiten, regular components](../papers/buan-reiten-affine-math0507113/br.tex#L108)
+
+The module $X$ is simple. For $Y$ to have quasi-length at least two, the sum formula and total dimension two would require two consecutive translates of dimension vectors $e_1,e_2$ in some order. But $\Phi e_1=(7,2,2,2,1)^T$ and $\Phi e_2=(5,1,0,1,1)^T$. Thus both endpoints have quasi-length one.
+
+Let $a_m(U,V)=\chi(U,\tau^m V)$ for these two mouth modules. Multiplication gives the following initial data.
+
+| $(U,V)$ | $a_0$ | $a_1$ | $a_2$ | $a_3$ | $a_4$ |
+|---|---:|---:|---:|---:|---:|
+| $(X,X)$ | 1 | −1 | 1 | 15 | 401 |
+| $(X,Y)$ | 1 | 0 | 1 | 39 | 1016 |
+| $(Y,X)$ | 0 | −1 | 1 | 24 | 601 |
+| $(Y,Y)$ | 1 | −1 | 1 | 60 | 1526 |
+
+Each row satisfies the recurrence with polynomial $f$. Substitution gives $a_5>a_4$ and $a_6>a_5$. From then on the term $25a_{m+4}-a_m$ alone exceeds $a_{m+4}$, proving positivity at every index $m\ge2$.
+
+For $U=X,Y$, the Euler norm at quasi-length $l$ is
+
+$$l+\sum_{j=1}^{l-1}(l-j)\big(a_j(U,U)-a_{j+1}(U,U)\big)=1-\sum_{j=2}^l a_j(U,U).$$
+
+Here we used $\chi(v,w)=-\chi(w,\Phi v)$ and invariance under $\Phi$. For $l\ge2$ this norm is at most zero, whereas a rigid indecomposable has positive norm. Hence only mouth modules can occur as cluster variables from these components.
+
+For $V=X,Y$ and $m\ge1$ the Euler value $\chi(\tau^m V,X)=-a_{m+1}(X,V)$ is negative. For $m\le-1$ we have $\chi(X,\tau^m V)=-a_{1-m}(V,X)<0$. Either inequality implies a nonzero extension and excludes compatibility with $X$. Thus only $X,Y$ from these components occur in $G_X$. The sole arc between them goes from $Y$ to $X$ by the $a_0$ column and rigidity. The path displayed above necessarily uses other components. $\square$

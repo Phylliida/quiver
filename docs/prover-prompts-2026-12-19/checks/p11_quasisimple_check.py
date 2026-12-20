@@ -37,3 +37,17 @@ for U,nm in ((X,'X'),(Y,'Y')):
     for l in range(1,8):
         s=[a+b for a,b in zip(s,W)]; norms.append(int(chi(s,s))); W=ap(Phi,W)
     print('Euler norms of quasi-length 1..7 in comp of', nm, norms)
+# Regularity test of the five witness modules and Phi e1, Phi e2 (P11-REGULAR, last subsection).
+print('Phi e1 =', [int(x) for x in ap(Phi,[1,0,0,0,0])], ' Phi e2 =', [int(x) for x in ap(Phi,[0,1,0,0,0])])
+Phinv = mat_inv(Phi)
+vecs = {'X':[0,0,1,0,0],'A':[3,0,1,6,1],'B':[0,0,0,1,0],'C':[0,1,1,1,0],'Y':[0,1,1,0,0]}
+for P,nm in ((Phi,'Phi'),(Phinv,'Phi^-1')):
+    mins=[None]*4; ok=True
+    for v in vecs.values():
+        pw=[v]
+        for _ in range(4): pw.append(ap(P,pw[-1]))
+        ok &= all(x>=0 for x in pw[1])
+        diffs=[[a-b for a,b in zip(pw[2],pw[0])],[a-b for a,b in zip(pw[2],pw[1])],[a-b for a,b in zip(pw[3],pw[2])],[a-b for a,b in zip(pw[4],pw[3])]]
+        for i,d in enumerate(diffs): m=min(d); mins[i]=m if mins[i] is None else min(mins[i],m)
+    print(nm, 'Pv>=0 all:', ok, ' minima of P2-P0, P2-P1, P3-P2, P4-P3:', [int(m) for m in mins])
+print('(prover labels, zero-based) Phi e_1 =', [int(x) for x in ap(Phi,[0,1,0,0,0])], ' Phi e_2 =', [int(x) for x in ap(Phi,[0,0,1,0,0])])
