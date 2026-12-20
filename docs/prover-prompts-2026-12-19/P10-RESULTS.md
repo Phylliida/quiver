@@ -153,8 +153,17 @@ missing argument; **[open]**.
    p(cd) ≤ p(ab) + 1), and sufficiency by the monotone periodic extension as in type A. Numerical: the prover's
    implementation including reconstruction agrees with brute-force TLP on 662/662 classes of random relabelled type D
    quivers (rank 4: 316, depth 7; rank 5: 346, depth 6; `checks/p10_punctured_compare.py`).
-15. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (types A and D done; affine A claimed by the prover,
-   no written proof yet).
+15. **[checked] Affine type A in all ranks** (`P10-PROOF.md`, "All ranks of affine type A"; `checks/p10_affine_a.py`,
+   `tlp_affine_a`): annulus model with a cyclic list of bridges (core, reference degree 0) and triangulated sectors on
+   the two boundaries (peripheral labels). With heights from the order, TLP ⇔ consistency and (1) spread ≤ 1,
+   (2) every peripheral height ≤ every bridge height, (3) equal peripheral heights on each boundary of size ≥ 4; online
+   strategy when it passes; O(n⁶) with reconstruction. Hand-checked: necessity (core is acyclic, so spread ≤ 1 by
+   restriction and item 4; h_A ≤ h_z ≤ h_A + 1 by merges; disjoint arcs on one boundary equal because 1 + h_A′ − h_B ≥ 2
+   would cut B → x → A′ in every lift; nested arcs for p ≥ 4 by the four cases and the reflection h ↦ 1 − h, −h;
+   p ≤ 3 by the face rule) and sufficiency (case split by whether some peripheral height is 1). Numerical: the prover's
+   implementation including reconstruction agrees with brute-force TLP on 1,136/1,136 classes of random relabelled
+   mutations of Ã cycles (rank 3: 180, rank 4: 464, depth 7; rank 5: 492, depth 6; `checks/p10_affine_compare.py`).
+16. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A).
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

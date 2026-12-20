@@ -415,3 +415,12 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 2026-12-20 prover: affine A criterion sketch (bridges, peripheral polygons; spread ≤ 1, peripheral ≤ bridge heights, equality within boundaries with ≥ 4 marks). No proof/code yet; prover still checking cases.
 - type D n=5 (15 quivers, depth 6): 346/346 agree (125 T, 221 F). Total type D 662/662. Reading the type D proof.
 - type D proof reviewed by hand (face chains, flips incl. folded, necessity cases, sufficiency); 662/662. P10-RESULTS item 14 checked; open → 15.
+- 2026-12-20 prover: checks/p10_affine_a.py (tlp_affine_a, annulus). Comparing vs brute TLP on random relabelled mutations of Ã cycles (p,q ≥ 1).
+- affine A compare: n=3 180/180, n=4 464/464. Running n=5 (depth 6) in background → p10_affine_n5.txt.
+- 2026-12-20 prover: affine A proof written ('All ranks of affine type A'). Reviewing.
+- affine A proof read by hand: necessity (core acyclic ⇒ core spread ≤ 1 by restriction + acyclic theorem; h_A ≤ h_z ≤ h_A+1
+  via merges; opposite boundaries |Δ| ≤ 1; disjoint same boundary equal via stall at x: sum 1 + h_A' − h_B ≥ 2 would cut
+  B→x→A' in every lift since independent of h_x; nested cases p ≥ 4 incl. reflection symmetry; p ≤ 3 face rule),
+  sufficiency (case split all-peripheral-0 vs some-1 ⇒ all bridges 1; size-3 boundary flip rule). Consistent. Waiting
+  for n=5 run before marking checked.
+- affine A n=5: 492/492; total 1,136/1,136. P10-RESULTS item 15 checked; open → 16.

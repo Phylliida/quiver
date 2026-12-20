@@ -691,3 +691,76 @@ There are $O(n^3)$ candidates. A single attempt uses $O(n^3)$ operations by the 
 Use the finite graph whose states consist of a labelled exchange matrix and the set of all presently reachable wiggle classes. Encode each order class by its comparisons on adjacent pairs. Start from the singleton given class, update the whole set under either legal sign at the requested index, and reject if a reachable state lacks a linearly proper member. This handles arbitrary lookahead by induction on word length. A shortest route to a rejecting state visits each state at most once. There are at most $5^q 2^{2^q}$ states for $q=\binom r2$. Each update can use enumeration of all permutations at this fixed rank.
 
 For the Dynkin assertion one can take $r=8$. The only remaining connected diagrams after $A,D$ are $E_6,E_7,E_8$, whose three arms have lengths $1,2,l$ for $l=2,3,4$. The symmetrized Euler matrix is positive definite. Indeed the leading determinants of a path arm of length $j$ are $1,2,\ldots,j+1$ by the tridiagonal recurrence. Its elimination subtracts $j/(j+1)$ from the central diagonal, leaving $2-1/2-2/3-l/(l+1)>0$. Apply the finite graph algorithm to the small components and the polynomial tests above to the rest. $\square$
+
+## All ranks of affine type A
+
+**Theorem.** The following polynomial test decides TLP on the mutation classes of acyclic orientations of a cycle, allowing the double arrow as the two-vertex case. The test also decides existence of an online strategy. [Implementation](checks/p10_affine_a.py)
+
+### The cyclic list and the test
+
+Arrange some of the labels, called bridges, in a cyclic list. Each step between successive bridges has a direction and a positive integer length. Both directions around the list occur. A list of length two thus gives two parallel arrows. We refer to the two families of steps, one per direction, as the two boundaries. Read each boundary in its own direction and concatenate its steps to obtain a circle of $p$ unit intervals, where $p$ is the sum of their lengths. Each step $u\to v$ of length $l\ge2$ carries a triangulated sector on the interval $[a,a+l]$ of that boundary. Its $l-1$ labels are the base $A=(a,a+l)$ and the diagonals of the interval polygon. Call these the peripheral labels. The two boundary sizes add to $n$.
+
+Use reference degree zero on the core arrows between bridges. A sector gives the triangle $A\to u\to v\to A$, using the existing core arrow, and degree one on $v\to A$ only. Inside the sector use the ordinary type A faces and degrees, including its base. Write $g$ for this reference, and $d$ for the cuts in the tested order. Solve for integral heights
+
+$$ d(i\to j)=g_{ij}+h_j-h_i. $$
+
+Accept precisely when the system is consistent and the following conditions hold.
+
+1. The heights have spread at most one.
+2. Every peripheral height is at most every bridge height.
+3. On each boundary of size $p\ge4$, all its peripheral heights are equal.
+
+### Changes of the list
+
+For any ordinary face $a<b<c$ write its sides as $L=ab,A=ac,R=bc$. The degrees on $L\to A\to R\to L$ are
+
+$$ h_A-h_L,\qquad h_R-h_A,\qquad 1+h_L-h_R. $$
+
+Omit boundary edges. At a sector base the degrees on $A\to u\to v\to A$ are $h_u-h_A,h_v-h_u,1+h_A-h_v$. Here are all the moves, with $s=0$ for plus and $1$ for minus. They preserve heights off the exchanged label.
+
+* Interior flips in the sectors have the type A rule. A forward flip $ac\mapsto bd$ in $a<b<c<d$ adds $s$ to the height, and the reverse adds $s-1$.
+* Two successive steps in the same direction, $u\to x\to v$, merge at $x$. Their intervals $[a,b],[b,c]$ become $[a,c]$ with new base $A=ac$ of height $h_x+s-1$. Its base face has sides $ab,ac,bc$. Conversely flipping the base inserts the bridge $x$ with height $h_A+s$. These are the two directions of the type A quadrilateral calculation with the fourth corner an auxiliary vertex, the three sides to that corner being $u,x,v$. In a three-step list the other step is $u\to v$ and the shortcut reinforces it with the same degree. Splitting a step of a two-step list cancels just one copy.
+* At a source bridge $x$ swap its two incident steps, keeping each interval with its sector. If $x\to v,x\to w$ carried bases $A,B$ respectively, the new steps $w\to x',v\to x'$ carry $A,B$ respectively. Set $h_{x'}=h_x+s$. Indeed $A\to x\to v$ cancels $v\to A$, while $A\to x\to w$ creates $A\to w$ of degree $h_w-h_A$. The reversed incidence $x'\to A$ has degree $1+h_A-h_{x'}$. The same computations apply to $B$ and still hold for $v=w$, since the double shortcut then reverses a single arrow. At a sink the inverse swap adds $s-1$ to the height. These formulas include steps of length one by omitting their bases.
+
+Consequently a list with sectors splits to an ordinary acyclic cycle, and the model is closed under mutation. At zero heights all the reference degrees are in the totally proper cyclic class. Indeed start with zero heights on the split cycle, where this is a topological order, and undo the splits using minus at each merge. In this argument and below, an update giving all new degrees in $\{0,1\}$ makes the indicated sign legal by the reversed-incidence test. In particular the cyclic-class argument makes consistency necessary.
+
+### Preparing comparisons
+
+We give the details of what can be prescribed while keeping certain labels fixed. Swaps of steps in opposite directions implement adjacent exchanges of the two families. With a bridge fixed, read the list starting just after it. Any shuffle preserving the order within each family uses only adjacent exchanges away from that bridge, by moving successive desired steps to the front. Without a fixed bridge we may choose the cut in either cyclic family independently. Indeed, with the families in two blocks, moving one step all the way through the other block cyclically advances the cut in its own family. These operations preserve all peripheral labels.
+
+Given protected peripheral arcs, we may expose their maximal intervals as step bases, subdividing all uncovered parts into single steps. Repeatedly split bases outside the protected set until the next split would remove a protected base. Conversely we can group consecutive steps of a single family by shuffling them together and merging in the order prescribed by any triangulation of the grouped interval. At least one step of the opposite family remains. Interior flips permit any specified compatible sides within such an interval, by diagonal insertion as in type A. These constructions also allow an interval of length the whole boundary, using a specified beginning and its translate as the two ends.
+
+All lower-bound comparisons below are constraints on the initial values of the indicated pair. We can compose tests as follows. A finite sequence avoiding both labels and testing linear properness at a particular bridge $x$ may instead request $x$, then reverse the entire sequence including this last request. Every lift back to the original matrix has satisfied the test at $x$. When $x$ also differs from the two labels, both their heights have survived the test. Thus a second test can use either retained value, even if earlier choices were allowed to depend on the entire word. We may also insert an auxiliary label first, constrain its height by a face, and then use it in further tests. Every such implication uses a fixed word.
+
+### Necessary bounds between families
+
+The core alone is acyclic, so its heights have spread at most one by restriction. Expose a specified peripheral arc $A$ and hold a specified bridge $z$ fixed. By shuffling the steps, the steps in the direction of $A$ can form a block starting at $z$ in that direction. Merge the portion from $z$ through $A$, giving a base $D$ with the same right end as $A$. We have $h_A\ge h_D$ by the ordinary face rule, using a single merge of the preceding interval with $A$ if that interval is nonempty. The sector gives $h_z\le h_D+1$, so $h_z\le h_A+1$. Taking instead a block ending at $z$ and merging the portion from $A$ through $z$ gives $h_A\le h_D\le h_z$. Thus
+
+$$ h_A\le h_z\le h_A+1. $$
+
+Two peripheral arcs on opposite boundaries can be exposed and shuffled to share an incident bridge. The same unit inequalities at that bridge bound their difference by one.
+
+### Necessary bounds within a boundary
+
+**Disjoint interiors.** Two such intervals on one boundary have equal heights. To prove $h_A\le h_B$, read from $A$ to $B$ in the direction of the boundary. Expose both and arrange the intervening steps of this boundary consecutively. Merge the intervening interval onto the right of $A$, giving $A'$ with $h_A\le h_{A'}$. When the gap is empty use $A'=A$. At the bridge $x$ between the steps of $A'$ and $B$ the path $B\to x\to A'$ has degree sum $1+h_{A'}-h_B$. Requesting $x$ forces $h_{A'}\le h_B$. This test avoids $A,B$. Interchanging their roles proves equality.
+
+**Nested intervals.** Suppose the boundary has size $p\ge4$. Use translates so the larger arc is $A=[0,L]$ and the smaller is $B=[u,b]$, with $0\le u<b\le L\le p$ and $b-u\ge2$. We prove $h_A\le h_B$. Reversing the boundary, all arrows and the order gives the other inequality. For the reflected model take heights $-h$ on peripheral arcs and $1-h$ on bridges. In ordinary faces the left and right sides exchange, and the sector cycle reverses, so the degrees on all reversed arrows are the old degrees. Thus this operation preserves TLP and reverses the desired peripheral comparison.
+
+* If $b=L$, make $B$ the right side of the base face of $A$. This gives the comparison directly.
+* If $L-b\ge2$, insert $C=[b,L]$ as the right side of that face with $B$ retained. Then $h_A\le h_C$. The disjoint test gives $h_C\le h_B$.
+* Suppose $L-b=1$ and $L<p$. Form the larger interval $[0,L+1]$ and the two faces on $A$ with third vertices $b,L+1$, retaining $B$. Flip $A$ to $C=[b,L+1]$. This is the forward ordinary flip, so $h_A\le h_C$. Apply the disjoint test to $C,B$.
+* Suppose $L-b=1$ and $L=p$. If $u\ge1$, insert $A'=[1,L]$ as right side of the base face. Then $h_A\le h_{A'}$ and the previous case applies to $A',B$. If $u=0$, insert $B'=[0,b-1]$ as left side of the base face inside $B$. Its length $p-2$ is at least two, and $h_{B'}\le h_B$. Now $L-(b-1)=2$, so the second case gives $h_A\le h_{B'}$.
+
+This proves equality. For a boundary of size at most three, there are at most two peripheral labels, and if there are two they are adjacent in a single sector. Their heights differ by at most one by the ordinary face rule. All three stated conditions follow.
+
+### Sufficiency
+
+Translate so all heights belong to $\{0,1\}$. We show how to preserve the test under each requested move. If all peripheral heights are zero, keep them zero. In a sector split insert a bridge of height equal to the tail height of the step being split, which lies between its end heights. In a merge the new base can take height zero since $h_x+s-1=0$ with $s=1-h_x$. An interior flip can keep height zero. At a source bridge give the new sink the maximum of the old source and its two neighbors. At a sink use the minimum instead. These changes have the required increments. All core arrows remain weakly increasing and the displayed triangle degrees all belong to $\{0,1\}$.
+
+If some peripheral height is one, all bridges have height one. Keep all bridge heights one, including at a split, using $s=1-h_A$ there. At each boundary of size at least four use its current common peripheral value for any new peripheral label, choosing zero when the boundary has none. The same rule works at a smaller boundary with constant peripheral heights. In a merge both values are available for the new base, since $h_x=1$. For a boundary of size three with unequal peripheral heights, both labels are in the same sector. A split removes the base. An interior flip there replaces the unique smaller arc. Give the replacement the base height. If the old smaller arc is the left side, its height is at most the base height and the flip adds $s$. If it is the right side, its height is at least the base height and the flip adds $s-1$. The update is possible in both cases. A swap at a source or sink keeps all heights fixed.
+
+Each update respects the three conditions. The degree formulas give zero or one on every arrow, including the faces of any retained three-mark sector, where the original inequality on its single interior arrow persists. Thus the sign used is legal. Every requested label has such an update at every stage, which proves linear properness and supplies the online strategy. $\square$
+
+### Algorithm from the matrix
+
+For a double arrow try that pair as core. For a simple core enumerate all support triangles and, for each support edge, a shortest alternate undirected return path avoiding the common neighbors of its ends. This finds a true core of length at least four, because the sector at the tested edge attaches only through its base, and each other sector detours across just one existing core edge. Try both step directions by reading the input arrows around each cyclic candidate, requiring both directions to occur. The base at $u\to v$ must complete $v\to A\to u$ outside the candidate. In the double case assign two available bases in either order. Components outside the core must be exactly the sectors rooted at the identified bases. Reconstruct each by the type A ear procedure used in type D and check the whole matrix against the model. The length of a step equals one plus its peripheral label count. The height integration and the three conditions now take quadratic time. The entire search costs $O(n^6)$ operations on $O(\log(n+1))$-bit integers after the input scan, by the same candidate and sector bounds as in type D.
