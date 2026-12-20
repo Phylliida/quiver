@@ -8,13 +8,13 @@ from tlp_orders import mut, orient, tup, lin_proper
 from tlp_conj2 import tp_ok
 from p10_alternating import tlp_rank4
 from tlp2 import tlp2
-def family(rng, L, P, R, internal):
+def family(rng, L, P, R, internal, dmin=2):
     n = L + P + R; B = [[0] * n for _ in range(n)]
     Ls, Ps, Rs = list(range(L)), list(range(L, L + P)), list(range(L + P, n))
     def arr(u, v, w): B[u][v], B[v][u] = w, -w
     for a in Ls:
         for p in Ps: arr(a, p, rng.randint(1, 2))
-        for r in Rs: arr(a, r, rng.randint(2, 3))
+        for r in Rs: arr(a, r, rng.randint(dmin, 3))
     for p in Ps:
         for r in Rs: arr(p, r, rng.randint(1, 2))
     if internal:
@@ -25,10 +25,14 @@ def family(rng, L, P, R, internal):
     return B
 if __name__ == '__main__':
     seed, cnt, d = map(int, sys.argv[1:4]); rng = random.Random(seed)
-    st = {'inputs': 0, 'classes': 0, 'LP': 0, 'LP_TLP': 0, 'LP_NOT_TLP': 0, 'notLP_TLP': 0}
+    dmin = int(sys.argv[4]) if len(sys.argv) > 4 else 2  # minimal direct L -> R multiplicity
+    from p11_transjective import comparisons
+    st = {'nonwild': 0, 'inputs': 0, 'classes': 0, 'LP': 0, 'LP_TLP': 0, 'LP_NOT_TLP': 0, 'notLP_TLP': 0}
     shapes = [(1, 2, 1), (1, 1, 2), (2, 1, 1), (1, 2, 2), (2, 2, 1), (1, 3, 1), (2, 1, 2)]
     while st['inputs'] < cnt:
-        L, P, R = rng.choice(shapes); B = family(rng, L, P, R, rng.random() < 0.6); n = len(B)
+        L, P, R = rng.choice(shapes); B = family(rng, L, P, R, rng.random() < 0.6, dmin); n = len(B)
+        try: comparisons(B, list(range(n)))
+        except ValueError: st['nonwild'] += 1; continue
         st['inputs'] += 1; seen = set()
         for O in itertools.permutations(range(n)):
             a = orient(B, O)
@@ -41,4 +45,4 @@ if __name__ == '__main__':
                 if t: st['LP_TLP'] += 1
                 else: st['LP_NOT_TLP'] += 1; print('LP BUT NOT TLP', (L, P, R), B, O, flush=True)
             elif t: st['notLP_TLP'] += 1
-    print(seed, d, st)
+    print(seed, d, dmin, st)

@@ -284,7 +284,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    own scripts: `checks/p11_layer_lp_check.py`, 40 random members (n = 4 exact TLP, n = 5 lookahead depth 5,
    internal arrows in 60%), 1,956 classes: 247 LP, all TLP, no non-LP class TLP (`p11_layer_lp.txt`);
    `checks/p11_layer_check.py`: the transjective test's 76 None verdicts on 1,968 classes are all TLP, no wrong
-   verdict (`p11_layer_n45.txt`).
+   verdict (`p11_layer_n45.txt`). *Extended to direct multiplicities ≥ 1* (same file, proof read): on a rigid
+   representation the combined direct map ⊕L → ⊕R has full rank (change-of-basis variations send its kernel into its
+   image), so compatible summands of opposite defect cannot coexist; a neutral (l = r) variable never shares a
+   cluster with a middle simple (l² + r² > lr + ia ≥ 2lr); at the first neutral occurrence the surviving regular
+   variables share a height e and the strategy switches to the distinguished seed g (e = 1) or g + Δ1_T (e = 0).
+   Numerical (`p11_layer_lp_check.py … 1`, wild inputs only): 50 members, 2,592 classes, 307 LP, all TLP, no
+   non-LP class TLP (`p11_layer_lp_dmin1.txt`).
 21. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

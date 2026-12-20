@@ -14,7 +14,7 @@ def _layers(matrix):
             continue
         # A genuine outer label fails on a triangle with a middle label
         # and a label from the opposite outer layer.
-        if any(matrix[i][j] < 2 + matrix[u][i] * matrix[j][u]
+        if any(matrix[i][j] < 1 + matrix[u][i] * matrix[j][u]
                for i in left for j in right):
             continue
         middle = tuple(i for i in range(n) if matrix[u][i] == 0)
@@ -27,7 +27,7 @@ def _layers(matrix):
         for i in left:
             for j in right:
                 shortcuts = sum(matrix[p][i] * matrix[j][p] for p in middle)
-                if matrix[i][j] - shortcuts < 2:
+                if matrix[i][j] - shortcuts < 1:
                     return None
         for side in (left, right):
             if not ma.is_acyclic([[matrix[i][j] for j in side] for i in side]):

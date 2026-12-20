@@ -4,7 +4,7 @@ Let $Q$ have three nonempty layers $L,P,R$. The induced quivers on $L$ and $R$ a
 
 $$l\longrightarrow u,\qquad u\longrightarrow r,\qquad l\longrightarrow r.$$
 
-Each direct multiplicity from $L$ to $R$ is at least two. All other indicated multiplicities are arbitrary positive integers. Let $B=\mu_P(Q)$, mutating each middle vertex once. The order of these mutations is immaterial. The root $Q$ is wild since the symmetrized Euler form is negative on the indicator of any such triple.
+All indicated multiplicities are arbitrary positive integers. Let $B=\mu_P(Q)$, mutating each middle vertex once. The order of these mutations is immaterial. The mixed case below uses $|P|\ge2$. Then $Q$ is wild since its symmetrized Euler form is negative on the indicator of two middle vertices, one left vertex and one right vertex.
 
 **Theorem.** For $B$, linear properness and total linear properness are equivalent. Every passing order has an online strategy. Recognizing this family and testing an order take $O(n^3)$ arithmetic operations on $O(\log(n+1)+\log(2+\max|b_{ij}|))$-bit integers.
 
@@ -38,28 +38,40 @@ Each $S_u$ is regular. Write $E$ for the Euler matrix, $z'=\Phi z$ with $\Phi=-E
 
 $$z'_v=-z_v+\sum_{a\to v}b^Q_{av}z_a+\sum_{v\to b}b^Q_{vb}z'_b.$$
 
-Every $z'_v$ on $R$ is at least $2l(z)-r(z)+\sum_{u\in P}z_u$, hence at least $l(z)+\sum_{u\in P}z_u$. Each new middle coordinate is then nonnegative. Every $z'_v$ on $L$ is at least $2r(z')-l(z)\ge r(z')$. This proves invariance. Reversing the quiver interchanges $L,R$ and replaces $\Phi$ by $\Phi^{-1}$. Every $e_u$ lies in both cones, so its classes stay nonnegative under every power, proving regularity.
+In reverse topological order on $R$, every $z'_v$ is at least $l(z)-r(z)+\sum_{u\in P}z_u$, hence at least $\sum_{u\in P}z_u$. Each new middle coordinate is at least $l(z)+r(z')-z_u\ge l(z)$. In reverse topological order on $L$, every $z'_v$ is now at least $r(z')+\sum_{u\in P}z'_u-l(z)\ge r(z')$. This proves invariance. Reversing the quiver interchanges $L,R$ and replaces $\Phi$ by $\Phi^{-1}$. Every $e_u$ lies in both cones, so its classes stay nonnegative under every power, proving regularity.
 
 For this cluster $g$ is the preprojective reference. The seed with initial root $Q$ has positives on $L,R$ and negatives on $P$, giving the order $L,R,P$ with the same topological orders on the outer layers. The section formula expresses its degrees as those of the preprojective reference plus the difference of the indicator of $L\cup R$, since exactly the outer variables are shifted projectives here. Subtracting gives $g$. [Section formula](P11-TRANSJECTIVE.md#sections-and-the-two-reference-orders)
 
-## A sign assignment on all regular modules
+## Signs up to the first neutral occurrence
 
-For an indecomposable module $N$ write $l=l(\dim N)$ and $r=r(\dim N)$. For regular cluster variables other than the middle simples we have $l+r>0$ by independence of $P$. Give these modules height one when $r>l$ and zero when $r<l$. Give $S_u$ height $h_u$ and every transjective variable height one. By (1) this agrees with the prescribed heights at the initial cluster when the middle heights are mixed.
+Write $l=l(\dim N)$ and $r=r(\dim N)$ for a module $N$, and call $r-l$ its defect in this proof. For regular cluster variables other than the middle simples we have $l+r>0$ by independence of $P$. Call such a variable neutral if $r=l$. Until a neutral variable first occurs, give regular variables other than the middle simples height one for positive defect and zero for negative defect. Give $S_u$ height $h_u$ and every transjective variable height one. By (1) this agrees with the prescribed heights at the initial cluster when the middle heights are mixed.
 
-We verify every simultaneous Hom comparison for regular modules, in every cluster. We use the change-of-basis differential and its restriction and contraction properties proved in [the rank and common-sign lemmas](P11-REGULAR.md#a-rank-test-for-simple-endpoints).
+We use the change-of-basis differential and its contraction property from [the rank and common-sign lemmas](P11-REGULAR.md#a-rank-test-for-simple-endpoints).
 
-* On any rigid direct sum of modules meeting $L\cup R$, restriction to this set gives $l^2+r^2\ge\sum_{L\cup R} (\dim N_v)^2>2lr$, with the counts taken on the sum. The strict inequality uses the direct arrows and the identity endomorphism on the nonzero restriction. This excludes equality of the two counts. Two compatible summands with defects of opposite signs would give a rigid direct sum of suitable positive multiplicities with defect zero. Thus two coexisting regular variables other than the middle simples have equal heights.
-* Suppose $N$ is compatible with $S_u$, distinct from it, and $N\to S_u$ is nonzero. Let $i$ be the sum over incoming arrows of the dimensions at their tails, and $a$ the sum over outgoing arrows of the dimensions at their heads, counting multiplicities. Compatibility gives an injective incoming map and a surjective outgoing map. The reverse Hom vanishes by acyclicity of the rigid endomorphism quiver. Hence the outgoing map is an isomorphism and $a=\dim N_u>i\ge l$. Contract $u$ and restrict to $L\cup R$. The direct arrows and the shortcuts give $l^2+r^2>2lr+ia$. If $l\ge r$, the right side is at least $l^2+r^2$, a contradiction. Thus $N$ has height one. By duality a nonzero $S_u\to N$ forces height zero. These are exactly the two comparisons needed, for either choice at $S_u$.
-* Distinct middle simples are Hom-orthogonal.
+**Full rank.** Choose one direct arrow for each pair in $L\times R$. On any rigid representation $N$ these maps constitute one block matrix
 
-Thus the assignment satisfies all regular edge comparisons. It determines a legal sign at every request by the occurrence-graph proof, since each step uses only the old and new edge comparisons. Every cluster reached is LP because a legal sign is available at each of its vertices. The assignment depends only on the variables, so it supplies one online strategy. [Regular occurrence proof](P11-REGULAR.md#proof)
+$$A_N:\bigoplus_{v\in L} N_v\longrightarrow\bigoplus_{v\in R} N_v.$$
+
+Any infinitesimal variation of this entire rectangle is allowed, since the blocks belong to distinct arrows. By rigidity every variation has the form $F_R A_N-A_N F_L$, with the two $F$'s block diagonal. Such a variation always maps $\ker A_N$ into $\operatorname{im} A_N$. If the kernel and cokernel were both nonzero, a linear map taking one kernel vector outside the image would contradict surjectivity of the differential. Thus $A_N$ has full rank. It respects direct sums up to row and column permutations. Two compatible modules with opposite nonzero defects would give a rigid sum with both a kernel and a cokernel. Hence all coexisting regular variables other than the middle simples and neutral variables have the same assigned height.
+
+**Comparison to a middle simple.** Suppose $N$ is an indecomposable regular cluster variable compatible with $S_u$, distinct from it and meeting $L\cup R$. Let $i$ be the sum over incoming arrows at $u$ of the dimensions at their tails, and $a$ the sum over outgoing arrows of the dimensions at their heads, counting multiplicities. Then $i\ge l$ and $a\ge r$. Contract $u$ and restrict to $L\cup R$. The direct arrows and shortcuts give
+
+$$l^2+r^2>lr+ia\ge2lr.$$
+
+The strict inequality uses the identity endomorphism of the nonzero restriction. This excludes a neutral variable in any cluster with a middle simple. If $N\to S_u$ is nonzero, the reverse Hom vanishes by acyclicity of the rigid endomorphism quiver. Hence the outgoing map is an isomorphism and $a=\dim N_u>i$. If $l\ge r$, the right side $lr+ia$ is at least $l^2+r^2$, a contradiction. Thus $N$ has height one. By duality a nonzero $S_u\to N$ forces height zero. These are exactly the two comparisons needed, for either choice at $S_u$. Distinct middle simples are Hom-orthogonal.
+
+**Strategy.** These rules satisfy every regular Hom comparison up to the first occurrence of a neutral variable. At that request the new cluster has no middle simple. Its surviving regular variables all have a common height $e$ by full rank, since they were present before the first neutral occurrence. If there are none take $e=0$. Give the incoming neutral occurrence height $e$ too. This satisfies every regular comparison in the new cluster.
+
+Each of these moves, including the transition to the first neutral, is legal by the occurrence-graph proof. In fact the sign bit $s_g+p'_k-p_k$ is determined by the reference step and the old and new heights. That proof of legality uses only the comparisons at the two consecutive clusters. The reference bit is independent of the sufficiently early section used to realize these reference orders, since either fixed reversed incidence determines it. Thus the decisions use only the prefix and current request. [Regular occurrence proof](P11-REGULAR.md#proof)
+
+At the transition the degree array is $g$ for $e=1$, since all heights are then one. For $e=0$ it is $g+\Delta\mathbf1_T$, where $T$ is the current transjective set. These are exactly the two distinguished orders at the new cluster, each a seed order with c-sign propagation available for every continuation. Choose that seed and follow it thereafter. Every earlier cluster is LP because the strategy supplies a legal move for every next request. This proves the theorem even if no neutral variable ever occurs.
 
 ## Recognition
 
 Try each possible member $u$ of $P$. In $B$ its out-neighbors are precisely $L$, its in-neighbors precisely $R$, and the remaining labels are $P$. Require all three sets nonempty, $P$ independent, the internal outer quivers acyclic, and all cross arrows in the indicated directions. For $l\in L,r\in R$ check
 
-$$ b_{lr}-\sum_{v\in P} b_{vl} b_{rv}\ge 2.$$
+$$ b_{lr}-\sum_{v\in P} b_{vl} b_{rv}\ge 1.$$
 
-For efficiency, first check $b_{lr}\ge 2+b_{ul}b_{ru}$ for every pair of opposite neighbors of the candidate $u$, before summing over the entire proposed middle layer. This costs $O(n^2)$ per candidate. In a genuine presentation a triple $u,l,r$ as above has unique largest weight $b_{lr}>b_{ul}b_{ru}$. In particular both $l$ and $r$ would fail this preliminary check on that triple if proposed as middle labels. Thus if a presentation exists, every surviving candidate identifies its true layers. Take one survivor, verify the full sums once and check all recovered layers and directions. Conversely a successful test gives $Q$ by the displayed subtraction and reversal of the middle incidences.
+For efficiency, first check $b_{lr}\ge 1+b_{ul}b_{ru}$ for every pair of opposite neighbors of the candidate $u$, before summing over the entire proposed middle layer. This costs $O(n^2)$ per candidate. In a genuine presentation a triple $u,l,r$ as above has unique largest weight $b_{lr}>b_{ul}b_{ru}$. In particular both $l$ and $r$ would fail this preliminary check on that triple if proposed as middle labels. Thus if a presentation exists, every surviving candidate identifies its true layers. Take one survivor, verify the full sums once and check all recovered layers and directions. Conversely a successful test gives $Q$ by the displayed subtraction and reversal of the middle incidences.
 
 After recognition, integrate $d-g$ and check (1) and the internal edge bounds. The preceding arguments prove necessity and sufficiency. The input and the sums of products have the stated bit sizes. [Implementation](checks/p11_layers.py)

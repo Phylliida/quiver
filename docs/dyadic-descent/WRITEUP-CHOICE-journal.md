@@ -511,3 +511,6 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - layer check (weaker claim) seed 121: 40 inputs, 1,968 classes, 76 verdict-None all TLP, 0 errors. LP check still running.
 - prover: P11-LAYERS.md + checks/p11_layers.py (LP ⇒ TLP for the layered family; reconstruction). Reading; my LP check still running.
 - P11-LAYERS read + checked; my LP check: 247/247 LP classes TLP, 0 non-LP TLP (1,956 classes). Recorded item 20; open → 21; committed.
+- prover: direct L→R ≥ 1 suffices (neutral modules + switch to distinguished seed). Testing p11_layer_lp_check.py with dmin=1 (wild inputs only), seed 123 (bg).
+- P11-LAYERS ≥1 version read: full rank (variations map ker A into im A), opposite signs ⇒ ker and coker in the sum; S_u comparison l²+r² > lr+ia; hand-over to g or g+Δ1_T at first neutral. Looks right. dmin=1 test still running.
+- dmin=1: 50 wild members, 2,592 classes, 307 LP all TLP, 0 non-LP TLP. Item 20 extended; committed.

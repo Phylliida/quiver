@@ -1,0 +1,1 @@
+123 5 1 {'nonwild': 0, 'inputs': 50, 'classes': 2592, 'LP': 307, 'LP_TLP': 307, 'LP_NOT_TLP': 0, 'notLP_TLP': 0}
