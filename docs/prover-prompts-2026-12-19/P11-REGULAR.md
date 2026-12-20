@@ -176,3 +176,43 @@ This case can be recognized from the matrix alone. In the notation of [the trans
 $$c^2 U^{-T}e_x=U^{-T}e_y.$$
 
 Indeed $-C U^{-T}e_x$ represents the module $X$ and $Cc=\Phi C$. The equality tests precisely $\tau^2X\cong Y$, since both regular modules are rigid and rigid modules are determined by their dimension vectors. The same bit estimates as for the transjective test give polynomial cost. [Kerner's lemma](../papers/hubery-cluster-complex-0812.1475/main.tex#L210)
+
+## A rank test for simple endpoints
+
+Suppose $X=S_x,Y=S_y$ are nonadjacent regular simples in an acyclic presentation $Q$. Write $a,i$ for the outgoing and incoming multiplicity vectors at $x$ and $b,j$ for the incoming and outgoing vectors at $y$. All four vectors are on the remaining labels. Denote their supports by $A,I,B,J$ respectively.
+
+**Theorem.** Suppose $I\cap B$ and $A\cap J$ are both nonempty. Then a regular variable $M$ with comparisons $X\to M\to Y$ in a common cluster exists if and only if
+
+$$A\setminus J\ne\varnothing\quad\text{or}\quad B\setminus I\ne\varnothing.$$
+
+The necessity holds without either nonemptiness assumption. In this test the input consists of the acyclic presentation and the simple labels. It takes a linear scan of their incidence rows. The witness below has a dimension vector with polynomial bit length.
+
+**Contraction.** In $\mathcal H={}^\perp S_x\cap S_y^\perp$ the combined map from the incoming spaces to the space at $x$ and the combined map from the space at $y$ to the outgoing spaces are isomorphisms. This follows from the same Hom and Euler calculation as for the unit path. Hence $\mathcal H$ is equivalent to representations of the quiver obtained by deleting $x,y$ and adjoining one arrow per two-path through either vertex. In one direction use the composites. In the inverse direction insert the two direct sums, using the new arrows as blocks of the outgoing maps at $x$ and the incoming maps at $y$. The two isomorphisms identify this reconstruction with the original representation, also on morphisms. In particular the quiver stays acyclic. For a dimension vector $k$ in the contracted quiver the two strict signs become
+
+$$a\cdot k>i\cdot k,\qquad b\cdot k>j\cdot k.\tag{1}$$
+
+**Necessity.** For a rigid representation the linear map from changes of basis to infinitesimal changes of the arrow tensors is surjective. In coordinates it sends $(F_v)_v$ to $(F_t K_e-K_e F_s)_{e:s\to t}$. Its cokernel classifies self-extensions by splitting them at each vertex and recording the upper right block of each arrow. Project the target onto arrows internal to any vertex set $D$. These blocks use only the vertex maps on $D$, so the restricted representation is rigid. In particular
+
+$$\sum_{e:s\to t\text{ in }D}k_s k_t\le \sum_{s\in D}k_s^2.$$
+
+Assume $A\subseteq J$ and $B\subseteq I$. Then $A,B$ are disjoint. On $D=B\cup A$ the two families of shortcut arrows contribute
+
+$$ (i_B\cdot k)(a\cdot k)+(b\cdot k)(j_A\cdot k) > (i_B\cdot k)^2+(j_A\cdot k)^2\ge\sum_{s\in D}k_s^2,$$
+
+where subscripts restrict the sum. Indeed (1) gives positive mass on each of $A,B$ and the weights $i_r,j_s$ are at least one for $r\in B,s\in A$. This contradicts surjectivity.
+
+**Sufficiency.** If $A\cap B$ contains a vertex, its simple in the contracted quiver satisfies (1). Assume henceforth $A\cap B=\varnothing$. By duality we may take $u\in A\setminus J$, since reversing all arrows and exchanging $x,y$ interchanges the alternatives and the inequalities. Take $r\in I\cap B$ and $s\in A\cap J$. In the contracted quiver let $d$ and $c$ count the arrows $r\to u$ and $r\to s$, respectively. Write $e$ for the signed number of arrows from $u$ to $s$. We have
+
+$$d\ge i_r a_u,\qquad c\ge i_r a_s+b_r j_s.$$
+
+Take support $\{r,u,s\}$ and dimensions
+
+$$ k_s=1,\quad k_r=m=c+d[e]_+,\quad k_u=d m+[-e]_+.$$
+
+For $e\ge0$, identify the space at $u$ with $d$ copies of the space at $r$, using the $d$ inclusions on $r\to u$. Use the $c$ maps $r\to s$ and the $de$ components of the $e$ maps $u\to s$ as a basis of the dual of the $m$-space. Every endomorphism acts by the scalar at $s$ on the whole representation. For $e<0$, use a dual basis on $r\to s$ and make the space at $u$ the sum of all incoming copies from $r,s$, with their inclusions. Again all endomorphisms are scalar. In both cases
+
+$$m^2+k_u^2+1-cm-dm k_u-|e|k_u=1,$$
+
+so the representation is exceptional. Finally $a_u k_u+a_s>i_r m$ since $a_ud\ge i_r$, and $b_r m>j_s$ since $m\ge c>j_s$. These are exactly (1). The two-comparison proposition finishes the proof. $\square$
+
+**Strict feasibility without rigidity.** For the acyclic arrows $01(1),02(2),13(2),23(1)$ take $x=1,y=2$. The contracted quiver has four arrows $0\to3$. Its signs require $2k_3>k_0$ and $2k_0>k_3$, which hold at $(1,1)$. The theorem excludes every rigid solution. Both endpoints are regular. For instance, with $P=\Phi$ or $\Phi^{-1}$ the columns $v_t=P^te_i$, $i=1,2$, are nonnegative at $t=0,1,2,3$, with $v_3\ge v_2\ge v_0,v_1$ by direct multiplication. The characteristic polynomial $(z^2-7z+1)(z^2+z+1)$ gives $v_{t+4}=6v_{t+3}+5v_{t+2}+6v_{t+1}-v_t$, preserving nonnegativity in both directions.

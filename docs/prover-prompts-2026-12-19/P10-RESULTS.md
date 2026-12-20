@@ -258,7 +258,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    the two linear sign conditions are strictly feasible. In the contracted (perpendicular) quiver the arrows from
    B = in(y) to A = out(x) number ≥ i_r a_s + b_r j_s, so the Tits form of K restricted to B ∪ A is negative
    (using Σ_B k² ≤ (i_B·k)², Σ_A k² ≤ (j_A·k)², a·k > i·k, b·k > j·k); restriction to a full subquiver preserves
-   rigidity (Ext¹ surjects), contradiction. So a test for K must use more than the sign conditions.
+   rigidity (Ext¹ surjects), contradiction. So a test for K must use more than the sign conditions. *Rank test for
+   simple endpoints* (P11-REGULAR, "A rank test for simple endpoints"; proof read): for nonadjacent regular simples
+   X = S_x, Y = S_y with a common predecessor (I ∩ B ≠ ∅) and a common successor (A ∩ J ≠ ∅), a one-cluster middle
+   term M exists iff A \ J ≠ ∅ or B \ I ≠ ∅ (linear scan); necessity is the support obstruction, sufficiency an
+   explicit exceptional K on {r, u, s} with scalar endomorphisms (I checked the Tits-form identity, the two signs and
+   the arrow structure by hand). Numerical (`checks/p11_ranktest_check.py`): the witness has Tits form 1 and both
+   strict signs in 3,000/3,000 random instances; the diamond 01(1), 02(2), 13(2), 23(1) has Coxeter polynomial
+   (z² − 7z + 1)(z² + z + 1) and regular S₁, S₂.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
