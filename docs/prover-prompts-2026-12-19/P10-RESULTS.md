@@ -253,7 +253,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    for compatible Hom-orthogonal regular X, Y with Y = τ²X the unique K is τX (a = b = 1): τX ∈ ⊥X ∩ Y⊥ by the AR
    formula and compatibility; any K has Hom(X, K) = Hom(K, Y) = 0, so Ext(K, τX) = Ext(τX, K) = 0 while
    χ(K, τX) = −χ(X, K) > 0 and χ(τX, K) = −χ(K, Y) > 0, and Happel–Ringel gives K ≅ τX. Test in the preprojective
-   reference: H_xy = H_yx = 0 and c²U⁻ᵀe_x = U⁻ᵀe_y.
+   reference: H_xy = H_yx = 0 and c²U⁻ᵀe_x = U⁻ᵀe_y. *Support obstruction* (prover, #quiverproofs 2026-12-20, proof
+   read): for simple Hom-orthogonal X = S_x, Y = S_y with out(x) ⊆ out(y) and in(y) ⊆ in(x), no K exists, even when
+   the two linear sign conditions are strictly feasible. In the contracted (perpendicular) quiver the arrows from
+   B = in(y) to A = out(x) number ≥ i_r a_s + b_r j_s, so the Tits form of K restricted to B ∪ A is negative
+   (using Σ_B k² ≤ (i_B·k)², Σ_A k² ≤ (j_A·k)², a·k > i·k, b·k > j·k); restriction to a full subquiver preserves
+   rigidity (Ext¹ surjects), contradiction. So a test for K must use more than the sign conditions.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
