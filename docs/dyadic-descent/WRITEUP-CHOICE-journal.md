@@ -387,3 +387,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - bow-tie triangle violation verified (C_14 ≤ 0 exact; C_24 = 1 over words ≤ 7 on {0,1,3}, paths ≤ 3; gcd argument by hand). P10-RESULTS 8(c).
 - 2026-12-20 prover claim: lookahead TLP ≠ online TLP. Y = μ1(bow tie): 0→1(3),1→3(1),2→3(8),3→4(22),4→2(3), order 0..4 (cut 4→2 only). Online: at 1, plus fails on (0,4), minus on (2). Lookahead: realizations via c-signs of two different acyclic seeds. Checking with good() vs tlp2().
 - online vs lookahead verified on Y: online fails depth 3, lookahead holds depths 1-5; branches fail on (2) resp (0,4). P10-RESULTS item 9; open moved to 10.
+- 2026-12-20 prover: proof of lookahead TLP for Y + online obstruction written at end of P10-PROOF.md (corrected second acyclic seed table: vertex 3 sink). Reviewing.
+- Y lookahead proof reviewed: correct (hand + exact seeds/c-vectors/cut sets). P10-RESULTS item 9 → checked.

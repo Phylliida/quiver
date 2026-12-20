@@ -287,3 +287,45 @@ $$1\xrightarrow{3}0\xrightarrow{3}3\xrightarrow{1}1,
 \qquad 2\xrightarrow{8}3\xrightarrow{22}4\xrightarrow{3}2.$$
 
 The word $(2,1,4,2)$ gives an acyclic matrix in topological order $(0,1,2,3,4)$. Let $g$ cut just $0\to3$ and $2\to3$, giving winding one on each triangle. Freeze vertices $1,2$. The path $2\to3\to1$ has degree sum one and gives $0\le p_2-p_1\le1$. Now apply $(0,4)$ with formal plus. The new arrows $1\to3$ and $3\to2$ have weights eight and 58, and reference degrees one and zero respectively. Their directed path gives $0\le p_1-p_2\le1$. Hence the intersection forces $p_1=p_2$. Existence of a TLP order ensures nonemptiness even after all further tests. This is a singleton interval for the frozen pair.
+
+### Failure of the triangle inequality
+
+In the same two-triangle example use the frozen-pair bounds defined by paths of length at most two after arbitrary mutations away from the tested pair. We have $C_{21}=0$. Mutating 2 creates $4\to3$ of weight $3\cdot8-22=2$ and formal degree one. Thus $4\to3\to1$ gives $C_{14}\le0$. On the other hand $C_{24}=1$. Indeed for a frozen pair $i,j$ with complement $S$, the gcds of their two rows restricted to $S$ are invariant under mutations on $S$. Each update adds multiples of the negated entry to the other entries. Their product therefore divides every change to $b_{ij}$. For $4,2$ the product is $22\cdot8$, which does not divide the starting weight three. Hence the direct edge persists. Its interval stays constant even if its direction flips, by the triangle windings and the shortcut degree formula. Every two-path comparison contains that interval. Thus $C_{24}>C_{21}+C_{14}$.
+
+## Lookahead and online properness differ on five vertices
+
+**Theorem.** On the mutation-acyclic quiver $Y$ with arrows
+
+$$ 0\xrightarrow{3}1\xrightarrow{1}3,\qquad
+ 2\xrightarrow{8}3\xrightarrow{22}4\xrightarrow{3}2 $$
+
+the order $(0,1,2,3,4)$, cutting only $4\to2$, is TLP in the literal sense of NT Definition 1.23. There is no online strategy even for words of length at most three.
+
+**Online obstruction.** The first request is 1. After plus the cuts are $1\to0,4\to2$. Request 0, forcing plus, and then 4, forcing minus. The resulting cuts are $1\to3,3\to2$. After an initial minus at 1 the cuts are $3\to1,4\to2$. Request 2, forcing plus. The resulting cuts are $3\to1,4\to3$. In each case the final order fails linear properness at 3. All these lists follow by the degree update above.
+
+**Two seed orders.** Let $P=\{0,1,3\}$. The following data are obtained by applying the specified words to $Y$, using the resulting acyclic matrices as initial seeds, and then following the words in reverse back to $Y$ with standard principal coefficients. Columns are labelled throughout. The two initial quivers have the common arrows $0\to1,1\to3,4\to2$ of weights $3,1,3$, respectively.
+
+| Word from $Y$ | Other initial arrows, each of weight 2 | Columns at $Y$ on $P$ | Cut set at $Y$ |
+|---|---|---|---|
+| $(2,4)$ | $3\to2,3\to4$ | $c_j=e_j$ | $\{2\to3\}$ |
+| $(0,1,2,4,3)$ | $2\to3,4\to3$ | $c_j=-e_j$ | $\{3\to4\}$ |
+
+In both cases $c_2=-e_2-3e_4$, $c_4=3e_2+8e_4$. To check the columns, the common reverse steps 4 and 2 start with columns 4 and 2 equal to their unit vectors. Step 4 adds $3e_4$ to column 2 and negates column 4. Step 2 adds three times its new column to column 4 and negates column 2. For the second seed the preliminary step 3 and final steps 1 and 0 are positive sink mutations, negating just their own columns. The cut sets follow by the Gram formula. Call these two seed orders $T_2,T_4$, respectively. By the propagation proof above each can follow all words using the signs of its columns.
+
+**Following a prefix in $P$.** Fix $i=2$ or $4$ and work in $T_i$. Throughout any prefix on $P$, the columns on $P$ are supported there. For $j\in P$ we have
+
+$$ b_{ij}=m_i(c_j)_3,\qquad m_2=8,\quad m_4=22. $$
+
+Indeed the two rows agree initially after division by $m_i$, and the coefficient mutation formula updates the rows identically by positive homogeneity. Consequently, at a request $j\in P$ the seed move is plus if $i\to j$, minus if $j\to i$, by sign coherence. In either case $c_i$ receives zero correction, so it stays fixed. The equalities for $i=2$ and $4$ here refer to their respective seeds.
+
+In $T_2$ keep 2 last, and in $T_4$ keep 4 first. This is possible initially, and the indicated sign rule keeps the distinguished vertex at that end. In detail, placing $i$ last or first in a representative where the move is proper preserves the condition at $j$. For $i\to j$ the plus condition allows the incoming vertex at either end, and for $j\to i$ the minus condition allows the outgoing vertex at either end. The move crosses only the opposite group. The same observation allows one to follow the identical moves with $i$ rotated to the other end throughout. Both rotated orders start in the tested class with just $4\to2$ cut.
+
+If the requested word contains a letter outside $P$, choose $T_i$ according to which of 2 and 4 occurs first. Use the rotated lift of its prefix in $P$. At that first request $i$, use the opposite sign to the seed. The seed has $i$ last with negative column or first with positive column. In the proper seed representative all outgoing neighbors of $i$ precede all incoming neighbors of $i$ among the other letters. Thus from either end the two signs place $i$ in the same gap up to wiggles. This rejoins the seed order exactly, and the remaining word can follow the seed to a linearly proper endpoint.
+
+**Words entirely in $P$.** Use the rotated lift from $T_2$. We verify linear properness also at this endpoint. Rotating 2 from last to first deletes cuts out of 2 and adds cuts into 2. Every $j\in P$ with $j\to2$ has negative column by the row formula, hence has no incoming cut in the seed order. Thus the only possible conflict is at 4 when $4\to2$.
+
+Let $E$ be the first initial Euler matrix and $\chi(x,y)=x^TEy$. At this point $c_4=3e_2+8e_4+w$ for $w$ supported on $P$, because all updates to it come from $P$. Sign coherence gives $w\ge0$. As 2 is last in the seed order, the arrow $4\to2$ gives
+
+$$ 0>\chi(c_4,c_2)=-3+8w_3. $$
+
+Hence $w_3=0$. The identity $\chi(c_4,c_4)=1$ now gives $w_0^2+w_1^2-3w_0w_1=0$. Its only integral solution is zero since the discriminant is five. Therefore $c_4=3e_2+8e_4$ and $\chi(c_4,c_j)=0$ for every $j\in P$ by the initial arrows. An incoming cut $j\to4$ would require this pairing to be positive. This excludes the final conflict. The rotated order has the totally proper windings, and the simultaneous-properness argument proves linear properness. All words are covered. $\square$

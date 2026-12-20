@@ -79,13 +79,16 @@ missing argument; **[open]**.
    {0, 1, 3} are 8 and 22, invariant, and b₄₂ = 3 changes by multiples of 176) and every two-path interval contains
    the edge interval. Checked by hand; exact: C₁₄ computation, and C₂₄ = 1 over all words on {0, 1, 3} of length ≤ 7
    with induced path tests of length ≤ 3. So frozen-pair bounds are not the exact TLP table for n ≥ 5.
-9. **[data; proof being written by the prover] Lookahead TLP ≠ online TLP from n = 5.** NT's definition lets the
+9. **[checked] Lookahead TLP ≠ online TLP from n = 5** (`P10-PROOF.md`, last section; hand-checked: the row formula
+   b_ij = m_i (c_j)₃ along P-prefixes, the sign rule keeping 2 last / 4 first, the rejoin at the first 2 or 4, and the
+   endpoint argument χ(c₄, c₂) = −3 + 8w₃ < 0, w₀² + w₁² − 3w₀w₁ = 0 ⇒ w = 0; exact: both acyclic seeds, their
+   c-vectors and the seed-order cut sets {2 → 3}, {3 → 4} at Y). NT's definition lets the
    realization depend on the whole word ("lookahead"); the stronger "online" version must choose each sign before
    seeing the rest. Y = μ₁(bow tie): 0 →(3) 1 →(1) 3, 2 →(8) 3 →(22) 4 →(3) 2 (mutation-acyclic), order 0,1,2,3,4
    (only 4 → 2 cut). Exact: both proper moves at 1 exist; one fails on the continuation (2), the other on (0, 4);
    online TLP fails at depth 3, lookahead TLP holds at depths 1–5 (`checks/tlp_orders.good` vs `checks/tlp2.tlp2`).
-   Prover's argument: realize each word by the c-signs of one of two acyclic seeds, chosen by whether 2 or 4 is
-   mutated first. In rank ≤ 4 and for acyclic B the two notions coincide (the proofs above are online).
+   Argument: realize each word by the c-signs of one of two acyclic seeds, chosen by whether 2 or 4 is mutated
+   first. In rank ≤ 4 and for acyclic B the two notions coincide (the proofs above are online).
 10. **[open]** Polynomial recognition of TLP for n ≥ 5.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
