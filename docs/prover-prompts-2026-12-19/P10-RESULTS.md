@@ -209,7 +209,16 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    checked line by line. Numerical (`checks/p11_transjective_compare.py`), no wrong verdict: n = 4 against exact TLP,
    60 wild inputs, 940 classes (251 True, all TLP; 655 False, none TLP; 34 None, all TLP); n = 5 against depth-5 TLP,
    25 inputs, 1,220 classes (164 True, 1,045 False, 11 None; no True outside depth-TLP, no False inside it).
-19. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
+19. **[computed; proof read] Regular variables along a fixed word** (`P11-REGULAR.md`, `checks/p11_regular.py`,
+   `word_test`): for wild inputs with transjective heights 1 and binary regular heights, a fixed word admits a lift
+   ending linearly proper iff the graph on regular-variable occurrences (precedence arcs on every edge at every time,
+   endpoint two-path arcs) has no path from an initial height-1 occurrence to an initial height-0 one. A per-word
+   test only: the quantifier over all words (a polynomial TLP test for mixed regular heights) is OPEN. Read: lift
+   construction, the bit rule p′_k = p_k + s − s_g, the regular-to-regular exchange via a surviving neighbour (common
+   early section, negative dual columns). Numerical (`checks/p11_regular_compare.py`, brute-force lookahead lifts on
+   random words): n = 4, 5,328/5,328 (60 wild inputs, words of length ≤ 7) incl. 1,680/1,680 on the 28 verdict-None
+   orders; n = 5, 2,904/2,904 (25 inputs, length ≤ 6) incl. 720/720 on the 12 verdict-None orders.
+20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
 
