@@ -163,7 +163,17 @@ missing argument; **[open]**.
    p ≤ 3 by the face rule) and sufficiency (case split by whether some peripheral height is 1). Numerical: the prover's
    implementation including reconstruction agrees with brute-force TLP on 1,136/1,136 classes of random relabelled
    mutations of Ã cycles (rank 3: 180, rank 4: 464, depth 7; rank 5: 492, depth 6; `checks/p10_affine_compare.py`).
-16. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A).
+16. **[computed; proof read, not line by line] Affine type D in all ranks** (`P10-PROOF.md`, "All ranks of affine type
+   D"; `checks/p10_affine_d.py`, `tlp_affine_d`): three model forms (two, one or zero links; zero-link form = spine
+   with two caps), test as in affine A: (1) spread ≤ 1, (2) every link or outer height ≤ every core height, (3) equal
+   outer heights when p = n − 3 ≥ 4; online strategy when it passes; recovery from the primitive radical vector of the
+   symmetric companion. Proof read for structure and the key inequalities (necessity via induced unmarked core paths
+   and the acyclic theorem, link bounds at chain starts/ends, outer comparisons in the two-link form as for one
+   boundary of affine A; sufficiency move by move). Numerical: the prover's implementation including recovery agrees
+   with brute-force TLP on 2,314/2,314 classes of random relabelled mutations of D̃ trees (rank 5: 654 + 874 with the
+   tightened input checks, depth 6; rank 6: 786, depth 5; `checks/p10_affine_d_compare.py`), never raising.
+17. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A, affine D
+   pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

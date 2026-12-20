@@ -426,3 +426,13 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - affine A n=5: 492/492; total 1,136/1,136. P10-RESULTS item 15 checked; open → 16.
 - 2026-12-20 Danielle: asked for a self-contained prover prompt for the general case (to run in parallel). Writing docs/prover-prompts-2026-12-19/P11-TLP-GENERAL.md from P10 prompt definitions + P10-RESULTS.
 - P11-TLP-GENERAL.md written (self-contained; no file refs/fallbacks; bow-tie order 3,1,0,4,2 verified cuts 0→3, 2→3). Committing; Danielle runs it.
+- 2026-12-20 prover: affine D candidate checks/p10_affine_d.py (affine_d_model, tlp_affine_d), n ≥ 5 labels for D̃_{n−1}; proof in progress. Comparing vs brute TLP.
+- affine D compare n=5 (D̃4, 25 quivers, depth 6): 654/654 agree (239 T, 415 F), no raises. Running n=6 (D̃5, depth 5) in background → p10_affine_d_n6.txt.
+- 2026-12-20 prover: affine D proof written ('All ranks of affine type D'); code input checks tightened (rank-6 run uses the old module; re-run rank 5 with new code after).
+- affine D proof (3,745 words) read: test = spread ≤ 1, link/outer ≤ core, outer equal if p ≥ 4 (as affine A);
+  necessity via induced unmarked core paths + acyclic theorem, link bounds from chain starts/ends, reduction to the
+  two-link form for outer comparisons (= one boundary of affine A), rotations for core-vs-outer; sufficiency by case
+  analysis per move type; recovery by the primitive radical vector of the symmetric companion. Read for structure and
+  key inequalities, NOT line by line. Re-running rank 5 with the tightened code (seed 77) → p10_affine_d_n5b.txt.
+- affine D rank-5 rerun with tightened code (seed 77): 874/874 agree (208 T, 666 F), no raises. Rank-6 run still going.
+- affine D rank 6: 786/786 (old code). Total 2,314/2,314. P10-RESULTS item 16 tagged [computed; proof read, not line by line]; open → 17.
