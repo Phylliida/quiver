@@ -82,3 +82,4 @@ Added by the formalization survey (2026-12-07):
 | `neville-2409.17832` | S. Neville, arXiv:2409.17832 | totally proper orders |
 | `fpst-morsifications-1711.10598` | S. Fomin, P. Pylyavskyy, E. Shustin, D. Thurston, *Morsifications and mutations*, J. LMS 105 (2022), arXiv:1711.10598 | FPST items, `FPST/`, `FPSTData/` |
 | `monodromy-plane-curves-2608.12484` | R. Casals, *Monodromy of plane curve singularities and quiver mutation*, arXiv:2608.12484 | graded Euler matrix, `FPST/` |
+| `barot-marsh-1112.2300` | M. Barot, R. J. Marsh, *Reflection group presentations arising from cluster algebras*, Trans. AMS 367 (2015), arXiv:1112.2300 | `BarotMarsh/` |
