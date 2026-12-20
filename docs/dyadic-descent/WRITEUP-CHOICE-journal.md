@@ -394,3 +394,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - closure-passing non-TLP example verified (hand + exact). P10-RESULTS 8(d).
 - 2026-12-20 prover: exact forward update (reference + tight difference table, O(n^2)/letter), checks/p10_projection.py, end of P10-PROOF.md. Reviewing + independent comparison vs brute-force reachable-state sets.
 - projection update verified: 2,542/2,542 steps (sets, stalls, accepts) vs brute force; P10-RESULTS item 10; open → 11.
+- 2026-12-20 prover: weight-one pentagon comparison (end of P10-PROOF.md): for a→b weight 1, endpoint sets M of (a,b) and N of (b,a,b)+label exchange; if both nonempty, M∩N nonempty = M∩{h3≤h0+1} = N∩{h2≥h1}. Reviewing; plan independent check via Projection on random weight-1 pairs.
+- pentagon comparison: matrices 1,200/1,200, M∩N≠∅ 1,131/1,131 (n=3,4,5), example exact; height formulas hand-read only. P10-RESULTS item 11; open → 12.

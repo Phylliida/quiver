@@ -404,3 +404,48 @@ There is an equivalent description of stalling. Just before the request, some $a
 For normalization choose the least label $r$ and use $q_i=D'_{ir}$ as the new reference potential. Add $q_j-q_i$ to each new formal degree on $i\to j$ and to each entry $D'_{ij}$. The reference is reachable. The normalized table has nonnegative entries since it admits zero. On each edge the difference between two reachable degrees has absolute value at most one. Summing along a shortest undirected path bounds every normalized entry by $n-1$. The normalization is canonical since $q$ simultaneously maximizes every height after fixing height zero at $r$. Hence two prefixes yielding the same labelled matrix and this same table and reference have identical sets of possible continuations. The formulas use minima of $O(n)$ integers for each of the $2n$ values $A_i,H_i$ and constant work per remaining entry.
 
 To test the endpoint, for each $i\to k\to j$ impose $p_j-p_i\le1-g_{ik}-g_{kj}$ on the current table. Feasibility is equivalent to a linearly proper endpoint by L2. This endpoint check takes $O(n^3)$ integer operations. It is applied to a copy of the table so a later request can still use any lift of the prefix. $\square$
+
+## Comparing the two routes through a weight-one pentagon
+
+Let $a\to b$ have weight one. Fix a starting order with the totally proper windings. Consider the two routes $(a,b)$ and $(b,a,b)$, with a final exchange of $a,b$ on the latter. A lift here requires the indicated moves to be proper. We retain all endpoint orders for use in continuations.
+
+Use the slot notation of the width lemma. The initial position has slots $0,1$, and moving one position forwards replaces slots $s,s+1$ by $s+1,s+2$ by mutating the first center. Moving backwards mutates the second. Use formal plus forwards and formal minus backwards, with central reference degree zero. Fix the starting potentials, including all exterior potentials. Write $h_s$ for the potential on slot $s$. The two-letter route ends at slots $2,3$ and the three-letter route at slots $-3,-2$. For the latter report the endpoint as $(h_2,h_3)=(1+h_{-3},1+h_{-2})$.
+
+**Proposition.** Suppose each route has at least one lift. Let $M,N$ be the sets of endpoint height pairs for the two-letter and three-letter routes respectively. Then
+
+$$
+ \varnothing\ne M\cap N
+ =\{(h_2,h_3)\in M:h_3\le h_0+1\}
+ =\{(h_2,h_3)\in N:h_2\ge h_1\}.
+$$
+
+Reporting equal pairs gives equal labelled endpoint classes. In particular, for a connected component with an exterior vertex this determines the entire intersection of the two sets of endpoint classes.
+
+**Proof.** For an exterior vertex $u$, the cost $L_s(u)$ in the width lemma gives the interval
+
+$$ I_s(u)=[p_u-L_s(u),p_u-L_s(u)+1] $$
+
+on $h_s$ whenever the relevant incidence exists. Indeed the cost is $g_{uv}$ for $u\to v$ and $1-g_{vu}$ for $v\to u$, where $v$ occupies that slot. Ignore identically zero rows. By the period-five calculation the exterior incidences repeat after five slots, and $I_{s+5}(u)=I_s(u)+1$. For each row, the two interval endpoints increase weakly with the slot, increasing by one across each mark. A slot missing both incidences occurs only at an integral mark.
+
+The exterior-exterior entries also repeat, by the determinant invariant in the two-index proof. Their formal degrees agree on returning after five steps. To see this, the degree drift is a potential supported on the two centers, by the same argument as for the labelled period ten. Indeed take arbitrarily many five-step periods in exchanged names with lifts from an initial TLP class. Any nonzero drift between exterior vertices of a component would make the sum along a fixed path unbounded. Thus equal reported pairs give equal endpoint degrees on all arrows. If an exterior vertex in the component meets the centers then its incidence and the central incidence determine both reported heights. Such an exterior incidence always exists when the connected component has more than two vertices.
+
+At any position $s$ the central constraint is $0\le h_{s+1}-h_s\le1$. Across a step we also require $0\le h_{s+2}-h_s\le1$. The two-letter route therefore requires
+
+$$ h_0\le h_1\le h_2\le h_3,\qquad h_2\le h_0+1,\quad h_3\le h_1+1. $$
+
+For the three-letter route translate all the slots by five and put $h_5=h_0+1$, $h_6=h_1+1$. It requires
+
+$$ h_2\le h_3\le h_4\le h_5\le h_6,\qquad
+ h_4\le h_2+1,\quad h_5\le h_3+1,\quad h_6\le h_4+1. $$
+
+In both displays impose the intervals for the incidences actually visited. All exterior-exterior comparisons are fixed along each route and valid by existence of a lift there. Hence the displayed conditions and intervals are sufficient by the difference-inequality proof.
+
+Take a pair in $N$ with $h_2\ge h_1$. All central conditions for $M$ follow. Slot 1 already has the required values since $M$ is nonempty. At slot 2 we need its second-center incidences as well as its first-center ones. A row missing the latter but having the former has $x_2=0$, $x_0\ne0$ in the recurrence of the width lemma. Thus $x_0=x_1>0$, and $I_1=I_2=I_3$ for this row. Slot 1 has an incidence as first center in position 1, so existence of a lift in $M$ gives $h_1\in I_1$. Slot 3 has an incidence as second center in position 2, giving $h_3\in I_3$ from the chosen lift in $N$. Since $h_1\le h_2\le h_3$ the extra bound holds. This proves membership in $M$.
+
+Conversely take a pair in $M$ with $h_3\le h_0+1=h_5$. Slot 5 has all required values since $N$ is nonempty. A row at slot 3 having only its first-center incidence satisfies $x_1=0$, $x_3\ne0$, so $x_2=x_3>0$ and $I_2=I_3=I_5$. Slots 2 and 5 both occur as first centers. The extra bound follows from $h_2\le h_3\le h_5$.
+
+It remains to choose $h_4\in[h_3,h_5]$. This interval already ensures $h_4\le h_2+1$ and $h_6\le h_4+1$. Every required $I_4(u)$ intersects it by monotonicity using slots 3 and 5. If slot 3 is absent for that row then $I_4=I_5$, and if slot 5 is absent then $I_4=I_3$. The required intervals for slot 4 have common intersection by existence of a lift on the three-letter route. Thus they together with $[h_3,h_5]$ have an integral common point, proving membership in $N$.
+
+Finally, if some pair in $M$ misses the bound $h_3\le h_0+1$, then $h_1=h_2=h_0+1$ and $h_3=h_0+2$. Any lift in $N$ has $h_3\le h_0+1$. Therefore the endpoint incidence intervals on slot 3 at position 2 contain $h_0+1$. Lowering the former $h_3$ by one keeps the pair in $M$ and puts it in the intersection. This proves nonemptiness. $\square$
+
+For the preceding five-vertex example with cuts $1\to2,1\to3$, take $a=1,b=3$. Use $h_0=0,h_1=1$ and all exterior potentials zero. The short route gives $(1,1)$ and $(1,2)$. The long route gives only $(1,1)$. This follows from the two displays and the exterior intervals. Exchanging the centers on the long route matches the matrices, while the excluded pair $(1,2)$ is the lift on the short route that can continue at 0 to a linearly proper endpoint.
