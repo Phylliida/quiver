@@ -42,13 +42,15 @@ and TLPSURF, which works in `lean/QuiverMutation/TLPSurf/`). Additional:
 - If a statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-2026-12-20: **M2 done** (width lemma). Files (all build, axioms clean): `Frozen.lean`, `Line.lean`,
-`Seq.lean`, `ZLine.lean`, `Tests.lean`, `WidthLine.lean`, `WidthZero.lean`, `Width.lean`,
-`CheckAxioms.lean` (+ `scratch/` test files, not part of the build target list).
-Headlines: `width` (n ≤ 4, mutation-acyclic B, IsRef B g, x ≠ y ⇒ ∃ m, Allowed m ∧ Allowed (m+1)),
-`allowed_edge_iff`, `allowed_dir_iff`, `fpok_of_twoIndex` (necessity), `Allowed.mutate` (covariance).
-Next: M3 — `Triangle.lean` (acyclic exact table; cyclic component cases; TriLemma), `Main.lean`
-(Helly via median of 3, extension across one mutation, strategy, `tlp_rank4_iff`), then decidability.
+2026-12-20: **M2 done, M3 main theorem done** (axioms clean). Files (all build): Frozen, Line, Seq,
+ZLine, Tests, WidthLine, WidthZero, Width (M2), Triangle, Acyc4, TriAll, Extend, Main (M3),
+CheckAxioms (+ scratch/ test files, not built by the target).
+Headlines: `width`, `allowed_edge_iff`, `allowed_dir_iff`, `tri_all`, `extend`,
+`tlp_rank4_iff` (TLP ↔ InLambda ∧ all ≤2-letter words have runs ending linearly proper),
+`tlp_rank4_iff_fpok` (TLP ↔ InLambda ∧ FPOK B (cutDeg o)), `tlpOnline_iff_tlp_rank4`.
+Next: decidability (`Decide.lean`): computable test for InLambda (cycles of length ≤ n) and for
+FPOK (finitely many line positions: r ≥ 2 stability via RecSeq transient bound; r ≤ 1 period;
+words reduce to line positions — word_pos). Then Index.lean; M1/M4 if feasible.
 
 ## Plan
 Order: M3 first (headline; M1's procedure is not a prerequisite), then decidability, then M1/M4.
@@ -73,6 +75,34 @@ Architecture (all in namespace QuiverMutation.TLP, dir TLPRank4/):
 5. Decidability: computable FPOK check (positions |t| ≤ T, T from transient bound; r≤1 periodic).
 
 ## Log
+- Decidability design (2026-12-20): test := InLambda-check (cycles via Fin ℓ → Fin n, ℓ ≤ n) ∧
+  FPOK-check. FPOK ⟺ ∀ pairs, PTest at every line position (word_pos). Finite reduction:
+  r = |B_ab| ≥ 2: beyond the stable time (all xs positive increasing or zero) the line tests are
+  constant (lam_succ/R1-R3 show D constant, no DirF, edge persists); r = 1: period 10 of matrices
+  + D periodic (cnt five) ⇒ tests periodic; r = 0: tests at the two centres constant
+  (ctest_const), edge changes only through directed paths. Alternative cheaper route to explore:
+  decide FPOK via exact interval data: A(x,y) determined by S (D-values) + directed/edge
+  occurrences, all of which appear within the transient.
+- M3 design (2026-12-20). Tri B g i j k := ∀ δ ∈ A(i,j), ∃ y ∈ A(k,j), y-δ ∈ A(k,i) (p_j=0,p_i=δ,p_k=y).
+  Extension at k in B'=μ_k B: need y∈{0,1}∩⋂_{i≠k} A'(k,i); 1-D Helly (median of 3 convex sets);
+  pairwise from Tri(B') with δ=0∈A'(i,j) (covariance); mixed k: edges force ⋂ ⊆ [0,1]
+  (out-arrow k→j: A'(k,j)=[g_kj, g_kj+1]... via allowed_edge_iff in B'); source k: need each
+  A'(k,i) ∋ value ≤ 1 (adjacent: edge; nonadjacent cyclic: triangle on others, common nbr j:
+  j→i: Tri(B') + edges; i→j: new directed path i→j→k exact); acyclic: gauge 0. Sink symmetric.
+  Tri cases: (1) some member adjacent to both others → TriCommon (edges exact, D ∈ A(u,v) from width
+  + two-path bound) works in any gauge; (2) some pair in different components → A = ℤ;
+  (3) ≤1 internal edge, connected, n=4: star / P4 / transitive triangle+leaf (acyclic: potential f)
+  or directed triangle+leaf (cyclic: 6 instances via edge/dir exactness + winding).
+  Acyclic toolkit (potential f strictly increasing on arrows): IsRef B 0; isotone 0-1 h ⇒ order
+  via exists_order_of_cutDeg (key (1-h)N+f) ⇒ IsTear ⇒ TLP ⇒ h_i-h_j ∈ A_0(i,j); upper bounds:
+  reach i j ⇒ A_0 ≤ 0 (shortest directed walk, length ≤3; length 3 at position [a]: shortcut);
+  same component ⇒ A_0 ⊆ [-1,1] (distance 3 = P4: positions [a],[b],[a,b],[b,a]).
+- Source k (X1'), i ≁ k: common neighbour j0 (k→j0): if j0→i: D' = cost'(k,j0)-cost'(i,j0)
+  = g_kj0+g_j0i ∈ A'(k,i) (common-nbr fact in B') and old 0∈A(k,i)=dir interval ⇒ D' ≤ 1;
+  if i→j0: new directed i→j0→k in B', exact, lower end g_kj0-g_ij0 ≤ 1. No common nbr: P4 → toolkit;
+  separated → ℤ. Sink symmetric (need y ≥ 0). Toolkit needed only for star / P4 / transitive
+  triangle+leaf (all have explicit potentials: star f(m)=1, leaves 0/2; P4 signed distance;
+  transitive triangle in-degree, leaf f(m)±1).
 - Width-lemma refined plan (r ≥ 1): ℤ-line (Bt t, Gt t), c t = a/b by parity, Gt(t+1) =arr fstep;
   negative side via bwd steps `cob (fstep ..) e_c` (double step = cob (-e_c)). X_u(t)=Bt t u (c t),
   κ_t=cost to c t, κ'_t = cost to c(t+1). Λ_u(s) := κ_s if X s ≠ 0 else κ'_{s-1}; Inc(s) := X s≠0 ∨
