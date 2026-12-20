@@ -41,7 +41,7 @@ and BM, which works in `lean/QuiverMutation/BarotMarsh/`). Additional:
 - If a milestone statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-M1, M2, M3 done (`TLP/Defs.lean`, `TLP/Cyclic.lean`, `TLP/L2.lean`, axioms clean). M4 next (`TLP/Polytope.lean`).
+M1–M4 done (Polytope.lean 755 lines, axioms clean). M5 in progress (`TLP/Projection.lean`).
 
 ## Plan
 M1 → M5 in order. Report to the coordinator after each milestone.
@@ -84,3 +84,19 @@ cutDeg o i j = cutDeg o0 i j + p j - p i`. Steps: (1) one-move degree rules for 
 solution of the system (heights p^t at each time, 0 ≤ p'_k − p_k ≤ 1, edge bounds, endpoint two-path bounds);
 (4) tlp_inf / tlp_sup by pointwise min/max of the two height sequences; (5) projection to initial heights via
 elimination (D_ij), TLP set = {p : p_i − p_j ≤ D_ij} (D in WithTop ℤ / Option).
+- M4 part 1 done (Polytope.lean 509 lines builds): `hasDeg_mutPlus/Minus` (one-move rules in formal plus gauge
+  `fstep`), `exists_plusAt/minusAt` (legal sign ⇔ out/in degrees zero), `Sol` (recursive difference system with
+  fresh y, p_k ≤ y ≤ p_k+1), `run_iff_sol`, `tlp_iff_sol(_height)`, `exists_order_of_height`, `Sol.inf/sup`,
+  `tlp_inf`, `tlp_sup`. Part 2 plan: Fourier–Motzkin `elimK` on lists of constraints (i,j,c): p_i − p_j ≤ c;
+  `solCons` computable; with o₀ TLP all bounds ≥ 0 so D_ij = sInf over words (ℤ cond. complete), ⊤ if none.
+- M4 done: `elimK_iff` (exact FM elimination of the fresh height), `solCons` (computable constraint list of a word),
+  `sol_iff_satAll`, `tlp_diff_bounds` (∃ D : Fin n → Fin n → WithTop ℤ, TLP ↔ p_i − p_j ≤ D_ij; reference o₀ TLP),
+  `tlp_iff_test_words` (n(n−1) words). Not done: the bounds |D_ij| ≤ n−1, and shortest-path (Bellman–Ford) form
+  of the projection (replaced by elimination, equivalent).
+
+M5 plan: `Reach B o ks g q := ∃ o', LRun B o ks o' ∧ HasDeg (mutateSeq ks B) o' g q` (lifts, no endpoint cond).
+ (i) `reach_snoc`: Reach(ks++[k]) (fstep g) q' ↔ ∃ q y, Reach(ks) g q ∧ q' = update q k y ∧ LocalOK (l-values,
+ J = closed nbhd); needs GaugeOK (some TP order with heights in gauge g). (ii) closed tables (D_ii = 0, triangle):
+ Set(D') = image exactly (no closedness of D' needed for ⊆/⊇ except D closed), D' closed iff no stall,
+ stall ⇒ Set(D') = ∅. (iii) stall ⇔ ∃ a→k→b both cut in all lifts. (iv) normalization q_i = D'_{i r}, r = 0.
+ (v) endpoint test = feasibility of D ∪ endCons; `tlp_iff_no_stall`.

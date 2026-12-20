@@ -1,4 +1,4 @@
-import QuiverMutation.TLP.L2
+import QuiverMutation.TLP.Polytope
 
 open QuiverMutation.TLP
 
@@ -19,3 +19,13 @@ open QuiverMutation.TLP
 #print axioms exists_order_of_prescribed
 #print axioms tlp_L2
 #print axioms tlp_L2_mutationAcyclic
+#print axioms hasDeg_mutPlus
+#print axioms hasDeg_mutMinus
+#print axioms run_iff_sol
+#print axioms tlp_iff_sol_height
+#print axioms exists_order_of_height
+#print axioms tlp_inf
+#print axioms tlp_sup
+#print axioms sol_iff_satAll
+#print axioms tlp_diff_bounds
+#print axioms tlp_iff_test_words

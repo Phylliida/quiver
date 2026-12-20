@@ -447,3 +447,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - launched TLP1 (TLP/) and BM (BarotMarsh/), both Opus, background. 2/2 slots used. TLP2 waits for a free slot after TLP1 M1.
 - TLP1 M1+M2 reviewed: defs match NT (LinProper via cyclic IsProperAt ↔ (+)∨(−) proved; SwapStep = adjacent linear swap; TLP = lookahead with wiggles in LRun); tlp_cyclic_totallyProper only IsSkew; axioms clean (lake env lean CheckAxioms). Committing TLP/{Defs,Cyclic,CheckAxioms}.
 - TLP1 M3 reviewed: tlp_L2 (IsSkew only): ∃ o' ~ o, every k proper in o' (vertex-proper), TotallyProper o'. Axioms clean. Committed.
+- TLP1 M4 reviewed: Sol/run_iff_sol (TotallyProper reference), tlp_inf/sup, tlp_diff_bounds (needs TLP reference o₀ — existence = NT Thm 5.1, TLP2), test words; 27/27 axiom checks clean. Committed.
