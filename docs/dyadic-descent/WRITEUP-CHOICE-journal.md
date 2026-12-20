@@ -449,3 +449,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLP1 M3 reviewed: tlp_L2 (IsSkew only): ∃ o' ~ o, every k proper in o' (vertex-proper), TotallyProper o'. Axioms clean. Committed.
 - TLP1 M4 reviewed: Sol/run_iff_sol (TotallyProper reference), tlp_inf/sup, tlp_diff_bounds (needs TLP reference o₀ — existence = NT Thm 5.1, TLP2), test words; 27/27 axiom checks clean. Committed.
 - BM DONE reviewed: rels = R1, R2 (m=2/3), R3(a) for oriented weight-1 chordless cycles (all labellings ⇒ all rotations); barotMarsh hyps IsSkew + orientation + MutEquiv only; 11/11 axioms clean (lake env lean). Verified pinned-Mathlib CoxeterMatrix.D bug (D 4 has triangle 1-2-3); upstream master fixed. Added paper to fetch.sh/README. Committing; launching TLP2.
+- launched TLP2 (Seed/Acyc/Star files in TLP/, own CheckAxiomsSeed). Running: TLP1 (M5), TLP2. 2/2.
