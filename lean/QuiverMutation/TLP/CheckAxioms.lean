@@ -1,4 +1,4 @@
-import QuiverMutation.TLP.Cyclic
+import QuiverMutation.TLP.L2
 
 open QuiverMutation.TLP
 
@@ -12,3 +12,10 @@ open QuiverMutation.TLP
 #print axioms tlp_cyclic_totallyProper
 #print axioms nt_prop_1_27
 #print axioms tlp_inLambda
+#print axioms one_le_wsum_wval
+#print axioms extRel_acyclic
+#print axioms exists_vertexProper
+#print axioms linProper_iff_not_cut_cut
+#print axioms exists_order_of_prescribed
+#print axioms tlp_L2
+#print axioms tlp_L2_mutationAcyclic
