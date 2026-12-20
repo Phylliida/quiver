@@ -150,6 +150,6 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 ## Batch 2026-12-20 (user: "yes" to A1 → A2 + Barot–Marsh; at most 2 Opus agents)
 | ID | item | dir | state |
 |---|---|---|---|
-| TLP1 | P10 foundations: NT definitions (wiggles, (±)_i, LP, μ^±, TLP lookahead/online), cyclic class (NT Prop 1.27 proof), Theorem L2, difference polytope + lattice, exact forward update (`agents/TLP1.md`) | `TLP/` | RUNNING |
+| TLP1 | P10 foundations: NT definitions (wiggles, (±)_i, LP, μ^±, TLP lookahead/online), cyclic class (NT Prop 1.27 proof), Theorem L2, difference polytope + lattice, exact forward update (`agents/TLP1.md`) | `TLP/` | RUNNING — M1 (Defs: LWEquiv, PlusAt/MinusAt, LinProper, mutPlus/Minus, TLP, TLPOnline) + M2 (`tlp_cyclic_totallyProper`, `nt_prop_1_27`) DONE, reviewed + committed 2026-12-20; M3 L2 next |
 | BM | Barot–Marsh (arXiv:1112.2300) main theorem, quiver case: W(B) ≅ W(Δ) for B mutation-Dynkin (`agents/BM.md`) | `BarotMarsh/` | RUNNING |
 | TLP2 | queued after TLP1 M1: acyclic characterization (P10-RESULTS item 4, incl. NT Thm 5.2 propagation) + star 2^k+1 counterexample to NT Cor 1.31 (items 1–2) | `TLP/` | QUEUED |

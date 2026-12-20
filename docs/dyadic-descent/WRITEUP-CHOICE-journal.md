@@ -445,3 +445,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   DWZ 4.15 D-form, MIRA2-S, cost work. Waiting for her pick.
 - 2026-12-20 Danielle: yes → launching TLP1 (A1) + BM (Barot–Marsh); TLP2 (A2) queued. Briefs agents/TLP1.md, agents/BM.md; QUEUE updated.
 - launched TLP1 (TLP/) and BM (BarotMarsh/), both Opus, background. 2/2 slots used. TLP2 waits for a free slot after TLP1 M1.
+- TLP1 M1+M2 reviewed: defs match NT (LinProper via cyclic IsProperAt ↔ (+)∨(−) proved; SwapStep = adjacent linear swap; TLP = lookahead with wiggles in LRun); tlp_cyclic_totallyProper only IsSkew; axioms clean (lake env lean CheckAxioms). Committing TLP/{Defs,Cyclic,CheckAxioms}.

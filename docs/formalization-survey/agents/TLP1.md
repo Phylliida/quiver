@@ -41,9 +41,34 @@ and BM, which works in `lean/QuiverMutation/BarotMarsh/`). Additional:
 - If a milestone statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-Not started.
+M1, M2 done (`TLP/Defs.lean`, `TLP/Cyclic.lean`, axioms clean). M3 next (`TLP/L2.lean`).
 
 ## Plan
 M1 → M5 in order. Report to the coordinator after each milestone.
 
+Design (2026-12-20):
+- Orders `o : Equiv.Perm (Fin n)`, `opos`, `eta` (signed cut degree: for an arrow i→j, `eta B o i j = 1` iff cut).
+  Linear wiggle = `SwapStep B` (Wiggle.lean); `LWEquiv := ReflTransGen (SwapStep B)`; ↔ `SameOr` (bubble sort
+  `swaps_of_sameOr`). Class ↔ cut degrees: `sameOr_of_eta`, `eta_congr_of_sameOr`.
+- `PlusAt B o k` / `MinusAt B o k` = (+)_k / (−)_k; `IsProperAt ↔ PlusAt ∨ MinusAt` (NT Prop 1.18).
+- `mutPlus B o k := ofKey key` with key v≠k ↦ 2·opos v, k ↦ 2·P+1, P = max opos over Out(k)∪{k};
+  `mutMinus`: v≠k ↦ 2·opos v+1, k ↦ 2·M, M = min opos over In(k)∪{k}.
+- `LStep`, `LRun` (wiggles before each step and at the end), `TLP` (NT 1.23, lookahead), `TLPOnline` (strategy set).
+- M2: rotation `o1` (move initial block S to the end, via `ofKey`); generic lemma: rotating an initial segment S
+  gives `IsPot` with indicator of S. Then plus/minus step closes to `PMStep.mutation` up to `WEquiv`; induction
+  on `PMClass` with invariant "q is WEquiv to every linear realization of the word" (fn_prop_6_4).
+- M3: winding inequality 2w+b ≥ 1 (adapt `closed_walk_zero` induction, Wiggle.lean), extended comparison graph
+  acyclic, linear extension (copy of `exists_linExt`, Paper/Main/Alg.lean). L2 needs no mutation-acyclicity
+  once M2 is proved (InLambda from fn_cor_14_10).
+- M4: heights `IsHeight B o0 o p` (eta_o = eta_o0 + p_j − p_i); realizations of a word ↔ solutions of a
+  difference system; tlp_inf/sup by pointwise min/max of height sequences of two realizations.
+
 ## Log
+- 2026-12-20: read brief, COMMON, P10 sources, COQ infra (Defs, WiggleClass, ProperMut, TotallyProper, Neville,
+  Wiggle). spth.tex is at repo root `spth.tex` (not docs/papers).
+- M1 done: `TLP/Defs.lean` (LWEquiv, cutDeg, PlusAt/MinusAt, LinProper, mutPlus/mutMinus + well-definedness,
+  LStep/LRun/TLP/TLPOnline, `TLPOnline.tlp`, `tlp_congr`, `isProperAt_iff_plusAt_or_minusAt`,
+  `lwEquiv_iff_cutDeg`, `exists_order_of_cutDeg`).
+- M2 done: `TLP/Cyclic.lean`: `tlp_cyclic_totallyProper` (+ `LStep.closes`, `LRun.pmClass`,
+  `pmClass_wEquiv_lRun`, `nt_prop_1_27`, `tlp_inLambda`, `tlp_wEquiv_of_inLambda`). Axioms: propext,
+  Classical.choice, Quot.sound. Note: M3 (L2) then needs no mutation-acyclicity (InLambda comes from M2).
