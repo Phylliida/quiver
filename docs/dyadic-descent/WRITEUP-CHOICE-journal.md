@@ -451,3 +451,12 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - BM DONE reviewed: rels = R1, R2 (m=2/3), R3(a) for oriented weight-1 chordless cycles (all labellings ⇒ all rotations); barotMarsh hyps IsSkew + orientation + MutEquiv only; 11/11 axioms clean (lake env lean). Verified pinned-Mathlib CoxeterMatrix.D bug (D 4 has triangle 1-2-3); upstream master fixed. Added paper to fetch.sh/README. Committing; launching TLP2.
 - launched TLP2 (Seed/Acyc/Star files in TLP/, own CheckAxiomsSeed). Running: TLP1 (M5), TLP2. 2/2.
 - TLP1 DONE (M5 reviewed: tlp_iff_no_stall hyps IsSkew, IsConnected, TotallyProper o; tlp_iff_totallyProper_and_no_stall drops the last; 36/36 axioms clean). Committed. Slot free; TLP2 running. Next candidates: A4 rank ≤ 4 / A5 surfaces (TLP3) or affine D review.
+- 2026-12-20 prover: P11-HEIGHTS.md (claim: wild mutation-acyclic B, either Perron order g: every TLP order has height spread ≤ 1 rel. g). Reviewing.
+- P11-HEIGHTS check: n=4 exact (tlp_rank4), 80 wild inputs, Perron orders unique (160), 758 class×g checks, 0 spread>1 (first run also triggered p10_lattice_check main via import — its INCONSISTENT lines are depth-0 artifacts; inlined helpers). Running n=5 depth 5 in bg.
+- P11-HEIGHTS hand review: argument checks (H_ij = D_iᵀED_j so preserved off k; V = W + VL ⇒ sweep entries r_i = V_xi;
+  one-positive: F_y = Σ c_i H_iy ⇒ H_xy > 0; both positive: c_x = F_x, coresolution 0→P_i→T⁰→T¹→0 minimal ⇒
+  disjoint supports (u = fa + bf), T¹ = T_x^{C_ix} ⊕ T_y^{C_iy}, failure of (3) splits f ⇒ P_i decomposes).
+  Rests on literature: (a) D<0 ⇒ −D_j = dim of tilting summands (Lemma D + BMRRT/hereditary tilting), (b) Bongartz
+  completion CGY Def 4.8/Thm 4.14 incl. sign conversion, (c) Cao–Li connectedness; plus our selection theorem for (1).
+  Result = necessary condition only (binary heights rel. Perron order), not the full criterion.
+- P11-HEIGHTS n=5 depth 5: 30 inputs, 388 checks, 0 spread>1; Perron unique, Perron orders TLP. Recorded P10-RESULTS item 17 (checked modulo literature a–c); open → 18.

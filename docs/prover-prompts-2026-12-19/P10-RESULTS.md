@@ -172,7 +172,21 @@ missing argument; **[open]**.
    boundary of affine A; sufficiency move by move). Numerical: the prover's implementation including recovery agrees
    with brute-force TLP on 2,314/2,314 classes of random relabelled mutations of D̃ trees (rank 5: 654 + 874 with the
    tightened input checks, depth 6; rank 6: 786, depth 5; `checks/p10_affine_d_compare.py`), never raising.
-17. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A, affine D
+17. **[checked, modulo three literature inputs] Binary heights in the wild case** (`P11-HEIGHTS.md`, prover, toward
+   P11): for B connected and mutation equivalent to a wild acyclic quiver, and either Perron order g (the order class
+   whose companion U has an all-one-sign kernel vector of U + tUᵀ at t = ρ or ρ⁻¹), every TLP order has heights
+   p (d = g + Δp) of spread ≤ 1; each pair x, y is forced by one word avoiding both (completion, then a source sweep
+   of the negative block). A necessary polynomial test, not a full criterion. Hand-checked: H_ij = D_iᵀED_j is
+   preserved off the mutated index; the sweep entries r_i = V_xi from V = W + VL; one positive column ⇒ H_xy > 0
+   from F_y = Σ c_i H_iy; two positive columns ⇒ a common j with V_xj, V_yj > 0 via a minimal tilting
+   coresolution 0 → P_i → T⁰ → T¹ → 0 (u = fa + bf makes the supports disjoint; otherwise P_i splits). Inputs used
+   as cited, not checked here: (a) all right dual columns negative ⇒ −D_j are the summands of a tilting module, so
+   H ≥ 0 (Lemma D + hereditary tilting); (b) Bongartz completion with all other c-vectors positive (Cao–Gyoda–
+   Yurikusa, Def 4.8, Thm 4.14; sign conversion via a sink round and negation); (c) connectedness of seeds containing
+   given variables (Cao–Li); plus our selection theorem for the reference seed with D < 0 < F. Numerical
+   (`checks/p11_heights_check.py`): Perron order unique for each t and itself TLP; spread ≤ 1 in all checks: n = 4
+   exact TLP (`tlp_rank4`), 80 wild inputs, 758 class × g checks; n = 5 depth-5 TLP, 30 inputs, 388 checks.
+18. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
