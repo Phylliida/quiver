@@ -249,7 +249,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    X = S₁, Y = S₃, the category ⊥X ∩ Y⊥ is the contracted quiver 0→2→4, 0⇒4 (3), and the unique K is S₂ (nonzero
    maps S₂ → K → S₂ when k₂ > k₀, k₄, then Happel–Ringel), which is regular there; regularity of S₁, S₂, S₃ and of the
    contracted S₂ checked numerically (`checks/p11_K_example_check.py`). Longer G_X paths cannot be shortened to
-   one-cluster two-arc paths (the five-vertex stall: Hom(X, Y) ≠ 0).
+   one-cluster two-arc paths (the five-vertex stall: Hom(X, Y) ≠ 0). *Special case Y = τ²X* (prover, proof read):
+   for compatible Hom-orthogonal regular X, Y with Y = τ²X the unique K is τX (a = b = 1): τX ∈ ⊥X ∩ Y⊥ by the AR
+   formula and compatibility; any K has Hom(X, K) = Hom(K, Y) = 0, so Ext(K, τX) = Ext(τX, K) = 0 while
+   χ(K, τX) = −χ(X, K) > 0 and χ(τX, K) = −χ(K, Y) > 0, and Happel–Ringel gives K ≅ τX. Test in the preprojective
+   reference: H_xy = H_yx = 0 and c²U⁻ᵀe_x = U⁻ᵀe_y.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

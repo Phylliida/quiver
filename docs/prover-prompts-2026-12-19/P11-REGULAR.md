@@ -150,3 +150,29 @@ For instance take the two acyclic roots below. In each line the columns are writ
 The first row uses $[X]=e_3+2e_4$ and $[Y]=e_1+e_4$. In the second row $[X]=e_3$ and $[Y]=e_4$. All three variable vectors in each row can be checked using $-E^{-T}C_t^{-T}$ after the requests. In the basis $([X],[K],[Y])$ the Euler matrix on these classes is
 
 $$\begin{pmatrix}1&-b&0\\0&1&-a\\0&0&1\end{pmatrix}.$$
+
+### A case where the unique solution in the perpendicular category is regular
+
+Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
+
+The required inequalities become $k_2>k_0$ and $k_2>k_4$. In this smaller category the first gives a surjection $K\to S_2$ by taking a functional annihilating the image of $0\to2$. The second gives an injection $S_2\to K$ from the kernel of $2\to4$. For exceptional $K$, the injection gives $\operatorname{Ext}^1(S_2,K)=0$ and the surjection gives $\operatorname{Ext}^1(K,S_2)=0$, by heredity. The two maps and acyclicity of the endomorphism quiver of the rigid sum force $K\cong S_2$. This simple does meet both inequalities and gives $a=b=1$.
+
+The interior simples are regular in each of these two wild quivers. To see this for the unit path numbered $0,\ldots,m$ with three extra arrows $0\to m$ ($m=2,4$), put $y=\Phi x$ and use $Ey=-E^Tx$. Then
+
+$$y_m=3x_0+x_{m-1}-x_m,\qquad y_i=3x_0+x_{i-1}-x_m\quad(1\le i<m),\qquad y_0=12x_0+3x_{m-1}-4x_m.$$
+
+The cone $x\ge0$, $x_0\ge x_m$ contains all interior unit vectors and is forward invariant, since $y_0-y_m=9x_0+2x_{m-1}-3x_m\ge0$. Reversing the numbering conjugates $\Phi$ to its inverse, giving nonnegativity for negative powers too. This proves regularity. Thus already in a rank-three perpendicular category every translate of every indecomposable projective or injective misses the unique solution.
+
+### Endpoints two translates apart
+
+**Corollary.** For Hom-orthogonal compatible regular $X,Y$ with $Y=\tau^2 X$, the unique solution of the two Euler inequalities in $\mathcal H$ is $V=\tau X$. In particular $a=b=1$ and $p_X\le p_Y$ is forced.
+
+**Proof.** For regular modules, Auslander–Reiten duality identifies the duals of $\operatorname{Ext}^1(V,X)$ and $\operatorname{Ext}^1(Y,V)$ with $\operatorname{Hom}(X,Y)$ and $\operatorname{Hom}(X,Y)$, respectively. The spaces $\operatorname{Hom}(V,X)$ and $\operatorname{Hom}(Y,V)$ both identify with the dual of $\operatorname{Ext}^1(X,Y)$ after translation. Thus $V\in\mathcal H$. It is exceptional, and $\chi(X,V)=\chi(V,Y)=-\chi(V,V)=-1$.
+
+For any solution $K$, the exceptional pairs $(X,K),(K,Y)$ with negative forward Euler values give $\operatorname{Hom}(X,K)=\operatorname{Hom}(K,Y)=0$. By duality these vanishings give $\operatorname{Ext}^1(K,V)=\operatorname{Ext}^1(V,K)=0$. But $\chi(K,V)=-\chi(X,K)>0$ and $\chi(V,K)=-\chi(K,Y)>0$. Acyclicity of the endomorphism quiver of the rigid sum again gives $K\cong V$. Apply the two-comparison proposition and link connectedness to force the inequality. $\square$
+
+This case can be recognized from the matrix alone. In the notation of [the transjective test](P11-TRANSJECTIVE.md), for a regular pair $x,y$ check $H_{xy}=H_{yx}=0$ and
+
+$$c^2 U^{-T}e_x=U^{-T}e_y.$$
+
+Indeed $-C U^{-T}e_x$ represents the module $X$ and $Cc=\Phi C$. The equality tests precisely $\tau^2X\cong Y$, since both regular modules are rigid and rigid modules are determined by their dimension vectors. The same bit estimates as for the transjective test give polynomial cost. [Kerner's lemma](../papers/hubery-cluster-complex-0812.1475/main.tex#L210)
