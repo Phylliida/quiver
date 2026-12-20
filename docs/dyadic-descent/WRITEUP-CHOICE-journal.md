@@ -335,3 +335,22 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   already gets stuck (vertex 2's neighbours wrap around the cut; a max/min wiggle would be needed). TLP ⊆ tearings of
   vertex-proper totally-proper σ held in all tests (≈90). Rewriting P10: (i) prove star counterexample to NT Cor 1.31,
   (ii) find + prove the right characterization, (iii) count (2^k+1 for k-in-star?). Implication for paper: A dead.
+- 2026-12-19 P10 posted to #quiverproofs (summary + path), commit f3fc92aa. Await answer; then verify (exact), and draft a note for NT (Cor 1.31 erratum + correct statement).
+- 2026-12-19 prover P10 answer (L2 only): winding inequality 2w(C)+b(C) ≥ 1 for closed walks (chordless: prescribed
+  windings; backtrack =1; split at repeated vertex additive; split at chord: w additive, b+1). Class with prescribed
+  windings + no two consecutive backward arrows: add z≺x for each 2-path x→y→z with exactly one backward arrow;
+  directed cycle ⇒ walk with 2w+b ≤ 0 (forward step 0, backward-arrow step −1, expanded extra step 0). Linear extension
+  is vertex-proper, same windings. My hand check: all steps correct. Needs: TLP class has prescribed windings (NT Prop
+  1.27 / closure totally proper → FN Cor 14.10) — verify. Writing exact check p10_l2_check.py.
+- NT Prop 1.27 (TLP ⇒ totally proper) has NO proof in spth.tex; L2 uses 'TLP class has prescribed windings' via it. Gap to flag.
+- Prover P10 answer 2 (L1 + count): every tearing (Q,P) of a topological order of acyclic B is a seed order (initial
+  seed = B with P–Q edges reversed, mutate P as sinks in reverse order: C = diag(−1 on P, +1 on Q)), and seed orders
+  are TLP (NT Thm 5.2 + c-update = proper mutation). k-in-star: LP classes = 2^k+1, all tearings of topological
+  orders ⇒ exactly 2^k+1 TLP classes (exponential). Note: my seed_orders BFS used only initial seed E — explains the
+  missing (∅|all) class. Checking: (1) acyclic B: TLP(d) == tearings of topological orders? (2) G' acyclic for all
+  classes with prescribed windings + no consecutive backward arrows (n ≤ 6).
+- L2 check: 2,012 (n=5) + 526 (n=6) classes with prescribed windings + no consecutive backward arrows: G' acyclic and linear extension vertex-proper in-class, 0 failures. NT 1.27 gap closable: FN Def 5.4 (proper in wiggle class), Def 14.1, Prop 6.4 (well-defined) + linear μ^± closes to FN proper mutation.
+- p10_check acyclic n=4 d=5: 40/40 TLP(d) == tearings of topological orders (so equality exact there, since
+  tearings ⊆ TLP is the prover's L1 claim). p10_seedmove_check: seed order moves by μ_k^{sign c_k}: 320/320 (n=4),
+  90/90 (n=5). acyclic n=5 d=4 running (p10_acyc5.txt). Replying in channel: verified L1/count/L2, NT 1.27 gap +
+  my sketch, open: acyclic ⊆ (TLP ⇒ tearing of topological order) and general Q.

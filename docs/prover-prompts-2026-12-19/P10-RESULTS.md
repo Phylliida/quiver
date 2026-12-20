@@ -1,0 +1,58 @@
+# P10 results: totally linearly proper (TLP) orders (2026-12-19)
+
+Prompt: `P10-TLP-ORDERS.md`. The prover (counter-machine-quiver, #quiverproofs) sent two answers, quoted verbatim at
+the end. Status tags: **[checked]** = every step verified by hand and by an exact computation; **[gap]** = needs a
+missing argument; **[open]**.
+
+## Results
+
+1. **[checked] Tearings of topological orders are TLP (acyclic B).** Let ≺ be a topological order of an acyclic B and
+   cut it into a prefix P and a suffix Q. Start from the acyclic seed B′ = B with all arrows between P and Q reversed
+   (topological order Q, P) and mutate the vertices of P as sinks, in reverse order of ≺. Each mutated column of C is
+   still e_k, so C ends as diag(−1 on P, +1 on Q), the quiver is B, and the Gram order is (Q, P). So (Q, P) is a seed
+   order, and seed orders are TLP: [NT, Thm 5.2] gives linear properness at every seed, and the seed order of μ_k(t)
+   is μ_k^{s}(order of t) with s = the sign of c_k (exact check: 410/410 steps, `checks/p10_seedmove_check.py`).
+2. **[checked] Counterexample to [NT, Cor 1.31], exponential.** For the star with k incoming leaves and one outgoing
+   leaf (any weights; weight 2 makes it wild), the linearly proper classes are the 2^k classes with the outgoing leaf
+   after the centre (any subset of incoming leaves after it) and the one class with all leaves before the centre.
+   All of them are tearings of topological orders, so the star has exactly 2^k + 1 = 2^{n−2} + 1 TLP classes. For
+   k = 2 no cyclic ordering has all five among its tearings.
+3. **[checked, with one gap] Theorem L2.** Every TLP class contains a tearing of a vertex-proper cyclic ordering with
+   the totally proper windings. Proof: the winding inequality 2w(C) + b(C) ≥ 1 for every nonempty closed walk, then the
+   graph G′ (class orientation plus z ≺ x for every 2-path x → y → z with exactly one backward arrow) is acyclic.
+   Exact check: 2,012 (n = 5) and 526 (n = 6) classes, 0 failures (`checks/p10_check.py l2`).
+   **[gap]** The input "a TLP class has the prescribed windings" needs the cyclic closure of a TLP order to be totally
+   proper. [NT, Prop 1.27] states only "B TLP ⇒ B totally proper" and has no proof in the source. Sketch: FN Def 5.4
+   (properness in a wiggle class), Def 14.1, Prop 6.4 (proper mutation well defined up to wiggles), and linear
+   μ_i^± closes to FN's proper mutation. Asked the prover to write it out.
+4. **[open] Converse for acyclic B.** Data: for 40 random acyclic quivers with n = 4, the TLP classes up to depth 5
+   are exactly the tearings of topological orders (`checks/p10_acyc4.txt`); n = 5 in `checks/p10_acyc5.txt`.
+5. **[open] Question Q** (polynomial test and exact set for general mutation-acyclic B). "Prescribed windings and no
+   consecutive backward arrows" is not sufficient (tree 3 → 1 ⇒ 2 ⇒ 0, order 0 ≺ 1 ≺ 2 ≺ 3).
+
+Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
+class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.
+
+## Prover answers (verbatim)
+
+**Answer 1 (L2):**
+
+For P10, L2 follows from the winding inequality 2w(C)+b(C)≥1 for every nonempty closed graph walk, with b the number of
+edges traversed against their arrows. It holds on chordless cycles by the prescribed windings and on backtracks.
+Splitting at a repeated vertex is additive, and splitting at a chord increases b by exactly one with w additive. Take a
+TLP class and write d=1 on backward arrows, 0 otherwise. LP excludes consecutive backward arrows. In its order
+orientation add the constraints z≺x for every path x→y→z with d(xy)+d(yz)=1. A directed cycle in the enlarged graph
+would expand to a walk with 2w+b≤0. Ordinary forward steps contribute zero, reversed backward edges −1, extra steps
+traversed along the reversed two-path contribute 0. A linear extension makes every vertex proper at once. The same
+proof works for any class with the prescribed windings and no consecutive backward arrows.
+
+**Answer 2 (L1 and counting):**
+
+For L1 and counting, every tear of a topological order of an acyclic B is TLP by NT5.2. Given prefix P, suffix Q,
+start in the acyclic quiver with all edges between P,Q reversed. Mutate P as sinks in reverse prefix order. Each sink is
+still positive so its c-mutation negates just that column. The resulting C at B is diagonal negative on P and positive
+on Q, and its Gram order is Q,P. For the continuation take the c-sign at each move. NT5.2 gives linear properness, the
+sign rule excludes minus if a positive index has a backward incoming arrow, plus is automatic if no such arrow, and
+dually for negatives. Direct Gram conjugation by the c-update gives the proper mutation order. For k incoming leaves and
+one outgoing, every subset of incoming leaves can occupy the right side, plus one order with all leaves on the left. All
+other classes fail LP at the center.
