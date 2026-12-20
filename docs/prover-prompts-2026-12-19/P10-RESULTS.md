@@ -17,7 +17,7 @@ missing argument; **[open]**.
    after the centre (any subset of incoming leaves after it) and the one class with all leaves before the centre.
    All of them are tearings of topological orders, so the star has exactly 2^k + 1 = 2^{n−2} + 1 TLP classes. For
    k = 2 no cyclic ordering has all five among its tearings.
-3. **[checked, with one gap] Theorem L2.** Every TLP class contains a tearing of a vertex-proper cyclic ordering with
+3. **[checked] Theorem L2.** Every TLP class contains a tearing of a vertex-proper cyclic ordering with
    the totally proper windings. Proof: the winding inequality 2w(C) + b(C) ≥ 1 for every nonempty closed walk, then the
    graph G′ (class orientation plus z ≺ x for every 2-path x → y → z with exactly one backward arrow) is acyclic.
    Exact check: 2,012 (n = 5) and 526 (n = 6) classes, 0 failures (`checks/p10_check.py l2`).
@@ -59,7 +59,7 @@ missing argument; **[open]**.
      (`checks/p10_transport_check.py`).
 
 
-6. **[checked] Two-index words on two vertices, all ranks** (`P10-PROOF.md`, "Acceleration for words on two indices";
+6. **[checked] Words on two indices, all ranks** (`P10-PROOF.md`, "Acceleration for words on two indices";
    `checks/p10_alternating.py`, `all_two_index_words`): polynomial bit time. Independent brute force over all words in
    {f, s}^L, L ≤ 9: 204/204 classes agree (`checks/p10_twoindex_compare.py`).
 7. **[checked] Rank four is solved** (`P10-PROOF.md`, "Full recognition on at most four vertices"; `tlp_rank4`): on at
