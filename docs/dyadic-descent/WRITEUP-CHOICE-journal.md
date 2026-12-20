@@ -401,3 +401,14 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - common-continuation numerics: n=4 suffix ≤4: 51,005/51,005; n=5 suffix ≤3: 9,273/9,273. Prover wrote sink lemma + theorem; reviewing.
 - common-continuation theorem + sink lemma reviewed (hand) + numerics (60,278 suffix tests; 160/160 sinks). P10-RESULTS item 12; open → 13.
 - prefix counterexample to common continuation with prefix lifts: exact (all table entries). Guarded __main__ in p10_pentagon_check/suffix.py.
+- 2026-12-20 prover: type A TLP criterion (polygon diagonals; lift T(a,b)=(b,a+N), p(Tx)=p(x)+1, g=1 only on bc→ab in triangle a<b<c; TLP iff p monotone in coordinatewise order on lifted diagonals). Writing independent test p10_typeA_check.py vs brute-force TLP(d).
+- typeA check N=5,6,7 (25 triangulations each, TLP depth 7): 335/335 classes agree (278 T, 57 F). Running N=8 (rank 5) in background.
+- 2026-12-20 prover: type A proof written ('All ranks of type A'), code checks/p10_polygon.py; all pairs of lifts compared, least r ∈ {0,1,2} with e ≤ T^r f. Reviewing; octagon run still going.
+- type A proof ("All ranks of type A") reviewed by hand: r ∈ {0,1,2}; face chain ab ≤ ac ≤ bc ≤ T(ab); necessity cases
+  (common end, disjoint ab/cd → 0 ≤ Δ ≤ 2, nested ad/bc → |Δ| ≤ 1) match the test; sufficiency p̂ = max over lifts below,
+  flip ac ≤ bd ≤ T(ac) gives legal s; LP across faces = face condition after flipping (shortcut). Octagon 176/176 agree.
+  Running p10_polygon_compare.py (prover code incl. reconstruction vs TLP(7), n = 3,4,5) in background.
+- Prover also claims: (i) quantifier switch at acyclic endpoints (projection table D_ij ≥ −1 ⇒ one lift to an actual
+  TLP order); (ii) type D criterion (punctured polygon, checks/p10_punctured.py, "All ranks of type D"). Not reviewed yet.
+- type D compare n=4: 316/316 agree (161 T, 155 F). Starting n=5 D.
+- type A prover impl: 954/954 (n=3,4,5). P10-RESULTS item 13 (type A) checked; open → 14. Type D n=5 run in progress.

@@ -132,7 +132,18 @@ missing argument; **[open]**.
    lifts), pentagon on a = 3, b = 2, suffix (4,1): the short route succeeds only after the minus prefix, the long route
    only after the plus prefix, and no common endpoint class succeeds. Exact: mutation-acyclic ((4,3,2,3,4,3,2,3,1,3)
    gives the stated acyclic quiver), windings, all cut sets of the table, success/failure of each class.
-13. **[open]** Polynomial recognition of TLP for n ≥ 5.
+13. **[checked] Type A in all ranks** (`P10-PROOF.md`, "All ranks of type A"; `checks/p10_polygon.py`, `tlp_type_a`):
+   label the quiver by the diagonals of a triangulated (n+3)-gon, reference degrees g = 1 only on bc → ab in each face
+   a < b < c, heights p from the order (d = g + Δp), lifts T(a,b) = (b, a+N) with p(Tx) = p(x) + 1. Then TLP ⇔ p is
+   weakly increasing for the coordinatewise order on all lifts, i.e. p(e) − p(f) ≤ min{r : e ≤ Tʳf} with r ∈ {0,1,2};
+   O(n³) including reconstruction; a passing order has an online strategy; a failure has a witness word of length
+   ≤ 3(n − 2). Hand-checked (necessity: common end, disjoint ab/cd ⇒ 0 ≤ Δ ≤ 2, nested ad/bc ⇒ |Δ| ≤ 1, via the
+   face chain ab ≤ ac ≤ bc ≤ T(ab); sufficiency: p̂(y) = max of p over lifts below y, flips ac ≤ bd ≤ T(ac) give legal
+   signs, linear properness across faces is the face condition after the flip). Numerical: my criterion test written
+   from the statement (`checks/p10_typeA_check.py`) agrees with brute-force TLP on 511/511 classes (N = 5–8, up to
+   rank 5); the prover's implementation including reconstruction agrees on 954/954 classes of random relabelled type A
+   quivers of rank 3–5 (`checks/p10_polygon_compare.py`).
+14. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (type D claimed by the prover, being checked).
 
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.

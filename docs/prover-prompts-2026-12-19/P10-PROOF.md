@@ -508,3 +508,186 @@ Take prefix $(4)$ and then the pentagon on $a=3,b=2$. The matrix after the prefi
 These entries follow by the degree update. For additional detail, after the first step of $M$ the two rows have $\{40,42\}$ and $\{14\}$ respectively. The first two steps of $N$ give $\{40\}$ then $\{40\}$ or $\{32,40\}$ in the plus row, and $\{14,24\}$ then $\{14,24\}$ or $\{14,24,32\}$ in the minus row, before the final move and exchange.
 
 At the matched matrix either $\{40,43\}$ or $\{14,24\}$ gives just $\{03,20,43\}$ after the suffix, with consecutive cuts at 0. The set $\{24,30,40\}$ stalls at 4. From $\{30,32,40\}$ one can finish with $\{20,31\}$ and from $\{14,32\}$ with $\{03,42,43\}$. Thus the two words each succeed. The successful short route requires the minus prefix and the successful long route requires the plus prefix. Every endpoint class common to the two routes fails on the suffix. $\square$
+
+## All ranks of type A
+
+**Theorem.** For any quiver mutation equivalent to a unit path, the following pairwise test decides TLP. A passing order has an online strategy giving a linearly proper class after every prefix. A failure on $n\ge2$ vertices has a witnessing word of length at most $3(n-2)$, allowing the empty word. The test takes $O(n^3)$ elementary operations on $O(\log(n+1))$-bit integers, including reconstruction from the labelled matrix. [Implementation](checks/p10_polygon.py)
+
+### Diagonals and reference degrees
+
+Use a convex $N$-gon, $N=n+3$, numbered $0,\ldots,N-1$ in boundary order. The labels of the quiver are the diagonals of a triangulation. Write $ab$ for the diagonal or side $(a,b)$ with $a<b$. Each triangular face $a<b<c$ gives the cycle
+
+$$ab\to ac\to bc\to ab,$$
+
+restricted to the sides that are diagonals. Use reference degree $g=0$ on the first two arrows and $1$ on the last when present. This is the cut assignment of lexicographic order on the pairs. The dual graph with triangles as nodes and diagonals as links is a tree, by splitting along a diagonal and inducting. The support graph on the labels is its line graph. Each simple cycle there lies among links incident to a single tree node. Indeed a tree link joining two distinct branching parts separates their remaining links in the line graph. Equivalently, the line graph is a union of the cliques at the tree nodes glued at single vertices along the tree. Thus all chordless cycles are the displayed triangles. Their degrees sum to one as required, so $g$ belongs to the totally proper cyclic class by the cyclic-class lemma and equality of windings.
+
+Here are direct verifications of the polygon model. A quadrilateral $a<b<c<d$ has old diagonal $x=ac$ and replacement $y=bd$. The four faces before and after the exchange give
+
+$$
+\begin{array}{ll}
+ ab\to x\to bc\to ab, & x\to ad\to cd\to x,\\
+ ab\to ad\to y\to ab, & bc\to y\to cd\to bc.
+\end{array}
+$$
+
+The upper line changes to the lower by mutation at $x$, keeping its label for $y$. Paths through $x$ cancel $bc\to ab$ and $ad\to cd$ and give $ab\to ad$ and $cd\to bc$. Boundary sides may simply be deleted in this calculation. Formal plus takes the reference degrees on the upper line to those on the lower line. In reverse, formal minus restores them.
+
+A fan based at vertex 0 gives a directed unit path. Any triangulation is connected to that fan by flips. More generally any prescribed diagonal can be inserted by repeatedly flipping the first diagonal it crosses starting from one of its ends. The replacement is incident to that end, so the crossing count decreases by one. This preserves every specified diagonal already present which the desired one avoids. Insert the fan diagonals in turn. All orientations of a unit path are also in this mutation class. Indeed a flip at a leaf reverses that edge, and an internal sink or source reversal exchanges two consecutive different edge directions read along the path. Move the leftmost edge pointing the wrong way to the left end by these exchanges and reverse it there. This reduces their number by one. These arguments establish both directions of the identification with type A.
+
+### The test
+
+Solve on the arrows for integral heights $p$ of the initial diagonals,
+
+$$ d(e\to f)=g(e\to f)+p(f)-p(e), $$
+
+where $d$ records the given order. Reject if inconsistent. Integration along a spanning tree suffices, followed by checking the remaining arrows. By the winding argument, consistency is necessary for TLP. A failed winding here means a directed triangle has two cuts, so the empty word witnesses failure.
+
+On pairs of integers $a<b<a+N$ let
+
+$$ T(a,b)=(b,a+N). $$
+
+Order pairs coordinatewise, writing $\le$ for that partial order. Extend the initial heights to the lifts of the initial diagonals by $p(T^r e)=p(e)+r$ for every integer $r$. The test is that this function be weakly increasing. Explicitly, for every ordered pair $e,f$ of initial diagonals in their numbered representatives, put
+
+$$ m(e,f)=\min\{r\in\mathbb Z:e\le T^r f\}. $$
+
+Require $p(e)-p(f)\le m(e,f)$. Indeed $T$ is an order automorphism, and the iterates of each pair increase in both coordinates. Only $r=0,1,2$ need be tried, since the first coordinate of $T^{-1}f$ is negative and both coordinates of $T^2 f$ are at least $N$.
+
+### Necessity
+
+Under an actual proper move from $ac$ to $bd$, the height of the new diagonal equals the old height plus $s$ for $s=0$ at plus and $s=1$ at minus. All other heights remain the same. This is the degree calculation for a mutation with formal plus. In reverse the height increment is $s-1$, since the reverse reference uses formal minus. Thus along **any** lift, preserving two diagonals keeps their heights fixed in this gauge.
+
+For three polygon vertices $a<b<c$ the lifted sides satisfy
+
+$$ ab\le ac\le bc\le T(ab). $$
+
+For any two of them which are diagonals of one face, the pairwise test in both directions is exactly that the degree of their arrow lie in $\{0,1\}$. Two initial diagonals with a common end can be made incident to one face by inserting the third side, so their test is necessary.
+
+For four distinct ends there are two cases, since the initial diagonals do not cross. Keep the two given diagonals and insert the other sides needed to exhibit faces $abc,acd$ with $a<b<c<d$. At most three new diagonals are needed. Write $z=ac$.
+
+* For $e=ab,f=cd$, the arrows $e\to z$ and $f\to z$ have reference degrees $0,1$. Their actual degrees must be zero or one. Hence $p(e)\le p(z)\le p(e)+1$ and $p(z)\le p(f)\le p(z)+1$. This gives $0\le p(f)-p(e)\le2$, exactly the two bounds since $e\le f$, $f\nleq T e$, $f\le T^2e$.
+* For $e=ad,f=bc$, both $z\to e$ and $z\to f$ have reference degree zero. Thus $|p(e)-p(f)|\le1$, exactly the bounds since $e,f$ are incomparable and each is below $T$ applied to the other.
+
+Each insertion costs at most $n-2$ flips because the two fixed diagonals are never crossed. Thus a violation gives the asserted short witnessing word, regardless of sign choices. A single diagonal satisfies the test automatically.
+
+### Sufficiency
+
+Extend $p$ simultaneously to every lifted polygon diagonal $y$ by
+
+$$ \widehat p(y)=\max\{p(x):x\le y,\ x\text{ a lift of an initial diagonal}\}. $$
+
+For each initial diagonal the admissible powers of $T$ are a nonempty integer ray bounded above, so the maximum exists. On the initial lifts it equals $p$ by monotonicity. It is weakly increasing everywhere and satisfies $\widehat p(Ty)=\widehat p(y)+1$ by applying $T$ to the entire defining set.
+
+On any triangulation the face inequalities above show that $g+\Delta\widehat p$ takes only values zero and one on the arrows. The winding argument gives an order with those degrees. On the displayed quadrilateral,
+
+$$ ac\le bd\le T(ac). $$
+
+Set $s=\widehat p(bd)-\widehat p(ac)$ for the forward flip and $s=1+\widehat p(ac)-\widehat p(bd)$ for the reverse. Each value belongs to $\{0,1\}$. The reference update and the value of $s$ give exactly the prescribed new degrees. In particular the two bounds on each reversed arrow hold, which is equivalent to legality of the chosen sign by the difference-inequality proof. Every diagonal admits such a flip at every triangulation. Hence the orders are linearly proper at every step, including the initial and terminal steps. The same extension works for all words. $\square$
+
+The matrix of bounds $m$ is tight even after intersecting over all words. Transitivity of the coordinate order gives $m(e,f)\le m(e,z)+m(z,f)$. Thus each column $p(e)=m(e,f)$ passes all the bounds and attains equality against $f$. Its edge degrees are zero or one by the face comparison, hence it determines a class by the winding argument.
+
+### Reconstruction and complexity
+
+The support triangles give all triangular faces having three labelled sides. A triple of pairwise intersecting links in a tree meets at one node, which proves this recovery rule. An edge of the support outside these triples gives a face with two labels and one boundary side. For each diagonal label supply enough faces with that single label to bring its incidence count to two. Use the cyclic order of sides opposite to the arrow cycle on each face, filling a missing side in the unique position consistent with an arrow. The dual tree now specifies the gluing, with opposite directions on each glued side. Starting at any face, attaching each child replaces one boundary side by two. This produces a triangulated polygon with all vertices on its boundary. Equivalently, walk around the exterior in the resulting cyclic order and number its sides consecutively. Each child subtree contributes an interval of sides, whose endpoints are the endpoints of its attaching diagonal.
+
+One can recognize the family during reconstruction by checking unit weights, directed support triangles, uniqueness of their arrows, exactly two faces per label after completion, and a tree as dual graph. These conditions suffice by the same gluing construction. Enumerating triples takes $O(n^3)$ operations. The gluing, integration and pair tests together take $O(n^2)$ operations. Fixing the first height at zero bounds all computed heights by $n-1$ in absolute value on a spanning tree. Disconnected unions of type A components can be treated componentwise.
+
+## A common lift at an acyclic endpoint
+
+**Proposition.** Suppose a prefix from a given order in the totally proper cyclic class has a nonempty set of lifts and ends at an acyclic matrix $A$. On each connected component use zero reference degrees at $A$. Write $D$ for the tight table of all prefix lifts in this gauge. The following are equivalent.
+
+1. Every continuation admits some lift of the whole word ending in a linearly proper class.
+2. $D_{ij}\ge -1$ for all pairs within components.
+3. Some single prefix lift reaches a TLP order at $A$.
+
+When (2) fails in a component of size $n$, a continuation of length at most $2(n-2)$ stalls all lifts. The same equivalences and length bound apply to the projected set of orders on any **connected** induced acyclic subquiver, testing legality and endpoint properness within the restriction.
+
+**Proof.** Mutation preserves the component partition since it creates edges only inside components and is reversible. Thus lift sets factor over the components of the full quiver. For the restriction, project the prefix constraints to the specified vertices by taking their subtable, using shortest-path extension. The reference degrees there can be made zero because the signed sums on cycles of the acyclic restriction vanish. We can now work on one connected quiver in either version.
+
+If $D_{ij}<-1$, every lift has $p_j-p_i\ge2$. Keep $i,j$ and take a shortest undirected path between them. It is induced. If a directed two-step portion exists, mutate its middle vertex and discard that vertex. This gives an induced path shorter by one, with the new shortcut degree the sum of the two old degrees. If no such portion exists, reverse an internal sink or source on the path first. On a path of length two this makes the two arrows still both incoming or both outgoing, but on any such two-edge path the absolute endpoint height difference is already at most one. On a longer alternating path the reversal creates a directed two-step portion at an adjacent internal vertex. A reversal preserves the signed degree sum along the whole path because both incident degrees change by the same rule $d\mapsto s-d$ or $d\mapsto1-s-d$. All these claims apply to every surviving lift by restriction, and the choices of letters use only the matrix. Thus the signed sum remains at least two until it contradicts the degree bound on a single edge or the bound on a two-edge path through a sink or source. This proves (1) implies (2) with the length estimate.
+
+If (2) holds, add arcs of cost one in both directions between every two vertices of the component to impose spread at most one. Any cycle using new arcs consists of new arcs separated by old walks, possibly empty. Each old portion costs at least $-1$ by (2), so the cycle costs at least zero. The old system is feasible and the enlarged one therefore has an integral solution. It extends to a prefix lift whose heights on this component become binary after translation. The acyclic characterization gives (3). Conversely that lift has a strategy for every continuation. This gives (1). $\square$
+
+## All ranks of type D
+
+**Theorem.** For $n\ge4$, let the input be mutation equivalent to an orientation of the unit tree $D_n$ (a path with two extra leaves attached at one end). The following algorithm decides TLP in polynomial time. A passing order admits an online strategy. [Implementation](checks/p10_punctured.py)
+
+### Model and degrees
+
+Use the periodic numbering of a punctured polygon with $n$ boundary vertices. A peripheral arc $ab$ cuts off the interval polygon on $a,a+1,\ldots,b$, with $2\le b-a<n$. A radius $r_a$ has either of two tags. Use the following coordinates and period.
+
+$$ ab=(a,b),\qquad r_a=(a,a+n),\qquad T(i,j)=(i+n,j+n). $$
+
+The period preserves tags. Its orbits are the arc labels before labelling by input vertices. Take the coordinatewise order with distinct tags at identical coordinates incomparable. For each label choose the representative whose first coordinate lies in $[0,n-1]$. The two forms of a triangulation are as follows.
+
+* With at least two distinct spokes, choose the vertices carrying them, all with the same tag. Between each two successive spokes $r_a,r_b$ in boundary order take $a<b<a+n$. Triangulate the interval polygon from $a$ to $b$, including its base $ab$ when $b-a>1$. Use the ordinary triangular faces of type A and one extra face $ab\to r_a\to r_b\to ab$, dropping any boundary side. With two spokes the two opposite arrows between them cancel.
+* With a folded pair, take both tags at $a$. Triangulate the interval polygon from $a$ to $a+n$. Use the ordinary faces with the two radii in place of its base, so each arrow incident to the base occurs once for each radius. The other arrows occur once each.
+
+There are $n$ labels in either case. On each face with cycle $x\to y\to z\to x$ listed as above or in the type A convention, the lifts satisfy
+
+$$ x\le y\le z\le Tx. $$
+
+Use heights $p(Tu)=p(u)+1$. The three arrow degrees in the displayed cycle are
+
+$$ p(y)-p(x),\quad p(z)-p(y),\quad 1+p(x)-p(z). \tag{D1} $$
+
+For a folded pair use either tag separately in this rule. For the numbered representatives define
+
+$$ m(u,v)=\min\{s\in\mathbb Z:u\le T^s v\}. $$
+
+Only $0,1,2$ need be tried. On every arrow $u\to v$, (D1) equals $m(u,v)+p(v)-p(u)$ in numbered representatives. Indeed, on the displayed lifts the first two costs are zero and the third one, since the sides are distinct and $x\le y\le z\le Tx$. Applying a separate translation to each side adjusts the costs by exactly the required height differences. The all-zero heights on the numbered representatives extend monotonically by the period rule, since they give the floor of the first coordinate divided by $n$.
+
+### Flips
+
+We check exchange matrices and degrees together. We allow arbitrary integer heights in the formal calculations. On reversing a flip, use the complementary sign, so the original height is restored.
+
+1. Inside an interval polygon the quadrilateral calculation of type A applies. If the quadrilateral contains the folded base, each of its two copies receives the same incidence update with its own height. Both copies are on the same side of the mutating vertex, so no shortcut between them occurs. For $ac\mapsto bd$ in $a<b<c<d$ the height rule is $p(bd)=p(ac)+s$, where $s=0$ for plus and $1$ for minus. The reverse adds $s-1$.
+2. For three consecutive distinct spokes $r_a,r_b,r_c$ with $a<b<c<a+n$, the flip at $r_b$ replaces it by $ac$. This is the reverse quadrilateral calculation with $d$ the puncture, writing $id=r_i$. Equally, flipping a sector base $ac$ introduces the spoke $r_b$ where $abc$ is the interval face on the base. In this case $ac\le r_b\le T(ac)$. With exactly three spokes, deleting the middle spoke cancels the two opposite arrows between the other two. Inserting it back creates the arrow $r_c\to r_{a+n}$ by the shortcut $r_c\to ac\to r_a$, of degree $1+p(r_a)-p(r_c)$ as required. The same computation covers a sector of boundary length one on the far side of the quadrilateral.
+3. With just two spokes $y=r_a,x=r_b$ for $a<b<a+n$, put $A=ab$, $B=b(a+n)$. The local arrows after cancellation are
+
+   $$ A\to y\to B\to x\to A. $$
+
+   Omit any boundary side. The flip at $x$ gives the other tag $z$ at $a$, and the local arrows become $A\to y\to B$, $A\to z\to B$ and $B\to A$, exactly the folded face. The degrees on the four old arrows in order are $p(y)-p(A),p(B)-p(y),p(x)-p(B),1+p(A)-p(x)$. Thus $p(z)=p(x)+s-1$ gives both new incidences and the shortcut degree $1+p(A)-p(B)$. We have $x\le Tz\le Tx$. Conversely flipping either tag in the folded pair gives a spoke at the third vertex $b$ of the base face with the tag of the retained radius. The reverse height rule adds $s$.
+
+These cases cover every label. They also show that both orientations of each flip preserve the heights of the other labels under every actual proper lift. Every case admits a choice of sign if the two old and new arc heights come from a monotone function with the period rule. Indeed the two exchanged lifts in the forward quadrilateral calculation satisfy $x\le y\le Tx$, and in case 3 we use $Tz$ for the new lift. Thus the increment specifying $s$ lies in $\{0,1\}$. All new incidences have degrees in $\{0,1\}$ by (D1), so the reversed incidence test proves legality whenever the old order has the totally proper windings.
+
+Every triangulation can be brought to a folded pair by deleting spokes, keeping any specified spoke. Interval flips can then make the remaining triangulation a fan at the starting vertex of the interval. This gives a path of $n-2$ peripheral arcs with two leaves attached at the last arc, an orientation of $D_n$. Orientations of a tree are connected by sink and source reversals. Remove a leaf inductively, flipping it as needed before a reversal at its neighbor, then set its own edge at the end. This proves the polygon model in both directions. It also verifies that the degrees given by zero numbered heights are in the totally proper cyclic class. Start on the folded fan, where every cut assignment on the tree gives that cyclic class by the winding criterion. Use the globally monotone floor function and reverse the indicated flips. At each step the degree and flip calculations give an actual proper lift, hence the totally proper windings persist.
+
+### Test and sufficiency
+
+Solve $d(u\to v)=m(u,v)+p(v)-p(u)$ on all arrows. Inconsistency excludes TLP by the cyclic-class lemma. Test
+
+$$ p(u)-p(v)\le m(u,v) \quad\text{for all ordered pairs of labels}. \tag{D2} $$
+
+This is precisely monotonicity on all translates of the initial arcs. As in type A, extend by taking the maximum height of an initial lift below the point in question. The same existence and period arguments apply, including at the two copies of identical coordinates. The flip calculations now give a proper move at every requested label and a linearly proper class at every step. This proves sufficiency. The columns of $m$ again attain every bound by the triangle inequalities for $m$.
+
+### Necessity
+
+Track two fixed labels. Their heights on fixed lifts are constant through any word avoiding them. The following constructions exhibit the constraints by such words.
+
+For two spokes at distinct vertices, remove all other spokes, keeping the two at $a<b<a+n$. At least one of the sector bases is a diagonal. The directed two-path $r_b\to ab\to r_a$ has degree sum $1+p(r_a)-p(r_b)$ when present, and $r_a\to b(a+n)\to r_b$ has sum $p(r_b)-p(r_a)$ when present. Either path at a linearly proper endpoint forces $0\le p(r_b)-p(r_a)\le1$, exactly (D2) on these lifts. For both tags at $a$, the two radii have a common neighbor with the same incidence direction. The two edge bounds give $|p(r_a^+)-p(r_a^-)|\le1$, as required.
+
+For the remaining pairs we explain how to fold at a chosen $t$. Every retained peripheral arc must avoid $t$ in the open interval it cuts off, and a retained radius must be at $t$. If a spoke is present at $t$, keep it and remove the other spokes until folded. A flip removing a spoke preserves all old peripheral arcs. Otherwise, in the sector containing $t$ insert the two sides of the triangle joining $t$ to the ends of the sector base. These insertions avoid the retained arcs since $t$ is outside their open intervals. Flip the sector base to create the spoke at $t$. Starting from a fold elsewhere one uses the same triangle on the folded base, flipping one of its tags. We can then fold at $t$ as before. All required interval flips exist by the insertion argument of type A.
+
+In the folded interval $[t,t+n]$, treat a specified radius as its base side. Any two specified sides of a triangle obey the type A comparisons by (D1). Thus two arcs with a shared end in the interval satisfy the unit interval bound in the direction of their coordinatewise order by inserting the third side. A strictly nested pair $ad,bc$ with $a<b<c<d$ satisfies $|p(ad)-p(bc)|\le1$ by inserting $ac$ and the other sides of the two faces used in type A. Both computations apply with the folded base included, since its two copies have the same incidence directions. These are exactly (D2) for those pairs in an interval of length $n$. In particular they treat a radius together with a peripheral arc by folding at the radius.
+
+For two peripheral arcs, choose a common interval by folding at the beginning of a maximal one of them under containment. The two arcs have disjoint interiors or are nested because of the triangulation. It remains to treat disjoint intervals $ab,cd$ with $a<b\le c<d\le a+n$. In the fold at $a$ the common-end or disjoint comparison from type A gives $p(ab)\le p(cd)$. In the fold at $c$ the comparison for $cd,(a+n)(b+n)$ gives $p(cd)\le p(ab)+1$. This is (D2) in both directions. Thus every failed comparison forbids TLP. $\square$
+
+### Reconstruction from the matrix
+
+The following polynomial search recovers a model. Validate each candidate by its face rules. A triangulated sector with its base labelled, including a possible folded base with just one tag retained, is type A with the base bounding an added ear. Reconstruct it by the type A algorithm and require the chosen base to bound an ear. Delete that ear and start numbering at the beginning of the remaining interval. This recovers a sector of boundary length one more than its number of labels. When that number is one the two choices give identical arc coordinates.
+
+* Try identical rows as a folded pair by omitting one and using the other as base.
+* Try all pairs as the two spokes. For three spokes try every directed triangle. For at least four, try each arrow $i\to j$, delete the common neighbors of $i,j$, and seek a shortest directed path $j\leadsto i$. For an actual spoke arrow the common neighbors include the sector base if present and contain no other spoke. Each sector attaches only to consecutive spokes, and its two incidences there can only detour **backwards** across that spoke arrow. After the deletion the shortest return path follows the remaining spoke cycle. Indeed in the resulting path of spokes any detour across a sector traverses a link backwards, and the interior of a sector can be entered from the cycle only at its base.
+* For each candidate cycle $r_a,r_b,\ldots$ the base between consecutive spokes is the unique exterior label $x$ with $r_b\to x\to r_a$, when present. Its component after deleting the spokes is the interval polygon for that sector. An absent base means length one. Reconstruct these components and concatenate the intervals in cyclic order, requiring that they use all labels once, give total length $n$ and reproduce the matrix.
+
+There are $O(n^3)$ candidates. A single attempt uses $O(n^3)$ operations by the type A reconstruction, since the sector sizes sum to at most $n$. The arithmetic in the reconstruction and pair comparison uses $O(\log(n+1))$ bits per integer. This gives a bound of $O(n^6)$ elementary operations for unit matrices, with an initial scan of the input rejecting any larger weights for this family.
+
+## The bounded-rank exceptional types
+
+**Proposition.** Fix $r$. There is a constant bound depending only on $r$ on the length of a shortest TLP obstruction for a component of rank at most $r$ mutation equivalent to an acyclic matrix with positive semidefinite symmetrized Euler matrix. In particular, together with the two polygon algorithms this gives a polynomial test for all quivers mutation equivalent to orientations of unions of simply laced Dynkin diagrams.
+
+**Proof.** Every labelled matrix reached from the acyclic matrix has a seed Gram matrix $U=C^TEC$ as in the acyclic proof. Thus $U+U^T$ is positive semidefinite with diagonal two. Each off-diagonal entry has magnitude at most two by the two-by-two principal minors. That magnitude is the magnitude of the corresponding exchange entry by triangularity. Since mutation is reversible, the bound applies to every word from the input.
+
+Use the finite graph whose states consist of a labelled exchange matrix and the set of all presently reachable wiggle classes. Encode each order class by its comparisons on adjacent pairs. Start from the singleton given class, update the whole set under either legal sign at the requested index, and reject if a reachable state lacks a linearly proper member. This handles arbitrary lookahead by induction on word length. A shortest route to a rejecting state visits each state at most once. There are at most $5^q 2^{2^q}$ states for $q=\binom r2$. Each update can use enumeration of all permutations at this fixed rank.
+
+For the Dynkin assertion one can take $r=8$. The only remaining connected diagrams after $A,D$ are $E_6,E_7,E_8$, whose three arms have lengths $1,2,l$ for $l=2,3,4$. The symmetrized Euler matrix is positive definite. Indeed the leading determinants of a path arm of length $j$ are $1,2,\ldots,j+1$ by the tridiagonal recurrence. Its elimination subtracts $j/(j+1)$ from the central diagonal, leaving $2-1/2-2/3-l/(l+1)>0$. Apply the finite graph algorithm to the small components and the polynomial tests above to the rest. $\square$

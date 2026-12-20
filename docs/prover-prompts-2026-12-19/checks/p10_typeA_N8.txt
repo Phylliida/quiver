@@ -1,0 +1,1 @@
+8 8 6 {'triangulations': 12, 'classes': 176, 'agree_T': 118, 'agree_F': 58, 'crit_T_tlp_F': 0, 'crit_F_tlp_T': 0}
