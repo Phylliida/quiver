@@ -1,4 +1,4 @@
-import QuiverMutation.TLPRank4.Main
+import QuiverMutation.TLPRank4.Decide
 
 /-! Axiom check for the TLPRank4 headline theorems (only `propext`, `Classical.choice`,
 `Quot.sound` may appear). -/
@@ -13,3 +13,6 @@ import QuiverMutation.TLPRank4.Main
 #print axioms QuiverMutation.TLP.tlp_rank4_iff
 #print axioms QuiverMutation.TLP.tlp_rank4_iff_fpok
 #print axioms QuiverMutation.TLP.tlpOnline_iff_tlp_rank4
+#print axioms QuiverMutation.TLP.allowed_iff_finCond
+#print axioms QuiverMutation.TLP.tlpRank4Test_iff
+#print axioms QuiverMutation.TLP.decidable_tlp_rank4

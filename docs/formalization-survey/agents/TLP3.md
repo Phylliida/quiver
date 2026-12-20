@@ -42,15 +42,16 @@ and TLPSURF, which works in `lean/QuiverMutation/TLPSurf/`). Additional:
 - If a statement is false as written, stop and report with evidence (do not weaken silently).
 
 ## Current state
-2026-12-20: **M2 done, M3 main theorem done** (axioms clean). Files (all build): Frozen, Line, Seq,
-ZLine, Tests, WidthLine, WidthZero, Width (M2), Triangle, Acyc4, TriAll, Extend, Main (M3),
-CheckAxioms (+ scratch/ test files, not built by the target).
-Headlines: `width`, `allowed_edge_iff`, `allowed_dir_iff`, `tri_all`, `extend`,
-`tlp_rank4_iff` (TLP ↔ InLambda ∧ all ≤2-letter words have runs ending linearly proper),
-`tlp_rank4_iff_fpok` (TLP ↔ InLambda ∧ FPOK B (cutDeg o)), `tlpOnline_iff_tlp_rank4`.
-Next: decidability (`Decide.lean`): computable test for InLambda (cycles of length ≤ n) and for
-FPOK (finitely many line positions: r ≥ 2 stability via RecSeq transient bound; r ≤ 1 period;
-words reduce to line positions — word_pos). Then Index.lean; M1/M4 if feasible.
+2026-12-20: **M2 and M3 done** (incl. decidability), axioms clean, ~5.1k lines in
+`lean/QuiverMutation/TLPRank4/` (Frozen, Line, Seq, ZLine, Tests, WidthLine, WidthZero, Width,
+Triangle, Acyc4, TriAll, Extend, Main, DecideLine, Decide, Index, CheckAxioms). Scratch test files
+retired to `lean/old/TLPRank4/scratch/` (T1 contains a sorry — not built).
+Headlines: `width`, `allowed_edge_iff`, `allowed_dir_iff`, `tri_all`, `extend`, `tlp_rank4_iff`,
+`tlp_rank4_iff_fpok`, `tlpOnline_iff_tlp_rank4`, `allowed_iff_finCond`, `tlpRank4Test_iff`,
+`decidable_tlp_rank4`. `#eval tlpRank4Test` checked on small examples (B_2, B_5 of the
+exponential example → false; paths/triangles as expected).
+Build: `lake build QuiverMutation.TLPRank4.CheckAxioms QuiverMutation.TLPRank4.Index`.
+Not done: M1 (two-index procedure in arbitrary rank), M4 (cost bound).
 
 ## Plan
 Order: M3 first (headline; M1's procedure is not a prerequisite), then decidability, then M1/M4.
@@ -75,6 +76,23 @@ Architecture (all in namespace QuiverMutation.TLP, dir TLPRank4/):
 5. Decidability: computable FPOK check (positions |t| ≤ T, T from transient bound; r≤1 periodic).
 
 ## Log
+- Decidability progress: `DecideLine.lean` builds: CF/CFs, ptest_line_iff, dirf_bound, etest_all,
+  etest_const, `window` (abstract), StabF/PosAt, RecSeq.reflect/stab_succ/stab_ge/posAt_of_stab/
+  exists_stab, cfs_step, `window_pos` (r≥2, [lo,hi]), cf_congr, int_period, cfs_period,
+  `window_one` (r=1, [0,4]), `window_zero` (r=0, position 0).
+  Next `Decide.lean`: stab_bound (StabF f (max (f 0) 0 + 4)); window [-N,N],
+  N = max(B x a,0)+max(B y a,0)+4; line positions are words (fwdW/bwdW, qb);
+  FinCond B g x y := (∀ a b distinct off {x,y}, 0 ≤ B a b → LineOK) ∧ (n=3 conjunct) ∧ (n=2);
+  LineOK := if B a b = 0 then PTest B g x y 0 elif = 1 then ∀ t∈[0,4] else ∀ t∈[-N,N] (line of
+  cob g (ind b (-g a b))); tlpRank4Test B o := decide (InLambda B o ∧ ∀ i j, i≠j → FinCond ..).
+- Decidability plan v2: on a line (r ≥ 1) PTest t ↔ ETest t ∧ CF(X_x t, X_y t, D t) ∧
+  CF(-X_x(t-1), -X_y(t-1), D(t+1)) [CF a b D δ: (0<a→b<0→δ∈[D,D+1]) ∧ (0<b→a<0→δ∈[D-1,D]) ∧
+  (a≠0→b≠0→|δ-D|≤1)]. Window W: (W1) CF parts at any t equal CF parts at some t'∈W (r≥2: regime
+  beyond stable times T±: X(t-1),X(t)>0, D const via lam_succ; r=1: period 5 of X and D via
+  cnt_five + lam_count); (W2) DirF t ⇒ DirF t' for some t'∈W; (W3) no DirF ⇒ ETest const.
+  Then ∀t PTest ⇔ ∀t∈W PTest (DirF at t0 ∧ PTest t0 ⇒ δ∈{S-1,S} ⇒ all ETest). r=0: W={0}.
+  Stable time existence (r≥2): some f t0 ≤ 0 (t0≥0) ⇒ stable by t0+4; else positive, cannot
+  strictly decrease forever. Backward via g t = f (-t). Line positions = words (fwdWord/bwdWord).
 - Decidability design (2026-12-20): test := InLambda-check (cycles via Fin ℓ → Fin n, ℓ ≤ n) ∧
   FPOK-check. FPOK ⟺ ∀ pairs, PTest at every line position (word_pos). Finite reduction:
   r = |B_ab| ≥ 2: beyond the stable time (all xs positive increasing or zero) the line tests are
