@@ -216,3 +216,31 @@ $$m^2+k_u^2+1-cm-dm k_u-|e|k_u=1,$$
 so the representation is exceptional. Finally $a_u k_u+a_s>i_r m$ since $a_ud\ge i_r$, and $b_r m>j_s$ since $m\ge c>j_s$. These are exactly (1). The two-comparison proposition finishes the proof. $\square$
 
 **Strict feasibility without rigidity.** For the acyclic arrows $01(1),02(2),13(2),23(1)$ take $x=1,y=2$. The contracted quiver has four arrows $0\to3$. Its signs require $2k_3>k_0$ and $2k_0>k_3$, which hold at $(1,1)$. The theorem excludes every rigid solution. Both endpoints are regular. For instance, with $P=\Phi$ or $\Phi^{-1}$ the columns $v_t=P^te_i$, $i=1,2$, are nonnegative at $t=0,1,2,3$, with $v_3\ge v_2\ge v_0,v_1$ by direct multiplication. The characteristic polynomial $(z^2-7z+1)(z^2+z+1)$ gives $v_{t+4}=6v_{t+3}+5v_{t+2}+6v_{t+1}-v_t$, preserving nonnegativity in both directions.
+
+### A common sign for compatible summands
+
+Continue to assume $A\subseteq J$ and $B\subseteq I$, and let $D=B\cup A$. For any representation $W$ write $k$ for its dimension vector away from $x,y$, and set
+
+$$\delta(W)=\sum_{s\in A} k_s-\sum_{r\in B} k_r.$$
+
+**Lemma.** If $W\oplus X\oplus Y$ is rigid, all indecomposable summands of $W$ meeting $D$ have nonzero defect $\delta$ of the same sign. For an indecomposable summand $N$ distinct from $X,Y$, a nonzero map $N\to X$ forces positive defect, and a nonzero map $Y\to N$ forces negative defect.
+
+**Proof.** The representation on the contracted quiver obtained by taking the composites through $x$ and $y$ is rigid. To prove this, write $L$ for the combined incoming map at $x$ and $R$ for its combined outgoing map, with a separate copy of the space for each incident arrow. The equality $\operatorname{Ext}^1(W,S_x)=0$ gives injectivity of $L$ by the Hom and Euler calculation. Choose a left inverse $L^-$. A prescribed infinitesimal change $U$ of the shortcut arrows is one rectangular array of blocks between these direct sums. Vary $R$ by $UL^-$ and leave $L$ fixed. This produces the required change $U$ of $RL$. Do the same at $y$ using $\operatorname{Ext}^1(W,S_y)=0$. These variations and those on the retained arrows can be specified independently by nonadjacency of $x,y$.
+
+Rigidity supplies vertex maps $F_v$ realizing those variations. With $F_{\rm in},F_{\rm out}$ their direct sums over the incoming and outgoing arrows at $x$, we get
+
+$$U=(F_{\rm out}R-RF_x)L+R(F_xL-LF_{\rm in})=F_{\rm out}RL-RLF_{\rm in}.$$
+
+Thus the retained vertex maps realize every variation downstairs, proving surjectivity. Restrict further to $D$ as in the rank test.
+
+Write $s=\sum_A k_v$ and $r=\sum_B k_v$. If the restriction is nonzero, the scalar identity lies in the kernel of the change-of-basis differential. Hence the dimension inequality is strict. Every pair in $B\times A$ gives at least two shortcut arrows, so
+
+$$s^2+r^2\ \ge\sum_{v\in D} k_v^2\ >\ (i_B\cdot k)(a\cdot k)+(b\cdot k)(j_A\cdot k)\ \ge\ 2rs.$$
+
+This excludes $s=r$. Two summands of opposite nonzero defects could be taken with positive integral multiplicities giving defect zero. The resulting sum would still be rigid together with $X,Y$ and would meet $D$, a contradiction.
+
+Apply this argument with $W=N$. If $N\to X$ is nonzero then $\operatorname{Hom}(X,N)=0$ by acyclicity of the endomorphism quiver. The Euler formulas give $a\cdot k=\dim N_x>i\cdot k$. In particular $s>0$. Were $r\ge s$, the two terms in the middle of the last display would sum to at least $r^2+rs\ge r^2+s^2$, a contradiction. The assertion for $Y\to N$ follows by duality. $\square$
+
+Consequently a single cluster containing $X,Y$ admits no Hom comparison path from $X$ to $Y$ of any length. In a simple path the first interior variable has positive defect and the last negative, contradicting the lemma for the sum of the regular modules in the cluster.
+
+**Across clusters.** Suppose also that $D$ covers every other vertex of the acyclic presentation. Then no word retaining both $X,Y$ forces $p_X\le p_Y$ by legality of its requested moves. Indeed every other regular variable in a cluster containing $X,Y$ meets $D$, since a module supported on $x,y$ splits as a sum of these two simples. Each pair of consecutive interior vertices on a Hom path has the same defect sign by the lemma applied in its witnessing cluster. Thus the path cannot connect the two required signs. Apply the first-rule occurrence graph with $X$ high and $Y$ low. This argument also works with endpoint properness required at every direction outside the pair. Each terminal comparison through such a direction is realized in the current cluster or after a single additional exchange retaining the pair, as in the fixed-variable lemma.

@@ -265,7 +265,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    explicit exceptional K on {r, u, s} with scalar endomorphisms (I checked the Tits-form identity, the two signs and
    the arrow structure by hand). Numerical (`checks/p11_ranktest_check.py`): the witness has Tits form 1 and both
    strict signs in 3,000/3,000 random instances; the diamond 01(1), 02(2), 13(2), 23(1) has Coxeter polynomial
-   (z² − 7z + 1)(z² + z + 1) and regular S₁, S₂.
+   (z² − 7z + 1)(z² + z + 1) and regular S₁, S₂. *Common sign for compatible summands* (P11-REGULAR, "A common sign
+   for compatible summands"; proof read, including the rigidity of the composite representation via R ↦ R + U·L⁻):
+   in the no-case A ⊆ J, B ⊆ I, all summands of a rigid W ⊕ X ⊕ Y meeting D = B ∪ A have defect
+   δ = Σ_A k − Σ_B k of one nonzero sign; a nonzero N → X forces δ > 0 (then R is an isomorphism, so
+   a·k = dim N_x > i·k) and Y → N forces δ < 0. Hence no Hom path X → … → Y inside one cluster, and, if D covers
+   every vertex other than x, y, no word retaining both X and Y forces p_X ≤ p_Y (including endpoint properness away
+   from the pair).
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
