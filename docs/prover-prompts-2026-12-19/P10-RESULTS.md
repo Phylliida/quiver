@@ -272,7 +272,20 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    a·k = dim N_x > i·k) and Y → N forces δ < 0. Hence no Hom path X → … → Y inside one cluster, and, if D covers
    every vertex other than x, y, no word retaining both X and Y forces p_X ≤ p_Y (including endpoint properness away
    from the pair).
-20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
+20. **[checked] Linear properness suffices on a wild layered family** (`P11-LAYERS.md`, `checks/p11_layers.py`,
+   prover): Q with nonempty layers L, P, R (L, R acyclic inside, P independent), complete cross incidences l → u,
+   u → r, l → r with direct multiplicities ≥ 2; for B = μ_P(Q), LP ⇔ TLP, every passing order has an online
+   strategy, and both recognition of the family and the test take O(n³) operations. Hand-checked: triangles force
+   rotations and span the cycle space (a chordless cycle meeting all three layers is a triangle; otherwise cone to a
+   vertex of a missing layer), so d = g + Δh with h_u ≤ h_l ≤ h_r ≤ h_u + 1, binary heights; constant middle heights
+   via an explicit acyclic seed; mixed middle heights via the cluster of simples S_u (regular by an invariant cone)
+   and a global height assignment (r > l ⇒ 1) checked against every Hom comparison with the restriction/contraction
+   lemmas of P11-REGULAR (l² + r² > 2lr + ia excludes l ≥ r), then the occurrence-graph proposition. Numerical, my
+   own scripts: `checks/p11_layer_lp_check.py`, 40 random members (n = 4 exact TLP, n = 5 lookahead depth 5,
+   internal arrows in 60%), 1,956 classes: 247 LP, all TLP, no non-LP class TLP (`p11_layer_lp.txt`);
+   `checks/p11_layer_check.py`: the transjective test's 76 None verdicts on 1,968 classes are all TLP, no wrong
+   verdict (`p11_layer_n45.txt`).
+21. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
 

@@ -1,0 +1,1 @@
+121 5 {'inputs': 40, 'nonwild': 0, 'classes': 1968, 'None': 76, 'None_TLP': 76, 'NONE_NOT_TLP': 0, 'T_ok': 188, 'F_ok': 1704, 'ERR': 0}

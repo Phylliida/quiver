@@ -239,7 +239,7 @@ $$s^2+r^2\ \ge\sum_{v\in D} k_v^2\ >\ (i_B\cdot k)(a\cdot k)+(b\cdot k)(j_A\cdot
 
 This excludes $s=r$. Two summands of opposite nonzero defects could be taken with positive integral multiplicities giving defect zero. The resulting sum would still be rigid together with $X,Y$ and would meet $D$, a contradiction.
 
-Apply this argument with $W=N$. If $N\to X$ is nonzero then $\operatorname{Hom}(X,N)=0$ by acyclicity of the endomorphism quiver. The Euler formulas give $a\cdot k=\dim N_x>i\cdot k$. In particular $s>0$. Were $r\ge s$, the two terms in the middle of the last display would sum to at least $r^2+rs\ge r^2+s^2$, a contradiction. The assertion for $Y\to N$ follows by duality. $\square$
+Apply this argument with $W=N$. If $N\to X$ is nonzero then $\operatorname{Hom}(X,N)=0$ by acyclicity of the endomorphism quiver. The combined outgoing map at $x$ has kernel $\operatorname{Hom}(S_x,N)$ and cokernel $\operatorname{Ext}^1(S_x,N)$ by the simple's projective resolution. Both vanish, so the map is an isomorphism. Thus $a\cdot k=\dim N_x$, and $\dim N_x-i\cdot k=\chi(N,S_x)=\dim\operatorname{Hom}(N,S_x)>0$. In particular $s>0$. Were $r\ge s$, the two terms in the middle of the last display would sum to at least $r^2+rs\ge r^2+s^2$, a contradiction. The assertion for $Y\to N$ follows by duality. $\square$
 
 Consequently a single cluster containing $X,Y$ admits no Hom comparison path from $X$ to $Y$ of any length. In a simple path the first interior variable has positive defect and the last negative, contradicting the lemma for the sum of the regular modules in the cluster.
 

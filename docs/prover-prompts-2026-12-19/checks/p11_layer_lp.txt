@@ -1,0 +1,1 @@
+122 5 {'inputs': 40, 'classes': 1956, 'LP': 247, 'LP_TLP': 247, 'LP_NOT_TLP': 0, 'notLP_TLP': 0}
