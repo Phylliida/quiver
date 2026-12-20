@@ -42,7 +42,7 @@ open QuiverMutation QuiverMutation.Paper
 -- Theorem 1.1 (thm:main), correctness part
 #check @thm_1_1
 #check @thm_1_1_canon
--- Theorem 1.1 with its bit bound (`algMainC` decides mutation-acyclicity in `≤ 6·10²¹·n²⁷λ⁴` bit operations)
+-- Theorem 1.1 (polynomial time) with the bit bound stated after it and in Remark 8.4 (`algMainC` decides mutation-acyclicity in `≤ 6·10²¹·n²⁷λ⁴` bit operations)
 #check @thm_1_1_time
 
 /-! ### §1.2 The certificate in the example -/
@@ -288,10 +288,10 @@ open QuiverMutation QuiverMutation.Paper
 #check @leaf
 -- Lemma 7.1(a): `B̂_v` mutation-acyclic ⇒ `B` mutation-acyclic
 #check @lemma_7_1_a
--- Lemma 7.1(b) (draft 7; was 7.1(c)): `S(B̂_v)` indefinite; `B̂_v` connected if `B` is
-#check @lemma_7_1_c
--- (not a paper statement since draft 7) a sequence avoiding `v` that makes `B` acyclic ⇒ `B̂_v` mutation-acyclic
+-- Lemma 7.1(b): a sequence avoiding `v` that makes `B` acyclic ⇒ `B̂_v` mutation-acyclic
 #check @lemma_7_1_b
+-- Lemma 7.1(c): `S(B̂_v)` indefinite; `B̂_v` connected if `B` is
+#check @lemma_7_1_c
 -- Lemma 7.2 (leaf form): connected, mutation-acyclic, `S` psd ⇒ some `B̂_v` mutation-acyclic;
 -- `S` positive definite ⇒ every `B̂_v` mutation-acyclic
 #check @lemma_7_2
@@ -339,7 +339,7 @@ open QuiverMutation QuiverMutation.Paper
 #check @algMain
 
 /-! ### §8.3 Running time -/
--- Theorem 8.3 (thm:time), schoolbook bill, `λ = size (n(β + 2))`: every input `≤ 6·10²¹·n²⁷λ⁴` (hence
+-- Theorem 8.3 (thm:time: polynomial; draft 9) and the count of Remark 8.4, schoolbook bill, `λ = size (n(β + 2))`: every input `≤ 6·10²¹·n²⁷λ⁴` (hence
 -- `cost² ≤ (96·10²¹)²·N³⁵`, `O(N^{17.5})`); connected with `S` indefinite `≤ 5·10¹²·n²⁶λ⁴`; per run the steps other
 -- than the descents `≤ 2·10¹²·n¹⁵λ³`, each row of step 6 `≤ 10¹²·n²⁵λ⁴`
 #check @thm_8_3
