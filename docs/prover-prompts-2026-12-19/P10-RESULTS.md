@@ -42,7 +42,10 @@ missing argument; **[open]**.
      consequence "TLP classes closed under pointwise min/max of potentials" held on 40 random inputs, 18,540 pairs
      (`checks/p10_lattice_check.py`). So the TLP classes form a distributive lattice.
    * **[open]** Computing the table D (bounding the lengths of the n(n − 1) words) in polynomial time.
-   * **[data] Test words can be exponentially long** (prover, induction being written): a →(2) b, b →(m+1) x →(m) a,
+   * **[checked] Test words can be exponentially long** (`P10-PROOF.md`, last section; hand-checked: the central
+     formula D(t; p, q) → D(t; tp − q, p) gives B_m → B_{m−1}, the complete-support region invariant, the support
+     classification within m moves, and linear properness of every class with the prescribed windings on those
+     supports): a →(2) b, b →(m+1) x →(m) a,
      b →(m+3) y →(m+2) a. The class of x ≺ a ≺ b ≺ y is not TLP, mutation-acyclic witness (ab)^… then y; exact:
      the first failing depth is exactly m + 1 for m = 1, …, 6 (alternating a, b lowers m by one per step). So listing
      test words cannot give a polynomial algorithm; an accelerated (Euclid-type) computation of D would be needed.
