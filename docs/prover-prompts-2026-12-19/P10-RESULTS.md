@@ -229,7 +229,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    variables, so this is not yet a decision procedure. Example checked by brute force
    (`checks/p11_stall_example_check.py`): on the 8(d) matrix with order (0,2,3,4,1), (3,1,3,0) has no LP endpoint and
    (3,1,3,0,4) stalls; among the totally proper classes, all 3 with p₂ − p₁ equal to the given order's stall, and
-   4 of the 5 with p₂ − p₁ one lower have a lift ending linearly proper.
+   4 of the 5 with p₂ − p₁ one lower have a lift ending linearly proper. *No confinement to the endpoint
+   components* (prover, numbers checked in `checks/p11_quasisimple_check.py`): in that example X = e₂ and Y = e₁ + e₂
+   are quasi-simple (Coxeter polynomial t⁵ − 25t⁴ − 15t³ − 15t² − 25t + 1; χ(U, τᵐV) > 0 for 2 ≤ m < 25 and all
+   U, V ∈ {X, Y}; Euler norms of quasi-length 1, 2, 3, … are 1, 0, −15, … resp. 1, 0, −60, …, so only the mouth is
+   rigid), hence G_X meets their components only in X, Y, and the path X → A → B → C → Y must leave them. A
+   polynomial bound across components is open.
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
