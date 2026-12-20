@@ -107,3 +107,46 @@ $$l+\sum_{j=1}^{l-1}(l-j)\big(a_j(U,U)-a_{j+1}(U,U)\big)=1-\sum_{j=2}^l a_j(U,U)
 Here we used $\chi(v,w)=-\chi(w,\Phi v)$ and invariance under $\Phi$. For $l\ge2$ this norm is at most zero, whereas a rigid indecomposable has positive norm. Hence only mouth modules can occur as cluster variables from these components.
 
 For $V=X,Y$ and $m\ge1$ the Euler value $\chi(\tau^m V,X)=-a_{m+1}(X,V)$ is negative. For $m\le-1$ we have $\chi(X,\tau^m V)=-a_{1-m}(V,X)<0$. Either inequality implies a nonzero extension and excludes compatibility with $X$. Thus only $X,Y$ from these components occur in $G_X$. The sole arc between them goes from $Y$ to $X$ by the $a_0$ column and rigidity. The path displayed above necessarily uses other components. $\square$
+
+## Two Hom comparisons in a common cluster
+
+Work in the hereditary module category over an algebraically closed field. Let $X,Y$ be distinct compatible regular variables, represented by modules. Assume $\operatorname{Hom}(Y,X)=0$. Consider a variable $M$ giving a path $X\to M\to Y$ with $X,M,Y$ together in a cluster. Thus there are nonzero maps $Y\to M$ and $M\to X$.
+
+**Proposition.** Such an $M$ exists precisely when $\operatorname{Hom}(X,Y)=0$ and there is an exceptional object $K$ in
+
+$$\mathcal H={}^\perp X\cap Y^\perp$$
+
+satisfying
+
+$$\chi(X,K)=-b<0,\qquad \chi(K,Y)=-a<0.$$
+
+Here perpendicularity requires vanishing of both Hom and $\operatorname{Ext}^1$ in the indicated direction. When $X,Y$ are Hom-orthogonal, $\mathcal H$ is a hereditary category of rank $n-2$. The correspondence gives $[M]=a[Y]+[K]+b[X]$.
+
+**Proof.** The summands of a rigid module have acyclic endomorphism quiver. Thus the two maps force $\operatorname{Hom}(X,Y)=0$, and $(Y,M,X)$ is an exceptional sequence. We use mutation of exceptional sequences. For an exceptional pair $(L,N)$ every nonzero map $L\to N$ is injective or surjective by Happel–Ringel. Either case implies $\operatorname{Ext}^1(L,N)=0$ by applying $\operatorname{Hom}(-,N)$ to an injection or $\operatorname{Hom}(L,-)$ to a surjection and using heredity. In particular a negative forward Euler value gives zero Hom. We use also the mono-or-epi statement for the evaluation map of an exceptional pair and its dual. [Hubery–Krause, exceptional sequences and braid group action](../papers/hubery-krause-1310.1907/main.tex#L828)
+
+Write $a=\dim\operatorname{Hom}(Y,M)$ and $b=\dim\operatorname{Hom}(M,X)$. The evaluation $Y^a\to M$ is injective, since a surjection would kill every map $M\to X$ by $\operatorname{Hom}(Y,X)=0$. Dually the coevaluation $M\to X^b$ is surjective. Their composite vanishes. Set
+
+$$N=M/Y^a,\qquad K=\ker(N\twoheadrightarrow X^b).$$
+
+Left mutation of $(Y,M)$ gives $(N,Y)$, so $(N,Y,X)$ is exceptional. Orthogonality allows the swap to $(N,X,Y)$. The maps $N\to X$ identify with the maps $M\to X$, so the induced epimorphism $N\to X^b$ is the coevaluation. Right mutation gives $(X,K,Y)$. In particular $K$ is exceptional in $\mathcal H$. Pairing $[K]=[M]-a[Y]-b[X]$ on the left with $X$ and on the right with $Y$ gives the claimed negative values. The category $\mathcal H$ is obtained by first taking $Y^\perp$, then taking the left perpendicular to $X$ inside that hereditary category. Each step lowers the rank by one. [Hubery, perpendicular categories](../papers/hubery-cluster-complex-0812.1475/main.tex#L412)
+
+Conversely $(X,K,Y)$ is exceptional. Its adjacent forward Hom spaces vanish by the negative Euler values. Left mutation of $(X,K)$ gives $(N,X)$ by the universal extension
+
+$$0\to K\to N\to X^b\to0.$$
+
+Then $(N,X,Y)$ is exceptional. Swap $X,Y$ and use $\chi(N,Y)=-a$ to right mutate $(N,Y)$ by the universal extension
+
+$$0\to Y^a\to M\to N\to0.$$
+
+This gives the exceptional sequence $(Y,M,X)$. The displayed sequences give nonzero maps $Y\to M$ and $M\to X$. The forward Ext groups vanish by the exceptional-pair observation and the given compatibility of $X,Y$. The three modules therefore form a rigid sum and extend to a cluster. The nonzero maps also force $M$ to be regular by the separation of preprojective, regular and preinjective modules. The Euler form gives the two Hom dimensions $a,b$. $\square$
+
+For instance take the two acyclic roots below. In each line the columns are written as five-tuples in numerical order. The initial word starts from that acyclic root, followed by the indicated two requests that introduce $M$ at the second requested label.
+
+| Acyclic arrows with multiplicities | Initial word | Requests | $X,Y$ labels | $K$ | $M$ | $(a,b)$ |
+|---|---|---|---|---|---|---|
+| $01(2),02(3),03(2),04(3),21(2),41(1),43(2)$ | $(4,3,1)$ | $(2,4)$ | $3,1$ | $(0,1,2,0,0)$ | $(0,4,2,2,7)$ | $(3,2)$ |
+| $01(3),02(2),03(2),04(3),12(2),31(2),32(3),41(1)$ | $(4,3)$ | $(2,0)$ | $3,4$ | $(1,0,8,2,0)$ | $(1,0,8,24,3)$ | $(3,22)$ |
+
+The first row uses $[X]=e_3+2e_4$ and $[Y]=e_1+e_4$. In the second row $[X]=e_3$ and $[Y]=e_4$. All three variable vectors in each row can be checked using $-E^{-T}C_t^{-T}$ after the requests. In the basis $([X],[K],[Y])$ the Euler matrix on these classes is
+
+$$\begin{pmatrix}1&-b&0\\0&1&-a\\0&0&1\end{pmatrix}.$$

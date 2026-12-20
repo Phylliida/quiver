@@ -489,3 +489,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - P11-REGULAR endpoint-components proof checked (minima, Phi e1/e2 reproduced). TLPSURF finished (M1 full; M2 started: DModel/DMat build). Committing; launching TLPSURF2 for type D from the journal.
 - launched TLPSURF2 (successor, type D then Ã). Running: TLP3, TLPSURF2 (2/2).
 - TLP3 M2 (width) reviewed: Allowed = ∀ words avoiding i,j, PTest at transported gauge; width hyps IsSkew, MutationAcyclic, IsRef, n ≤ 4; 5 axiom checks clean. Committed.
+- prover: one-cluster two-arc paths X→M→Y characterized via exceptional K in ⊥X ∩ Y⊥ (P11-REGULAR). Reading.
+- two-Hom proposition read + both examples checked (classes, Euler matrices). Recorded under item 19; committed. Asked prover: is existence of such K decidable in poly time; how do multi-cluster paths reduce?

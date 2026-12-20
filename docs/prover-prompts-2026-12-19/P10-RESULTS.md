@@ -239,7 +239,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    of the five witness modules from Pv ≥ 0 and the monotone start P²v ≥ v, Pv, P³v ≥ P²v, P⁴v ≥ P³v for P = Φ^{±1}
    (minima 1, 1, 22, 579 and 3, 3, 77, 1960, reproduced); X, Y quasi-length one from Φe₁ = (7,2,2,2,1),
    Φe₂ = (5,1,0,1,1) (reproduced, zero-based labels); incompatibility of other translates from χ < 0. A polynomial
-   bound across components is open.
+   bound across components is open. *Two arcs in one cluster* (P11-REGULAR, "Two Hom comparisons in a common
+   cluster"; proof read: Happel–Ringel mono-or-epi, mutation of exceptional sequences, perpendicular categories):
+   for compatible regular X, Y with Hom(Y, X) = 0, a variable M with X → M → Y in a common cluster exists iff
+   Hom(X, Y) = 0 and some exceptional K in ⊥X ∩ Y⊥ (hereditary of rank n − 2) has χ(X, K) = −b < 0, χ(K, Y) = −a < 0;
+   then [M] = a[Y] + [K] + b[X]. Both examples, (a, b) = (3, 2) and (3, 22), checked (`checks/p11_twohom_check.py`:
+   class identity, Euler matrix on (X, K, Y), χ(M, M) = 1).
 20. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.
