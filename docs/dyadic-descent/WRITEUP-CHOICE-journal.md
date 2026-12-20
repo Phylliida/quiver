@@ -424,3 +424,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
   sufficiency (case split all-peripheral-0 vs some-1 ⇒ all bridges 1; size-3 boundary flip rule). Consistent. Waiting
   for n=5 run before marking checked.
 - affine A n=5: 492/492; total 1,136/1,136. P10-RESULTS item 15 checked; open → 16.
+- 2026-12-20 Danielle: asked for a self-contained prover prompt for the general case (to run in parallel). Writing docs/prover-prompts-2026-12-19/P11-TLP-GENERAL.md from P10 prompt definitions + P10-RESULTS.
+- P11-TLP-GENERAL.md written (self-contained; no file refs/fallbacks; bow-tie order 3,1,0,4,2 verified cuts 0→3, 2→3). Committing; Danielle runs it.
