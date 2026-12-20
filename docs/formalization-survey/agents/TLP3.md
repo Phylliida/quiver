@@ -51,7 +51,15 @@ Headlines: `width`, `allowed_edge_iff`, `allowed_dir_iff`, `tri_all`, `extend`, 
 `decidable_tlp_rank4`. `#eval tlpRank4Test` checked on small examples (B_2, B_5 of the
 exponential example → false; paths/triangles as expected).
 Build: `lake build QuiverMutation.TLPRank4.CheckAxioms QuiverMutation.TLPRank4.Index`.
-Not done: M1 (two-index procedure in arbitrary rank), M4 (cost bound).
+Not done: M1 (two-index procedure in arbitrary rank), M4 (cost bound). Precisely missing for M1:
+(i) the exact state-set update on the line (reachable cut sets of the two centres, ≤ 4 per
+position; available pieces: `fstep`, `hasDeg_mutPlus/Minus`, `run_iff_sol`, and for a fixed word
+the computable exact test `sol_iff_satAll`/`solCons`); (ii) exactness of compressing stable
+intervals (deletion argument for shortest failing walks, R^j = R^2) for r ≥ 2 and periodicity of
+state sets for r ≤ 1 (the rank-4 line lemmas `recSeq`, `lam_count`, `stab_bound`, `cfs_period`
+cover only the frozen-pair tests, not the end condition at all vertices); (iii) the graph search
+and its correctness. M4: no cost accounting; note `tlpRank4Test` scans O(max entry) positions for
+weight ≥ 2 (pseudo-polynomial), the source's affine skip for r = 2 is not formalized.
 
 ## Plan
 Order: M3 first (headline; M1's procedure is not a prerequisite), then decidability, then M1/M4.
