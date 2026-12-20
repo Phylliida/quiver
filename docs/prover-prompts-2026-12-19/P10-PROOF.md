@@ -257,3 +257,33 @@ For each old outgoing arrow the new degree is $(p'_k-p_k)-d_{kj}$, so the lower 
 For a source choose reference degrees zero on the arrows out of $k$, which gives zero on the reversed arrows as well. It suffices to show $C_{ik}\le1+C'_{ik}$ for every $i$, since then the lower end of the extension interval is at most $p_k+1$. This holds for adjacent $i$ by the edge intervals. When the component is acyclic take $g=0$ throughout. It stays acyclic and the formula in the preceding proof applies on both sides. In the remaining case the other three vertices form a directed triangle. For a nonneighbor $i$ choose a common neighbor $j$ with $k$. If $j\to i$, then $C_{ik}=C_{ij}$ by the old directed path $k\to j\to i$, and $C_{ij}=C'_{ij}\le C'_{ik}+C'_{kj}=C'_{ik}+1$. If $i\to j$, the new directed path $i\to j\to k$ gives $C'_{ik}=C'_{ij}=C_{ij}$, and $C_{ik}\le C_{ij}+C_{jk}=C_{ij}+1$. This proves the required bound. For a sink reverse the arrows and order, apply the source result and reverse back. The two moves are interchanged by this symmetry, and the path-test system is preserved.
 
 Taking the increment as the mutation sign now gives a legal move by the difference-inequality calculation. The new order again satisfies all the frozen-pair inequalities. Inducting realizes every word through linearly proper states, with no lookahead required. Necessity follows from L2 and restriction of the universal quantifier on words. This proves the theorem. $\square$
+
+## Two obstructions on five vertices
+
+**Two-index tests.** Consider the order $(0,4,3,1,2)$ on
+
+$$ B=\begin{pmatrix}
+0&-13&0&-111&6\\13&0&6&-3&-2\\0&-6&0&-56&3\\111&3&56&0&-19\\-6&2&-3&19&0
+\end{pmatrix}. $$
+
+The word $(4,2,0,3)$ gives an acyclic matrix with topological order $(0,1,2,3,4)$. The given order has the prescribed windings. The support is complete except for $0,2$, and the triangle windings suffice. The code below verifies by the proved all-length two-index algorithm that the given order passes every two-index word. Yet on the word $(4,1,3)$ the successive choices are forced plus, minus, plus, and the cut sets after the steps are
+
+$$ \{1\to0,2\to3,4\to0\},\quad
+\{2\to3,4\to0,4\to1\},\quad
+\{2\to4,3\to1,4\to0\}. $$
+
+The last set makes vertex 4 improper. To reproduce the two-index check, run in `checks/`.
+
+```python
+from p10_alternating import all_two_index_words
+B = [[0, -13, 0, -111, 6], [13, 0, 6, -3, -2], [0, -6, 0, -56, 3],
+     [111, 3, 56, 0, -19], [-6, 2, -3, 19, 0]]
+assert all_two_index_words(B, [0, 4, 3, 1, 2])
+```
+
+**Width of frozen-pair intervals.** Take two directed triangles sharing vertex 3. Their arrow lists with weights are
+
+$$1\xrightarrow{3}0\xrightarrow{3}3\xrightarrow{1}1,
+\qquad 2\xrightarrow{8}3\xrightarrow{22}4\xrightarrow{3}2.$$
+
+The word $(2,1,4,2)$ gives an acyclic matrix in topological order $(0,1,2,3,4)$. Let $g$ cut just $0\to3$ and $2\to3$, giving winding one on each triangle. Freeze vertices $1,2$. The path $2\to3\to1$ has degree sum one and gives $0\le p_2-p_1\le1$. Now apply $(0,4)$ with formal plus. The new arrows $1\to3$ and $3\to2$ have weights eight and 58, and reference degrees one and zero respectively. Their directed path gives $0\le p_1-p_2\le1$. Hence the intersection forces $p_1=p_2$. Existence of a TLP order ensures nonemptiness even after all further tests. This is a singleton interval for the frozen pair.

@@ -58,6 +58,24 @@ missing argument; **[open]**.
      sign choice gives a superset of TLP(B), strictly larger for 16 of 40 random n = 4 inputs, never smaller
      (`checks/p10_transport_check.py`).
 
+
+6. **[checked] Two-index words on two vertices, all ranks** (`P10-PROOF.md`, "Acceleration for words on two indices";
+   `checks/p10_alternating.py`, `all_two_index_words`): polynomial bit time. Independent brute force over all words in
+   {f, s}^L, L ≤ 9: 204/204 classes agree (`checks/p10_twoindex_compare.py`).
+7. **[checked] Rank four is solved** (`P10-PROOF.md`, "Full recognition on at most four vertices"; `tlp_rank4`): on at
+   most four vertices, TLP ⇔ prescribed windings and every two-index word passes; equivalently all frozen-pair bounds
+   C_ij ≥ 0 in the order's own gauge. Hand-checked (covariance, extension across one mutation including sources and
+   sinks, triangle inequalities). Width lemma drop rules checked numerically on 1,003 lines incl. 1,828 0,−,0 blocks
+   and 296 r = 1 lines (`checks/p10_width_check.py`); direct table check: width ≥ 1, triangle inequalities, and
+   "TLP ⇔ all C_ij ≥ 0" agreeing with `tlp_rank4` on 1,708/1,708 classes (`checks/p10_ctable_check.py`); `tlp_rank4`
+   against brute-force TLP(d): 1,912/1,912 (`checks/p10_rank4_compare.py`).
+8. **[checked] Rank five breaks both rank-four ingredients.** (a) Two-index words are not enough: B =
+   [[0,-13,0,-111,6],[13,0,6,-3,-2],[0,-6,0,-56,3],[111,3,56,0,-19],[-6,2,-3,19,0]], order (0,4,3,1,2) passes every
+   two-index word (prover's function and brute force to depth 10) but (4,1,3) fails. (b) Frozen-pair widths can be 0:
+   triangles 1→0→3→1 (3,3,1), 2→3→4→2 (8,22,3), cuts 0→3, 2→3; freezing 1, 2 gives p₁ − p₂ ∈ [−1,0] at the start and
+   [0,1] after μ₀, μ₄ (exact; mutation-acyclic by `mutation_acyclic.decide`).
+9. **[open]** Polynomial recognition of TLP for n ≥ 5.
+
 Note: an earlier breadth-first search (`checks/seed_orders.py`) used only the initial seed E = B and so missed the
 class (∅ | l1 l2 l3) of the star; seed orders depend on the choice of the acyclic initial seed.
 

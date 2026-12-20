@@ -376,3 +376,10 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - tlp_rank4 = winding check + all_two_index_words (claim: in rank 4, TLP ⇔ TP windings ∧ two-index words). Comparing with TLP(d) (p10_rank4_compare.py).
 - rank4 compare seed 1: 938/938 classes agree with TLP(6) (250 TLP, 688 not), incl. B_1..B_5, 0 errors. Seed 2 running (p10_rank4_s2.txt).
 - rank4 compare seed 2 (depth 7, retest 10): 974/974 agree (309 TLP, 665 not). Total 1,912/1,912. genfamily-MA two-index run: no result line (killed at background limit?).
+- 2026-12-20 prover: rank-4 proof written (end of P10-PROOF.md); asks to check width-lemma slot cost drop formulas incl 0,−,0 and period-5. Reviewing.
+- 2026-12-20 rank-4 proof review: theorem statement, covariance, extension (mixed/source/sink incl. nonneighbor
+  cases), triangle-inequality lemma (≥2-edge triples via hub-first gauge; special triangle+leaf triple; acyclic 0/1
+  table) all check by hand. Width lemma drop rules checked numerically: p10_width_check.py 402 + 601 lines, 0 bad
+  (1,828 0,−,0 blocks, 1,216 two-negative blocks, 296 r=1 lines). Next: direct C-table check (width ≥ 1, triangle
+  inequalities, TLP ⇔ all C_ij ≥ 0 in own gauge) p10_ctable_check.py.
+- C-table check 1,708/1,708 (width, triangle, TLP⇔C≥0 = tlp_rank4); 5-vertex width-0 example verified (decide YES). P10-RESULTS items 6–9 added.
