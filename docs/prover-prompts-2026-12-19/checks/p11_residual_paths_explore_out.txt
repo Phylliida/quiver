@@ -1,0 +1,24 @@
+L=1 orient=(0,) p=1 q=1 (entries<=6): none
+L=1 orient=(0,) p=1 q=2 (entries<=6): none
+L=1 orient=(0,) p=2 q=1 (entries<=6): none
+L=1 orient=(0,) p=2 q=2 (entries<=6): none
+L=1 orient=(1,) p=1 q=1 (entries<=6): none
+L=1 orient=(1,) p=1 q=2 (entries<=6): solution (2, 3, 1, 4, 1)
+L=1 orient=(1,) p=2 q=1 (entries<=6): none
+L=1 orient=(1,) p=2 q=2 (entries<=6): solution (2, 4, 2, 4, 1)
+L=2 orient=(0, 0) p=1 q=1 (entries<=4): none
+L=2 orient=(0, 0) p=1 q=2 (entries<=4): none
+L=2 orient=(0, 0) p=2 q=1 (entries<=4): none
+L=2 orient=(0, 0) p=2 q=2 (entries<=4): none
+L=2 orient=(0, 1) p=1 q=1 (entries<=4): none
+L=2 orient=(0, 1) p=1 q=2 (entries<=4): solution (2, 3, 3, 1, 4, 1)
+L=2 orient=(0, 1) p=2 q=1 (entries<=4): none
+L=2 orient=(0, 1) p=2 q=2 (entries<=4): solution (2, 4, 4, 2, 4, 1)
+L=2 orient=(1, 0) p=1 q=1 (entries<=4): none
+L=2 orient=(1, 0) p=1 q=2 (entries<=4): solution (2, 3, 1, 1, 4, 1)
+L=2 orient=(1, 0) p=2 q=1 (entries<=4): none
+L=2 orient=(1, 0) p=2 q=2 (entries<=4): solution (2, 4, 2, 2, 4, 1)
+L=2 orient=(1, 1) p=1 q=1 (entries<=4): none
+L=2 orient=(1, 1) p=1 q=2 (entries<=4): solution (2, 3, 1, 1, 4, 1)
+L=2 orient=(1, 1) p=2 q=1 (entries<=4): none
+L=2 orient=(1, 1) p=2 q=2 (entries<=4): solution (2, 4, 2, 2, 4, 1)
