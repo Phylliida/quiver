@@ -512,6 +512,34 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    4-Kronecker (all exceptionals transjective) the verdict agrees with the full exceptional list for 100 pairs of
    Euler-functional rows (25 answer None = no transjective solution, correctly no solution); on 150 random quivers
    with random rows every positive verdict returns a genuine exceptional with both signs (68 cases).
+   *Transjective bounds and transport on a side with an inactive mark* (P11-REGULAR, same title; read, key steps
+   checked by hand): on a component Q with a negative summand and an inactive mark, every F-negative summand is
+   σ^{-a}P_i with a < s = 4d² + d, preprojective summands have level < 2s, preinjective < s (deletion rule
+   Ext¹(N, σ^{-a}P_i) = Hom(P_i, σ^{a+1}N) = (dim σ^{a+1}N)_i, checked); F-positive summands are injective in Q
+   (mono-or-epi argument, read for structure). Common translation σ^{p+1}: preprojective types E_j ↦ Z_j[−1],
+   Z_j = σ^{p−b_j}I_{i_j}, the rest ↦ N′ ∈ ⊥Z rigid (⊥Z hereditary of rank d − #types), marked spaces
+   Hom(J_v, Z) ⊕ Ext¹(J_v, N′), J_v = σ^p I_v, with the side endomorphisms acting by (h, η) ↦ (p_Z h, p_N η + h*ξ)
+   (identities checked). Examples: two neutral filler types can be necessary (`checks/p11_twofiller_check.py`), the
+   filler set is not unique (`checks/p11_early_nonunique_check.py`), and the branch family is a threshold: any
+   subset with Σ m_j² ≥ 2 works, and with an arbitrary target T, Σ m_j² ≥ 4 always works via large preprojectives
+   (`checks/p11_threshold_check.py`, which also tests the regularity monotonicity lemma: a regular simple stays
+   regular after adding arrows or vertices, 212 random cases; identity h′ − h = H′(D(h − u) + zDᵀh) checked by
+   hand); for two unit branches w ≤ 2qe is sharp (`checks/p11_twobranch_bound_check.py`).
+   *Optimizing fillings of a fixed exterior module* (P11-REGULAR, same title; proof read; (W) and additivity checked
+   independently, the type D sign analysis read for structure): for an exceptional exterior V with F(V) < 0, F = 0
+   on the blocks and Dynkin blocks attached one way, the optimum of G over solutions restricting to V^t is
+   G(V) + Σ_B min_{x ∈ X_B(r)} g·x, attained at t = 1 (additivity: cut vertex at the collapsed mark; numerically
+   10 = 2 × 5 glued exceptionals, `checks/p11_additivity_check.py`); (W) X_B(r) = {P(PᵀEP)⁻¹Pᵀr : P the simples of
+   a wide subcategory} (a pair (U, φ: U → I) glues to an exceptional iff U is rigid and f ↦ φf is an isomorphism
+   End U → Hom(U, I); derived independently from the two-term complex; brute force agrees on 15 blocks of types
+   A_3, A_4, D_4 in several orientations, with 14 / 42 / 50 wide subcategories, `checks/p11_wide_formula_check.py`);
+   (N) X_B(r) = {(1 − w)C⁻¹r : w ∈ [1, c]}; optimization by an O(d³) noncrossing-partition interval DP in type A, 4m
+   such runs in type D (O(d⁴)), enumeration in type E (833 / 4160 / 25080 elements). Prover's
+   `checks/p11_dynkin_check.py` passes (3,712 signed-permutation tests, 308 reflection comparisons, type E counts,
+   stars); coordinator's `checks/p11_dynkin_indep_check.py`: `optimum` equals the brute-force minimum, with a
+   brute-force-attaining vector, on 24 random Dynkin blocks. Growth (prover post, not yet written up, checked by
+   hand): an infinite-type F-neutral block attached one way to V with a nonzero crossing and G·p_B < 0 always gives
+   a solution V + N·U.
    **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
    general; non-Dynkin S (infinitely many boundary types); neutral vertices.

@@ -1,0 +1,4 @@
+block 1 options (u, b): [(1, 0), (1, 2)]
+block 2 options (u, c, d): [(1, 0, 0), (1, 0, 2), (1, 1, 0), (1, 3, 2), (1, 3, 3)]
+glued exceptionals with u = 1: 10  products: 10  equal: True
+OK

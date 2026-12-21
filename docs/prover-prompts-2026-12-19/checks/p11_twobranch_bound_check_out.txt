@@ -1,0 +1,3 @@
+q 1 : exceptionals with a < v, e > 0, entries <= 5 : 83  max w/(2qe) = 1  tight examples: [(0, 1, 1, 2, 1, 1)]
+q 2 : exceptionals with a < v, e > 0, entries <= 5 : 65  max w/(2qe) = 1  tight examples: [(0, 1, 1, 4, 2, 2)]
+OK

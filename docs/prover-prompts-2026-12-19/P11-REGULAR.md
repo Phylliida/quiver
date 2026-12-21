@@ -53,7 +53,7 @@ Consider an exact summary of a mutation prefix that, given a suffix, determines 
 
 $$a_i\to b_i\to c_i\to d_i,\qquad e_j\to f_j\to g_j\to h_j.$$
 
-Include every $d_i\to e_j$ and all $a_i\to H$ and $Z\to h_j$. Start in the order $H$, then all left chains, then all right chains, then $Z$, with each chain in its displayed order. Exactly $a_i\to H$ and $Z\to h_j$ are cut. Throughout use the [degree and sign rules](P11-TLP-GENERAL.md#31-the-cyclic-class-and-linear-properness-proved), which apply because the initial matrix is acyclic and its support cycles lie in the uncut bipartite graph.
+Include every $d_i\to e_j$ and all $a_i\to H$ and $Z\to h_j$. Start in the order $H$, then all left chains, then all right chains, then $Z$, with each chain in its displayed order. Exactly $a_i\to H$ and $Z\to h_j$ are cut. Throughout use the [degree and sign rules](P11-TLP-GENERAL.md#31-the-cyclic-class-and-linear-properness-proved), which apply because the initial matrix is acyclic and the initial degrees are potential differences. Take potential one on $H$, minus one on $Z$ and zero on the chains.
 
 Request all $c_i$ and all $f_j$ once. They are pairwise nonadjacent with all incident degrees zero, so their sign bits $x_i,y_j$ can be chosen independently. Denote the new matrix by $M$. In place of the two middle incidences of the two chains we now have the following triangles, with degrees in parentheses.
 
@@ -1365,6 +1365,120 @@ Use the two rows $F,G$ on $\mathcal H$ and their restrictions to full subquivers
 **Proof.** Work in a connected component containing an inactive vertex. In infinite type every indecomposable summand of the representing module $R$ in the one-sign lemma is preprojective of index less than $4d^2+d$. Indeed any other summand would receive a nonzero map from a sincere member of the last slice, which would then be $F$-negative. Hence every indecomposable $V$ with $\operatorname{Ext}^1(X,V)\ne0$ is preprojective by separation, since it maps nontrivially to $R$. In finite type all indecomposables are exceptional. Thus in both cases such a $V$ is exceptional and $F(V)<0$ by the exceptional-pair dichotomy.
 
 If an arrow goes from an active vertex $i$ to an inactive vertex $r$, take a negative witness $W$ at $i$ and extend it by a one-dimensional space at $r$, with just the chosen incident arrow nonzero. The result is indecomposable. Restriction away from $r$ is indecomposable and the nonzero arrow prevents a summand supported just at $r$. This module surjects onto $W$, so its first extension space from $X$ surjects onto the nonzero space for $W$. This contradicts inactivity. Thus an edge between the two sets points into the active set. On such an edge extend $W$ by the same construction with the arrow pointing into $W$. If $F_r\le0$ the resulting indecomposable has strictly negative $F$, hence nonzero first extension space from $X$, again impossible. Duality proves the assertions for $G$. $\square$
+
+### Transjective bounds and transport on a side with an inactive mark
+
+Partition the vertices as $A,S,D$ with $S$ independent, no edges between $A,D$, and $G|_A=F|_D=0$. Let $K$ be an exceptional solution and let $U$ be its restriction to $A\cup S$. The following arguments apply in each connected component $Q$ of that side which contains both a negative summand of $U$ and an inactive mark for $F$. Inactivity refers to the full component, including witnesses meeting several marks. For a connected side with two marks this includes the case in which all negative witnesses meeting the separator use only the first mark. The dual statements apply on the other side with $G$. The support boundary lemma uses only the two Euler rows and the hereditary inclusions.
+
+**Transjective bounds.** Write $d=|Q|$, $s=4d^2+d$ and $\sigma$ for translation in $Q$. The restriction is rigid. In finite type all its summands come from the Dynkin list. In infinite type the following statements hold.
+
+* Every $F$-negative summand has the form $\sigma^{-a}P_i$ with $0\le a<s$.
+* Every preprojective summand has level $b<2s$, and every preinjective summand has level $b<s$.
+* Every $F$-positive summand is injective in $Q$. All regular summands have value zero.
+
+**Proof.** For the first assertion use the proof of the boundary lemma. Every summand of the representing module is preprojective of level less than $s$, and every negative summand maps nontrivially to one of them. Fix any negative summand $E=\sigma^{-a}P_i$. By rigidity and Auslander–Reiten duality, a summand $N$ other than a preprojective of level at most $a$ satisfies
+
+$$0=\dim\operatorname{Ext}^1(N,E)=\dim\operatorname{Hom}(P_i,\sigma^{a+1}N)=(\dim\sigma^{a+1}N)_i.$$
+
+Here $\sigma^{a+1}N$ is a module, possibly projective. We have translated both arguments of $\operatorname{Hom}(E,\sigma N)$ in the derived category. For $N=\sigma^{-b}P_j$ with $b>a$, sincerity implies $b-a-1<s$. For $N=\sigma^b I_j$ the dual sincerity bound implies $b+a+1<s$. This proves both list bounds. The same zero-coordinate test holds for every negative summand at once, using its own $a,i$. [Sincerity](#one-strict-inequality-with-prescribed-support-and-the-bridge-test)
+
+For $F(N)=p>0$, the exceptional pair $(X,N)$ gives an evaluation $X^p\to N$ which is mono or epi in the ambient category. A monomorphism would make the nonzero $\operatorname{Ext}^1(X^p,E)$ a quotient of $\operatorname{Ext}^1(N,E)=0$ by heredity. Thus evaluation is epic. For every $V$ on $Q$, $\operatorname{Ext}^1(V,X)=0$ by perpendicularity, so $\operatorname{Ext}^1(V,N)=0$ by heredity. This proves injectivity. This argument only needs a compatible negative summand $E$ and applies regardless of which marks $N$ meets. $\square$
+
+**A common smaller category.** Choose the distinct preprojective types $E_j=\sigma^{-b_j}P_{i_j}$ present in the restriction to $Q$, together with their positive multiplicities $r_j$. Require a rigid sum, including a negative summand. Put
+
+$$p=\max_j b_j,\qquad Z_j=\sigma^{p-b_j}I_{i_j},\qquad Z=\bigoplus_j Z_j^{r_j},\qquad J_v=\sigma^p I_v.$$
+
+The following describes the remaining data of the side exactly for this choice. Use the derived translation $\sigma^{p+1}$. It sends $E_j$ to $Z_j[-1]$, since crossing a projective gives the corresponding injective shifted by $-1$. It sends the sum of all remaining terms to a module $N'$ which is a sum of regulars and preinjectives in $Q$. Thus the translated object is $Z[-1]\oplus N'$. The allowed $N'$ satisfy
+
+$$N'\in{}^\perp Z,\qquad \operatorname{Ext}^1(N',N')=0,$$
+
+and each preinjective summand in $Q$ must have level at least $p+1$. Indeed $\operatorname{Ext}^1(N,E_j)$ becomes $\operatorname{Hom}(N',Z_j)$ and $\operatorname{Ext}^2(N,E_j)$ becomes $\operatorname{Ext}^1(N',Z_j)$, where $N$ denotes the untranslated remaining sum. The condition $\operatorname{Ext}^1(E_j,N)=0$ becomes automatic by heredity. Conversely these conditions give a rigid side restriction with exactly the chosen preprojectives by applying $\sigma^{-(p+1)}$. Its $F$-value is
+
+$$\sum_j r_jF(E_j)+F\Psi^{-(p+1)}[N'],\qquad \Psi=-E_Q^{-1}E_Q^T,$$
+
+where $E_Q$ is the Euler matrix of $Q$. The sign requirement on the whole side is imposed after summing over its components.
+
+The $Z_j$ are a rigid sequence after ordering, since the $E_j$ are rigid and all their shifts agree. Thus ${}^\perp Z$ is hereditary of rank $d-\#\{j\}$. In particular, for each $j$ with $b_j=p$ we have $Z_j=I_{i_j}$, and $N'_{i_j}=0$. This allows deleting these vertices before testing the other perpendicular conditions. Module types in the conditions on $N'$ refer throughout to their images in $Q$. [Perpendicular categories](../papers/hubery-krause-1310.1907/main.tex#L1397)
+
+**Boundary maps for this choice.** For every marked vertex $v$ in $Q$ the space needed at the gluing step is naturally
+
+$$\operatorname{Hom}(J_v,Z)\oplus\operatorname{Ext}^1(J_v,N').$$
+
+Indeed evaluation at $v$ is $\operatorname{Hom}(P_v,-)$, and $P_v$ translates to $J_v[-1]$. The endomorphism algebra of this side component consists of triples $(p_Z,p_N,\xi)$ with $p_Z\in\operatorname{End}Z$, $p_N\in\operatorname{End}N'$ and $\xi\in\operatorname{Ext}^1(Z,N')$. These are the two diagonal blocks and the block from $Z[-1]$ to $N'$. The other block vanishes by negative degree. The action on the marked space is
+
+$$(h,\eta)\longmapsto(p_Z h,\ (p_N)_*\eta+h^*\xi).$$
+
+The last term is pullback along $h:J_v\to Z$ and follows by composing in the derived category. Thus for fixed choices one can test the gluing sequence using the smaller-category module $N'$, its embedding in $Q$, the modules $J_v,Z$ and these composition maps. On the opposite side one dualizes the resulting spaces and maps. This retains all terms of the difference map, including maps between the two parts of the side restriction. [Gluing sequence](#marked-sets-and-larger-separators)
+
+The lists of transjective types have $O(d^3)$ entries, and all level bounds and translations here involve $O(d^2)$ Coxeter steps. The classes of those types and the matrices transporting classes have polynomial bit length by path counting and the power bound in the one-sign lemma. The choice of a subset with multiplicities and the feasibility conditions on the remaining regular modules are additional data for the reduction.
+
+### Optimizing fillings of a fixed exterior module
+
+Use a full subquiver with an exceptional module $V$ on the exterior. The other vertices form disjoint connected blocks. All arrows between a given block and the exterior go one way on $\operatorname{supp} V$. We seek exceptional modules restricting to $V^t$ on the exterior for some $t>0$. Suppose $F(V)<0$ and $F$ vanishes on the blocks. The second row $G$ may have arbitrary integral coefficients.
+
+**Theorem.** For Dynkin blocks the minimum of $G(K)/t$ is attained at $t=1$ and can be computed in polynomial bit time, together with an attaining dimension vector. The arithmetic cost of optimizing a block of rank $d$ after forming the attachment counts is $O(d^3)$ in type A and $O(d^4)$ in type D. Types E have bounded rank. The algorithm permits binary attachment counts and arbitrarily oriented Dynkin trees.
+
+**Additivity.** Collapse $V$ to a mark $u$. For block $B$ let $r_i$ count the arrows between $i\in B$ and the mark, weighting each original crossing by the dimension of $V$ at its exterior endpoint. For a source mark dualize that block and its attachment, keeping the same dimension vectors. Write $g$ for the restriction of $G$ to $B$. Define $\mathcal X_B(r)$ by requiring $(x,1)$ to be an exceptional dimension vector on the block with the attached sink. Zero belongs to this set. The optimum is
+
+$$G(V)+\sum_B\min_{x\in\mathcal X_B(r)}gx.$$
+
+Indeed, at $t=1$ restriction to each block plus mark gives a rigid module. Every summand must meet the mark since otherwise it would split off globally. Thus each restriction is exceptional. Conversely the exceptional choices glue by identifying the lines. Their endomorphisms agree on the common scalar, and the Euler norm is the sum of their norms less the number of repeated copies of the mark, hence one. For any proposed strict improvement on the displayed value, subtract that value times the mark coordinate from the total objective and apply the marked-set lemma. It would give a strict improvement at $t=1$. This proves the assertion once the block minima exist. The same proof works for infima in extended real numbers. [Collapse](#collapsing-a-prescribed-boundary-category) · [Marked-set lemma](#marked-sets-and-larger-separators)
+
+**Block formula.** Let $E$ be the Euler matrix of the block. For each wide subcategory generated by an exceptional sequence, let $P$ be the matrix of the dimension columns of its simple objects in exceptional order. Include the zero category with value zero. Then
+
+$$\mathcal X_B(r)=\{P(P^TEP)^{-1}P^Tr\}.\tag{W}$$
+
+Here $r$ is a column. This description works for any acyclic block. A choice of arrow maps from a representation $U$ of $B$ to the marked line amounts to a map $\phi:U\to I$, where $I=\bigoplus I_i^{r_i}$ and $I_i$ is the injective at $i$. The resulting representation is exceptional exactly when $U$ is rigid and
+
+$$\operatorname{End}(U)\longrightarrow\operatorname{Hom}(U,I),\qquad f\longmapsto\phi f$$
+
+is an isomorphism of vector spaces. To see this, restriction kills self-extensions of $U$ for any exceptional filling. Once $U$ is rigid the remaining map in the endomorphism complex is $(f,c)\mapsto c\phi-\phi f$ on $\operatorname{End}(U)\oplus\mathbf k$. Its image is the image of the displayed map, and its kernel consists of scalars precisely when the displayed map is injective.
+
+Take the wide closure of the distinct summands of $U$. Their classes form a basis in this category. Restricting the displayed isomorphism to maps out of each summand $U_j$, using the projection idempotent on the right, gives $\chi(U_j,U)=\dim\operatorname{Hom}(U_j,I)=[U_j]^Tr$. Therefore $[U]=Pz$ with $P^TEPz=P^Tr$. Conversely the functor $\operatorname{Hom}(-,I)$ restricted to any of these wide categories is represented there by the injective $U$ with socle multiplicities $P^Tr$. Indeed the functor is the sum of dual vertex evaluations with multiplicities $r_i$, and each evaluation decomposes naturally as in the collapse proof. The representing map $\phi:U\to I$ gives the required isomorphism. The wide category is full and extension closed, so its injective is rigid in the original category too. This proves (W).
+
+**Reflection form in finite type.** Put $C=E+E^T$, let $c$ be the product of the simple reflections in a topological order, and let $\ell$ denote minimum length in all reflections. The interval $[1,c]$ is defined by $\ell(w)+\ell(w^{-1}c)=\ell(c)$. Then
+
+$$\mathcal X_B(r)=\{(1-w)C^{-1}r:w\in[1,c]\}.\tag{N}$$
+
+In fact take $w$ to be the product of the reflections in the columns of $P$ in their indicated order. Applying the rightmost reflection first, the coefficient subtracted along $P_j$ from an initial vector $z$ is $P_j^TCz$ less the contributions from the already processed columns $P_i$ with $i>j$. For those columns $P_j^TCP_i=P_j^TEP_i$ by exceptionality. The triangular substitution gives $(1-w)z=P(P^TEP)^{-1}P^TCz$. The products run through precisely $[1,c]$ by the exceptional-sequence correspondence of Hubery–Krause. For a sequence generating a given wide category, replacing the sequence with that category's simple basis preserves the product, also clear from the triangular identity by change of basis. [Exceptional sequences and noncrossing partitions](../papers/hubery-krause-1310.1907/main.tex#L858) · [Subcategories](../papers/hubery-krause-1310.1907/main.tex#L1397)
+
+Thus with $\mu=C^{-1}r$ we maximize $gw\mu$. The following interval algorithm handles the two families of unbounded rank.
+
+**A disk recurrence.** Write $\gamma=(1\cdots m)$. The permutations $\beta$ with
+
+$$\#\beta+\#(\beta^{-1}\gamma)=m+1$$
+
+are precisely the permutations cycling the blocks of an ordinary noncrossing partition in circular order. Here $\#$ counts cycles including fixed points. Indeed transposition length is $m-\#$, so equality means $\beta$ can be obtained from $\gamma$ by successive cycle splits by transpositions. Each split cuts a cyclically ordered list into two complementary intervals of that list, preserving noncrossing and circular order. Conversely split off the gaps of the block containing 1, then recurse on those gaps. The triangle inequality gives $\le m+1$ in general.
+
+For weights $d_{ij}$ maximize $\sum_i d_{i,\beta(i)}$. Let $D[l,r]$ optimize on the half-open interval $[l,r)$, with $D[l,l]=0$. Let $A[l,j]$ optimize the increasing chain in the block from $l$ to $j$, including the intervening gap partitions and leaving the closing edge open. With $A[l,l]=0$ the recurrences are
+
+$$\begin{aligned}
+A[l,j]&=\max_{l\le i<j}\big(A[l,i]+D[i+1,j]+d_{ij}\big)\qquad(j>l),\\
+D[l,r]&=\max_{l\le j<r}\big(A[l,j]+d_{jl}+D[j+1,r]\big)\qquad(r>l).
+\end{aligned}$$
+
+The first maximization chooses the member before $j$ and the second chooses the last member of the block containing $l$. Noncrossing makes the gaps independent. Processing $l$ downwards and $j$ upwards and saving the maximizing choices gives an optimizer in $O(m^3)$ operations and $O(m^2)$ storage.
+
+**Type A.** Use simple roots $e_i-e_{i+1}$ on $d+1$ axes. The reflections exchange adjacent axes. Their product in any order is a long cycle, since each of the tree edges joins two previously separate components and merges their two cycles. Label the axes in that cyclic order. In Euclidean coordinates let $u$ represent $\mu$ and let $v$ represent the linear functional $g$ by dot product. Then $gw\mu=\sum_i u_i v_{\beta(i)}$. Apply the disk recurrence with $m=d+1$ and $d_{ij}=u_i v_j$.
+
+**Type D.** Use the $d-1$ differences $e_i-e_{i+1}$ and the extra root $e_{d-1}+e_d$. The group consists of signed permutations with an even number of sign changes. An underlying permutation cycle is positive if its signs multiply to $+1$, negative otherwise. Each positive cycle contributes one fixed dimension. Carter's length formula gives $\ell(w)=d-\#\text{positive cycles}$. The Coxeter element $c$ is a negative cycle on $m=d-1$ axes and a negative singleton $f$. To see the cycle structure, rotate the reflection product by conjugation until the extra reflection is last. The preceding reflections form a long cycle on $d$ axes with the two final axes adjacent in that cycle, since $d$ is a leaf of the path of transpositions. The last signed transposition splits off a singleton, giving one negative sign in each cycle. Conjugation preserves the signed cycle types. [Carter's lemma](../papers/hubery-krause-1310.1907/main.tex#L698)
+
+Choose signed axes so that $c$ has underlying permutation $\gamma=(1\cdots m)$ fixing $f$ and negative signs exactly at $m,f$. Write $w(e_i)=s_i e_{\pi(i)}$. Delete $f$ from the cycles of $\pi$ to obtain $\beta$ on $m$ letters. Put $\delta=\beta^{-1}\gamma$ on those letters.
+
+* When $\pi$ fixes $f$, the underlying cycle counts of $w,w^{-1}c$ sum to $\#\beta+\#\delta+2$. The signs at $f$ for the two elements are opposite, and each element has an even number of negative cycles. The interval condition requires a total of $d$ positive cycles. It forces disk equality $\#\beta+\#\delta=m+1$ and exactly one negative outer cycle across the two elements.
+* Otherwise $\pi=\beta(i\ f)$, extending $\beta$ to fix $f$, and the complementary permutation is $(i\ f)\delta$. Thus $f$ is inserted in the cycles of $i$ on each side. The counts sum to $\#\beta+\#\delta$. The interval condition forces disk equality and every cycle positive.
+
+In the first case rotate the signed outer axes by a power of $c$ to put $m$ in the unique negative outer cycle. In the second put the insertion after $m$. There are $m$ choices of starting axis up to negating all axes. In either case, for each choice $s_f=\epsilon\in\{1,-1\}$ the signs must be $s_m=\epsilon$ and $s_i=1$ for $i<m$. These signs work by direct multiplication. In the fixed case the negative outer cycle is on the $w$ side for $\epsilon=-1$ and on the complementary side for $\epsilon=1$. In the inserted case both cycles involving $f$ are positive.
+
+For uniqueness, the bipartite incidence graph on the cycles of $\beta$ and $\delta$ with one edge $i$ joining the two cycles containing $i$ is connected since $\beta\delta=\gamma$ is transitive. Disk equality makes it a tree. The sign products on its vertices specify the products of incident edge signs, with $s_f$ and the signs of $c$ already known. Indeed the product for a cycle of $\pi^{-1}\gamma$ uses the $c$-signs and the $s_i$ on that same cycle, since its indices merely permute. The insertion adds $s_f$ only on the two affected cycles. Leaf elimination gives uniqueness.
+
+In Euclidean coordinates the rows $i<m$ in the disk recurrence have costs $u_i v_j$. If $f$ is fixed, the last row has costs $\epsilon u_m v_j$ and add the constant $\epsilon u_f v_f$. If $f$ is inserted, use $\epsilon u_f v_j$ and add $\epsilon u_m v_f$. Every resulting choice belongs to $[1,c]$ by the cycle counts. The $4m$ disk runs thus optimize over the whole interval.
+
+**Complexity and verification.** The Euclidean coordinates are obtained by solving for the simple-root pairings $r$ and $g^T$. Type A allows a common shift of the coordinates of either vector since the objective uses $1-w$. Successive differences suffice, and in type D the extra sum equation introduces at most a denominator two. After multiplying both vectors by two the disk calculation is integral. All scores are sums of at most $d+1$ products of coordinates bounded by twice the input absolute sums. Inverting the simple-root coordinates of $(1-w)\mu$ gives the minimizing vector. In type E one can enumerate the finite interval by starting at $c$ and left multiplying by reflections decreasing length by one. Such moves remain in the interval by conjugacy of reflections and the length triangle inequality, and every prefix can be reached by deleting its suffix through conjugated left reflections. The rank and group size are absolutely bounded. This proves the polynomial bit bound. $\square$
+
+The implementation returns the minimum and a realizing dimension vector. The checker tests all signed interval elements in four orientations at each of ranks four through six by taking each of their images of a vector with distinct positive coordinates as a maximizing objective. It also compares the interval algorithm with reflection descent through rank seven and checks the exceptional interval sizes $833,4160,25080$. [Optimizer](checks/p11_dynkin.py) · [Checker](checks/p11_dynkin_check.py)
+
+### Multiplicity hypothesis
 
 We write $m_{ij}$ for the number of arrows $i\to j$. The next test uses the following **multiplicity hypothesis** on the chosen presentation, where $[z]_+=\max(z,0)$.
 

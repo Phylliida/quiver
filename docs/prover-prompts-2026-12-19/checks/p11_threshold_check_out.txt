@@ -1,0 +1,8 @@
+  exceptional: (1, (0, 1, 1, 4, 2), 'G<0 for T <', 4)
+  exceptional: (1, (0, 1, 1, 9, 6), 'G<0 for T <', 9)
+  exceptional: (1, (0, 1, 1, 16, 12), 'G<0 for T <', 16)
+  exceptional: (2, (0, 1, 1, 8, 4), 'G<0 for T <', 8)
+  exceptional: (2, (0, 1, 1, 18, 12), 'G<0 for T <', 18)
+  exceptional: (2, (0, 1, 1, 4, 2, 2), 'two unit branches, w = qM')
+part 1 OK
+part 2: regular simples stay regular after adding arrows/vertices: 212 cases OK

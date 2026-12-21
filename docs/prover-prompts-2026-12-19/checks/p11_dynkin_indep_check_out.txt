@@ -1,0 +1,1 @@
+optimum() agrees with brute force on 24 random blocks OK
