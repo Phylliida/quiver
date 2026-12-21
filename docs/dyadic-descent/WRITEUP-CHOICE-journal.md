@@ -521,3 +521,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - n=8 connected check reproduced (needed runpy wrapper: -I drops the script dir). Recorded; committed.
 - TLPSURF3: necessity infrastructure DNec1–4 builds (no sorry); case analysis next. Committing as backup.
 - TLPSURF3 DONE: tlp_typeD_iff reviewed (hyps 3 ≤ n, IsDTri; test p_i−p_j ≤ mD = min{s : x ≤ Tˢy}, degrees mD + Δp on arrows; matches item 14); 15 axiom checks clean. Committed. No agents running. Remaining from Danielle's '1 and 2': affine A (M3).
+- launching TLPSURF4 (affine A) + TLP4 (two-index all ranks, polynomial rank-4 test) — both inside Danielle's '1 and 2' scope.
