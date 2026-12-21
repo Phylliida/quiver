@@ -383,6 +383,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    the minimum. Checker extended (`p11_mixed_check.py`, rerun: 22 cases, 102 cuts, 102 intervals, 34 admissible L/R
    splits, both expansions asserted exactly; end signs ++ 22, +− 6, −+ 6, −− 0). This is no evidence about the −− case:
    every example has a single outside index, so one of L, R is empty and the corresponding Ẑ equals Z_0 or Z_t ≥ 0.
+   *Two-sided example* (prover; checked by hand and `checks/p11_twosided_indep_check.py`): a ← b → c ← d with m arrows
+   b → a, one b → c, n arrows d → c (m, n ≥ 2), F = −x_a, G = −x_d, k = (m, 1, 1, n): exceptional and minimal (no smaller
+   exceptional two-sign vector, m, n = 2..4). Cuts ab, bc, dc give (a, b) = (1, m), (1, 1), (n, 1), patterns 1, 2, 1;
+   index 1 is forced into R (F(C_1) = −(m² − 1) < 0) with G(B_1) = G(S_a) = 0, and index 3 into L with F(C_3) = F(S_d) = 0,
+   so both hard cases occur at once. Still Ẑ_0 = e_b, Ẑ_t = e_c (++): both identities check by hand against
+   I_a = (1, m, 0, 0) and P_d = (0, 0, n, 1). Ambient realization pending.
    **Open:** the simultaneous negative case Ẑ_0 ≤ 0 and Ẑ_t ≤ 0 (needs nonempty L and R).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
