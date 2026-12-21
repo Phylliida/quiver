@@ -292,7 +292,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    with unit arrows 01, 02, 03, 13, 14, 23, B = μ₂μ₁, x = 1, y = 2: 2 initial classes with p_x > p_y, shortest stall
    avoiding x is (4, 0, 3) (brute force), `fixed_witness` returns None; in the contraction (0→4 once, 0⇒3 three
    times) the signs need r < l < u + r on (0, 4, 3), impossible with support ≤ 2, and k = (3, 3, 1) is exceptional
-   (Euler norm 1, scalar endomorphisms) with both signs strict.
+   (Euler norm 1, scalar endomorphisms) with both signs strict. *Support ≤ 2 test* (P11-REGULAR, "Testing supports of size at most two";
+   `checks/p11_support.py`, `support_witness`; proof read for structure): complete for exceptional solutions of
+   support ≤ 2 in H = ⊥X ∩ Y^⊥ via the Kronecker recurrence, plus initial compatible Hom paths. Checker
+   (`p11_support_check.py`, rerun, `p11_support_check_out.txt`): certifies exactly the 9 witnessed pairs and none of the
+   other open pairs at seed 132 (52); on the three-vertex example it returns no certificate (rerun in
+   `p11_three_vertex_out.txt`), so it is a sound partial test. *Unbounded support* (prover, argument read): on the path
+   0→1→…→m+3 with three extra arrows 0→m+3, X = S₁, Y = S_{m+2}, the unique solution in H is the interval K = [1, m],
+   with m support vertices in every section. So no bounded-support test can close the open case.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

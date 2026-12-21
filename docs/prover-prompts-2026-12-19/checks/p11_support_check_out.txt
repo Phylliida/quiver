@@ -1,0 +1,14 @@
+Kronecker tests 26244 plus two large-index cases
+seed 131 rank 4 depth 6 certified 0 without certificate 39
+input 21 pair (2, 4) word (1, 3) {'path': (4,), 'reason': 'two-sided perpendicular', 'K': (1, 3, 0), 'Z': (6, 1, 3, 2), 'a': 2, 'b': 1}
+input 29 pair (4, 1) word (0, 3) {'path': (1,), 'reason': 'two-sided perpendicular', 'K': (1, 16, 0), 'Z': (73, 1, 16, 3), 'a': 3, 'b': 8}
+input 34 pair (1, 3) word (0, 4, 0) {'path': (3,), 'reason': 'two-sided perpendicular', 'K': (2, 0, 1), 'Z': (2, 0, 2, 1), 'a': 1, 'b': 1}
+input 35 pair (1, 3) word (4, 2, 0, 4) {'path': (3,), 'reason': 'two-sided perpendicular', 'K': (0, 1, 0), 'Z': (2, 0, 1, 1), 'a': 1, 'b': 1}
+input 35 pair (1, 4) word (4, 2, 0, 4) {'path': (4, 3), 'reason': 'two-sided perpendicular', 'K': (0, 1, 0), 'Z': (2, 0, 1, 1), 'a': 1, 'b': 1}
+input 35 pair (3, 1) word () {'path': (1, 4, 3), 'reason': 'initial Hom path'}
+input 49 pair (1, 4) word (3,) {'path': (4,), 'reason': 'two-sided perpendicular', 'K': (3, 0, 1), 'Z': (3, 3, 0, 1), 'a': 1, 'b': 3}
+input 49 pair (4, 1) word (0, 2) {'path': (1,), 'reason': 'two-sided perpendicular', 'K': (0, 1, 0), 'Z': (2, 0, 3, 3), 'a': 1, 'b': 1}
+input 49 pair (4, 2) word (0,) {'path': (2,), 'reason': 'two-sided perpendicular', 'K': (0, 1, 0), 'Z': (1, 0, 2, 2), 'a': 1, 'b': 1}
+seed 132 rank 5 depth 5 certified 9 without certificate 52
+three-vertex counterexample (3, 3, 1) starts 2 shortest (4, 0, 3)
+OK

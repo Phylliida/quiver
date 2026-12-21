@@ -4,3 +4,4 @@ initial classes with p_x > p_y: 2
 shortest stall avoiding x (depth 6): (4, 0, 3)
 signs r < l < u + r: True  Euler norm: 1
 fixed_witness: {'verdict': None, 'reason': 'regular reachability', 'pairing': 2}
+support_witness (support <= 2 test): None

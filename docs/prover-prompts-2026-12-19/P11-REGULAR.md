@@ -566,6 +566,44 @@ The first row uses $[X]=e_3+2e_4$ and $[Y]=e_1+e_4$. In the second row $[X]=e_3$
 
 $$\begin{pmatrix}1&-b&0\\0&1&-a\\0&0&1\end{pmatrix}.$$
 
+### Testing supports of size at most two
+
+Fix the simple basis of the two-sided perpendicular constructed below. There is a polynomial bit algorithm for deciding whether the preceding proposition has a solution $K$ supported on at most two of those simples. This gives a sufficient test for a fixed-$X$ stall, including when preceded by a chain of compatible maps in the initial cluster. The support restriction matters already at ambient rank five. [Algorithm](checks/p11_support.py) · [Checks](checks/p11_support_check.py)
+
+**Choice of basis.** Take $W$ in the role of $Y$ in the two-comparison proposition. Thus $W$ is a regular summand of the initial cluster, Hom-orthogonal to $X$. First compute $\mathcal A={}^\perp X$ as above. In its signed exceptional sequence the term at $w$ still has class $[W]$ because $\chi(W,X)=0$. Move it to the end by left mutation. The remaining columns in their old relative order are
+
+$$v_j-\chi_{\mathcal A}(W,v_j)[W]\qquad(j\ne w),$$
+
+where $v_j$ are the signed projected classes. Terms already before $W$ have zero correction. These columns up to signs are a complete exceptional sequence in $\mathcal H={}^\perp X\cap W^\perp$. Apply the positive integer descent with height the dimension sum in $\mathcal A$. Exact inclusion makes the height positive on the desired simples. The proof and polynomial bounds in the presentation algorithm apply again. Write $S$ for the resulting matrix of columns in $\mathcal A$, $E_0$ for the latter's Euler matrix, and set
+
+$$E_1=S^T E_0 S,\qquad F=fS,\qquad G=(S^TE_0[W])^T.$$
+
+The desired conditions on a dimension column $k$ are $Fk<0$ and $Gk<0$. When they hold the negative target in $\mathcal A$ is $[Z]=Sk+a[W]$ with $a=-Gk$. In fact $Z$ is the universal extension of $K$ by $W^a$ in the exceptional pair $(K,W)$. It gives the step $W\to Z$, with $f(Z)=Fk<0$.
+
+**Two vertices.** Test every unit vector first. Extension by zero from an induced subquiver preserves Hom and the Euler form, hence also Ext dimensions. For two distinct vertices with $m$ arrows between them we can therefore work entirely on that pair. If $m=0$ only simples are exceptional. For $m=1$ the only additional possibility is $(1,1)$. For $m\ge2$ define
+
+$$u_0=0,\quad u_1=1,\quad u_{r+1}=m u_r-u_{r-1}.$$
+
+The exceptional classes supported on both vertices are precisely $(u_r,u_{r+1})$ and the reversed pairs for $r\ge1$. Indeed the Euler norm condition for $0<x\le y$ is $x^2+y^2-mxy=1$. For $m=1$ this gives $x=y=1$. For $m\ge2$ we have $0\le mx-y=(x^2-1)/y<x$, so descent gives the list. To realize the list, given $m$ maps $V\to U$ of dimensions $y\to x$ with scalar endomorphisms and $y>0$, the combined map $V^m\to U$ is onto since a complementary subspace of the image would split off at the sink. Its kernel with the $m$ projections to $V$ has dimensions $(my-x,y)$ and the same endomorphism algebra. An endomorphism of $V$ acts on $V^m$, and preserving the kernel is exactly the condition for descending to $U$. This starts with $(y,x)=(1,0)$ and preserves Euler norm one. Duality gives the other ordering. The Euler formula proves rigidity.
+
+For a given ordering write $(a,b)$ for each of the two restricted rows. For $m=2$ test $(a+b)r+b<0$ for both rows. It suffices to try the first integer $r\ge1$ satisfying all the decreasing inequalities, since the other rows are nondecreasing. For $m\ge3$ put $\lambda=(m+\sqrt{m^2-4})/2>2$. Then
+
+$$(\lambda-\lambda^{-1})(a u_r+b u_{r+1})=\lambda^r(a+b\lambda)-\lambda^{-r}(a+b\lambda^{-1}).$$
+
+A zero row precludes strictness. Otherwise let $C$ be the largest absolute entry of the two rows. Since $\lambda$ is irrational, $(a+b\lambda)(a+b\lambda^{-1})=a^2+mab+b^2$ is a nonzero integer. Hence $|a+b\lambda|\ge1/(2C)$ and $|a+b\lambda^{-1}|\le2C$. Once $2^r>2C$, each row has its eventual sign. Testing through $r=\operatorname{bitlength}(C)+2$ is sufficient, with $O(r\log(m+1))$ bits per term. The whole test is polynomial in the input bit length.
+
+**Initial paths.** From $Y$ follow all nonzero Hom maps between initial regular summands. A path reaching $X$ already forces the comparison. Otherwise every reached summand $W$ has $\operatorname{Hom}(W,X)=0$ and therefore belongs to $\mathcal A$. All such paths are compatible steps there. At each reached $W$ with $f(W)=0$ run the two-vertex test. Adding the resulting $W\to Z$ step proves the fixed-variable comparison by rank reduction. This needs at most $n$ choices of $W$. A failed search leaves longer paths and larger supports open.
+
+For the 100 ordered pairs left open by `fixed_witness` on the two seeded samples, the algorithm certifies all nine cases in the table above. In input 35, pair $(1,4)$, the initial path is $4\to3$ in the direction of maps and the test continues with $K=(0,1,0)$. Pair $(3,1)$ already has the initial path $1\to4\to3$. The other 39 rank-four and 52 rank-five pairs give no certificate and survived the respective searches through lengths six and five. The agreement here is with those finite searches.
+
+**A three-vertex counterexample.** Take the acyclic root with unit arrows $01,02,03,13,14,23$, mutate $1,2$ and fix $X=S_1$, $Y=S_2$. The two simples are regular. For example the Coxeter polynomial is $z^5-3z^4-10z^3-10z^2-3z+1$. For $P=\Phi$ and $P=\Phi^{-1}$, direct multiplication gives $v_j=P^je_i\ge0$ for $0\le j\le4$, $i=1,2$, with $v_4\ge v_3\ge v_0,v_1,v_2$. Thus the recurrence $v_{j+5}=3v_{j+4}+10v_{j+3}+10v_{j+2}+3v_{j+1}-v_j$ preserves nonnegativity. The symmetrized form is indefinite, as its value on the all-ones vector is negative.
+
+Contracting the two simples as in the rank test below gives one arrow $0\to4$ and three arrows $0\to3$. In the order $(0,4,3)$ write $k=(l,u,r)$. The two rows $F=(1,-1,-1)$ and $G=(-1,0,1)$ require
+
+$$r<l<u+r.$$
+
+These force $l,u>0$. Setting $r=0$ would require $u>l>0$ on the single arrow, impossible for an exceptional object. At $(3,3,1)$ use the identity on $0\to4$ and the three coordinate projections on $0\to3$. The endomorphisms are scalar and the Euler norm is one. Thus three vertices are necessary and sufficient in this basis. The computed presentation returns exactly the same $E_1,F,G$. The two initial classes with $p_1>p_2$ both stall on $(4,0,3)$, which is shortest. [Direct enumeration](checks/p11_three_vertex_check.py)
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
@@ -577,6 +615,24 @@ The interior simples are regular in each of these two wild quivers. To see this 
 $$y_m=3x_0+x_{m-1}-x_m,\qquad y_i=3x_0+x_{i-1}-x_m\quad(1\le i<m),\qquad y_0=12x_0+3x_{m-1}-4x_m.$$
 
 The cone $x\ge0$, $x_0\ge x_m$ contains all interior unit vectors and is forward invariant, since $y_0-y_m=9x_0+2x_{m-1}-3x_m\ge0$. Reversing the numbering conjugates $\Phi$ to its inverse, giving nonnegativity for negative powers too. This proves regularity. Thus already in a rank-three perpendicular category every translate of every indecomposable projective or injective misses the unique solution.
+
+### The necessary support can be arbitrarily large
+
+**Proposition.** For every $m\ge1$ there are compatible Hom-orthogonal regular variables with a unique exceptional solution of the two strict inequalities. The solution uses at least $m$ perpendicular simples in every ambient hereditary section obtained by source and sink changes.
+
+**Proof.** Take the directed unit path $0\to1\to\cdots\to m+3$ with three additional arrows $0\to m+3$. Use $X=S_1$ and $Y=S_{m+2}$, obtained together by mutating their two nonadjacent labels in the acyclic seed. The cone calculation for the interior simples above applies to every path length, since the displayed coordinate formulas use only the end vertices and the immediate predecessor of each interior vertex. Thus all interior simples are regular. The all-ones vector has negative Euler norm, giving wild type.
+
+In $\mathcal H={}^\perp X\cap Y^\perp$ the two maps on $0\to1$ and $m+2\to m+3$ are invertible as before. Contract them and renumber the remaining vertices in order. The quiver is now the path $0\to\cdots\to m+1$ with three additional arrows $0\to m+1$. The strict signs are
+
+$$k_1>k_0,\qquad k_m>k_{m+1}.$$
+
+Forget the three additional arrows of a putative exceptional solution $K$. Its path restriction is rigid: projection of the surjective change-of-basis differential onto the retained arrow blocks gives exactly the differential for the restriction. Decompose the restricted representation into intervals by the type A classification. An interval here has one-dimensional spaces on its consecutive vertices, identities between them and zeros elsewhere. The two strict inequalities require an interval starting at $1$ and an interval ending at $m$. If every interval met an end vertex, these would have to be $[1,m+1]$ and $[0,m]$. But in the path Euler form
+
+$$\chi([0,m],[1,m+1])=m-(m+1)=-1,$$
+
+contradicting rigidity. An interval avoiding both ends therefore occurs. It splits off as a summand of the full representation since the forgotten arrows use only the two ends. Indecomposability and the inequalities now force $K=[1,m]$. Conversely this interval has scalar endomorphisms, Euler norm one and both strict signs. Its support has size $m$.
+
+For the assertion about sections, both strict inequalities give nonzero maps $\tau^{-1}Y\to K$ and $K\to\tau X$ by duality in the ambient category. Separation forces $K$ to be regular. This reasoning holds in each section. Source and sink changes transport regulars to regular modules in both directions and preserve the pairings, the two perpendicular conditions and exceptionality. Thus every solution transports back to the unique interval just found. Its filtration by the $m$ ambient simples $S_2,\ldots,S_{m+1}$ stays a filtration in the new perpendicular category. Indeed all the factors and the interval submodules are regular, the latter by extension closure or by the two cones for nonnegative vectors supported in the interior. Their exact sequences transport to triangles of modules, hence to short exact sequences. The $m$ factor classes stay linearly independent in the ambient lattice. Their nonnegative simple coordinates in the new perpendicular category sum to the coordinates of the solution. Its support must therefore have size at least $m$. $\square$
 
 ### Endpoints two translates apart
 

@@ -23,3 +23,5 @@ if __name__ == '__main__':
     l, u, r = 3, 3, 1
     print('signs r < l < u + r:', r < l < u + r, ' Euler norm:', l*l + u*u + r*r - l*u - 3*l*r)
     rep = fixed_witness(B, x, y); print('fixed_witness:', {k: rep[k] for k in rep if k in ('verdict', 'reason', 'pairing')})
+    from p11_support import support_witness
+    print('support_witness (support <= 2 test):', support_witness(B, x, y))
