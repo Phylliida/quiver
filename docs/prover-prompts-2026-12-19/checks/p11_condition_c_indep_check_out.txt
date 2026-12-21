@@ -1,0 +1,8 @@
+UNRESOLVED: decide True, no witness up to 6 m = [[0, 1, 0, 4], [0, 0, 0, 1], [0, 0, 0, 1], [0, 0, 0, 0]] F = [2, 1, 1, -1] G = [0, 0, -1, 0]
+UNRESOLVED: decide True, no witness up to 6 m = [[0, 0, 0, 3], [0, 0, 2, 1], [0, 0, 0, 7], [0, 0, 0, 0]] F = [1, 0, 2, -2] G = [0, -1, -1, 1]
+UNRESOLVED: decide True, no witness up to 6 m = [[0, 0, 0, 3], [0, 0, 2, 0], [0, 0, 0, 1], [0, 0, 0, 0]] F = [2, 0, 1, -1] G = [0, -1, 1, 0]
+300 instances: YES agreed 249, NO agreed (bounded) 48, refutations 0, unresolved YES 3
+dispatch cases visited: {'both active': 1, 'common negative': 177, 'common positive': 6, 'deletion test': 55, 'dual': 2, 'empty negative set': 55, 'exhausted one-sign tests': 10, 'no extra input at sink': 1, 'one active': 1, 'one overlap direction': 1, 'prescribed bypass': 4, 'reflect sink': 2, 'two overlap directions': 47}
+resolution of unresolved YES: (4, 0, 1, 16) norm 1 End 1 F -7 G -1
+resolution of unresolved YES: (0, 9, 1, 7) norm 1 End 1 F -12 G -3
+resolution of unresolved YES: (3, 2, 1, 9) norm 1 End 1 F -2 G -1
