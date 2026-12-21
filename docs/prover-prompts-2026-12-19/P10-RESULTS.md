@@ -577,6 +577,19 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (inherited G: m_ij ≥ [−G_i]₊[G_j]₊), 203 YES with valid exceptional witnesses, 197 NO uncontradicted by brute
    force, plus a deep pass of 260 NO answers (174 cyclic with G(u) > 0) uncontradicted up to entries 7. So the
    fixed-exterior test is polynomial for every block configuration, cyclic collapses included.
+   *Absorbing neutral regions and reflecting two endpoints* (P11-REGULAR, same title; proof read and checked by
+   hand): (i) absorption: any union R of neutral regions whose only outside neighbours lie on the exterior can be
+   added to the exterior at the level of existence (collapse, mark-dimension-one solution, restriction to R ∪ {u} is
+   rigid with every summand meeting u, hence exceptional; F unchanged); (ii) normalization from "Structure on one
+   side": if each row support has an inactive vertex for its own row, F has a single negative vertex u with
+   F_u = −1 and F_i = m_iu on its positive support, dually G at v; (iii) two reflections: if u is a sink, v a source
+   and u, v are nonadjacent, reflecting at both gives F = k′_u − Σ_{i∈C_u} m_iu k′_i and G = k′_v − Σ_{j∈C_v} m_vj k′_j
+   (C_u = in-neighbours of u off supp F, C_v = out-neighbours of v off supp G), so a connected component of the
+   quiver minus {u, v} meeting both C_u and C_v gives a solution (sincere exceptional there, reflected back), and
+   this component test is exact for solutions with k′_u = k′_v = 0. Hand example: a → u, n → u, v → b, v → n with
+   F = k_a − k_u, G = k_b − k_v; component {n} gives the solution (u, n, v) = (1, 1, 1) on the path v → n → u.
+   Open within (a): solutions with k′_u > 0 or k′_v > 0 (paths through the reflected vertices), mixed orientations
+   (u not a sink or v not a source).
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,

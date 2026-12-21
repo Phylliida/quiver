@@ -1723,6 +1723,24 @@ $$p=\sum_{i\in A\setminus\{u\}} F_i k_i,\qquad q=\sum_{j\in D\setminus\{v\}}G_j 
 
 The strict signs say $k_u>p$ and $k_v>q$. The incoming dimension sum at $u$ equals $p$. The combined outgoing map at $u$ must be injective. Otherwise a nonzero functional annihilating the incoming images, followed by a nonzero vector in the outgoing kernel, gives a nonzero endomorphism supported just at $u$. This contradicts the scalar endomorphism property since $k_v>0$. Dually the combined incoming map at $v$ must be surjective. Their arrows are disjoint because $u\to v$ is absent. They therefore contribute at least $k_u^2+k_v^2$ to $\sum_{i\to j}k_i k_j$, with arrows counted individually. The internal arrows already listed contribute $p k_u+q k_v$, which is at least $p^2+q^2\ge\sum_{i\ne u,v}k_i^2$ by the positive integral weights. This gives Euler norm at most zero, contradicting exceptionality. $\square$
 
+### Absorbing neutral regions and reflecting two endpoints
+
+Call a connected component of the full subquiver on $\{i:F_i=G_i=0\}$ a neutral region. Suppose an exceptional solution restricts on a given exterior to copies of an exceptional $V$ with $F(V)<0$, and $F$ vanishes off the exterior. Let $R$ be a union of neutral regions off the exterior whose only neighbors outside $R$ are on the exterior. Then some solution restricts on the enlarged exterior to a single exceptional object.
+
+Indeed collapse $V$ to a mark and restrict to the acyclic support of the given solution. Apply the marked-set lemma to $G$ there, obtaining a solution with mark dimension one. Restrict it to $R$ and the mark, taking zero on any deleted vertices. This restriction is rigid. Any summand missing the mark would split off globally because there are no other attachments. Hence the restriction is indecomposable and exceptional. The full exact extension-closed embedding undoing the collapse preserves exceptionality on the enlarged exterior and the signs globally. This proves simultaneous absorption for all such regions. The argument preserves existence starting with a prescribed isotypic restriction. [Collapse](#collapsing-a-prescribed-boundary-category) · [Marked sets](#marked-sets-and-larger-separators)
+
+**Two reflections.** Suppose the row supports are disjoint, each row has a negative entry and (C) holds within each support. Suppose also that each support, considered alone, contains an inactive vertex for its own row. By the preceding structure theorem on the support of $F$, the sole negative vertex $u$ has coefficient $-1$, and the other coefficients there equal the respective arrow counts $m_{iu}$. Indeed an inactive vertex $r$ has $F_r>0$ and the projective estimate gives $1\ge\sum_{F_i<0} F_i^2$. The first rank-two root on each other vertex and $u$ then forces equality of each arrow count with the corresponding coefficient, as proved above. Dually $G$ has sole negative vertex $v$ of coefficient $-1$ and $G_j=m_{vj}$ on its positive support.
+
+Assume $u$ is a sink, $v$ a source and the two are nonadjacent. The following sufficient test permits neutral regions. Remove $u,v$ and check whether some connected component meets both sets
+
+$$C_u=\{i\notin\operatorname{supp} F:m_{iu}>0\},\qquad C_v=\{j\notin\operatorname{supp} G:m_{vj}>0\}.$$
+
+Indeed the two reflections commute. A solution meets both $u,v$ and neither reflection encounters its annihilated simple. In the reflected dimension vector the two values are
+
+$$k'_u-\sum_{i\in C_u}m_{iu}k'_i,\qquad k'_v-\sum_{j\in C_v}m_{vj}k'_j.$$
+
+Sufficiency follows by taking a sincere exceptional on the indicated component, extending by zero and reflecting back. Both reflected coordinates begin at zero and both weighted sums are positive. The reflections preserve exceptionality. In particular a neutral region meeting both sets suffices. The component test is exact for solutions with $k'_u=k'_v=0$, since their connected support must meet both sets.
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
