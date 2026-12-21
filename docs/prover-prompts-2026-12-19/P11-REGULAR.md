@@ -82,6 +82,74 @@ Consequently the suffix succeeds precisely when $(i,j)\notin S$. For a missing p
 
 [Exact check at $k=1,2$](checks/p11_prefix.py)
 
+## Directed reachability in the mixed regular case
+
+**Theorem.** Let $G$ be a DAG on $m\ge1$ vertices in topological order. There is a connected wild mutation-acyclic input on $3m+7$ labels, with binary heights taking both values on regular labels and value one on the transjective labels, with the following properties.
+
+* For each $S\subseteq E(G)$ a prefix of length $m+4|E(G)|$ reaches the same labelled matrix. Its possible endpoint classes are in bijection with the binary vectors satisfying $x_i\le x_j$ for all $ij\in S$. Each such class is LP.
+* Given $i,j$, an eight-letter suffix stalls from every lift if $j$ is reachable from $i$ in $(V(G),S)$, including reachability in zero steps. Otherwise some lift ends LP.
+
+In particular a complete bipartite DAG with both parts of size $k$ gives $2^{k^2}$ distinguishable summaries already on $6k+7$ labels. This proves the quadratic bound within the mixed regular case of the specified-word problem.
+
+### The acyclic root and the reference
+
+Use an inside set $I$ consisting of $a,h,H,Z,K$ and triples $b_i,c_i,d_i$ for $1\le i\le m$. Use two outside vertices $r,s$. Take the acyclic root $Q$ with the following unit arrows, together with $r\to s$ of weight three.
+
+$$
+ r\to a,\qquad a\to H\to s,\qquad
+ a\to b_i\to c_i\to d_i\to h,\qquad
+ d_i\to b_j\quad(ij\in E(G)),\qquad h\to Z\to K\to s.
+$$
+
+The weight-three edge gives wild type. Our input $B$ is obtained by sweeping $I$ once in the topological order $a,(b_i,c_i,d_i)_{i=1}^m,h,H,Z,K$, then mutating $Z$ once more. Write $t_i$ for the number of paths from $r$ to $b_i$ and $t=\sum_i t_i$. Thus $t_i=1+\sum_{j\to i} t_j$. Within $I$ the sweep restores the arrows, and the extra mutation replaces $h\to Z\to K$ by $h\to K\to Z\to h$. The outside arrows are
+
+$$
+ r\to a\ (t),\quad r\to d_i\ \left(t-t_i+\sum_{i\to j}t_j\right),\quad H\to r\ (1),\quad K\to r\ (t),\quad
+ s\to H,\quad s\to K,\quad r\to s\ (4+t),
+$$
+
+omitting weights zero. To check this, each swept vertex is a source inside $I$ at its turn. Its incoming weight from $r$ then counts the paths to it by the path recursion. Its final row entry **from** $r$ is minus that count plus the sum of the counts at its original inside successors. The original sinks $H,K$ in $I$ contribute their counts to $r\to s$ and reverse their incidences with $s$. Vertex $Z$ has zero outside incidence at the extra mutation. The displayed weights have $O(m)$ bits.
+
+All of $I$ is regular at $B$, and $r,s$ are transjective. Let $E$ be the Euler matrix of $Q$ and $E_I$ its inside restriction. During the sweep the c-column being fired is the corresponding column of $E_I^{-1}$ extended by zero, by the path recursion. It is positive. The signed updates on $I$ give the final block $-E_I^{-1}E_I^T$ by negating each column and adding the later contributions from its original successors. No step adds to column $r$, and steps $H,K$ add to column $s$. Thus with $f=e_H+e_K$ the c-matrix after the sweep in block order $I,r,s$ is
+
+$$C=\begin{pmatrix}-E_I^{-1}E_I^T&0&E_I^{-1}f\\0&1&0\\0&0&1\end{pmatrix}.$$
+
+The top block row of $EC$ is $(-E_I^T,0,0)$, so the inside columns of $D=(EC)^{-T}$ are $-E_I^{-1}$ extended by zero. Hence the inside summands are the injectives of the inside quiver, extended by zero. At the extra mutation the column at $Z$ is $e_K$ since $K$ has only predecessor $Z$ in $I$. The only outgoing neighbor of $Z$ is $K$. Thus the new summand class is the difference of the injective columns at $K$ and $Z$, namely $e_K$. The outside variables are the original shifted projectives. [Dual formula](P11-HEIGHTS.md#the-seed-used-as-reference)
+
+To verify regularity for all these modules, put $y=-E^{-1}E^Tx$. The cone $x\ge0,\ x_r\ge x_s$ is forward invariant. Indeed $y_s=3x_r+x_H+x_K-x_s\ge 2x_r+x_H+x_K$. At each $v\in I$, work backwards in the topological order. Some successor has new coordinate at least $x_v$, so $y_v\ge\sum_{u\to v}x_u$ by $Ey=-E^Tx$. This starts at the sinks of $I$ by the formula for $y_s$. Finally $y_r\ge3y_s-x_r\ge y_s$. The inverse calculation uses the reversed quiver, which still has a source and sink joined by three arrows, with every inside vertex on a path between them. Both starting cones contain every nonnegative vector supported on $I$. All its translates stay nonnegative in both directions, excluding preprojective and preinjective modules.
+
+The reference $g$ lists $I$ before $r,s$, in the above topological order on $I$ with $K,Z$ interchanged. Indeed a mixed edge places the regular variable first. The outside projectives give the comparison $r$ before $s$ by the nonzero maps $P_s\to P_r$. On $I$, the section order from $Q$ and the preprojective reference agree by the section formula. The inside Gram matrix after the sweep is $E_I$, by the Coxeter isometry. The extra plus at $Z$ cuts just $Z\to h$ there. [Sections](P11-TRANSJECTIVE.md#sections-and-the-two-reference-orders)
+
+Take the order
+
+$$ H,r,s,a,(b_i,c_i,d_i)_{i=1}^m,h,K,Z.$$
+
+Relative to $g$ it has height one exactly at $H,r,s$. Its cuts are $a\to H, Z\to h, K\to r,s\to H$. These have no consecutive pair.
+
+### Blocks and queries
+
+Mutate all $c_i$ in increasing order, independently with bits $x_i$. Denote the resulting matrix by $M$. At each triple the changed arrows and degrees are
+
+$$ b_i\xrightarrow{(0)}d_i\xrightarrow{(x_i)}c_i\xrightarrow{(1-x_i)} b_i.$$
+
+All assignments occur and give LP classes. For each $ij\in E(G)$ in any fixed enumeration, use $d_i,b_j,b_j,d_i$ if $ij\in S$, otherwise four copies of $d_i$. The first bit $v$ of a selected block must satisfy $v\ge x_i$, since $d_i\to c_i$ has degree $x_i$ and the other incident arrows are forward. At $b_j$ the outgoing arrow to $d_i$ has degree $v$ and the incoming one from $c_j$ degree $1-x_j$. All other incidences there are forward, including any new arrows from $b_i$ and $r$. Thus $v\le x_j$ is necessary and sufficient at this step. Retrace the two moves. Every possible return again gives exactly the original class by the uncut path $b_i\to d_i\to b_j\to d_j$ and the same height argument as before. It applies to padding as well. This proves the first assertion.
+
+Append $a,b_i,b_i,a,d_j,h,h,d_j$. The cut $a\to H$ forces minus, making $b_i\to a$ cut, so the second step requires $x_i=1$. This suffices since the other incoming arrows at $b_i$ are forward. After the first four moves the degrees at $d_j\to c_j,d_j\to h,Z\to h$ are unchanged, as their endpoints were untouched. A minus at $d_j$ would leave consecutive cuts $Z\to h\to d_j$. Thus the next two steps require $x_j=0$. With that value a retracing first half followed by plus at $d_j$ allows plus at $h$, as each outgoing arrow there is forward. Retracing again gives an LP endpoint. There is an assignment with $x_i=1,x_j=0$ precisely when $j$ is unreachable from $i$, by taking the indicator of the set reachable from $i$. $\square$
+
+### Arbitrarily many changes of time direction
+
+Use the chain $1\to2\to\cdots\to m$, select every edge, and query $(1,m)$, for $m\ge 2$. Use only the incidence arcs of the occurrence graph, which suffice for a stall. Tag each arc of a witnessing path by any time when its comparison is present. Every path from an initial high to an initial low regular occurrence must contain, in order, the times immediately after the second letters of the blocks for
+
+$$ (1,2),(2,3),\ldots,(m-1,m).$$
+
+This holds for any permutation of the blocks. Alternating early and late positions therefore forces arbitrarily many changes between increasing and decreasing time along the path.
+
+**Proof.** For each $q=1,\ldots,m-1$ take the setup bits $x_i=[i\le q]$. Within block $ij$ take bits $x_i,x_j,1-x_j,1-x_i$. Use the same retracing query bits $1,1,0,0,0,0,1,1$ for every $q$. Use the height update $p'_k=p_k+s-s_g$ even at an illegal step. Outside block $(q,q+1)$ all the specified signs are legal. Within that block the first sign is legal. Only at the time immediately after the second letter can the heights violate an incidence comparison. Indeed each opposite-bit reversal restores the earlier heights, since the reference bit of the inverse step is opposite (the same seed returns on backtracking). Thus the third letter already recovers the state after the first. This calculation uses formal heights at the exceptional time and requires no legal move out of that state.
+
+For any occurrence, its assigned height is weakly increasing as a function of $q$. At each setup or first use of a label in a block one adds a weakly increasing bit minus a fixed reference bit. Opposite-bit reversals restore the old value. The query bits are constant. Give the occurrence the least index $q$ at which its height is at least one, using $m$ if it never is. On an arc whose index increases from $u$ to $v$, the height inequality fails for every $u\le q<v$. Hence $v=u+1$ and this arc can be present only at the specified time of block $(u,u+1)$. Initial high and low occurrences have indices $1$ and $m$. The path must make every indicated increase in order. $\square$
+
+[Instance checks](checks/p11_dag.py)
+
 ## Keeping one regular variable fixed
 
 Fix distinct regular variables $X,Y$ in a cluster. Consider the comparison $p_X\le p_Y$ by itself, with the initial heights at the other labels free. We first ask when some word avoiding $X$ admits no proper lift from **any** initial class with $p_X>p_Y$. At the final cluster of this question the only requirement is that the last requested move was legal. Call such a word a **stall witness**. The distinction from an LP endpoint matters when the last matrix has a blocked direction which the word has yet to request.

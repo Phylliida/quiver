@@ -225,7 +225,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (`checks/p11_prefix.py`, run under python -I, output `p11_prefix_out.txt`): k = 1 (n = 10, 2 prefixes, 2
    queries) and k = 2 (n = 18, 16 prefixes, 64 queries) OK; at k = 2 one representative per legal sign suffices
    because the successor class does not depend on it (Lean `mutPlus_lwEquiv`/`mutMinus_lwEquiv`), and the
-   constraint-based representative exists whenever a legal one does. Occurrence
+   constraint-based representative exists whenever a legal one does. *Within the mixed regular case* (P11-REGULAR,
+   "Directed reachability in the mixed regular case"; proof read): for every DAG G on m vertices a connected wild
+   mutation-acyclic input on 3m + 7 labels (all 3m + 5 inside labels regular, r, s transjective, binary heights)
+   realizes every reachability relation of a subgraph S ⊆ E(G) by prefixes to one common matrix and 8-letter
+   queries; K_{k,k} gives 2^(k²) summaries on 6k + 7 labels, so the Ω(n²) bound holds inside the open (mixed regular)
+   case. Also: witnessing paths can be forced to change time direction arbitrarily often (chain graphs). Instance check
+   (`checks/p11_dag.py`, python -I, output `p11_dag_out.txt`): m = 2 (n = 13, 11 regular, 8 queries, 5 stalls) and
+   m = 3 (n = 16, 14 regular, 72 queries, 37 stalls, 7 distinct reachability signatures), one common matrix, OK.
+   Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
    the rerun with the eliminating `word_test` reproduces both counts (`p11_regular_n4_elim.txt`,

@@ -1,0 +1,2 @@
+m=2 n=13 regular=11 prefixes=2 matrices=1 signatures=2 queries=8 stalls=5 OK
+m=3 n=16 regular=14 prefixes=8 matrices=1 signatures=7 queries=72 stalls=37 OK
