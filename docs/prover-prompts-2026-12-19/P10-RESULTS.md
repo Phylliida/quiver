@@ -458,8 +458,25 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    sincere and regular (R = (0,1,2,0,0,0), L = (0,0,0,1,0,2) regular, by the factor-3 recurrence from the
    characteristic polynomial z^d − 5z^{d−1} + 4Σ_{i=2}^{d−2} z^i − 5z + 1; polynomial and growth table rechecked in
    ranks 6 and 8, `checks/p11_sincere_regular_check.py`), so no full-subquiver transjective search finds it.
-   **Open:** sincere regular solutions sandwiched between L_reg and R_reg (the prover is looking for a selection rule
-   for one solution); neutral vertices; pairs (F, G) not separated by a cut outside the transjective test.
+   *Cut-vertex test* (P11-REGULAR, "Gluing at a cut vertex"; proof read, every step checked by hand, the two Ringel
+   facts (B ↪ K^N; (B, K) exceptional pair) rederived independently since Ringel's paper is not in docs/papers):
+   (i) **dimension-one lemma**: for any functional f and vertex v, if some f-negative exceptional meets v, one has
+   dim at v equal to 1 (minimise r = dim K_v, then total; in each Schofield sequence the negative factor misses v and
+   the extreme class [U] + m[V] (resp. m[U] + [V]) stays negative since b/a ≤ m (resp. a/b ≤ m), forcing a = 1
+   (resp. b = 1) and v-dimension r; every Bongartz-complement summand lies in the integral span of a Schofield pair
+   (rank-two closure of (B, K)); the projective case uses the other projectives; unimodularity of the tilting basis
+   then forces r = 1). (ii) **criterion**: for a partition A ∪ {v} ∪ D with no arrows A–D and G|_A = F|_D = 0 (any
+   values at v), a solution exists iff A ∪ {v} has an F-negative exceptional meeting v and D ∪ {v} a G-negative one;
+   both are one-sign tests (polynomial); on success, glue dimension-one witnesses along v (End = scalars,
+   χ(K, K) = 1 + 1 − 1). Gluing for general vertex dimensions: 0 → End K → End U ⊕ End V → Hom(U_v, V_v) → Ext¹(K, K)
+   → Ext¹(U, U) ⊕ Ext¹(V, V) → 0. Examples: the rank-five glued example (identify 0 and 4 of the six-vertex core;
+   F and G overlap at 0; R, L regular in ranks 5 and 7; unique minimum (1,4,2,4,2) up to entries ≤ 5,
+   `checks/p11_glued_check.py`) is exactly this gluing; the cut-vertex dimension in a minimum is unbounded
+   (z → a → b ⇒^m c → d, F = −k_z, G = −k_d, unique minimum (1,1,1,m,m) for m = 2..5, `checks/p11_cutdim_check.py`;
+   uniqueness proof read for structure), but a dimension-one witness (m,m,m,1) exists; random test of the
+   dimension-one lemma, 40 instances, no counterexample (`checks/p11_dimone_witness_check.py`, one bound artefact).
+   **Open:** F and G overlapping across separators of size ≥ 2 with only regular solutions (not caught by the
+   transjective, bridge, several-crossing, cut-vertex or wing tests); neutral vertices.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

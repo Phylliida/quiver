@@ -1,0 +1,5 @@
+m 2 minimum total 7 minimisers [(1, 1, 1, 2, 2)]
+m 3 minimum total 9 minimisers [(1, 1, 1, 3, 3)]
+m 4 minimum total 11 minimisers [(1, 1, 1, 4, 4)]
+m 5 minimum total 13 minimisers [(1, 1, 1, 5, 5)]
+OK
