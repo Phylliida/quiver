@@ -238,6 +238,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    exceptional Z with χ(X, Z) < 0; shortest distance + 1 = shortest comparison length in G_X (last module M ↦
    ker(M → X^b), back by universal extension). Example (`checks/p11_perp_example_check.py`): Y, C, B, Z = A − X =
    (3,0,0,6,1) have χ(X, −) = 1, 1, 0, −1, χ(−, X) = 0 and Euler norm 1.
+   *Target module and tests in ⊥X* (P11-REGULAR, "Representing the target in the perpendicular category" and the three
+   following subsections; proof read): with K = ker(τX → X^h) and the universal extension 0 → X^e → R → K → 0
+   (e = dim Ext¹(τX, X)), R ∈ ⊥X and max(0, −f(U)) = dim Hom(U, R) for exceptional U ∈ ⊥X (any h, e). For Y
+   transjective in a representation-infinite component of ⊥X (rank d), only the first d + 1 slices from Y need to be
+   tested (complete). For Y regular in a wild component, with L = lim ρ⁻ᵏ f(Ψ⁻ᵏ y) = P(ρ)/D′(ρ) (polynomial-time sign):
+   L ≥ 0 ⇒ no stall witness; L < 0 ⇒ a witness exists if some reachable regular exceptional W has Hom(W, σ²W) = 0
+   (AR sequences through W are rigid). **Gap:** L < 0 with no such W is undecided. Also needed for an algorithm: a
+   hereditary quiver presentation of ⊥X (Schofield; not spelled out).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

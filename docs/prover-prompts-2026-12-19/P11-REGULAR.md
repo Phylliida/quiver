@@ -192,6 +192,96 @@ The module $M$ is exceptional and compatible with $X$ by universality and $Z\in\
 
 Consequently the smaller-category search may stop as soon as it reaches an exceptional $W$ in this two-sided perpendicular for which the two-comparison proposition below succeeds with endpoints $X,W$. Indeed the last step $W\to Z$ produces $W\to M\to X$ in a common cluster, and conversely any such two maps give the negative target by the kernel construction. Every earlier step is between nonnegative values of $f$. If $f(Y)>0$, a shortest comparison path from $X$ to $Y$ in $G_X$ has at least three arcs whenever it exists.
 
+### Representing the target in the perpendicular category
+
+Let $\tau$ denote translation in the original hereditary category. Write $T=\tau X$, $h=\dim\operatorname{Hom}(T,X)$, $e=\dim\operatorname{Ext}^1(T,X)$. Take the map $T\to X^h$ given by a basis of the Hom space and write $K,I,J$ for its kernel, image and cokernel. This construction allows arbitrary $h$ and $e$.
+
+The injection $I\hookrightarrow X^h$ gives $\operatorname{Ext}^1(I,X)=0$ by rigidity of $X$ and heredity. The pullback $\operatorname{Hom}(I,X)\to\operatorname{Hom}(T,X)$ is injective by surjectivity onto the image and onto since every basis map factors through $I$. Applying $\operatorname{Hom}(-,X)$ to $0\to K\to T\to I\to0$ now gives
+
+$$\operatorname{Hom}(K,X)=0,\qquad \operatorname{Ext}^1(K,X)\cong\operatorname{Ext}^1(T,X).$$
+
+Use a basis of this extension space to construct
+
+$$0\longrightarrow X^e\longrightarrow R\longrightarrow K\longrightarrow0.$$
+
+The connecting map $\operatorname{Hom}(X^e,X)\to\operatorname{Ext}^1(K,X)$ is an isomorphism. Hence $R\in\mathcal A$. For $U\in\mathcal A$ the two defining vanishings identify $\operatorname{Hom}(U,R)$ with $\operatorname{Hom}(U,K)$, and every map $U\to T$ factors through $K$. By Auslander–Reiten duality,
+
+$$\dim\operatorname{Ext}^1(X,U)=\dim\operatorname{Hom}(U,T)=\dim\operatorname{Hom}_{\mathcal A}(U,R).$$
+
+For exceptional $U$ the exceptional-pair argument therefore gives
+
+$$\max(0,-f(U))=\dim\operatorname{Hom}_{\mathcal A}(U,R).\tag{*}$$
+
+In particular, a map to any one summand of $R$ suffices. In the special case $h=0$, $K=T$. Then $\operatorname{End}(R)\cong\operatorname{Hom}(R,T)\cong\operatorname{End}(T)$ as vector spaces, by the preceding calculation and $\operatorname{Hom}(X,T)=0$. Moreover $\chi(R,R)=-\chi(X,R)=1-e$. Thus for $h=0$ and $e>0$ this object is indecomposable and regular in $\mathcal A$, since transjectives are exceptional. The tests below use $(*)$ also for $h>0$.
+
+### A finite test for transjective starting points in the smaller category
+
+Let $\mathcal C$ be the connected component of $\mathcal A$ containing $Y$. Work with a hereditary quiver presentation of $\mathcal C$, and suppose it has infinite representation type. Put $d=\operatorname{rank}(\mathcal C)$, the number of simple modules in this component. This is the number of projective orbits in the repetition quiver and equals $n-1$ when $\mathcal A$ is connected. Write $\sigma$ for translation in $\mathcal C$. Only the summands of $R$ in $\mathcal C$ affect the test.
+
+**Slice test.** For $Y=\sigma^{-a}P_j$, with $a\ge0$, examine the vertices reachable from $Y$ along preprojective arrows in the slices $\{\sigma^{-b}P_i\}_i$ with $a\le b\le a+d$. For $Y=\sigma^a I_j$, examine instead the reachable preinjectives $\{\sigma^b I_i\}_i$ with $\max(0,a-d)\le b\le a$. In either case the target set of the rank reduction is reachable exactly when one of the examined vertices has negative $f$.
+
+**Proof.** In either component each Auslander–Reiten arrow gives a nonzero map between compatible modules. Indeed a nonzero extension between its ends in either direction would, by duality, yield a morphism to a translate. In the repetition quiver a path to that translate would close a directed cycle using the original or the companion mesh arrow, or the path from a translate to the original vertex. More explicitly, for $U\to V$ the possible Hom spaces are $\operatorname{Hom}(U,\sigma V)$ and $\operatorname{Hom}(V,\sigma U)$. The arrows $\sigma V\to U$ and $U\to V$ and a path $\sigma U\rightsquigarrow U$ exclude both. Nonzero morphisms within a transjective component imply directed paths. [Hereditary facts and conventions](../../writeup/acyclicity.tex#L260)
+
+In the direction of the arrows, a step either stays at the same slice index or advances by one, increasing the index for preprojectives and decreasing it for preinjectives. To reach any specified orbit, follow an undirected simple path of at most $d-1$ edges in the connected underlying quiver. Each edge can be followed in the desired direction using an arrow within a slice or one to the next slice. To complete $d$ advances use the length-two mesh paths from a vertex to its inverse translate. Such paths exist in every orbit because the component is connected with at least two vertices. Thus all vertices of the last slice are reachable after $d$ advances, whenever that slice exists. All these arrows are allowed in the smaller-category graph. Stop at the first negative $f$ if it occurs before the end, so all preceding vertices are compatible with $X$ by the rank reduction.
+
+Suppose a path to an exceptional negative vertex exists. By $(*)$ it extends by a nonzero map to some indecomposable summand $V$ of $R$. For preprojective $Y$, if $V$ is preprojective at level $b<a+d$, every map on this path is between preprojectives by separation. The resulting path in the repetition quiver reaches $V$ inside the tested window, and $(*)$ applies to $V$ itself. Otherwise $\sigma^{a+d}V$ is a nonzero module, whether $V$ is a later preprojective, a regular module or a preinjective. Some coordinate is positive. By translation in the derived category this gives
+
+$$\operatorname{Hom}(\sigma^{-a-d}P_i,V)\cong\operatorname{Hom}(P_i,\sigma^{a+d}V)\ne0$$
+
+for some $i$, as required by $(*)$.
+
+For preinjective $Y$ all members of the path, including $V$, must be preinjective by separation. Write $V=\sigma^b I_u$. Levels weakly decrease. If $b\ge a-d$ the repetition path to $V$ lies in the window. Otherwise $a-d>b\ge0$. Applying $\sigma^{-b}$ in the derived category to both variables leaves two modules and gives
+
+$$\dim\operatorname{Hom}(\sigma^{a-d}I_i,\sigma^b I_u)=\dim\operatorname{Hom}(\sigma^{a-d-b}I_i,I_u)=(\dim\sigma^{a-d-b}I_i)_u.$$
+
+These numbers cannot all vanish, since the injective classes form a basis and the Coxeter operator is invertible. Thus a reachable vertex of the last slice has negative $f$. This proves the slice test. Given the hereditary presentation, the starting level and the values of $f$ on its slice, one needs only $O(d^2)$ vertices and at most $d$ iterations of the Coxeter matrix or its inverse to obtain all required values. $\square$
+
+### Regular starting points and a zero dominant coefficient
+
+Now suppose $\mathcal C$ is wild and $Y$ is regular in $\mathcal C$. Write $\Psi$ for the Coxeter operator there, $y=[Y]$, $M=\Psi^{-1}$ and $\rho>1$ for the simple strictly dominant eigenvalue of $M$. Set
+
+$$L=\lim_{k\to\infty}\rho^{-k} f(M^k y).$$
+
+**Sign test.** A nonnegative $L$, including zero, excludes a stall witness avoiding $X$. If $L<0$ and $\operatorname{Hom}_{\mathcal C}(Y,\sigma^2Y)=0$, such a witness exists. More generally when $L<0$ it suffices to be able to reach a regular exceptional $W$ in the smaller graph satisfying $\operatorname{Hom}_{\mathcal C}(W,\sigma^2 W)=0$.
+
+**Proof.** If every summand of $R$ in $\mathcal C$ is preprojective, separation excludes a map from any successor of $Y$ to $R$. This includes all $\sigma^{-k}Y$ as possible sources of maps to $R$, since they are regular. Thus reachability fails and $L\ge0$ by $(*)$.
+
+Otherwise choose a regular or preinjective summand $V$ in this component. For the Euler form $\chi_{\mathcal C}$ the limit
+
+$$\lim_{k\to\infty}\rho^{-k}\chi_{\mathcal C}(M^k y,V)=\lim_{k\to\infty}\rho^{-k}\chi_{\mathcal C}(y,\Psi^k[V])$$
+
+is strictly positive. In fact $\rho^{-k}\Psi^k[V]$ tends to a strictly positive multiple of the positive $\rho$-eigenvector $v^+$ of $\Psi$, by the Perron functionals for regular and preinjective modules. Also $\chi_{\mathcal C}(y,v^+)=-\rho^{-1}\chi_{\mathcal C}(v^+,y)>0$ by the regular sign rule. The Hom dimension dominates the Euler value, so $(*)$ forces $L<0$. This also works with $Y$ replaced by any regular exceptional $W$ in the component. Thus a vanishing dominant coefficient already decides the negative case of reachability. [Perron functionals](../../writeup/acyclicity.tex#L273)
+
+For a regular exceptional $W$ as in the sign test consider the almost split sequence
+
+$$0\longrightarrow W\longrightarrow B\longrightarrow\sigma^{-1}W\longrightarrow0.$$
+
+The forward extension group of its end terms vanishes by the stated Hom condition and duality. The reverse extension space has dimension one by duality and exceptionality, and the sequence spans it. Applying Hom in both directions now shows $\operatorname{Ext}^1(W,B)=\operatorname{Ext}^1(B,W)=\operatorname{Ext}^1(\sigma^{-1}W,B)=\operatorname{Ext}^1(B,\sigma^{-1}W)=0$. In the two connecting maps the respective identities map onto the extension class. Consequently $B$ is rigid. Any indecomposable summand of $B$ gives a pair of graph steps from $W$ to $\sigma^{-1}W$ by minimality of the almost split maps. The hypothesis is invariant under translation, so all $\sigma^{-k}W$ are reachable. Their $f$-values are eventually negative. $\square$
+
+### Computing the coefficient and a sufficient index
+
+The spectral sign needs only integer matrices and real algebraic sign determination. In an integral basis let
+
+$$D(z)=\det(zI-M),\qquad P(z)=f\operatorname{adj}(zI-M)y.$$
+
+The simple eigenvalue formula gives $L=P(\rho)/D'(\rho)$. Isolating the largest real root and determining this sign take polynomial bit time in the supplied matrices and vectors. One can use the same real-root arithmetic as in [SELECT](../../writeup/acyclicity.tex#L1499).
+
+For an explicit index when $L<0$, let $B_0\ge2$ bound all absolute entries of $M,f,y$ and put
+
+$$K=d B_0+2,\qquad \epsilon=(2K^2)^{-d^4-1},\qquad P_0=d^2B_0^2(d-1)!(2K)^{d-1}.$$
+
+All roots of $D$ have absolute value at most $K$. The squared moduli of eigenvalues occur among the roots of the characteristic polynomial of $M\otimes M$. Its monic squarefree part has degree at most $d^2$ and nonzero integral discriminant. Bounding every other factor of the discriminant by the corresponding power of $2K^2$ gives a gap at least $\epsilon$ between $\rho$ and the second largest modulus $r_2$, after division by $\rho+r_2\le 2K$. On the circle of radius $s=(\rho+r_2)/2$ we have $|D(z)|\ge(\epsilon/2)^d$ and $|P(z)|\le P_0$. The algebraic norm of $P(\rho)$ is a nonzero integer and the other conjugates have absolute value at most $P_0$. Therefore $|L|\ge P_0^{1-d}/(2K)^{d-1}$.
+
+Integrating $z^kP(z)/D(z)$ first on a large circle and then on this smaller one gives
+
+$$|f(M^k y)-\rho^k L|\le K s^k P_0(2/\epsilon)^d.$$
+
+Indeed the coefficient of $z^{-1}$ at infinity is $f(M^k y)$ and the only pole crossed contributes $\rho^k L$. Since $s/\rho\le1-\epsilon/(2K)$, every integer
+
+$$ k\ge \left\lceil\frac{2K}{\epsilon}\right\rceil\left(1+\left\lceil\log_2\big(KP_0^d(2/\epsilon)^d(2K)^{d-1}\big)\right\rceil\right)$$
+
+has $f(M^k y)<0$. This sufficient index has polynomial bit length. The sign test itself uses only $P(\rho)$ and $D'(\rho)$.
+
 ### The four-letter failure and a five-letter stall
 
 Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-all-example-verified-exactly), with order $(0,2,3,4,1)$. Use its acyclic root obtained by $(1,2)$, with arrows $03,04,12,14,24,31$ of weights $2,3,1,1,1,1$, respectively. Labels $2$ and $1$ initially carry regular variables $X$ and $Y$ with heights one and zero. The word $(3,1,3,0,4)$ retains $X$. In the table, birth time zero denotes an initial variable. The vector coordinates follow the acyclic root's numerical labels.
@@ -205,6 +295,8 @@ Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-al
 | $Y$ | 1 | 0 | $(0,1,1,0,0)$ |
 
 The path is $X\to A\to B\to C\to Y$. The comparisons occur at times $5,5,2,1$, respectively. The four Hom dimensions are $1,6,1,1$ by the Euler form. For direct verification, start with principal coefficients at the acyclic root and first use $(2,1)$ to reach the example. The vectors in the table are the indicated columns of $-E^{-T}C_t^{-T}$ at their birth times, with $C_t$ the coefficient matrix. At time four the reference two-path $1\to4\to2$ has sum one, which already imposes $p_X\le p_B$ for an LP endpoint. At time five the two comparisons through $A$ impose it by incidence degrees alone.
+
+In the smaller hereditary category this becomes $Y\to C\to B\to Z$ with $[Z]=[A]-[X]=(3,0,0,6,1)^T$. Indeed $Y,C,B$ have zero Euler pairing on the right with $X$ and coexist with it, and the map from $B$ shows that the coevaluation $A\to X$ is epic. On $Y,C,B,Z$ in that order the values of $f$ are $1,1,0,-1$.
 
 ### The two endpoint components do not contain a witnessing path
 
