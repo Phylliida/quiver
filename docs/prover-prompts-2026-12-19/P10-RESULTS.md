@@ -287,7 +287,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    `p11_fixed_paths_out.txt`): the 9 rank-5 None pairs with witnesses all reach f < 0 in ⊥X through quasi-simple
    regular modules (8 single steps, 1 two-step path Y → W → Z with f = 1, 0, −1), every step between distinct AR
    components (different q(V) = χ(V, σ²V)), Hom 1–3 and both Ext¹ = 0 (ranks certified by minors mod 1009). So the
-   missing ingredient is a test for compatible maps from Y into other wild regular components.
+   missing ingredient is a test for compatible maps from Y into other wild regular components. Small supports do not
+   suffice (prover's example, checked in `checks/p11_three_vertex_check.py`, `p11_three_vertex_out.txt`): root
+   with unit arrows 01, 02, 03, 13, 14, 23, B = μ₂μ₁, x = 1, y = 2: 2 initial classes with p_x > p_y, shortest stall
+   avoiding x is (4, 0, 3) (brute force), `fixed_witness` returns None; in the contraction (0→4 once, 0⇒3 three
+   times) the signs need r < l < u + r on (0, 4, 3), impossible with support ≤ 2, and k = (3, 3, 1) is exceptional
+   (Euler norm 1, scalar endomorphisms) with both signs strict.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

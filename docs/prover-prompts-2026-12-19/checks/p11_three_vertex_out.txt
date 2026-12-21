@@ -1,0 +1,6 @@
+B = ((0, -1, -1, 3, 1), (1, 0, 0, -1, -1), (1, 0, 0, -1, 0), (-3, 1, 1, 0, 0), (-1, 1, 0, 0, 0))
+regular labels frozenset({1, 2})
+initial classes with p_x > p_y: 2
+shortest stall avoiding x (depth 6): (4, 0, 3)
+signs r < l < u + r: True  Euler norm: 1
+fixed_witness: {'verdict': None, 'reason': 'regular reachability', 'pairing': 2}
