@@ -303,7 +303,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    vectors* (prover; checked by hand): with m − 2 direct arrows 0→3 in the pendant diamond, H has m arrows 0→3 and one
    0→4; on (0, 4, 3) the signs need r < l < u + r, indecomposability u ≤ l, r ≥ 1, and Euler norm 1 gives
    l² + r² − mlr ≥ 1, so l > (m − 1)r; k = (m, m, 1) attains the bound. So a = l − r ≥ m − 1: minimal solutions can be
-   exponential in the binary input size (polynomial bit size is not excluded).
+   exponential in the binary input size (polynomial bit size is not excluded). *Binary certificates* (P11-REGULAR, "Binary certificates for exceptional
+   vectors and rigid sums"; proof read): for an acyclic quiver (d vertices, t arrows) with binary data, "k is an
+   exceptional dimension vector", "k₁,…,k_s are dimensions of exceptionals with rigid sum" and "a rigid module of
+   given total dimension exists" are in NP. Certificate: an exceptional-ordered L with column sums ≤
+   h + d(1+t)^d(1+th²) (Bongartz completion by the universal extension of Λ); verifier: V = LᵀEL upper unitriangular
+   and nonnegative, integer descent with row 1ᵀL, LP a permutation. Soundness by reversing signed exceptional
+   mutations plus Happel–Ringel; completeness by the positive-height lemma. **Still open for the two-sign problem:** a
+   polynomial bit bound on some feasible k (would give NP), and a search or direct feasibility test (for P).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

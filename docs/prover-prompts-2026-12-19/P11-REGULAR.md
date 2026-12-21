@@ -566,6 +566,39 @@ The first row uses $[X]=e_3+2e_4$ and $[Y]=e_1+e_4$. In the second row $[X]=e_3$
 
 $$\begin{pmatrix}1&-b&0\\0&1&-a\\0&0&1\end{pmatrix}.$$
 
+### Binary certificates for exceptional vectors and rigid sums
+
+**Theorem.** Let $E=I-N$ be the Euler matrix of an acyclic quiver on $d\ge1$ vertices over an algebraically closed field. The arrow multiplicities and all dimension vectors are given in binary. The following decision problems belong to $\mathrm{NP}$.
+
+* Given a nonnegative integral column $k$, is it the dimension vector of an exceptional module?
+* Given a list $k_1,\ldots,k_s$ of nonnegative integral columns, are there exceptional modules $K_j$ of the indicated dimensions such that $\bigoplus_j K_j$ is rigid?
+
+The first question is the case $s=1$. A zero column fails and the empty list passes. Repetitions can be discarded, since a subfamily of a rigid sum is rigid and repeated copies preserve rigidity. If only the **total** dimension vector of a putative rigid module is given, existence of such a module also belongs to $\mathrm{NP}$.
+
+**Certificate and verifier.** Put $t=\sum_{ij}N_{ij}$ and let $h$ be the sum of the $\ell^1$ norms of the distinct requested columns. Use the bound
+
+$$B=h+d(1+t)^d(1+th^2).$$
+
+The certificate is an ordered $d\times d$ matrix $L$ of nonnegative integers containing each requested vector as a column. Require all column sums to be at most $B$. Compute $V=L^TEL$ and require it to be upper unitriangular with nonnegative entries. Run the integer descent above with form $V$ and row $w=\mathbf 1^TL$. Reject a failed trial. For the returned matrix $P$ require $LP$ to be a permutation matrix. These checks use polynomial bit time, including on proposed matrices that fail. Indeed $\log(1+B)=O(\log(d+1)+d\log(1+t)+\log(1+h))$, and the sweep count and multiplier bounds above apply to arbitrary trials. [Integer descent and endpoint test](#computing-the-hereditary-presentation-from-the-input)
+
+**Soundness.** At acceptance the final list consists of the simples in an exceptional order, since $P^TVP=(LP)^TE(LP)$ is upper unitriangular. Reverse the exchanges in the descent. Each is an adjacent left or right mutation on classes up to signs. For an exceptional pair with classes $u,v$ in order, the two choices replace the pair by $(v,u-\chi(u,v)v)$ or $(v-\chi(u,v)u,u)$ up to signs. They are inverse operations up to signs. A zero contact permits a swap and the division rule expands into signed exchanges, as proved above. Thus reversal starting at the simples proves inductively that the columns of $L$ up to signs form an exceptional sequence. Nonnegativity fixes them as dimension vectors. This uses the expansion only to prove existence. The verifier performs each division in one arithmetic update. [Exceptional-pair mutations](../papers/hubery-krause-1310.1907/main.tex#L826)
+
+For any forward pair $A,C$ of this sequence, $\operatorname{Ext}^1(C,A)=0$. If there is a nonzero map $A\to C$, it is mono or epi by Happel–Ringel. In the mono case $\operatorname{Ext}^1(A,C)$ is a quotient of $\operatorname{Ext}^1(C,C)$, and in the epi case it is a quotient of $\operatorname{Ext}^1(A,A)$, by heredity. If the Hom space is zero, the nonnegative Euler value forces the same vanishing. Consequently all the columns together give a rigid sum. [Happel–Ringel](../papers/hubery-cluster-complex-0812.1475/main.tex#L198)
+
+**Completeness and size.** Take the rigid sum $T$ for the distinct requested columns and let $\Lambda=\bigoplus_i P_i$ be the projective generator. Its total dimension $D$ counts all directed paths, including the trivial ones, so $D\le d(1+t)^d$. For each summand $K_j$ take $e_j=\dim\operatorname{Ext}^1(K_j,\Lambda)$. The arrow-space formula for extensions gives $e_j\le t\|k_j\|_1D$. Choose an extension
+
+$$0\longrightarrow\Lambda\longrightarrow M\longrightarrow\bigoplus_j K_j^{e_j}\longrightarrow0$$
+
+whose pullbacks along the individual inclusions are bases of the respective extension spaces. The connecting maps from $\operatorname{Hom}(K_j,\bigoplus_i K_i^{e_i})$ are surjective, so $\operatorname{Ext}^1(T,M)=0$ by rigidity. Applying $\operatorname{Hom}(-,T\oplus M)$ now gives $\operatorname{Ext}^1(M,T\oplus M)=0$ by projectivity of $\Lambda$. The sequence gives a tilting completion, and
+
+$$\|\dim M\|_1\le D+tD\sum_j\|k_j\|_1^2\le D(1+th^2).$$
+
+The basic summands of $T\oplus M$ form a basis of $d$ exceptional modules. Their endomorphism quiver is acyclic, so they admit an order with all nonzero maps between distinct terms going forward. Their dimension columns then give $L$ with the required bound and Euler matrix. In this realization $wL^{-1}=\mathbf 1^T$ is strictly positive. The positive-height descent therefore succeeds, and its endpoint lemma gives the required permutation. [Bongartz completion and the tilting basis theorem](../papers/hubery-cluster-complex-0812.1475/main.tex#L245)
+
+For the total-vector version, guess at most $d$ distinct columns and their positive binary multiplicities, check that their weighted sum equals the input, and apply the same verifier. Any rigid module has such a decomposition by the completion theorem. Each multiplicity and the sum of the distinct column norms are bounded by the total dimension. The zero module uses the empty list. $\square$
+
+**Application to the two strict signs.** Given $k$ in the computed simple basis of $\mathcal H$, check both linear inequalities and use the certificate above with its hereditary Euler matrix. This has polynomial cost in the original input length **and the bit length of $k$**. To infer NP membership of the existential two-sign test from this argument requires a polynomial bit bound for some feasible exceptional $k$ on every positive instance. Deterministic polynomial decision additionally requires a way of finding a witness or deciding feasibility directly.
+
 ### Testing supports of size at most two
 
 Fix the simple basis of the two-sided perpendicular constructed below. There is a polynomial bit algorithm for deciding whether the preceding proposition has a solution $K$ supported on at most two of those simples. This gives a sufficient test for a fixed-$X$ stall, including when preceded by a chain of compatible maps in the initial cluster. The support restriction matters already at ambient rank five. [Algorithm](checks/p11_support.py) · [Checks](checks/p11_support_check.py)
