@@ -299,7 +299,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    other open pairs at seed 132 (52); on the three-vertex example it returns no certificate (rerun in
    `p11_three_vertex_out.txt`), so it is a sound partial test. *Unbounded support* (prover, argument read): on the path
    0→1→…→m+3 with three extra arrows 0→m+3, X = S₁, Y = S_{m+2}, the unique solution in H is the interval K = [1, m],
-   with m support vertices in every section. So no bounded-support test can close the open case.
+   with m support vertices in every section. So no bounded-support test can close the open case. *Large dimension
+   vectors* (prover; checked by hand): with m − 2 direct arrows 0→3 in the pendant diamond, H has m arrows 0→3 and one
+   0→4; on (0, 4, 3) the signs need r < l < u + r, indecomposability u ≤ l, r ≥ 1, and Euler norm 1 gives
+   l² + r² − mlr ≥ 1, so l > (m − 1)r; k = (m, m, 1) attains the bound. So a = l − r ≥ m − 1: minimal solutions can be
+   exponential in the binary input size (polynomial bit size is not excluded).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
