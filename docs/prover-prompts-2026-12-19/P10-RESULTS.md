@@ -552,6 +552,17 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    47 with an oriented cycle through the mark (`checks/p11_dynkin_mixed_indep_check.py`). Hence for a fixed
    exceptional exterior V (F(V) < 0, F = 0 on the blocks) every Dynkin block configuration is decided in polynomial
    time.
+   *Exterior and support choices in the two-sign test* (P11-REGULAR, same title; read): (i) fixed exterior V on the
+   complement of a set B with F|_B = 0, restriction required to be V^t: if the collapse is acyclic, the two-sign test
+   is the one-sign test for G at the mark with positive mark dimension (polynomial in the input and bl[V]); a cyclic
+   collapse is decided by choosing a maximal induced acyclic subquiver containing u (exact by the cycle lemma, but
+   the number of such choices can be exponential), a choice eliminated by (M) when every component of B is Dynkin;
+   (ii) growth test for a given connected infinite-type B (polynomial, sufficient only); (iii) general crossed sides:
+   an exact existential criterion (preprojective types on levels < 2s with multiplicities, a rigid N′ ∈ ⊥Z,
+   identifications at the marks, generic maximal rank of the gluing difference map) whose subset, multiplicity and
+   N′ choices remain quantified. So the polynomial parts are: fixed V with acyclic collapse or with all-Dynkin
+   blocks, and the growth test; the exponential/open parts are the choice of V, cyclic collapses with an
+   infinite-type block, and the quantified choices of (iii).
    **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
    general; non-Dynkin S (infinitely many boundary types); neutral vertices.
