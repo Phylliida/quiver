@@ -1,0 +1,2 @@
+Kronecker m = 3, 4 against the full exceptional list: 100 row pairs OK (verdict None, i.e. no transjective solution and regular not excluded, in 25 of them; all correct since no solution exists)
+random wild/tame quivers: positive verdicts with exceptional witnesses: 68 OK

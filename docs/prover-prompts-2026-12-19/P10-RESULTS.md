@@ -506,6 +506,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    orbit). **Consequence:** for one exceptional boundary type W with acyclic collapse, the cut-vertex test at u_1
    decides two-sign solutions with restriction W^t (t = 1 possible) in polynomial time; for Dynkin S all O(|S|²)
    types can be tried; for h = 2 the internal multiplicity is |χ(W_1, W_2) − χ(W_2, W_1)|.
+   *Implementation of the transjective test* (prover: `checks/p11_slices.py`, `simultaneous`; its
+   `checks/p11_slices_check.py` passes 56 Kronecker level cases up to index 2^130 + 317, 392 Dynkin comparisons and
+   7 regular/exclusion cases). Coordinator: code read; independent `checks/p11_slices_indep_check.py`: on the 3- and
+   4-Kronecker (all exceptionals transjective) the verdict agrees with the full exceptional list for 100 pairs of
+   Euler-functional rows (25 answer None = no transjective solution, correctly no solution); on 150 random quivers
+   with random rows every positive verdict returns a genuine exceptional with both signs (68 cases).
    **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
    general; non-Dynkin S (infinitely many boundary types); neutral vertices.
