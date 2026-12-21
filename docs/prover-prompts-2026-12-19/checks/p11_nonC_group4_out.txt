@@ -1,0 +1,4 @@
+instance (iv): arrows 01(4),02(1),12(4), F=(1,1,-1), G=(-2,-1,1); (C) at 0->2 needs 3, has 1
+real roots (q=1) in the open wedge, entries <= 40 : [(4, 1, 8), (12, 2, 17), (13, 2, 17), (15, 4, 31), (17, 4, 32)]
+exceptional among them: [(4, 1, 8), (15, 4, 31)]
+wedge point (2, 0, 3) q 7
