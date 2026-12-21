@@ -747,7 +747,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    F = 2a − b, G = b − a − t₃, with b a localized sink (ambient realization still being checked by the prover).
    Deleting b leaves no F-negative vertex, so b is mandatory. Exceptional solutions with entries ≤ 6: (0,1,2,4,4),
    (0,1,6,4,4), (0,2,3,6,6), (0,3,2,4,4), (0,3,6,4,4), (0,4,3,6,6), all with support {b, t₁, t₂, t₃}. The vector
-   (0,1,1,2,2) first proposed has Euler norm 0 and is not a solution.
+   (0,1,1,2,2) first proposed has Euler norm 0 and is not a solution. The family extends to any path length k
+   (a ⇒ b, t₁ ⇒ t₂ → … → t_k → b, rows 2a − b, b − a − t_k): (0,1,2,4,…,4) has norm 1, End 1, F = −1, G = −3 for
+   k = 3, 4, 5, 6, 8 (checked); the prover's (0,1,1,2,…,2) has norm 0 for every k. Necessity of all k + 1 vertices:
+   prover's flag argument (read for structure).
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
