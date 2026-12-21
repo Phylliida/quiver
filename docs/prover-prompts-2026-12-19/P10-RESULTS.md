@@ -414,7 +414,19 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    solution exists iff both one-sign tests succeed (restrictions of a solution are rigid by projection of the orbit;
    summands avoiding b split off), and then U + qV (q = m·U_b·V_c, Kronecker root (1, q)) is a solution, so the
    minimum has total dimension ≤ D_0(1 + TD_0²). This decides the split case in polynomial time and covers the (−−)
-   example. **Open:** mixed minima without such a single-bridge split.
+   example. *Several crossings* (P11-REGULAR, "Active supports and several crossing arrows"; proof read, every step
+   checked by hand): (i) **boundary lemma**: the F-active set is successor closed and inactive neighbours have F > 0
+   (dually for G); (ii) under the multiplicity hypothesis **(C)** m_ij ≥ [F_i]₊[−F_j]₊ + [−G_i]₊[G_j]₊ (automatic in the
+   contraction presentation when X = S_x, Y = S_y are simple), a positive inactive vertex forces a unique negative u with
+   F_u = −1, W_u = 1 for all negative W, exactly F_h arrows h → u from each positive h, and a Dynkin active component
+   with u of mark one; (iii) **several-crossing test**: for a cut A → D with G|_A = F|_D = 0, no zero coefficients on
+   either side and (C) on both sides, a two-sign solution exists iff some crossing arrow joins an F-active vertex to a
+   G-active vertex (then [U] + q[V] works, total dimension ≤ D_0(1 + TD_0²)); the converse ends in Euler norm ≤ 0 via the
+   injective outgoing map at u and surjective incoming map at v. Polynomial. **Scope:** (C) can fail in every section:
+   on 0 → 1 → … → 5 with three arrows 0 → 5, X = [1, 2], Y = S_4, the identity χ(S_1, w) − χ(w, S_1) = −χ(w, X) makes
+   the transported S_1 an isolated simple of every H with F = 1 while F(S_3) = −1 (checked by hand; regularity
+   numerics `checks/p11_nonsimple_regular_check.py`). **Open:** neutral vertices (F = G = 0), presentations violating
+   (C), and pairs (F, G) not separated by a cut.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

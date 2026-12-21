@@ -1136,6 +1136,64 @@ This also covers the Dynkin list by the positive-root count and the finite orbit
 
 **Proof.** A solution meets both sides. The restriction to either side is rigid by projection of the change-of-basis differential. Every indecomposable summand on the first side meets $b$, since otherwise it would split off the entire solution. By additivity some such exceptional summand has negative $F$. The second side gives the dual assertion. Conversely use modules from the two finite tests. Their disjoint supports give Hom-orthogonality and the crossing arrows give precisely $q=m\dim U_b\dim V_c$ extensions in the crossing direction and zero in the other. The two-vertex construction produces an exceptional class $[U]+q[V]$, satisfying both strict signs in either orientation. Since $q\le TD_0^2$ the claimed bound follows. $\square$
 
+### Active supports and several crossing arrows
+
+Use the two rows $F,G$ on $\mathcal H$ and their restrictions to full subquivers as in the one-sign lemma. Call a vertex **active for $F$** in a specified subquiver if it belongs to the support of an exceptional module $W$ there with $F(W)<0$. Use the same definition for $G$. The one-sign lemma computes these sets by taking unions of the supports in its polynomial lists.
+
+**Boundary lemma.** The active set for $F$ is successor closed. Every inactive vertex adjacent to it has strictly positive $F$-coefficient. Dually, the active set for $G$ is predecessor closed, with strictly positive $G$-coefficients at adjacent inactive vertices.
+
+**Proof.** Work in a connected component containing an inactive vertex. In infinite type every indecomposable summand of the representing module $R$ in the one-sign lemma is preprojective of index less than $4d^2+d$. Indeed any other summand would receive a nonzero map from a sincere member of the last slice, which would then be $F$-negative. Hence every indecomposable $V$ with $\operatorname{Ext}^1(X,V)\ne0$ is preprojective by separation, since it maps nontrivially to $R$. In finite type all indecomposables are exceptional. Thus in both cases such a $V$ is exceptional and $F(V)<0$ by the exceptional-pair dichotomy.
+
+If an arrow goes from an active vertex $i$ to an inactive vertex $r$, take a negative witness $W$ at $i$ and extend it by a one-dimensional space at $r$, with just the chosen incident arrow nonzero. The result is indecomposable. Restriction away from $r$ is indecomposable and the nonzero arrow prevents a summand supported just at $r$. This module surjects onto $W$, so its first extension space from $X$ surjects onto the nonzero space for $W$. This contradicts inactivity. Thus an edge between the two sets points into the active set. On such an edge extend $W$ by the same construction with the arrow pointing into $W$. If $F_r\le0$ the resulting indecomposable has strictly negative $F$, hence nonzero first extension space from $X$, again impossible. Duality proves the assertions for $G$. $\square$
+
+We write $m_{ij}$ for the number of arrows $i\to j$. The next test uses the following **multiplicity hypothesis** on the chosen presentation, where $[z]_+=\max(z,0)$.
+
+$$m_{ij}\ \ge\ [F_i]_+[-F_j]_+ + [-G_i]_+[G_j]_+\qquad(i\ne j).\tag{C}$$
+
+For compatible nonadjacent simples $X=S_x,Y=S_y$ this holds in the contraction presentation. Indeed the combined map into $x$ and the combined map out of $y$ are isomorphisms by perpendicularity. Consequently $F_i$ is the number of $i\to x$ arrows minus the number of $x\to i$ arrows, and $G_i$ is the number of $y\to i$ arrows minus the number of $i\to y$ arrows. The contracted quiver keeps a distinct arrow for every two-path through either deleted vertex. In particular if $F_r=p>0$ and $F_u=-s<0$, there are $p$ choices of $r\to x$ and $s$ choices of $x\to u$. The resulting $ps$ arrows $r\to u$ give the first lower bound in (C). The paths through $y$ supply the second. For general presentations (C) is an explicit input test. [Contraction proof](#a-rank-test-for-simple-endpoints)
+
+**Scope of (C).** The several-crossing test below uses the displayed numerical hypothesis, so any presentation satisfying it suffices. Simplicity of the two endpoints in an ambient acyclic section guarantees (C) for the contraction. There are compatible regular pairs for which every ambient section obtained by source and sink reflections violates (C).
+
+For example, take the directed unit path $0\to1\to2\to3\to4\to5$ with three additional arrows $0\to5$. Take $X$ to be the unit interval on $1\to2$ and $Y=S_4$. These are exceptional and orthogonal in both directions, by disjoint supports with no edge between them. Thus they extend to a cluster. All interior simples and $X$ are regular by the two invariant cones for this path. Source and sink reflections carry regulars to regular modules. They preserve the short exact sequence $0\to S_2\to X\to S_1\to0$, since they preserve its derived triangle and all three terms are modules in the new section. Hence $X$ stays nonsimple. [Path cones](#a-case-where-the-unique-solution-in-the-perpendicular-category-is-regular) · [Section conventions](P11-TRANSJECTIVE.md#sections-and-the-two-reference-orders)
+
+In fact $S_1,S_3$ belong to $\mathcal H$, as is seen directly from the maps and Euler pairings. In particular $\operatorname{Hom}(S_1,X)=0$ because $X$ has an isomorphism on $1\to2$, and $\chi(S_1,X)=0$. In the ambient lattice every class $w$ satisfies
+
+$$\chi(S_1,w)-\chi(w,S_1)=w_0-w_2=-\chi(w,X).$$
+
+This identity transports to every section and its right side vanishes on the new $\mathcal H$. Thus the transported $S_1$ has equal left and right Euler pairings with every class of the new perpendicular category. In an acyclic quiver such an indecomposable is an isolated simple. Indeed a source in its connected support with an outgoing edge in that support would have unequal pairings with the module. Its support is therefore a singleton, and pairing with the remaining simples excludes all incident arrows. Now $F(S_1)=1$ and $F(S_3)=-1$ persist under transport, so some other perpendicular simple has negative $F$. Condition (C) would require an arrow from the isolated vertex to that simple. This proves the claimed restriction even under arbitrary sequences of hereditary section changes.
+
+**Structure on one side.** Consider a full subquiver on which $F$ has some negative coordinate. Suppose the first lower bound in (C) holds there and a positive vertex $r$ is inactive for $F$. Then there is a unique vertex $u$ with $F_u<0$, and $F_u=-1$. Every negative exceptional $W$ has $\dim W_u=1$. All positive vertices $h$ are inactive and each has exactly $F_h$ arrows to $u$ with no other edges to active vertices. The active set is the connected component of $u$ after removing the positive vertices. This is a Dynkin diagram with $u$ of mark one.
+
+**Proof.** Write $p=F_r$. On the full subquiver consisting of $r$ and all negative vertices, take the indecomposable projective at $r$. Its dimension at $r$ is one and its dimension at each negative $j$ counts paths from $r$ to $j$, hence is at least $m_{rj}$. Inactivity and (C) give
+
+$$p\ \ge\ \sum_{F_j<0}m_{rj}(-F_j)\ \ge\ p\sum_{F_j<0}F_j^2.$$
+
+Thus there is precisely one negative $u$, with $F_u=-1$ and $m_{ru}=p$.
+
+Take any negative exceptional $W$. Its support is active, so $r$ is outside it and all incident edges to it point from $r$ by the boundary lemma. The disjoint supports give a Hom-orthogonal exceptional pair $(S_r,W)$ with
+
+$$q=\dim\operatorname{Ext}^1(S_r,W)=\sum_jm_{rj}\dim W_j\ge p\dim W_u>0.$$
+
+The rank-two category gives an exceptional class $[S_r]+q[W]$. Inactivity at $r$ yields
+
+$$p\ge q(-F(W))\ge p\dim W_u\,(-F(W)).$$
+
+Both integer factors on the right are positive, so both equal one and $q=p$. As $F_u=-1$, this leaves zero dimension at every positive vertex. Repeating the argument at each positive $h$ gives $m_{hu}=F_h$ and excludes any further incidence to the support of any negative witness.
+
+Every negative witness lies in the component of $u$ specified in the assertion. Every vertex there occurs in a negative witness, for instance a sincere exceptional module of that component. In Dynkin type take the highest root, and in infinite type use the sincerity lemma. Infinite type would in fact give an exceptional with $u$-coordinate greater than one. In the proof by affine subdiagrams the affine coefficients become arbitrarily large in every entry by the positive period increments. The arrow-addition identity preserves these lower bounds and the block inverse propagates them to each added vertex, using $J\ge vHu-z$ and $J(0)=1$. Hence the component is Dynkin and the highest root has coordinate one at $u$. $\square$
+
+**Several-crossing test.** Suppose the vertices are partitioned as $A,D$, with every crossing arrow pointing from $A$ to $D$. Assume $G|_A=F|_D=0$, $F_i\ne0$ on $A$ and $G_j\ne0$ on $D$. Assume (C) inside both sides. There is an exceptional module with both strict negative values if and only if some crossing arrow joins an $F$-active vertex of $A$ to a $G$-active vertex of $D$. This gives a polynomial bit test and, on success, a solution of total dimension at most $D_0(1+TD_0^2)$ in the notation of the bridge criterion.
+
+**Proof.** On an active crossing take the two exceptional witnesses from the one-sign lists. They have disjoint supports and all crossing arrows go in the same direction. With $q$ the sum of the products of the two dimensions over the crossing arrows, $1\le q\le TD_0^2$. As in the bridge proof the class $[U]+q[V]$ works.
+
+Conversely let $K$ be a solution with dimension vector $k$. Restricting a rigid module to either side preserves rigidity by projecting the change-of-basis differential. On each side some indecomposable summand of the restriction has negative value by additivity. Each such summand must meet a crossing arrow with positive dimension at its other end, since otherwise it would split off from $K$. If either side is entirely active, the negative summand on the other side thus gives the required crossing.
+
+Suppose there is no active crossing. Both sides have inactive vertices, which must have positive coefficients since negative vertices are active by their simples and all coefficients on the respective sides are nonzero. By the structure theorem and its dual, the active sets are singletons $u\in A$ and $v\in D$. The only arrows incident to $u$ inside $A$ are $F_i$ arrows $i\to u$ for each $i\in A\setminus\{u\}$. Dually the only arrows incident to $v$ inside $D$ are $G_j$ arrows $v\to j$ for $j\in D\setminus\{v\}$. Put
+
+$$p=\sum_{i\in A\setminus\{u\}} F_i k_i,\qquad q=\sum_{j\in D\setminus\{v\}}G_j k_j.$$
+
+The strict signs say $k_u>p$ and $k_v>q$. The incoming dimension sum at $u$ equals $p$. The combined outgoing map at $u$ must be injective. Otherwise a nonzero functional annihilating the incoming images, followed by a nonzero vector in the outgoing kernel, gives a nonzero endomorphism supported just at $u$. This contradicts the scalar endomorphism property since $k_v>0$. Dually the combined incoming map at $v$ must be surjective. Their arrows are disjoint because $u\to v$ is absent. They therefore contribute at least $k_u^2+k_v^2$ to $\sum_{i\to j}k_i k_j$, with arrows counted individually. The internal arrows already listed contribute $p k_u+q k_v$, which is at least $p^2+q^2\ge\sum_{i\ne u,v}k_i^2$ by the positive integral weights. This gives Euler norm at most zero, contradicting exceptionality. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

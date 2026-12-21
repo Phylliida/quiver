@@ -1,0 +1,3 @@
+q 1 F -3 G -1 End 1
+smaller two-sign q=1 vectors 5 exceptional among them []
+OK
