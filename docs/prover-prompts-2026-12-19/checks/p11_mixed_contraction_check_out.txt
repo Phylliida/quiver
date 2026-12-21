@@ -1,0 +1,1 @@
+120 random mixed instances (both extra sums, u out-arrow or v in-arrow, no neutral): component meeting both bundles found, sincere exceptional lifted to an exceptional with F < 0 and G < 0 in every case; OK
