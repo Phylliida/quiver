@@ -1,7 +1,7 @@
-"""Optimize G(x) for exceptional fillings (x,1) of one-way Dynkin blocks.
+"""Optimize G(x) for exceptional fillings (x,1) of Dynkin blocks.
 
-The matrix E is the Euler matrix on the blocks. Entry r[i] counts arrows
-from i to the common sink of dimension one. Transpose E for a source.
+For optimum, entry r[i] counts arrows from i to a common sink of dimension one.
+For optimum_mixed, r_in and r_out count arrows entering and leaving the blocks.
 The proof and sign conventions are in P11-REGULAR.md.
 """
 
@@ -13,8 +13,15 @@ from p11_fixed import _dot, _mv
 from p11_perp import ma
 
 
-def _disk(source, target):
-    """Maximize sum source[i]*target[beta(i)] over disk noncrossing permutations."""
+def _disk(source, target, colors=1):
+    """Optimize disk scores, using monochromatic blocks for several colors.
+
+    With several colors, first minimize the number of blocks. Each closing
+    edge pays a penalty larger than any possible difference of edge sums.
+    """
+    penalty = 0
+    if colors > 1:
+        penalty = 1 + 2 * sum(map(abs, source)) * max(map(abs, target))
     n = len(source)
     # closed[l][r] uses a half-open interval. chain[l][j] keeps the block
     # starting at l open up to member j, filling all intervening gaps.
@@ -24,13 +31,13 @@ def _disk(source, target):
     previous = [[0] * n for _ in range(n)]
     for left in reversed(range(n)):
         for j in range(left, n):
-            if j > left:
+            if j > left and (j - left) % colors == 0:
                 chain[left][j], previous[left][j] = max(
                     (chain[left][i] + closed[i + 1][j] + source[i] * target[j], i)
-                    for i in range(left, j))
+                    for i in range(left, j, colors))
             closed[left][j + 1], last[left][j + 1] = max(
-                (chain[left][i] + source[i] * target[left] + closed[i + 1][j + 1], i)
-                for i in range(left, j + 1))
+                (chain[left][i] + source[i] * target[left] + closed[i + 1][j + 1] - penalty, i)
+                for i in range(left, j + 1, colors))
 
     beta = list(range(n))
     stack = [(0, n)]
@@ -124,8 +131,11 @@ def _classical(order, exits, objective, fork):
     source = _weight(exits, fork)
     target = _weight(objective, fork)
     image = _signed_optimum(_canonical_product(order, fork), source, target, fork)
-    # Recover the simple-root coordinates of (source - image)/2.
-    differences = [a - b for a, b in zip(source, image)]
+    return _root_coordinates([a - b for a, b in zip(source, image)], fork)
+
+
+def _root_coordinates(differences, fork):
+    """Convert doubled Euclidean coordinates to simple-root coordinates."""
     partial = 0
     answer = []
     for value in differences[:-1]:
@@ -139,6 +149,92 @@ def _classical(order, exits, objective, fork):
         assert partial + differences[-1] == 0
     assert all(entry >= 0 and entry % 2 == 0 for entry in answer)
     return tuple(entry // 2 for entry in answer)
+
+
+def _compose(left, right):
+    """Composition of signed permutations in column notation."""
+    return [_axis(left, j) for j in right]
+
+
+def _inverse(perm):
+    inv = [0]*len(perm)
+    for i, j in enumerate(perm, 1):
+        inv[abs(j)-1] = i if j > 0 else -i
+    return inv
+
+
+def _triple(cycle, weights):
+    """Optimize three additive signed-axis costs when the product is one positive cycle."""
+    n = len(cycle)
+    axes = [1]
+    for _ in range(n-1):
+        axes.append(_axis(cycle, axes[-1]))
+    assert _axis(cycle, axes[-1]) == 1 and len(set(map(abs, axes))) == n
+    source = [_axis(row, i) for i in axes for row, _ in weights]
+    target = [_axis(col, i) for i in axes for _, col in weights]
+    _, mapping = _disk(source, target, 3)
+    result = []
+    inv = _inverse(axes)
+    for color in range(3):
+        images = [axes[j // 3] for j in mapping[color::3]]
+        result.append(_compose(images, inv))
+    assert _compose(result[0], _compose(result[1], result[2])) == cycle
+    return result
+
+
+def _triples(coxeter, weights, fork):
+    if not fork:
+        yield _triple(coxeter, weights)
+        return
+    # Every reduced word touches the negative singleton. Rotate factors to
+    # put a factor containing such a reflection first, then peel it off.
+    n = len(coxeter)
+    fixed = next(i for i, j in enumerate(coxeter) if j == -i-1)
+    inv = _inverse(coxeter)
+    weights = list(weights)
+    for turn in range(3):
+        source, target = weights[0]
+        for i in range(n):
+            if i == fixed:
+                continue
+            for sign in (1, -1):
+                t = list(range(1, n+1))
+                t[fixed], t[i] = sign*(i+1), sign*(fixed+1)
+                reduced = [(source, _compose(target, t)), *weights[1:]]
+                triple = _triple(_compose(t, coxeter), reduced)
+                triple[0] = _compose(t, triple[0])
+                for _ in range(turn):
+                    last = triple.pop()
+                    triple.insert(0, _compose(coxeter, _compose(last, inv)))
+                yield triple
+        # The moved factor is c^{-1} a c, so change both cost vectors by c^{-1}.
+        weights = weights[1:] + [(_compose(source, coxeter), _compose(target, coxeter))]
+
+
+def _mixed_classical(order, incoming, outgoing, objective, fork):
+    c = _canonical_product(order, fork)
+    lam = _weight(incoming, fork)
+    mu = _weight(outgoing, fork)
+    g = _weight(objective, fork)
+    # Maximize <mu,d c^{-1} lam> first, then <lam,a g> + <g,b mu>.
+    scale = 1 + 2 * sum(map(abs, g)) * (max(map(abs, lam)) + max(map(abs, mu)))
+    weights = [(g, lam), (mu, g), (_compose(lam, c), [scale*x for x in mu])]
+    best = 0
+    witness = (0,)*len(order)
+    for a, b, last in _triples(c, weights, fork):
+        w = _compose(a, b)
+        assert _compose(w, last) == c
+        if _dot(lam, _compose(mu, _inverse(w))) != _dot(lam, mu):
+            continue
+        first = _compose(lam, a)
+        second = _compose(mu, _inverse(b))
+        diff = [l + r - i - j for l, r, i, j in zip(lam, mu, first, second)]
+        value = _dot(g, diff)
+        if value < best:
+            best = value
+            witness = _root_coordinates(diff, fork)
+    assert best == 4*_dot(objective, witness)
+    return witness
 
 
 def _roots(cartan):
@@ -180,30 +276,69 @@ def _contains(basis, root):
     return not any(root)
 
 
-def _reflection_candidates(euler, exits):
-    """Enumerate [1,c] by reflection descents. Used on E6, E7, E8 only."""
+def _reflection_interval(euler, rows):
+    """Yield w, its (1-w) C^{-1} r for each row r, and its lower covers."""
     cartan = ma.sym(euler)
-    roots = [(root, _mv(cartan, root), _dot(root, exits)) for root in _roots(cartan)]
+    roots = [(root, _mv(cartan, root)) for root in _roots(cartan)]
     inverse = ma.int_inverse(euler)
     c = tuple(tuple(-x for x in row) for row in ma.mat_mul(inverse, ma.transpose(euler)))
-    todo = [(c, _mv(inverse, exits))]
-    seen = {c}
+    todo = [(c, [_mv(inverse, r) for r in rows])]
+    seen = {c: 0}
     while todo:
-        matrix, vector = todo.pop()
-        yield vector
+        matrix, vectors = todo.pop()
         basis = _moved_space(matrix)
-        for root, covector, value in roots:
+        children = []
+        for root, covector in roots:
             if not _contains(basis, root):
                 continue
             # Replace w by s_root w. Update x=(1-w) C^{-1}r without division.
             change = [sum(a * b for a, b in zip(covector, col)) for col in zip(*matrix)]
             child = tuple(tuple(a - coeff * b for a, b in zip(row, change)) if coeff else row
                           for coeff, row in zip(root, matrix))
-            if child in seen:
-                continue
-            seen.add(child)
-            scale = value - _dot(covector, vector)
-            todo.append((child, tuple(a + scale * b for a, b in zip(vector, root))))
+            if child not in seen:
+                seen[child] = len(seen)
+                updated = []
+                for vector, r in zip(vectors, rows):
+                    scale = _dot(root, r) - _dot(covector, vector)
+                    updated.append(tuple(a + scale*b for a, b in zip(vector, root)))
+                todo.append((child, updated))
+            children.append(seen[child])
+        yield seen[matrix], matrix, vectors, children
+
+
+def _reflection_candidates(euler, exits):
+    for _, _, vectors, _ in _reflection_interval(euler, [exits]):
+        yield vectors[0]
+
+
+def _mixed_reflections(euler, incoming, outgoing, g):
+    """Use the finite interval directly in bounded rank."""
+    combined = [i+j for i, j in zip(incoming, outgoing)]
+    covers, inverse, movement, costs, admissible = {}, {}, {}, {}, {}
+    for index, w, (out, total), children in _reflection_interval(euler, [outgoing, combined]):
+        covers[index] = children
+        inverse[index] = ma.int_inverse(w)
+        costs[index] = _mv(ma.transpose(inverse[index]), g)
+        movement[index] = total
+        if _dot(incoming, out) == 0:
+            admissible[index] = out
+    # For a <= w compute a^{-1} ((1-w)mu - (1-a)(lambda+mu)).
+    best = 0
+    result = (0,)*len(euler)
+    for index, out in admissible.items():
+        seen, stack = {index}, [index]
+        while stack:
+            a = stack.pop()
+            diff = [x-y for x, y in zip(out, movement[a])]
+            value = _dot(costs[a], diff)
+            if value < best:
+                best = value
+                result = _mv(inverse[a], diff)
+            for child in covers[a]:
+                if child not in seen:
+                    seen.add(child)
+                    stack.append(child)
+    return result
 
 
 def _diagram(cartan):
@@ -241,11 +376,16 @@ def _diagram(cartan):
 
 def optimum(euler, exits, objective):
     """Return (minimum, minimizing x) for Dynkin blocks with a common sink."""
+    return optimum_mixed(euler, [0]*len(euler), exits, objective)
+
+
+def optimum_mixed(euler, r_in, r_out, g):
+    """Minimize g*x for exceptional (x,1). The mark sends r_in and receives r_out."""
     n = len(euler)
-    if len(exits) != n or len(objective) != n or any(len(row) != n for row in euler):
+    if any(len(row) != n for row in (*euler, r_in, r_out, g)):
         raise ValueError('Inconsistent dimensions')
-    if any(r < 0 for r in exits):
-        raise ValueError('Exit counts must be nonnegative')
+    if any(r < 0 for r in (*r_in, *r_out)):
+        raise ValueError('Arrow counts must be nonnegative')
     if any(x != 1 if i == j else x not in (-1, 0)
            for i, row in enumerate(euler) for j, x in enumerate(row)):
         raise ValueError('Expected an Euler matrix with simple edges')
@@ -257,14 +397,28 @@ def optimum(euler, exits, objective):
         kind, labels = _diagram([[cartan[i][j] for j in part] for i in part])
         vertices = [part[i] for i in labels]
         sub = [[euler[i][j] for j in vertices] for i in vertices]
-        r = [exits[i] for i in vertices]
-        g = [objective[i] for i in vertices]
+        incoming = [r_in[i] for i in vertices]
+        outgoing = [r_out[i] for i in vertices]
+        objective = [g[i] for i in vertices]
+        if not any(outgoing):
+            sub = ma.transpose(sub)
+            outgoing, incoming = incoming, outgoing
+        if not any(outgoing):
+            continue
         if kind == 'E':
-            vector = min(_reflection_candidates(sub, r), key=lambda x: _dot(g, x))
+            if any(incoming):
+                vector = _mixed_reflections(sub, incoming, outgoing, objective)
+            else:
+                vector = min(_reflection_candidates(sub, outgoing), key=lambda x: _dot(objective, x))
         else:
             edges = [(i, j) for i, row in enumerate(sub) for j, x in enumerate(row) if x < 0]
-            vector = _classical(ma.linear_extension(len(part), edges), r, g, kind == 'D')
-        assert _dot(vector, _mv(sub, vector)) == _dot(vector, r)
+            order = ma.linear_extension(len(part), edges)
+            if any(incoming):
+                vector = _mixed_classical(order, incoming, outgoing, objective, kind == 'D')
+            else:
+                vector = _classical(order, outgoing, objective, kind == 'D')
+        assert min(vector) >= 0
+        assert _dot(vector, _mv(sub, vector)) == _dot(vector, incoming) + _dot(vector, outgoing)
         for i, x in zip(vertices, vector):
             answer[i] = x
-    return _dot(answer, objective), tuple(answer)
+    return _dot(answer, g), tuple(answer)

@@ -1,0 +1,18 @@
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 2, 0] : brute 9 formula 9  equal: True
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 0, 1] : brute 10 formula 10  equal: True
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 0, 1] : brute 9 formula 9  equal: True
+block [(0, 1), (2, 1)] r_in [0, 1, 0] r_out [2, 0, 0] : brute 9 formula 9  equal: True
+block [(1, 0), (1, 2)] r_in [0, 0, 1] r_out [1, 1, 0] : brute 14 formula 14  equal: True
+block [(1, 0), (1, 2)] r_in [0, 0, 1] r_out [1, 0, 0] : brute 9 formula 9  equal: True
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 2, 1] : brute 14 formula 14  equal: True
+block [(0, 1), (1, 2)] r_in [0, 1, 0] r_out [1, 0, 0] : brute 9 formula 9  equal: True
+block [(1, 0), (1, 2)] r_in [0, 0, 1] r_out [0, 2, 0] : brute 9 formula 9  equal: True
+block [(0, 1), (2, 1)] r_in [0, 1, 0] r_out [2, 0, 0] : brute 9 formula 9  equal: True
+block [(0, 1), (2, 1)] r_in [1, 1, 0] r_out [0, 0, 2] : brute 14 formula 14  equal: True
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 1, 2] : brute 14 formula 14  equal: True
+block [(0, 1), (1, 2)] r_in [0, 0, 1] r_out [1, 0, 0] : brute 10 formula 10  equal: True
+block [(0, 1), (2, 1)] r_in [1, 0, 0] r_out [0, 0, 1] : brute 9 formula 9  equal: True
+block [(0, 1), (1, 2)] r_in [0, 1, 1] r_out [2, 0, 0] : brute 14 formula 14  equal: True
+block [(0, 1), (1, 2)] r_in [0, 0, 1] r_out [0, 2, 0] : brute 9 formula 9  equal: True
+block [(1, 0), (2, 1)] r_in [0, 1, 0] r_out [0, 0, 2] : brute 9 formula 9  equal: True
+mixed Weyl formula equals brute force on 17 blocks OK

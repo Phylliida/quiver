@@ -1,0 +1,1 @@
+optimum_mixed agrees with brute force on 53 random mixed blocks ( 47 with an oriented cycle through the mark ) OK

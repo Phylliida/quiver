@@ -1,0 +1,20 @@
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 1, 0] : 9 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 1, 2] : 14 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 0, 2] : 9 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [0, 0, 1] r_out [1, 0, 0] : 9 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 1, 1] : 14 exceptionals, all split as L + R
+block [(0, 1), (1, 2)] r_in [0, 1, 1] r_out [1, 0, 0] : 14 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [0, 1, 0] r_out [0, 0, 2] : 9 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [0, 1, 0] r_out [0, 0, 2] : 9 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 2, 1] : 14 exceptionals, all split as L + R
+block [(0, 1), (2, 1)] r_in [0, 1, 0] r_out [0, 0, 1] : 9 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 0, 1] : 9 exceptionals, all split as L + R
+block [(0, 1), (1, 2)] r_in [0, 0, 1] r_out [2, 2, 0] : 13 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [1, 0, 0] r_out [0, 0, 2] : 10 exceptionals, all split as L + R
+block [(0, 1), (2, 1)] r_in [1, 1, 0] r_out [0, 0, 1] : 14 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 2, 1] : 14 exceptionals, all split as L + R
+block [(1, 0), (2, 1)] r_in [0, 1, 0] r_out [0, 0, 2] : 9 exceptionals, all split as L + R
+block [(0, 1), (2, 1)] r_in [0, 1, 0] r_out [1, 0, 0] : 9 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [1, 0, 0] r_out [0, 2, 1] : 14 exceptionals, all split as L + R
+block [(1, 0), (1, 2)] r_in [0, 0, 1] r_out [2, 1, 0] : 14 exceptionals, all split as L + R
+mixed splitting: necessity verified on 19 blocks OK
