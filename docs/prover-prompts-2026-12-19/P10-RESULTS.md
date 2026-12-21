@@ -706,7 +706,19 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    the two-sign problem is now decided in polynomial time with no enumeration of side data. What remains is
    components failing (C) (regular solutions after the transjective search and wing removal; the recorded 5- and
    19-Kronecker examples fail (C) under every section change and are decided individually). There the crossed-side
-   criterion still quantifies over side data: (c) the quantified choices (preprojective types, multiplicities,
+   criterion still quantifies over side data.
+   *Non-(C) samples* (prover's `checks/p11_nonC_classify.py`, rerun by me; computed): all 122 sampled inherited pairs
+   failing (C) (ambient ranks 4, 5, 6) are decided by one of three certificates: linear infeasibility on
+   D = supp F⁻ ∪ supp G⁻ (28); the Euler exclusion (32): on the cone {x ≥ 0 on D, F_D x ≤ 0, G_D x ≤ 0}, whose
+   extreme rays have support ≤ 3, all symmetric Euler products of rays, diagonal included, are ≤ 0, so q ≤ 0 on the
+   cone, while a solution K restricts to a rigid K|_D with F, G < 0 and q = dim End ≥ 1 (sound; checked by hand,
+   using restriction of rigid modules to full subquivers from the rank test); or an exceptional witness with support
+   ≤ 3 (62). My K₃ example (F = 2a − 3b, G = 2b − 3a) is caught by the Euler exclusion. Independent check of the
+   hardest sample (rank 5, tag 34: arrows 01(4), 02(1), 12(4), F = (1,1,−1), G = (−2,−1,1)): real roots in the
+   wedge up to 40 are (4,1,8), (12,2,17), (13,2,17), (15,4,31), (17,4,32), of which only (4,1,8) and (15,4,31) are
+   exceptional (`checks/p11_nonC_group4_out.txt`); so real roots in the wedge need not be exceptional. This is
+   evidence, not a decision procedure: completeness of the three certificates outside (C), and a bound on the
+   witness entries, are open. Remaining quantifiers: (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
