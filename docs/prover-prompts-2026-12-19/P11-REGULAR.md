@@ -1097,6 +1097,45 @@ $$\widehat Z_0=U_2-2V_1=-e_1,\qquad \widehat Z_t=V_4-2U_5=-e_3.$$
 
 In particular, the positive coefficients on the outside columns coexist with two strictly negative contributions from signed roots. $\square$
 
+### One strict inequality with prescribed support and the bridge test
+
+Work in the quiver presentation of $\mathcal H={}^\perp X\cap Y^\perp$. On any full subquiver we use the ambient rows $F(U)=\chi(X,U)$ and $G(U)=\chi(U,Y)$ restricted to its vertices. Extension by zero is full, exact and extension closed. Write $|U|$ for total dimension.
+
+**One-sign lemma.** In a connected full subquiver of rank $d$ with Euler matrix $E_0$, one can decide in polynomial bit time whether an exceptional $U$ with $F(U)<0$ is positive at every vertex of a prescribed set. The same holds for $G$. In infinite representation type it suffices for $F$ to test the preprojectives $\sigma^{-b}P_i$ with $0\le b\le 4d^2+d$, where $\sigma$ is translation for the subquiver. In fact every feasible $U$ has its support contained in the support of a negative member of this list. For $G$ use the preinjectives. In finite type test the Dynkin list.
+
+**Sincerity of the slices.** With $\Psi=-E_0^{-1}E_0^T$, set
+
+$$H(z)=(E_0+z E_0^T)^{-1}=\sum_{b\ge0} z^b E_0^{-1}(-E_0^TE_0^{-1})^b.$$
+
+Row $i$ of the coefficient at $b$ is $(\Psi^{-b}[P_i])^T$. Thus in infinite type every coefficient is nonnegative. We claim all entries are strictly positive from $b=4d^2+d$ onwards.
+
+First suppose the quiver is affine, of rank $d_0$. The integral Euler norm modulo its primitive null root $\delta$ is the Dynkin norm obtained by deleting a vertex of mark one. Indeed each residue has a unique integral representative vanishing at that vertex, and the quadratic form is unchanged by adding $\delta$. There are at most $4d_0^2$ classes of norm one by the finite root counts. The invertible isometry $\Psi^{-1}$ permutes these classes, so for each $i$ some $1\le h\le4d_0^2$ has $\Psi^{-h}[P_i]=[P_i]+c\delta$. The Coxeter operator fixes $\delta$, and $\Psi^h[P_i]$ is a nonpositive, nonzero vector by the projective boundary formula. Thus $c>0$. Applying $\Psi^{-b}$ to the equality shows strict positivity at every index $b+h$ with $b\ge0$.
+
+Every connected infinite-type quiver contains a connected affine subdiagram, allowing deletion of arrows. A double edge or a simple cycle suffices. In a simple tree take a vertex of degree at least four with four neighbors, or two trivalent vertices with the path between them and two extra neighbors at each end. With one trivalent vertex, the three arm lengths plus one, in increasing order, dominate one of $(2,3,6),(2,4,4),(3,3,3)$ by the Dynkin list. These choices give the affine diagrams of types $D,E$. [Root systems and hereditary conventions](../../writeup/acyclicity.tex#L258)
+
+Adding arrows while preserving acyclicity preserves each coefficientwise lower bound. For added arrow matrix $D$ the new series $H'$ satisfies $H'=H+H(D+zD^T)H'$, with both inverse series nonnegative. To add one adjacent vertex, arrange its row and column last. The new matrix to invert and its inverse have the forms
+
+$$\begin{pmatrix}H^{-1}&-u\\-v&1+z\end{pmatrix},\qquad
+\begin{pmatrix}H+HuJvH&HuJ\\JvH&J\end{pmatrix},\qquad J=(1-(vHu-z))^{-1}.$$
+
+Here $u,v$ are nonnegative polynomial columns and rows with the two opposite incidence multiplicities as constant and linear coefficients. The constant term of $vHu$ counts directed paths leaving and returning to the new vertex, hence is zero. For an incident old vertex $i$ we have $vHu\ge zH_{ii}$ coefficientwise. In particular $vHu-z$ has nonnegative coefficients since $H_{ii}(0)=1$. If all coefficients of $H$ are entrywise positive from a threshold $b_0\ge1$ onwards, then $J$ is nonnegative, has constant term one and has positive coefficients from $b_0+1$ onwards by the geometric series. The two off-diagonal blocks also have positive coefficients from $b_0+1$ onwards, by a single incident arrow and the constant term of $J$. This proves the claim by adjoining vertices in connected order.
+
+**Detecting the sign.** On the full subquiver the contravariant functor $D_X(U)=\operatorname{Ext}^1(X,U)^*$ is left exact by ambient heredity. It is represented by the module $R$ with $R_i=D_X(P_i)$ and arrow maps obtained by applying $D_X$ to the projective maps in reverse direction. Indeed the resulting identification on sums of projectives extends to every $U$ by taking kernels for a projective presentation. By the exceptional-pair dichotomy, for exceptional $U$,
+
+$$F(U)<0\quad\Longleftrightarrow\quad\operatorname{Hom}(U,R)\ne0.$$
+
+Fix such a $U$ and a summand $V$ of $R$ receiving a nonzero map from it. Put $b_0=4d^2+d$. If $V$ is preprojective of index less than $b_0$, separation and directedness of the preprojective component put $U$ itself in the tested list. Otherwise $\sigma^{b_0}V$ in the derived category is a nonzero module. Some $P_i$ maps to it, so $\sigma^{-b_0}P_i$ maps to $V$. This exceptional preprojective has negative $F$ and is sincere by the preceding calculation. This proves the support assertion. The opposite argument gives the test for $G$. [Transjective conventions](../../writeup/acyclicity.tex#L260)
+
+For a bound uniform over subquivers, let $d$ now denote the full rank and $T$ the total arrow multiplicity. Both inverse Euler matrices have maximum row sums at most $N_0=d(1+T)^d$ by path counting. Each Coxeter step in either direction has maximum row sum at most $(1+T)N_0$ in absolute values. Thus, with $s=4d^2+d$, every tested module has total dimension at most
+
+$$D_0=d N_0((1+T)N_0)^s.$$
+
+This also covers the Dynkin list by the positive-root count and the finite orbit procedure above. The bit length and the number of matrix operations are polynomial in the rank and the binary input size. The representing module only enters the proof. $\square$
+
+**Bridge criterion.** Suppose the vertex set is partitioned into $A,D$, with $F$ zero on $D$ and $G$ zero on $A$. Suppose the only crossing arrows join $b\in A$ to $c\in D$ with multiplicity $m\ge1$, in either orientation. Then a two-sign exceptional solution exists exactly when the component of $b$ in $A$ admits an exceptional $U$ with $F(U)<0$, $U_b\ne0$, and the component of $c$ in $D$ admits an exceptional $V$ with $G(V)<0$, $V_c\ne0$. These tests are polynomial and a minimum has total dimension at most $D_0(1+TD_0^2)$.
+
+**Proof.** A solution meets both sides. The restriction to either side is rigid by projection of the change-of-basis differential. Every indecomposable summand on the first side meets $b$, since otherwise it would split off the entire solution. By additivity some such exceptional summand has negative $F$. The second side gives the dual assertion. Conversely use modules from the two finite tests. Their disjoint supports give Hom-orthogonality and the crossing arrows give precisely $q=m\dim U_b\dim V_c$ extensions in the crossing direction and zero in the other. The two-vertex construction produces an exceptional class $[U]+q[V]$, satisfying both strict signs in either orientation. Since $q\le TD_0^2$ the claimed bound follows. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

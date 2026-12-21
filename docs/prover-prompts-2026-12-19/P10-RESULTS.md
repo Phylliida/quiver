@@ -400,7 +400,21 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    equation (b − c)² = 1 + a(b − a) (each half needs ≥ 7, checked by hand); the five Schofield rows, m = 2, 1, 1, 1, 2,
    Δ = (6, −9, −9, −9, 6), F(C_1) = G(B_5) = −4, G(B_1) = F(C_5) = 0 and both signed end roots checked by
    `checks/p11_negneg_table_check.py` (OK).
-   **Open:** a polynomial bit bound for mixed minima with Ẑ_0 ≤ 0 and Ẑ_t ≤ 0.
+   *One-sign lemma and bridge test* (P11-REGULAR, "One strict inequality with prescribed support and the bridge test";
+   proof read, every step checked by hand): (i) on any connected full subquiver of infinite type all preprojective
+   rows Ψ^(−b)[P_i] are strictly positive for b ≥ 4d² + d (affine: Ψ^(−h)[P_i] = [P_i] + cδ with c > 0, h ≤ 4d²;
+   then adjoin arrows (H' = H + H(D + zDᵀ)H') and vertices (Schur complement J = (1 − (vHu − z))⁻¹), threshold +1 per
+   vertex); numerically the first all-sincere slice is ≤ 5 on 191 random non-Dynkin quivers, d = 3..7
+   (`checks/p11_sincere_slice_check.py`); (ii) D Ext¹(X, −) is represented by R with R_i = D Ext¹(X, P_i), and for
+   exceptional U ∈ H, F(U) < 0 ⇔ Hom(U, R) ≠ 0 (Happel–Ringel on the pair (X, U)); a nonzero map to a summand V of R
+   either puts U among the early preprojectives or gives Hom(σ^(−b₀)P_i, V) ≠ 0 with σ^(−b₀)P_i sincere. Hence an
+   exceptional U with F(U) < 0, positive on a prescribed set, exists iff one occurs among σ^(−b)P_i, b ≤ 4d² + d
+   (Dynkin: finite list), all of total dimension ≤ D_0 = dN_0((1+T)N_0)^(4d²+d). (iii) **Bridge criterion**: if the
+   vertices split into A, D with F = 0 on D, G = 0 on A and the only crossing arrows join one pair b, c, then a two-sign
+   solution exists iff both one-sign tests succeed (restrictions of a solution are rigid by projection of the orbit;
+   summands avoiding b split off), and then U + qV (q = m·U_b·V_c, Kronecker root (1, q)) is a solution, so the
+   minimum has total dimension ≤ D_0(1 + TD_0²). This decides the split case in polynomial time and covers the (−−)
+   example. **Open:** mixed minima without such a single-bridge split.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

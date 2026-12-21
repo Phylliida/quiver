@@ -1,0 +1,1 @@
+tested 191 non-Dynkin connected quivers (d = 3..7); max first all-sincere slice 5 OK
