@@ -34,10 +34,51 @@ TLP4, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-Not started (2026-12-20).
+2026-12-20: design fixed (below). BUILT: `AnnModel` (defs: AnnTri, AE, phi, annB, IsBr/IsOut/IsIn,
+gP, Test; basic lemmas), `AnnArr` (arrE_to/from_ac/bd + arrE_update_ac for arbitrary edges,
+phi_update_ac, phi_update_k), `AnnFlip` (aflip, AnnTri.aflip, **annB_aflip**: flip at k ≠ c =
+mutation), `AnnCut` (re-cut at a bridge d=(u,v): `recut`, **AnnTri.recut**, **annB_recut**,
+`recut_kind`, `recut_gP` (gP equal on arrows)), `AnnGauge` (Sits, AnnTri.nc, exists_arr, no_arr,
+gC, gP_eq_gC, WCert(+inv), dstep_of_wcert, **wcert_ac**, **wcert_aflip** (cst ∈ {0,−1})).
+`AnnState` (ASt states, exists_bridge, recutAt, base (cut ≠ k), **step**, **step_B** (= mutation),
+step_kind, dstep_congr, **step_gauge**, seq, seq_B, **track_run**, tlpOnline_of_closed).
+NEXT: `AnnStrat.lean`: Legal def, test_update lemma, quad-local neighbour facts (ac/bd), strategy
+per quad type (see "Sufficiency strategy" below) for the base state; then `AnnSuff.lean`
+(family X = Test ∧ {0,1} degrees, tlpOnline).
 
 ## Plan
 Model (annulus triangulations, flips, flip = mutation) → gauges → sufficiency → reference order → necessity →
 `tlp_affineA_iff`.
 
+**Design (TLPSURF4).** *Cut-polygon model*: labels `Fin (m+1)`, cut bridge `c`, chords `T`; polygon
+`N = p+q+2`, vertices `0..p` outer (x0..x0+p), `p+1..p+q+1` inner (y0+q down to y0); `c` sits on the two
+sides `s1 = (0, p+q+1)` (= `T c`) and `s2 = (p, p+1)`; `AnnTri p q c T`: `1 ≤ p, 1 ≤ q`, `T c = s1`,
+`IsTri N (T ∘ c.succAbove)` (reuse all of type A for labels ≠ c). Matrix `annB` = chord sum
+`phi E x y = ind ArrE x y - ind ArrE y x` with `c`'s two chords (explicit cases). Kinds: bridge
+`x.1 ≤ p < x.2`, outer `x.2 ≤ p`, inner `p < x.1`. **Reference = paper's g** (label level):
+`gP i j = 1` if `i` bridge, `j` peripheral; lex `[(T j).1 < (T i).1]` if both peripheral; else 0.
+(Checked: matches A→u→v→A with 1 on v→A for both boundaries; gauge differs from the strip/lex
+reference by `q = -[inner peripheral]`.) Weak gauge certificate (composite condition only on pairs
+that become arrows) holds for all quad types: ac-flip constants OOOO/IIII/OOOI/OOII: 0, OIII: −1
+(a<b<e<d, O = outer vertex ≤ p).
+Flip at `k ≠ c` = type A flip (per-chord identity from generalized `arr_*` lemmas + no cancellation
+of `c`'s two chords). Flip at `c`: re-cut at another bridge `d=(u,v)` (regions R=[u,v], L=rest;
+ψ_R x = x-u (x≤p) / x+N-1-v; ψ_L x = x+p-u (x≤u) / x-v+p+1), then flip.
+Sufficiency: own family lemma where the step may assume degrees in {0,1} and no cut-cut; strategy
+per quad type. Necessity (paper H): N1 bridge z/peripheral A via cut at z (faces at s1/s2 + type A
+insertions); N2 bridges via common neighbour w=(u,N-1) (both arrows into w); spread from N1+N2;
+N4 same boundary (disjoint: 2-path B→x→A' + no cut-cut; nested: 4 cases + reflection).
+
+**Sufficiency strategy (checked by hand, TLPSURF4)**, quad a<b<e<d, k = ae (ac) or bd (bd), v = new
+height of k, s = v − H k − cst, legal(0) ⟺ all out-degrees of k are 0, legal(1) ⟺ all in-degrees 0;
+invariant X = Test ∧ degrees ∈ {0,1} (composite arrows keep {0,1} since a legal s zeroes one side):
+- OOOO/IIII (both configs): v = H(ad) (ad is a label; p ≥ 4 const, p = 3 then ab, be, ed are sides).
+- OOOI-ac (split, ae O→bd B): v = H(ad). OIII-bd (split, bd I→ae B): v = H(ab).
+- OOII-ac (swap): v = max(H be, H ad); OOII-bd: v = min(H be, H ad) (be, ad always labels).
+- OOOI-bd (merge → outer): if 4 ≤ p ∧ ∃ outer i ≠ k: v = H i (common value); else
+  v = H k − 1 if (legal(0) ∧ H k is max) else H k. OIII-ac (merge → inner): same with q, inner.
+Test(H') only needs: |v − H j| ≤ 1, per ≤ bridge for k's new kind, T3 for k's new kind.
+
 ## Log
+- 2026-12-20: AnnModel (209), AnnArr (286), AnnFlip (213), AnnCut (~720), AnnGauge (~390),
+  AnnState (221) build; no sorry.

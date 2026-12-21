@@ -529,3 +529,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLP4 stopped; launching TLP5 (M1 two-index words in all ranks). Running: TLPSURF4 + TLP5 (2/2).
 - DAG/wild lower bound read; p11_dag.py rerun OK (m=2,3). Recorded item 19; committed.
 - rank reduction to ⊥X read (fwd: Hom(M_i,X)=0 by shortestness, kernel Z, W→Z; conv: Ext(X,W)=0 via mono/epi, universal extension); example χ values checked. Recorded; committed.
+- TLPSURF4 milestone 1 (annulus model, flip = mutation away from cut, recut, gauge certs, state tracking) builds, no sorry; committing as backup.
