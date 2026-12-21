@@ -1,0 +1,2 @@
+ambient rank 4 reversed () perpendicular rank 3 f [1, 0, -1] OK
+ambient rank 5 reversed (0,) perpendicular rank 4 f [0, 1, 0, -1] OK

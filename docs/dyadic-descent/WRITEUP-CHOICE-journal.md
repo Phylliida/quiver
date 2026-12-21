@@ -539,3 +539,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover counterexample to 'L<0 ⇒ witness' verified (f seq, χ_A(Y,σ²Y)=2, 5 TLP = 5 LP incl. mixed). Recorded; committed.
 - prover sketch: polynomial construction of a hereditary presentation of ⊥X (tilting classes as full exceptional sequence, 'v6.1 Coxeter-plane sweep', move X first, descend within ⊥X). Waiting for details; asked for self-contained refs + instance check.
 - TLPSURF4 milestone 2: affine A sufficiency (tlpOnline_of_test, exists_refA) builds, no sorry; committing as backup; necessity next.
+- perp presentation: rests on CP draft 6.1 (unrefereed, unformalized, other session's manuscript). Check script passes 2 examples. Recorded as conditional; committed. Suggested to prover: base it on the Lean-formalized descent of the P-time paper instead.
