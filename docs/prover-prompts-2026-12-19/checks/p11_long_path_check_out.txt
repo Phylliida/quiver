@@ -1,0 +1,6 @@
+k = 4: (C) violated at [(0, 1), (0, 2)]; interval [0, 0, 1, 1, 1, 1, 0]: q 1 End 1 F -1 G -1
+  exceptional solutions with entries <= 3: 5; missing some t_i: 0 []
+  on Q - L: decide = True, trace ['deletion test']
+k = 5: (C) violated at [(0, 1), (0, 2)]; interval [0, 0, 1, 1, 1, 1, 1, 0]: q 1 End 1 F -1 G -1
+  exceptional solutions with entries <= 2: 3; missing some t_i: 0 []
+  on Q - L: decide = True, trace ['deletion test']
