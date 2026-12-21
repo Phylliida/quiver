@@ -528,3 +528,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLP4 final: M4 done (already committed dec9b13e); M1 not started (plan in TLP4.md). Will launch TLP5 for M1 after TLP4's stop notification (cap 2: TLPSURF4 running).
 - TLP4 stopped; launching TLP5 (M1 two-index words in all ranks). Running: TLPSURF4 + TLP5 (2/2).
 - DAG/wild lower bound read; p11_dag.py rerun OK (m=2,3). Recorded item 19; committed.
+- rank reduction to ⊥X read (fwd: Hom(M_i,X)=0 by shortestness, kernel Z, W→Z; conv: Ext(X,W)=0 via mono/epi, universal extension); example χ values checked. Recorded; committed.

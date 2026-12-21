@@ -164,6 +164,34 @@ For the converse take a simple path $X=A_0\to A_1\to\cdots\to A_m=Y$ in $G_X$. F
 
 **Terminal comparisons.** For an endpoint inequality from $i\to k\to j$ of reference sum one, with $i,j$ both regular, the comparison $j\to i$ is already in the transitive closure of $G_X$ whenever $k$ differs from the fixed variable. Indeed if the endpoints are adjacent, the triangle winding gives degree one on $i\to j$ or degree zero on $j\to i$, so $j$ precedes $i$. If they are nonadjacent, mutation at $k$ creates $i\to j$ with degree one while retaining $X$. In either case apply the first-rule Hom description. This proves the same reachability criterion when requiring properness at every *other* direction at the endpoint. For the additional terminal comparisons through $X$, a path can be chosen to use at most one. If $i\to X$ has degree one, $X$ precedes $i$ already. Otherwise $i\to X$ has degree zero and $X\to j$ degree one. All arcs of the latter kind form a complete directed bipartite graph from these $j$ to these $i$, so one arc shortcuts from the tail of the first such arc to the head of the last. This gives the stated simplification for paths starting at $X$.
 
+### Passing to a smaller hereditary category
+
+Take regular modules $X,Y$ in the same cluster, with $\operatorname{Hom}(Y,X)=0$. The case of a nonzero Hom already gives the comparison. Use the hereditary category
+
+$$\mathcal A={}^\perp X=\{M:\operatorname{Hom}(M,X)=\operatorname{Ext}^1(M,X)=0\}.$$
+
+It contains $Y$ and has rank $n-1$. It is exact and extension closed. Write $\chi$ for the Euler pairing in the ambient hereditary category. In $\mathcal A$ draw an arrow $U\to V$ between distinct exceptional modules if $U\oplus V$ is rigid and $\operatorname{Hom}(U,V)\ne0$. These arrows follow the maps, reversing the comparison convention. All exceptional modules of $\mathcal A$ are allowed, regardless of their type in the smaller category. [Hubery, perpendicular categories](../papers/hubery-cluster-complex-0812.1475/main.tex#L412)
+
+**Proposition.** A stall witness for $p_X\le p_Y$ avoiding $X$ exists if and only if a path in this graph leads from $Y$ to an exceptional $Z$ with $\chi(X,Z)<0$. The shortest graph distance to this set, plus one, equals the shortest path length from $X$ to $Y$ in $G_X$.
+
+**Proof.** Reverse a shortest comparison path in $G_X$, obtaining nonzero maps
+
+$$Y=M_0\longrightarrow\cdots\longrightarrow M_{d-1}\longrightarrow M_d\longrightarrow X.$$
+
+Here $d\ge1$. Each $M_i$ is compatible with $X$, and consecutive modules are compatible. Shortestness gives $\operatorname{Hom}(M_i,X)=0$ for $i<d$, so these modules lie in $\mathcal A$. Put $b=\dim\operatorname{Hom}(M_d,X)>0$. The pair $(M_d,X)$ is exceptional, since rigidity kills both extension groups and the reverse Hom vanishes by acyclicity of the endomorphism quiver. Its coevaluation $M_d\to X^b$ is epic. Indeed the exceptional-pair mutation rule gives a monomorphism or an epimorphism, and the preceding nonzero map from $M_{d-1}$ is killed by coevaluation. Right mutation gives the exceptional pair $(X,Z)$ where $Z$ is the kernel. Thus $Z\in\mathcal A$ and $\chi(X,Z)=-b$. [Exceptional-pair mutation](../papers/hubery-krause-1310.1907/main.tex#L828)
+
+Write $W=M_{d-1}$. Its nonzero map into $M_d$ factors through $Z$. Applying $\operatorname{Hom}(W,-)$ to the kernel sequence gives $\operatorname{Ext}^1(W,Z)=0$ since $\operatorname{Hom}(W,X)=\operatorname{Ext}^1(W,M_d)=0$. Applying $\operatorname{Hom}(-,W)$ gives $\operatorname{Ext}^1(Z,W)=0$ by heredity. Also $\chi(X,W)\ge0$ by compatibility. Replacing the last two maps with $W\to Z$ gives the required path of length $d$.
+
+Conversely stop a shortest path at its first negative value. Every preceding module $W$ satisfies $\chi(X,W)\ge0$. For the exceptional pair $(X,W)$, forward Hom and forward extension cannot both be nonzero. Indeed a nonzero map is mono or epi by Happel–Ringel, so heredity and rigidity kill the forward extension group. Hence $\operatorname{Ext}^1(X,W)=0$. All these preceding modules are compatible with $X$. At the final module $Z$ we have $\operatorname{Hom}(X,Z)=0$ and $b=\dim\operatorname{Ext}^1(X,Z)>0$. Left mutation gives the universal extension
+
+$$0\longrightarrow Z\longrightarrow M\longrightarrow X^b\longrightarrow0.$$
+
+The module $M$ is exceptional and compatible with $X$ by universality and $Z\in\mathcal A$. For the predecessor $W$ of $Z$, compatibility with $M$ follows by applying both Hom functors to the sequence, using compatibility of $W$ with $X$ and $Z$. The composite $W\to Z\hookrightarrow M$ is nonzero. We now have maps from $Y$ through the preceding modules and $M$ to $X$. All modules on this chain are regular in the ambient category by separation of preprojectives, regulars and preinjectives. Each consecutive pair together with $X$ is rigid and can be completed to a cluster. Reversing the maps as comparison arrows proves the claimed converse and distance formula by the fixed-variable lemma. $\square$
+
+**The zero immediately before the first negative.** Write $f(U)=\chi(X,U)$. If $W\to Z$ is a step with $f(W)\ge0>f(Z)$, then $f(W)=0$. Indeed a positive value would give a nonzero map $X\to W$, mono or epi by the exceptional-pair rule. In the epi case composition gives a nonzero map $X\to Z$, impossible. In the mono case apply $\operatorname{Hom}(-,Z)$ to the injection. Heredity gives a surjection from $\operatorname{Ext}^1(W,Z)=0$ onto the nonzero space $\operatorname{Ext}^1(X,Z)$. Thus $W$ is Hom- and extension-orthogonal to $X$ in both directions.
+
+Consequently the smaller-category search may stop as soon as it reaches an exceptional $W$ in this two-sided perpendicular for which the two-comparison proposition below succeeds with endpoints $X,W$. Indeed the last step $W\to Z$ produces $W\to M\to X$ in a common cluster, and conversely any such two maps give the negative target by the kernel construction. Every earlier step is between nonnegative values of $f$. If $f(Y)>0$, a shortest comparison path from $X$ to $Y$ in $G_X$ has at least three arcs whenever it exists.
+
 ### The four-letter failure and a five-letter stall
 
 Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-all-example-verified-exactly), with order $(0,2,3,4,1)$. Use its acyclic root obtained by $(1,2)$, with arrows $03,04,12,14,24,31$ of weights $2,3,1,1,1,1$, respectively. Labels $2$ and $1$ initially carry regular variables $X$ and $Y$ with heights one and zero. The word $(3,1,3,0,4)$ retains $X$. In the table, birth time zero denotes an initial variable. The vector coordinates follow the acyclic root's numerical labels.

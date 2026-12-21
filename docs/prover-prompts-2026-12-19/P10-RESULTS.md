@@ -233,6 +233,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    case. Also: witnessing paths can be forced to change time direction arbitrarily often (chain graphs). Instance check
    (`checks/p11_dag.py`, python -I, output `p11_dag_out.txt`): m = 2 (n = 13, 11 regular, 8 queries, 5 stalls) and
    m = 3 (n = 16, 14 regular, 72 queries, 37 stalls, 7 distinct reachability signatures), one common matrix, OK.
+   *Rank reduction* (P11-REGULAR, "Passing to a smaller hereditary category"; proof read): for Hom(Y, X) = 0 a stall
+   witness avoiding X exists iff, in 𝒜 = ⊥X (rank n − 1), a path of compatible nonzero maps leads from Y to an
+   exceptional Z with χ(X, Z) < 0; shortest distance + 1 = shortest comparison length in G_X (last module M ↦
+   ker(M → X^b), back by universal extension). Example (`checks/p11_perp_example_check.py`): Y, C, B, Z = A − X =
+   (3,0,0,6,1) have χ(X, −) = 1, 1, 0, −1, χ(−, X) = 0 and Euler norm 1.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
