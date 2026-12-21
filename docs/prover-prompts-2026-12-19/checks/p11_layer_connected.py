@@ -2,7 +2,10 @@
 
 from collections import Counter
 from itertools import permutations, product
+from pathlib import Path
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from p10_seedmove_check import mutX
 from p10_seedorders_all import euler, is_acyclic
 from tlp_orders import minus_ok, mut, orient, plus_ok, tup
