@@ -1,5 +1,6 @@
 import QuiverMutation.TLPRank4.Decide
 import QuiverMutation.TLPRank4.DecideFastCost
+import QuiverMutation.TLPRank4.TwoIndex
 
 /-! Axiom check for the TLPRank4 headline theorems (only `propext`, `Classical.choice`,
 `Quot.sound` may appear). -/
@@ -28,3 +29,16 @@ import QuiverMutation.TLPRank4.DecideFastCost
 #print axioms QuiverMutation.TLP.walks_some
 #print axioms QuiverMutation.TLP.val_tlpRank4FastC
 #print axioms QuiverMutation.TLP.cost_tlpRank4FastC_le
+#print axioms QuiverMutation.TLP.twoIndexOK_iff
+#print axioms QuiverMutation.TLP.pairwise_feasible
+#print axioms QuiverMutation.TLP.IsLine.sol_iff_wsol
+#print axioms QuiverMutation.TLP.IsLine.wsol_of_cond
+#print axioms QuiverMutation.TLP.IsLine.condW_of_tests
+#print axioms QuiverMutation.TLP.cond_of_window
+#print axioms QuiverMutation.TLP.IsLine.cond_of_condW_ge_two
+#print axioms QuiverMutation.TLP.IsLine.period_ten
+#print axioms QuiverMutation.TLP.IsLine.gauge_ten
+#print axioms QuiverMutation.TLP.IsLine.cond_of_condW_one
+#print axioms QuiverMutation.TLP.IsLine.period_four
+#print axioms QuiverMutation.TLP.IsLine.gauge_four
+#print axioms QuiverMutation.TLP.IsLine.wsol_of_short

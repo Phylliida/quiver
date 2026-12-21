@@ -1,0 +1,13 @@
+import QuiverMutation.TLPRank4.TwoIndex
+open QuiverMutation QuiverMutation.TLP
+-- path 0 → 1 → 2, identity order
+def P3 : Mat 3 := !![0, 1, 0; -1, 0, 1; 0, -1, 0]
+#eval twoIndexOK P3 1 0 1
+#eval twoIndexOK P3 1 0 2
+-- weight-one triangle-free: Kronecker-like weight 2 pair plus a leaf
+def K2 : Mat 3 := !![0, 2, 1; -2, 0, 0; -1, 0, 0]
+#eval twoIndexOK K2 1 0 1
+-- exponential example B_m with m = 1: x=0 a=1 b=2 y=3
+def Bm (m : ℤ) : Mat 4 := !![0, m, -(m+1), 0; -m, 0, 2, -(m+2); m+1, -2, 0, m+3; 0, m+2, -(m+3), 0]
+#eval twoIndexOK (Bm 1) 1 1 2
+#eval tlpRank4Test (Bm 1) 1

@@ -42,14 +42,24 @@ by a perm), SameShape, sameShape_mem_edgeCons/endCons, IsLine.PosPos, cen_swap, 
 **IsLine.shape_step** (positive position ⇒ same shape after swapping the centres).
 `TwoIndexGe2.lean` BUILDS (~115): stabT, posPos_far, translate_step, kok_step,
 **IsLine.cond_of_condW_ge_two** (r ≥ 2: CondW (stabT+2) ⇒ Cond).
-NEXT (exact): `TwoIndexOne.lean` (r = 1): (P1) Bt (t+10) = Bt t (xs period 5 via Seq.period; ext-ext
-entries via invariant I_t = B_uv - (x_u z_v - z_u x_v), z_u = -xs u (t-1)); (P2) isRef_unique ⇒ ∃ π,
-EqOnArr (Bt 0) (Gt 10) (cob (Gt 0) π), propagate to all t (fwd: fstep_cob; bwd: fstep_fstep);
-(P3) π c - π u = -2 for ext u adjacent (lam_of_ne / lam_of_prev + lam_count 10 + cnt_five), π f = π s,
-zero-row ext arrows constant ⇒ EqOnArr (Bt t) (Gt (t+10)) (cob (Gt t) δ), δ = -2 on centres;
-edgeCons/endCons of cob = map adj ⇒ Translate by (10, 2); cond_of_window ρ=10 v=2 T=0 N=20.
-Then `TwoIndexZero.lean` (r = 0: period 4 shift 1, φ from tests [],[f],[s],[f,s]) and
-`TwoIndex.lean` (assembly; twoIndexOK via solCons; swap f s when B f s < 0).
+`TwoIndexOne.lean` BUILDS (~215): isRef_unique, mem_edgeCons_cob/mem_endCons_cob, translate_cob_lows/ups,
+constOK_cob, pos_ident, IsLine.c_add_ten, ext_ext_step, det_step, **period_ten** (r=1: Bt (t+10) = Bt t).
+`TwoIndexOneG.lean` BUILDS (~320): edgeCons_congr/endCons_congr, Drift, drift_succ/pred/all, kap_ten,
+kap'_ten, cnt_ten, drift_adj, zero_row_const/ten, isCen_iff, **gauge_ten** (Gt (t+10) =arr cob (Gt t)
+(-2 on centres)), translate_ten, kok_ten, **IsLine.cond_of_condW_one** (r=1: CondW 20 ⇒ Cond).
+`TwoIndexZero.lean` BUILDS (~260): c_add_four, other_entry, own_entry, cost_other, cost_own, **period_four**,
+ext_untouched, **gauge_four** (r=0). `TwoIndexZeroW.lean` BUILDS (~280): phiZ (+lemmas), cenH_four, ledge_four,
+lend_four, ledge_shift, lend_shift, second_arrow, no_central, ledge_next, ledge_prev, wsol_of_phiZ,
+**IsLine.wsol_of_short** (r=0: [],[c 0],[c 1],[c 0,c 1] ⇒ all walks).
+`TwoIndex.lean` BUILDS (~240): twoGauge, wordOK (+wordOK_iff), winList, stabN, coreOK, **twoIndexOK**,
+IsLine.central_deg0, coreOK_iff, **twoIndexOK_iff**.
+**M1 DONE (2026-12-20)**: 11 files, 3,003 lines, no sorry/axiom; Index/CheckAxioms extended (backups in
+lean/old/TLPRank4/tlp5-backup/); 13 new axiom checks clean (propext, Classical.choice, Quot.sound).
+Build: `lake build QuiverMutation.TLPRank4.CheckAxioms QuiverMutation.TLPRank4.Index`.
+#eval: r = 0 path examples instant and correct (identity order true; reversed order false). For r ≥ 1
+evaluation is very slow: matrices are functions (each entry of a long mutation chain re-evaluates the
+chain) and `solCons` (Fourier–Motzkin) lists are not deduplicated. Not done: a materialized/fast
+evaluator and a `Costed` step bound (the window has O(Σ|B_uf|) positions for r ≥ 2, 20 for r = 1).
 
 ## Plan
 Route (my own, simpler than P10's state sets): WLOG r := B f s ≥ 0 (else swap f, s: the condition is
@@ -74,3 +84,4 @@ Line `lineP B G f s` (IsLine). Heights of the centres at position t = slot value
 6. `TwoIndex`: `twoIndexOK` (finite list of words, each via `solCons`, `SatAll _ 0`), `twoIndexOK_iff`.
 
 ## Log
+- 2026-12-20: M1 done (route: slot functions + pairwise lemma + window reduction; r = 0 short words).

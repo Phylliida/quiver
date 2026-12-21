@@ -1,5 +1,6 @@
 import QuiverMutation.TLPRank4.Decide
 import QuiverMutation.TLPRank4.DecideFastCost
+import QuiverMutation.TLPRank4.TwoIndex
 
 /-!
 # Index: TLP recognition on at most four vertices (TLP3)
@@ -31,4 +32,21 @@ arbitrary rank", "Full recognition on at most four vertices"; [P10-RESULTS] item
 * `WalkBound`: potential `phiR`, `phiS_next`, **`walks_some`** (the walks stop within their fuel).
 * `DecideFastCost`: `tlpRank4FastC` (step counter), `val_tlpRank4FastC`,
   **`cost_tlpRank4FastC_le`** (at most `n² (n² (4 log₂(∑|B_ij|+1) + 40) + 2n + 1)` positions).
+-/
+
+/-!
+## TLP5: two-index words in arbitrary rank (M1)
+
+* `TwoIndexLine`: the line semantics `WSol` of the difference systems of words on two letters
+  (`IsLine.sol_iff_wsol`), realization by a slot function (`wsol_of_fun`).
+* `TwoIndexSlot`: slot bounds, chains, **`pairwise_feasible`** (max-construction), `chain_sound`.
+* `TwoIndexPairs`: pair conditions `Cond`; `IsLine.wsol_of_cond` (sufficiency, `r > 0`),
+  `IsLine.condW_of_tests` (necessity from the test words `0 → A → B`).
+* `TwoIndexReduce`: **`cond_of_window`** (translation-invariant sources far out).
+* `TwoIndexStable`, `TwoIndexGe2`: `r ≥ 2`, `IsLine.shape_step`, **`IsLine.cond_of_condW_ge_two`**.
+* `TwoIndexOne`, `TwoIndexOneG`: `r = 1`, **`IsLine.period_ten`**, **`IsLine.gauge_ten`**,
+  **`IsLine.cond_of_condW_one`**.
+* `TwoIndexZero`, `TwoIndexZeroW`: `r = 0`, **`IsLine.period_four`**, **`IsLine.gauge_four`**,
+  **`IsLine.wsol_of_short`**.
+* `TwoIndex`: **`twoIndexOK`**, **`twoIndexOK_iff`**.
 -/

@@ -553,3 +553,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - p11_fixed.py / p11_fixed_check.py rerun OK (regression vs expected values, not brute force). Recorded; committed. Asked prover for brute-force comparison.
 - prover brute-force comparison p11_fixed_compare.py (seed 131 r4 d6; 132 r5 d5): True verdicts all trivially empty initially (no class with p_x>p_y); False all survived; None 100/592, of which 9 (rank 5) have stalls. Weight sweep: 16 nontrivial True all stall at (3,1,3,0,4). Rerunning myself (bg).
 - p11_fixed_compare rerun identical to prover's report. Recorded; committed.
+- TLP5 DONE: twoIndexOK_iff reviewed (37 axiom checks clean, statement as briefed). Committed. Running: TLPSURF5 only.
