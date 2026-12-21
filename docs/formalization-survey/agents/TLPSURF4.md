@@ -1,4 +1,4 @@
-# TLPSURF4 journal (affine type A)
+# TLPSURF4 journal (affine type A) — also the journal of successor TLPSURF5
 
 ## Goal
 Formalize the TLP criterion for affine type A (annuli) in `lean/QuiverMutation/TLPSurf/` (new files `Ann*.lean`,
@@ -34,35 +34,54 @@ TLP4, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-2026-12-20: design fixed (below). BUILT: `AnnModel` (defs: AnnTri, AE, phi, annB, IsBr/IsOut/IsIn,
-gP, Test; basic lemmas), `AnnArr` (arrE_to/from_ac/bd + arrE_update_ac for arbitrary edges,
-phi_update_ac, phi_update_k), `AnnFlip` (aflip, AnnTri.aflip, **annB_aflip**: flip at k ≠ c =
-mutation), `AnnCut` (re-cut at a bridge d=(u,v): `recut`, **AnnTri.recut**, **annB_recut**,
-`recut_kind`, `recut_gP` (gP equal on arrows)), `AnnGauge` (Sits, AnnTri.nc, exists_arr, no_arr,
-gC, gP_eq_gC, WCert(+inv), dstep_of_wcert, **wcert_ac**, **wcert_aflip** (cst ∈ {0,−1})).
-`AnnState` (ASt states, exists_bridge, recutAt, base (cut ≠ k), **step**, **step_B** (= mutation),
-step_kind, dstep_congr, **step_gauge**, seq, seq_B, **track_run**, tlpOnline_of_closed).
-`AnnStrat` (Legal, test_update/copy/congr, neighbour + legal_of/deg_of tools), `AnnStrat2`
-(Good; good_OOOO/IIII_ac/bd, good_OOOI_ac, good_OIII_bd, good_OOII_ac/bd), `AnnStrat3`
-(good_OOOI_bd, good_OIII_ac: merges) — ALL 10 strategy cases proved.
-`AnnSuff` (flip_good, dstep_bounds, fam_step, Fam, Fam.nxt/hmut/hstep), `AnnRef` (ZZ zigzag,
-exists_zigzag, zz_topological, ASt.step_step, seq_reverse, **exists_refA**, **tlpOnline_of_test**:
-SUFFICIENCY DONE). All build, no sorry.
-NEXT (necessity, `AnnNec*.lean`), all in paper heights H with reference gP:
-1. `exists_heights_of_tlp` (copy TypeDSuff.exists_heightsD_of_tlp with exists_refA).
-2. `nec_word2` for a state x' with x'.B = x.B and gP x'.T = gP x.T on arrows (re-cut transfer):
-   word avoiding e, f ⇒ H' with H' e = H e, H' f = H f, degrees of (x'.seq ks) in {0,1}, no cut-cut
-   (copy DNec10.test_by_word2 using ASt.track_run, LinProper.not_cut_cut).
-3. insertion words keeping the cut: ASt.seq_of_ne + exists_insert_list (K = kept labels), then
-   faces from edges (ArrE with edges) give arrows via arr_of_sits.
-4. N1 (z bridge, A per): cut at z (recut), outer A=(a,b): H z ≤ H A + 1 via D=(0,b), (0,a), (b,N−1)
-   [A→D? no: D→A lex 0, D→z(s1) 0]; H A ≤ H z via D'=(a,p), (b,p), (a,p+1) [A→D', z(s2)→D' gP 1].
-   inner A=(a,b): H A ≤ H z via D=(a,N−1) [A→D, z(s1)→D gP 1]; H z ≤ H A+1 via D=(p+1,b) [D→A,
-   D→z(s2) gP 0]. N2 (bridges z1=cut, z2=(u,v)): w=(u,N−1) common head (z1→w, z2→w, gP 0).
-   Spread & per ≤ bridge follow from N1+N2.
-5. N4 (boundary ≥ 4): disjoint A=(a1,a2) left of B=(b1,b2): A'=(a1,b1), x=(b1,N−1): A→A', B→x→A'
-   (degrees H x−H B, 1+H A'−H x) + no cut-cut ⇒ H A ≤ H B; other direction after re-cut at a bridge
-   (t,N−1), a2≤t≤b1. Nested: paper's 4 cases (+ mirrored configurations instead of reflection).
+**End of session 1 (2026-12-20).** All files build, no sorry; `#print axioms` = [propext,
+Classical.choice, Quot.sound] for annB_aflip, annB_recut, ASt.step_B, ASt.exists_refA,
+tlpOnline_affineA, tlp_affineA_nec, tlp_affineA_iff_small (CheckAxioms.lean). Build:
+`lake build QuiverMutation.TLPSurf.Index QuiverMutation.TLPSurf.CheckAxioms`.
+Index/CheckAxioms updated (old versions in lean/old/TLPSurf/Index_v2.lean, CheckAxioms_v1.lean).
+Headlines in `AffineA.lean`: **tlpOnline_affineA** (sufficiency, all p q), **tlp_affineA_nec**
+(consistency + spread + peripheral ≤ bridge), **tlp_affineA_iff_small** (full criterion for
+p ≤ 3, q ≤ 3). MISSING: necessity of condition (3) (equal peripheral heights on a boundary with
+≥ 4 marked points), then `tlp_affineA_iff` (same statement as tlp_affineA_iff_small without
+hp3, hq3) and `tlp_iff_tlpOnline_affineA`.
+Files: AnnModel, AnnArr, AnnFlip, AnnCut, AnnGauge, AnnState, AnnStrat, AnnStrat2, AnnStrat3,
+AnnSuff, AnnRef, AnnNec1–AnnNec4, AffineA (≈ 3960 lines).
+Earlier progress notes: AnnModel, AnnArr, AnnFlip, AnnCut,
+AnnGauge (Sits, AnnTri.nc, exists_arr, no_arr,
+gC, gP_eq_gC, WCert(+inv), dstep_of_wcert, **wcert_ac**, **wcert_aflip** (cst ∈ {0,−1})),
+AnnState, AnnStrat*, AnnSuff, AnnRef as listed in the design.
+`AnnNec1` (exists_heights_of_tlp, recutTo, transfer, nec_le, exists_insert, face_* lemmas,
+sits_of_edge), `AnnNec2` (nec_ins, deg_face, nec_cut_bridge), `AnnNec3` (lst_tac, nec_cut_out,
+nec_cut_in), `AnnNec4` (recut_data, nec_br_per, nec_br_br, **nec_spread**, **nec_per_le**) BUILD.
+So necessity of consistency + conditions (1), (2) is DONE; only condition (3) (constancy on a
+boundary with ≥ 4 marked points) remains, then `tlp_affineA_iff`.
+
+**EXACT NEXT STEP: condition (3), outer (`nec_outer`: 4 ≤ p, IsOut A, IsOut B ⇒ H A = H B); inner
+is the mirror with q.** In the cut polygon two outer labels A=(a1,a2), B=(b1,b2) are nested or
+disjoint (noncrossing). Tools needed and verified by hand:
+(a) `nec_le2`/`nec_le3` (multi-stage words): for w = w1 ++ w2 (++ w3) use htlp.2 w, LRun.split,
+    track_run on each stage: heights H1 (end of w1, degrees in {0,1}), H2 (end, degrees + no
+    cut-cut), H2 = H1 off w2; Hyp gets all stages; conclusion H e − H f ≤ c0 with e ∉ w1, f ∉ w.
+    (Needed because TLP is not inherited along runs; constraints at intermediate states come
+    from the same run.)
+(b) Disjoint, X=(x1,x2) left of Y=(y1,y2) (x2 ≤ y1), single stage in the same cut:
+    - H X ≤ H Y: insert (x2,y1) [if y1−x2 ≥ 2], X'=(x1,y1), (x1,N−1), (y1,N−1), (y2,N−1);
+      X → X' (face x1<x2<y1, ab→ac, lex 0), x:=(y1,N−1): x → X' (face x1<y1<N−1, bc→ab, gC 1),
+      Y → x (face y1<y2<N−1, ab→ac, gC 0); no cut-cut on Y → x → X' ⇒ H X' ≤ H Y.
+      (x1 = 0: (x1,N−1) is the cut s1; x2 = y1: X' = X.)
+    - H Y ≤ H X ("wrap" through the cut): insert (y2,p), Y''=(y1,p), (y1,p+1), (0,x1), X''=(0,x2),
+      (x2,N−1); Y → Y'' (lex 0), X'' → X (face 0<x1<x2, ac→bc, lex 0) i.e. H X'' ≤ H X,
+      X'' → c (face (0,x2,N−1), ab→ac, gC 0), c → Y'' (face (y1,p,p+1), bc→ab via s2, gC 1);
+      no cut-cut on X'' → c → Y'' ⇒ H Y'' ≤ H X''. (y2 = p: Y''=Y; x1 = 0: X''=X.)
+(c) Nested A ⊋ B (a1 ≤ b1 < b2 ≤ a2), p ≥ 4: paper's cases on L = a2−a1, b = b2−a1:
+    b2 = a2: face (a1,b1,a2) gives H A ≤ H B; b1 = a1: face (a1,b2,a2) gives H B ≤ H A;
+    a2−b2 ≥ 2: stage 1 insert (a1,b2), C=(b2,a2) [face A→C: H A ≤ H C], stage 2 keep B, C: wrap
+    test (b) with X=B, Y=C gives H C ≤ H B; a2−b2 = 1 (a2 < p): stage 1 insert E=(a1,b2),
+    F=(a1,a2+1) [A→F: H A ≤ H F], stage 2 = flip A (letter A; new chord C=(b2,a2+1), face
+    F→C lex 0: H F ≤ H' A), stage 3: disjoint test B left of C (wrap) ⇒ H' A ≤ H B;
+    remaining sub-cases (a2 = p, L = p) per paper (insert A'=[a1+1,a2] or B'=[b1,b2−1]); the
+    other inequality by mirrored configurations (or a reflection transport lemma).
+Then `AffineA.lean`: `tlp_affineA_iff` (statement fixed in AffineA.lean docstring plan below).
 ## Plan
 Model (annulus triangulations, flips, flip = mutation) → gauges → sufficiency → reference order → necessity →
 `tlp_affineA_iff`.
@@ -97,6 +116,8 @@ invariant X = Test ∧ degrees ∈ {0,1} (composite arrows keep {0,1} since a le
 Test(H') only needs: |v − H j| ≤ 1, per ≤ bridge for k's new kind, T3 for k's new kind.
 
 ## Log
+- 2026-12-20 (end of session 1): AnnNec1–4 (necessity of consistency, (1), (2)), AffineA
+  (tlpOnline_affineA, tlp_affineA_nec, tlp_affineA_iff_small), Index/CheckAxioms updated.
 - 2026-12-20: AnnStrat (211), AnnStrat2 (~420), AnnStrat3 (~300), AnnSuff (~250), AnnRef (~300):
   sufficiency (tlpOnline_of_test) and the reference order (exists_refA) done.
 - 2026-12-20: AnnModel (209), AnnArr (286), AnnFlip (213), AnnCut (~720), AnnGauge (~390),

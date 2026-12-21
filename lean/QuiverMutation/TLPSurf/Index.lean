@@ -1,6 +1,7 @@
 import QuiverMutation.TLPSurf.TypeA
 import QuiverMutation.TLPSurf.LiftSpec
 import QuiverMutation.TLPSurf.TypeD
+import QuiverMutation.TLPSurf.AffineA
 
 /-!
 # TLPSURF: TLP criteria for surface-type mutation classes (index)
@@ -29,6 +30,17 @@ change by formal plus/minus); `exists_insert(_list)` (insertion of chords by fli
 reference order from a folded fan (`exists_refD`); sufficiency via `phatD` (`tlpOnline_typeD`);
 necessity by words reaching folds and fans (`test_of_tlpD`); **`tlp_typeD_iff`**,
 **`tlpOnline_typeD`**, `tlp_iff_tlpOnline_typeD`.
+
+**M3 affine type A (`AnnModel`, `AnnArr`, `AnnFlip`, `AnnCut`, `AnnGauge`, `AnnState`, `AnnStrat`,
+`AnnStrat2`, `AnnStrat3`, `AnnSuff`, `AnnRef`, `AnnNec1`–`AnnNec4`, `AffineA`; TLPSURF4)**: annulus
+triangulations cut along a bridge `c` (`AnnTri p q c T`), matrix `annB` (chord sum, the cut sits on
+two sides), reference degrees `gP` of [P10], test `Test`; flips away from the cut are mutations
+(`annB_aflip`), re-cutting along another bridge keeps the matrix (`annB_recut`), so every mutation is
+a flip (`ASt.step_B`); weak gauge certificates (`wcert_aflip`); the strategy for all ten
+quadrilateral types (`AnnStrat2`, `AnnStrat3`); reference order from the zigzag (`ASt.exists_refA`);
+**`tlpOnline_affineA`** (sufficiency), **`tlp_affineA_nec`** (consistency, spread, peripheral ≤
+bridge), **`tlp_affineA_iff_small`** (full criterion for boundaries with ≤ 3 marked points).
+Missing: necessity of equal peripheral heights on a boundary with ≥ 4 marked points.
 -/
 
 namespace QuiverMutation.TLP.Polygon
@@ -86,3 +98,29 @@ example {n m : ℕ} (hn : 2 ≤ n) {T : Fin m → DArc} (hT : IsDTri n T) {o : E
   tlpOnline_typeD hn hT hd htest
 
 end QuiverMutation.TLP.Punctured
+
+namespace QuiverMutation.TLP.Annulus
+
+open QuiverMutation
+
+/-- M3: flips away from the cut are mutations. -/
+example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    {k : Fin (m + 1)} (hk : k ≠ c) :
+    AnnTri p q c (aflip p q c T k) ∧ annB p q c (aflip p q c T k) = mutate k (annB p q c T) :=
+  ⟨hT.aflip k, annB_aflip hT hk⟩
+
+/-- M3: sufficiency of the affine A test. -/
+example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    {o : Equiv.Perm (Fin (m + 1))} {H : Fin (m + 1) → ℤ}
+    (hd : ∀ i j, 0 < annB p q c T i j → TLP.cutDeg o i j = gP p T i j + H j - H i)
+    (ht : Test p q T H) : TLP.TLPOnline (annB p q c T) o :=
+  tlpOnline_affineA hT hd ht
+
+/-- M3: the criterion for boundaries with at most three marked points. -/
+example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    (hp3 : p ≤ 3) (hq3 : q ≤ 3) (o : Equiv.Perm (Fin (m + 1))) :
+    TLP.TLP (annB p q c T) o ↔ ∃ H : Fin (m + 1) → ℤ,
+      (∀ i j, 0 < annB p q c T i j → TLP.cutDeg o i j = gP p T i j + H j - H i) ∧ Test p q T H :=
+  tlp_affineA_iff_small hT hp3 hq3 o
+
+end QuiverMutation.TLP.Annulus
