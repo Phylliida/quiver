@@ -281,7 +281,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    at the start), False 80 (all survive), None 39 (all survive); rank 5 (seed 132, depth 5, 356 pairs): True 167 (all
    empty), False 128 (all survive), None 61 (1 empty, 8 stall at lengths 1–4, 52 survive). The open case is common
    (100/592 pairs) and contains real witnesses. Nontrivial True only in the 16-member weight family of the 5-vertex
-   example (all stall at (3,1,3,0,4)).
+   example (all stall at (3,1,3,0,4)). Nontrivial True sample (`checks/p11_fixed_sample.py`, rerun, `p11_fixed_sample_out.txt`; seeds 451
+   rank 5, 452 rank 6): 15/15 and 12/12 pairs with a common stall, shortest length ≤ 7. *Anatomy of the open case*
+   (P11-REGULAR, "Compatible maps between distinct regular components"; `checks/p11_fixed_paths.py`, rerun,
+   `p11_fixed_paths_out.txt`): the 9 rank-5 None pairs with witnesses all reach f < 0 in ⊥X through quasi-simple
+   regular modules (8 single steps, 1 two-step path Y → W → Z with f = 1, 0, −1), every step between distinct AR
+   components (different q(V) = χ(V, σ²V)), Hom 1–3 and both Ext¹ = 0 (ranks certified by minors mod 1009). So the
+   missing ingredient is a test for compatible maps from Y into other wild regular components.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

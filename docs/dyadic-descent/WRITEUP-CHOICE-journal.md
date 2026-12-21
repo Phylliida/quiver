@@ -556,3 +556,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLP5 DONE: twoIndexOK_iff reviewed (37 axiom checks clean, statement as briefed). Committed. Running: TLPSURF5 only.
 - prover: nontrivial True confirmed by BFS 15/15 (rank 5) + 12/12 (rank 6), max witness length 7. The 9 rank-5 None obstructions: 8 single steps Y→Z, 1 two-step Y→W→Z; all terms quasi-simple regular (rank 4 ⊥X ⇒ quasi-length ≤ 2, (I+Ψ)⁻¹v excluded) with χ(V,σ²V)>0, each step between distinct AR components. Waiting for reproducible calculations.
 - TLPSURF5 DONE: tlp_affineA_iff (statement = _small minus hp3/hq3), tlp_iff_tlpOnline_affineA; 26 axiom checks clean. Committed. No agents running. Danielle's '1 and 2' scope complete (types A, D, Ã; rank ≤4 + poly test; two-index all ranks).
+- p11_fixed_paths + p11_fixed_sample rerun OK; cross-component anatomy recorded item 19; committed.

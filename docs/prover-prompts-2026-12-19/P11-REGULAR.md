@@ -434,6 +434,42 @@ $$ k\ge \left\lceil\frac{2K}{\epsilon}\right\rceil\left(1+\left\lceil\log_2\big(
 
 has $f(M^k y)<0$. This sufficient index has polynomial bit length. The sign test itself uses only $P(\rho)$ and $D'(\rho)$.
 
+### Compatible maps between distinct regular components
+
+In the rank-five search with seed 132, nine ordered pairs left open by the spectral tests had a stall witness of length at most five, including one empty word. For each of these pairs one can reach $f<0$ using only quasi-simple modules in the smaller wild category. Every step changes Auslander–Reiten component. The table gives all ten steps, following the maps in $\mathcal A={}^\perp X$. Input numbers count the qualifying matrices starting at one. Labels start at zero. [Search and sampling rule](checks/p11_fixed_compare.py) · [Reconstruction and exact dimension checks](checks/p11_fixed_paths.py)
+
+Write $q(V)=\chi_{\mathcal A}(V,\sigma^2 V)$. In each row $U\to V$ is a step of the indicated path. The three dimension columns give $\dim\operatorname{Hom}(U,V)$, $\dim\operatorname{Ext}^1(U,V)$ and $\dim\operatorname{Ext}^1(V,U)$. In every row $\dim\operatorname{Hom}(V,U)=0$.
+
+| Input | $(x,y)$ | Stall word | Step | $q(U),q(V)$ | Hom | Ext forward | Ext reverse | $f(U),f(V)$ |
+|---:|:---:|:---:|:---:|---:|---:|---:|---:|---:|
+| 21 | $(2,4)$ | $(1,3)$ | $Y\to Z$ | $8,390$ | 2 | 0 | 0 | $0,-1$ |
+| 29 | $(4,1)$ | $(0,3)$ | $Y\to Z$ | $210,1402869$ | 3 | 0 | 0 | $0,-8$ |
+| 34 | $(1,3)$ | $(0,4,0)$ | $Y\to Z$ | $3,34$ | 1 | 0 | 0 | $0,-1$ |
+| 35 | $(1,3)$ | $(4,2,0,4)$ | $Y\to Z$ | $3,22$ | 1 | 0 | 0 | $0,-1$ |
+| 35 | $(1,4)$ | $(4,2,0,4)$ | $Y\to W$ | $48,3$ | 1 | 0 | 0 | $1,0$ |
+| 35 | $(1,4)$ | $(4,2,0,4)$ | $W\to Z$ | $3,22$ | 1 | 0 | 0 | $0,-1$ |
+| 35 | $(3,1)$ | $()$ | $Y\to Z$ | $1,38$ | 1 | 0 | 0 | $0,-1$ |
+| 49 | $(1,4)$ | $(3)$ | $Y\to Z$ | $2,410$ | 1 | 0 | 0 | $0,-3$ |
+| 49 | $(4,1)$ | $(0,2)$ | $Y\to Z$ | $64,96$ | 1 | 0 | 0 | $0,-1$ |
+| 49 | $(4,2)$ | $(0)$ | $Y\to Z$ | $12,28$ | 1 | 0 | 0 | $0,-1$ |
+
+**Verification.** The checker transports signed summand classes along the word, testing their full Euler matrix against the inverse companion at every time. It reverses a shortest Hom path between the two initial occurrences. All terms before the last map to $X$ coexist with $X$. The terms preceding its source have zero right pairing with $X$, as the checker verifies. Thus the kernel construction of the rank reduction applies. The checker subtracts $\chi(M,X)[X]$ from the source $M$ of that last map and expresses the path in the computed simple basis of $\mathcal A$.
+
+The two Perron signs certify regularity for each term. The quasi-length bound for regular exceptional modules in rank four gives quasi-length at most two. At length two the vector $v$ has the form $(I+\Psi)u$ with $u$ a nonnegative integral quasi-simple vector. In each case $I+\Psi$ is invertible and the unique solution has a negative or nonintegral coordinate. This leaves quasi-length one. Two quasi-simples in one component are translates, so their $q$ values agree by invariance of the Euler form. The differing entries in each row certify the component changes. [Quasi-length bound](../papers/buan-reiten-affine-math0507113/br.tex#L121)
+
+The dimension check uses the differential $(F_i)_i\mapsto(V_e F_i-F_j U_e)_{e:i\to j}$. Its kernel and cokernel compute Hom and Ext. For each step, in both directions, a specialization modulo 1009 attains the smaller of the row and column counts as rank. A minor nonzero modulo 1009 gives a nonzero polynomial over $\mathbb Q$. The two exceptional classes have dense open orbits, so this rank is attained by the exceptional representatives in characteristic zero. The compatibility and Euler calculation above also give the step dimensions directly.
+
+In input 35 with $(x,y)=(1,4)$ the three dimension vectors are $(1,2,1,4),(1,0,0,1),(2,0,1,1)$. The first map is epic and the second monic by Happel–Ringel and the total dimensions. Their composite is nonzero. The forward differential for $Y,Z$ therefore has rank at most six on its seven-dimensional domain. A minor of order six attains this bound. The resulting direct dimensions are
+
+$$
+(\dim\operatorname{Hom}(Y,Z),\dim\operatorname{Ext}^1(Y,Z))=(1,3),\qquad
+(\dim\operatorname{Hom}(Z,Y),\dim\operatorname{Ext}^1(Z,Y))=(0,7).
+$$
+
+Thus $Y,Z$ are incompatible. More generally $f(Y)=1$ forces every path from this $Y$ to a negative target to take at least two steps by the zero-predecessor lemma. The displayed path attains that minimum. The other eight paths start at zero and reach a negative value in one step.
+
+A separate sample conditioned on a positive translation verdict and a nonempty set of starting classes used seeds 451 and 452. All 15 rank-five and 12 rank-six pairs had common stalls by length seven. The search selects the sample before testing words and retains every available lift. [Conditioned sample](checks/p11_fixed_sample.py)
+
 ### The four-letter failure and a five-letter stall
 
 Take the [five-vertex example in §4(b) of P11](P11-TLP-GENERAL.md#4-barriers-all-example-verified-exactly), with order $(0,2,3,4,1)$. Use its acyclic root obtained by $(1,2)$, with arrows $03,04,12,14,24,31$ of weights $2,3,1,1,1,1$, respectively. Labels $2$ and $1$ initially carry regular variables $X$ and $Y$ with heights one and zero. The word $(3,1,3,0,4)$ retains $X$. In the table, birth time zero denotes an initial variable. The vector coordinates follow the acyclic root's numerical labels.

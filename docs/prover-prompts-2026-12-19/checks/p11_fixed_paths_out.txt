@@ -1,0 +1,39 @@
+input 21 pair (2, 4) word (1, 3)
+  occurrence path (2, 6, 4) times [2, 2]
+  reduced classes [(1, 0, 0, 1), (6, 1, 3, 2)] second pairings [8, 390] f [0, -1]
+  step 1 Hom 2 Ext 0 reverse Ext 0 target f -1
+input 29 pair (4, 1) word (0, 3)
+  occurrence path (4, 6, 1) times [2, 2]
+  reduced classes [(1, 0, 0, 1), (73, 1, 16, 3)] second pairings [210, 1402869] f [0, -8]
+  step 1 Hom 3 Ext 0 reverse Ext 0 target f -8
+input 34 pair (1, 3) word (0, 4, 0)
+  occurrence path (1, 7, 3) times [3, 3]
+  reduced classes [(0, 0, 1, 0), (2, 0, 2, 1)] second pairings [3, 34] f [0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -1
+input 35 pair (1, 3) word (4, 2, 0, 4)
+  occurrence path (1, 8, 3) times [4, 4]
+  reduced classes [(1, 0, 0, 1), (2, 0, 1, 1)] second pairings [3, 22] f [0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -1
+input 35 pair (1, 4) word (4, 2, 0, 4)
+  occurrence path (1, 8, 3, 4) times [4, 4, 0]
+  reduced classes [(1, 2, 1, 4), (1, 0, 0, 1), (2, 0, 1, 1)] second pairings [48, 3, 22] f [1, 0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f 0
+  step 2 Hom 1 Ext 0 reverse Ext 0 target f -1
+  direct endpoints (Hom, Ext) forward (1, 3) reverse (0, 7)
+input 35 pair (3, 1) word ()
+  occurrence path (3, 4, 1) times [0, 0]
+  reduced classes [(0, 0, 1, 0), (0, 2, 2, 1)] second pairings [1, 38] f [0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -1
+input 49 pair (1, 4) word (3,)
+  occurrence path (1, 5, 4) times [1, 1]
+  reduced classes [(0, 1, 0, 0), (3, 3, 0, 1)] second pairings [2, 410] f [0, -3]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -3
+input 49 pair (4, 1) word (0, 2)
+  occurrence path (4, 6, 1) times [2, 2]
+  reduced classes [(2, 0, 2, 3), (2, 0, 3, 3)] second pairings [64, 96] f [0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -1
+input 49 pair (4, 2) word (0,)
+  occurrence path (4, 5, 2) times [1, 1]
+  reduced classes [(1, 0, 1, 2), (1, 0, 2, 2)] second pairings [12, 28] f [0, -1]
+  step 1 Hom 1 Ext 0 reverse Ext 0 target f -1
+reduced path lengths {1: 8, 2: 1} OK
