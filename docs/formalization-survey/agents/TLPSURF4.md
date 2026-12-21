@@ -42,10 +42,27 @@ mutation), `AnnCut` (re-cut at a bridge d=(u,v): `recut`, **AnnTri.recut**, **an
 gC, gP_eq_gC, WCert(+inv), dstep_of_wcert, **wcert_ac**, **wcert_aflip** (cst ∈ {0,−1})).
 `AnnState` (ASt states, exists_bridge, recutAt, base (cut ≠ k), **step**, **step_B** (= mutation),
 step_kind, dstep_congr, **step_gauge**, seq, seq_B, **track_run**, tlpOnline_of_closed).
-NEXT: `AnnStrat.lean`: Legal def, test_update lemma, quad-local neighbour facts (ac/bd), strategy
-per quad type (see "Sufficiency strategy" below) for the base state; then `AnnSuff.lean`
-(family X = Test ∧ {0,1} degrees, tlpOnline).
-
+`AnnStrat` (Legal, test_update/copy/congr, neighbour + legal_of/deg_of tools), `AnnStrat2`
+(Good; good_OOOO/IIII_ac/bd, good_OOOI_ac, good_OIII_bd, good_OOII_ac/bd), `AnnStrat3`
+(good_OOOI_bd, good_OIII_ac: merges) — ALL 10 strategy cases proved.
+`AnnSuff` (flip_good, dstep_bounds, fam_step, Fam, Fam.nxt/hmut/hstep), `AnnRef` (ZZ zigzag,
+exists_zigzag, zz_topological, ASt.step_step, seq_reverse, **exists_refA**, **tlpOnline_of_test**:
+SUFFICIENCY DONE). All build, no sorry.
+NEXT (necessity, `AnnNec*.lean`), all in paper heights H with reference gP:
+1. `exists_heights_of_tlp` (copy TypeDSuff.exists_heightsD_of_tlp with exists_refA).
+2. `nec_word2` for a state x' with x'.B = x.B and gP x'.T = gP x.T on arrows (re-cut transfer):
+   word avoiding e, f ⇒ H' with H' e = H e, H' f = H f, degrees of (x'.seq ks) in {0,1}, no cut-cut
+   (copy DNec10.test_by_word2 using ASt.track_run, LinProper.not_cut_cut).
+3. insertion words keeping the cut: ASt.seq_of_ne + exists_insert_list (K = kept labels), then
+   faces from edges (ArrE with edges) give arrows via arr_of_sits.
+4. N1 (z bridge, A per): cut at z (recut), outer A=(a,b): H z ≤ H A + 1 via D=(0,b), (0,a), (b,N−1)
+   [A→D? no: D→A lex 0, D→z(s1) 0]; H A ≤ H z via D'=(a,p), (b,p), (a,p+1) [A→D', z(s2)→D' gP 1].
+   inner A=(a,b): H A ≤ H z via D=(a,N−1) [A→D, z(s1)→D gP 1]; H z ≤ H A+1 via D=(p+1,b) [D→A,
+   D→z(s2) gP 0]. N2 (bridges z1=cut, z2=(u,v)): w=(u,N−1) common head (z1→w, z2→w, gP 0).
+   Spread & per ≤ bridge follow from N1+N2.
+5. N4 (boundary ≥ 4): disjoint A=(a1,a2) left of B=(b1,b2): A'=(a1,b1), x=(b1,N−1): A→A', B→x→A'
+   (degrees H x−H B, 1+H A'−H x) + no cut-cut ⇒ H A ≤ H B; other direction after re-cut at a bridge
+   (t,N−1), a2≤t≤b1. Nested: paper's 4 cases (+ mirrored configurations instead of reflection).
 ## Plan
 Model (annulus triangulations, flips, flip = mutation) → gauges → sufficiency → reference order → necessity →
 `tlp_affineA_iff`.
@@ -80,5 +97,7 @@ invariant X = Test ∧ degrees ∈ {0,1} (composite arrows keep {0,1} since a le
 Test(H') only needs: |v − H j| ≤ 1, per ≤ bridge for k's new kind, T3 for k's new kind.
 
 ## Log
+- 2026-12-20: AnnStrat (211), AnnStrat2 (~420), AnnStrat3 (~300), AnnSuff (~250), AnnRef (~300):
+  sufficiency (tlpOnline_of_test) and the reference order (exists_refA) done.
 - 2026-12-20: AnnModel (209), AnnArr (286), AnnFlip (213), AnnCut (~720), AnnGauge (~390),
   AnnState (221) build; no sorry.
