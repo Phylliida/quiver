@@ -1741,6 +1741,16 @@ $$k'_u-\sum_{i\in C_u}m_{iu}k'_i,\qquad k'_v-\sum_{j\in C_v}m_{vj}k'_j.$$
 
 Sufficiency follows by taking a sincere exceptional on the indicated component, extending by zero and reflecting back. Both reflected coordinates begin at zero and both weighted sums are positive. The reflections preserve exceptionality. In particular a neutral region meeting both sets suffices. The component test is exact for solutions with $k'_u=k'_v=0$, since their connected support must meet both sets.
 
+### Euler exclusion for mixed orientations
+
+Suppose $F(k)=p-x$ and $G(k)=q-y$, where $x=k_u$, $y=k_v$, $p=\sum_{i\in A}F_i k_i$ and $q=\sum_{j\in D}G_j k_j$. Here $A,D$ are disjoint positive sets with positive integral coefficients, disjoint from the two distinct nonadjacent vertices $u,v$. Assume that the in-neighbors of $u$ are exactly $A$ and the out-neighbors of $v$ exactly $D$, with $1\le m_{iu}\le F_i$ on $A$ and $1\le m_{vj}\le G_j$ on $D$. Assume also that neither $u$ nor $v$ is adjacent to a neutral vertex. Then the two strict signs exclude an exceptional solution. The normalization above gives equality in both multiplicity bounds.
+
+Indeed $x>p$ forces the combined outgoing map at $u$ to be injective. Otherwise a nonzero functional killing all incoming images times a nonzero vector in the outgoing kernel gives a nonscalar endomorphism supported at $u$, since $y>0$. Dually $y>q$ forces surjectivity of the combined incoming map at $v$. Thus these two disjoint arrow sets subtract at least $x^2+y^2$ in the Euler norm. The arrows into $u$ and out of $v$ subtract at least $\sum_{i\in A} k_i^2+\sum_{j\in D} k_j^2$ because $k_i\le p<x$ and $k_j\le q<y$.
+
+All crossings of the neutral part are still available. Endomorphisms of the restriction to that part inject into the sum of its crossing matrix spaces by the differential with exterior endomorphisms zero. A kernel element would extend to an endomorphism vanishing at $u,v$, hence would vanish by exceptionality. The internal Euler norm is at most this endomorphism dimension. Charging the crossing products therefore leaves total Euler norm at most zero, a contradiction. The argument also applies on any proposed support satisfying the hypotheses.
+
+For example take $i\to u\to j\leftarrow v\leftarrow i$ with unit arrows and rows $k_i-k_u,k_j-k_v$. A neutral neighbor can change the answer. Adding the unit path $u\to n\to v$ gives an exceptional solution with dimension one on this path and zero elsewhere. Its arrows along the path are identities, and the Euler norm is one. [Numerical check](checks/p11_euler_exclusion_check.py)
+
 ### Tests after the two reflections
 
 Continue with $u$ a source and $v$ a sink after reflection. Write $x=k'_u$, $y=k'_v$. Suppose no component in the preceding test meets both bundles. Denote by $T$ the union of the components after deletion of $u,v$ that meet $C_u$, by $W$ the analogous union for $C_v$, and by $N$ the remaining components. The transformed rows are

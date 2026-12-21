@@ -625,7 +625,17 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    decided in polynomial time, neutral regions included.
    If u and v are adjacent (m arrows, either direction) the vector with k_u = 1, k_v = m and zero elsewhere is a
    Kronecker root (projective or injective), with F = −1 and G = −m: immediate solution (checked).
-   Open within (a): mixed orientations (u not a sink or v not a source before reflection).
+   *Euler exclusion for mixed orientations* (P11-REGULAR, same title; proof checked by hand): if the in-neighbours of
+   u are exactly A = supp F⁺ (1 ≤ m_iu ≤ F_i), the out-neighbours of v exactly D = supp G⁺ (1 ≤ m_vj ≤ G_j), u and v
+   are nonadjacent and neither has a neutral neighbour, there is no solution (all other arrows arbitrary): x > p
+   makes the outgoing map at u injective, y > q the incoming map at v surjective, so those arrows pay x² + y²; the
+   prescribed arrows pay Σ_A k_i² + Σ_D k_j² since k_i ≤ p < x, k_j ≤ q < y; neutral components pay for themselves
+   through their unused crossings; norm ≤ 0. Examples: i → u → j ← v ← i (NO; also brute force, entries ≤ 8,
+   `checks/p11_mixed_orientation_no_out.txt`); adding a neutral path u → n → v gives the solution (1,1,1) on it.
+   Bounded random test of the hypotheses: 150 instances, none (`checks/p11_euler_exclusion_check.py`). This is the
+   case complementary to the sink/source theorem.
+   Open within (a): the remaining mixed orientations (u with extra arrows in both directions, or v), and neutral
+   neighbours of u or v in the setting of the Euler exclusion.
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
