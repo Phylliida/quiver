@@ -1551,6 +1551,53 @@ A positive result gives a solution of the original two-sign problem. Indeed, on 
 
 Necessity follows from restriction of rigidity and the transjective bounds. Sufficiency follows by inverse translation and the gluing sequence. The list bound counts the individual transjective types. The subset, multiplicities and remaining objects of the smaller categories in steps 1–2 are still quantified. The fixed-exterior test dispenses with these choices when the designated exterior has one given summand type and the other row vanishes on the filling blocks. [Transport](#transjective-bounds-and-transport-on-a-side-with-an-inactive-mark) · [Gluing sequence](#marked-sets-and-larger-separators)
 
+### A capacity bound and the fixed exterior decision with cycles
+
+**Capacity lemma.** Let $K$ be exceptional, work on its support, and let $T$ be a proper predecessor-closed subset. Write $k=[K]$ and let $r^{(j)}$ count arrows from the vertices of $T$ to a single outside vertex $j$. For any linear row $g$ on $T$ there is one wide subcategory of $T$, with simple matrix $P$, such that for $E_T$ the Euler matrix on $T$ and $D=P(P^TE_TP)^{-1}P^T$,
+
+$$g(k|_T)\ \ge\ \sum_{j\notin T} k_j\,gD r^{(j)}.$$
+
+In particular if a row $G$ on the whole support satisfies $G(k)<0$, some single outside vertex $j$ admits a $G$-negative exceptional on $T\cup\{j\}$ with dimension one at $j$.
+
+**Proof.** Write $U=K|_T$ and $r=\sum_{j\notin T}k_jr^{(j)}$. The exits specify a map $\phi:U\to I_r$ to the injective with socle multiplicities $r$. The map $h\mapsto\phi h$ on $\operatorname{End}(U)$ is injective. A kernel element extends by zero to an endomorphism of $K$ since all crossing arrows leave $T$. Being scalar and zero at an outside vertex it vanishes.
+
+Order the distinct summand types $W_i$ of the rigid $U$ in exceptional order, with column matrix $P_0$, multiplicity vector $n$ and nonnegative upper unitriangular $H=P_0^TE_TP_0$. Testing injectivity on maps out of each $W_i$ gives $Hn\le P_0^Tr$ by rigidity. Minimize $gP_0z$ subject to $Hz\le P_0^Tr$, $z\ge0$, over the reals. The set is compact because of the nonnegative entries and unit diagonal. At an optimizing vertex delete every zero variable together with its corresponding row. Reoptimize on this principal subsystem. The previous point remains feasible, and each deletion strictly reduces the number of variables. Eventually the list is empty or an optimizing vertex has all entries positive. In the latter case every remaining upper bound is tight, since the vertex requires that many independent tight constraints. With $P'$ the surviving columns the resulting dimension vector is
+
+$$P'(P'^TE_TP')^{-1}P'^Tr.$$
+
+Changing from these exceptional columns to the simple basis of their wide closure gives $Dr$, with value at most $g(k|_T)$. Use zero for the empty list. Taking $g=G|_T$, the bound gives $\sum_j k_j(G_j+gDr^{(j)})<0$. Choose a negative bracket and apply (W) on $T$ with mark $j$. This proves the claim for every such $T$ in the support. [Formula (W)](#optimizing-fillings-of-a-fixed-exterior-module) $\square$
+
+**Theorem.** In the fixed exterior problem above with the inherited row $G(K)=\chi(K,Y)$, the test for a solution restricting to a positive number of copies of the given exceptional $V$ takes polynomial bit time also when the collapsed quiver has directed cycles. The only requirements on the exterior are $F(V)<0$ and $F$ zero on the remaining vertices. The dual theorem holds with the roles of the rows exchanged.
+
+**Setup.** Denote the mark by $u$, put $p=G(V)$, and use $G$ also for the induced row, so $G_u=p$. Every call below on a vertex set containing $u$ is the one-sign test for $G<0$ with $u$ required, on the indicated induced acyclic subquiver. Use the connected component of $u$. A successful call suffices by extension by zero and the fixed exterior equivalence. The representing functor used by the one-sign lemma is computed in the original ambient category and restricted along the full exact extension-closed embedding of this subquiver. Activity increases under enlargements to other acyclic full subquivers, by extension by zero. For $G$, activity is predecessor closed by the boundary lemma.
+
+Accept for $p<0$ using the mark alone. Delete every vertex joined to $u$ in both directions, since the cycle lemma excludes it in the support of any solution meeting $u$. Write $O$ for the remaining out-neighbors and $C$ for all other remaining vertices apart from $u$. Test $C\cup\{u\}$ and each $\{u,b\}$ with $b\in O$. These are acyclic. If all fail, every $G_b$ on $O$ is nonnegative by predecessor closure on the two-vertex subquiver. Explicitly, when $p=0$ the first Kronecker root $(1,m_{ub})$ has value $m_{ub}G_b$. For $p>0$ the coevaluation argument below forces any negative $b$ with $u\to b$ to have an arrow back to $u$, so it has already been deleted. If $O$ is empty reject. Otherwise compute the active set $T$ of $C$. If $T$ is empty reject, since every remaining coefficient is then nonnegative.
+
+**Structure after the sink test.** For $p=0$ there is no arrow from $T$ to $u$. Indeed an exceptional negative witness in $C$ meeting the tail of such an arrow forms an orthogonal pair with the mark. The crossing dimension is positive, so a first Kronecker root gives a negative witness meeting $u$.
+
+Suppose $p>0$. The mark represents $V$ in the original ambient category. Since $V\in Y^\perp$, $(V,Y)$ is an exceptional pair. Thus $\dim\operatorname{Hom}(V,Y)=p$ and the coevaluation $V\to Y^p$ is mono or epi. A monomorphism would make $\operatorname{Ext}^1(V,W)$ a quotient of $\operatorname{Ext}^1(Y^p,W)=0$ for every $W$ in the image of the collapse, by heredity. An outgoing arrow from $u$ supplies a nonzero such extension. Hence the coevaluation is epic, giving a surjection
+
+$$\operatorname{Ext}^1(W,V)\twoheadrightarrow\operatorname{Ext}^1(W,Y^p).$$
+
+In particular each negative vertex $i$ has at least $p(-G_i)$ arrows to $u$, by taking $W$ to be the simple there. These first extensions agree with the ones in the ambient category by extension closure.
+
+On the full subquiver of $u$ and the negative vertices of $C$, the injective at $u$ has $G$-value at most $p-p\sum_{G_i<0}G_i^2$ by path counting. Since the sink test failed and $T$ is nonempty, there is exactly one negative vertex $r$, with $G_r=-1$ and precisely $p$ arrows to $u$. For any negative exceptional $W$ in $C$, the crossing dimension $q$ to $u$ satisfies $q\ge p\dim W_r$. The first Kronecker root $q[W]+[S_u]$ has nonnegative value by failure of the sink test. Thus $q(-G(W))\le p$. It follows that $\dim W_r=1$, $G(W)=-1$, and $W$ vanishes at every positive vertex. Hence $T$ is precisely the component of $r$ after deleting the positive vertices of $C$. Indeed every connected acyclic quiver admits a sincere exceptional by the Dynkin highest root or the sincerity lemma. This component is Dynkin with highest-root coordinate one at $r$. Otherwise it has an exceptional with coordinate greater than one there, by the highest root or the unbounded coordinate growth of the preprojective slices. Such a module would have negative value, a contradiction. In particular the undirected graph of $T$ is a tree. [Slice growth](#simultaneous-strict-inequalities-on-transjective-modules)
+
+**Remaining calls.** Perform the following tests for each $b\in O$, discarding a proposed test set whenever its induced quiver has a directed cycle.
+
+1. Test $u,b$ together with $T$ minus all heads in $T$ of arrows from $b$.
+2. For $p=0$ also test $T\cup\{u,b\}$. For $p>0$ and each arrow $b\to i$ with $i\in T$, test $u,b$ together with the vertices of the unique path from $i$ to $r$ in $T$, allowing the singleton path.
+
+Accept if any call succeeds, and otherwise reject.
+
+**Completeness.** Let $J$ be the support of a solution. It induces an acyclic quiver. Put $T'$ equal to the active set of $J\cap C$ for the row $G$. This set is contained in $T$ and contains all negative vertices of $J$, since $p$ and the coefficients on $O$ are nonnegative.
+
+Suppose some $b\in J\cap O$ sends an arrow to a vertex $i\in T'$. For $p=0$, $T\cup\{u,b\}$ is acyclic since $T$ sends no arrow to $u$. The active vertex $i$ makes $b$ and then $u$ active. For $p>0$ a negative indecomposable witnessing $i$ in $J\cap C$ has connected support in $T$ containing $r$. Thus the entire tree path from $i$ to $r$ lies in $J$. A sincere exceptional on this path has negative value, so $i$ is active there. The corresponding call in step 2 lies in $J$ and succeeds by predecessor closure.
+
+In the remaining case $T'$ is predecessor closed in $J$. This holds inside $J\cap C$ by the boundary lemma, the mark has no arrow into $C$, and there are no arrows from $J\cap O$ into $T'$ by the case assumption. Apply the capacity lemma to $T'$ in $J$. It gives a negative exceptional on $T'$ plus one exterior vertex $b$, meeting $b$. A choice in $C$ would contradict the definition of $T'$. The mark itself would contradict the failed sink test. Therefore $b\in J\cap O$. All of $T'$ survives the deletions in step 1 for $b$. The resulting call is acyclic since $u$ has only the outgoing neighbor $b$ there and $b$ has no outgoing arrow to the retained part of $T$. The witness gives activity of $b$, hence of $u$. This proves completeness.
+
+There are $O(n^2)$ calls including activity queries, with only induced-subquiver restrictions and the original attachment counts. The bit complexity is polynomial by the one-sign lemma. The test also admits a witness of mark dimension one whenever it accepts, by the marked-set lemma on the successful induced subquiver. $\square$
+
 ### Multiplicity hypothesis
 
 We write $m_{ij}$ for the number of arrows $i\to j$. The next test uses the following **multiplicity hypothesis** on the chosen presentation, where $[z]_+=\max(z,0)$.

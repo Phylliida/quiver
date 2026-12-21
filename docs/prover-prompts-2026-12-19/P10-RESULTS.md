@@ -563,7 +563,23 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    N′ choices remain quantified. So the polynomial parts are: fixed V with acyclic collapse or with all-Dynkin
    blocks, and the growth test; the exponential/open parts are the choice of V, cyclic collapses with an
    infinite-type block, and the quantified choices of (iii).
-   **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
+   *A capacity bound and the fixed exterior decision with cycles* (P11-REGULAR, same title; proof read and checked
+   by hand step by step): capacity lemma (T predecessor-closed and proper in supp K: End U ↪ Hom(U, I_r), the
+   inequality Hn ≤ Pᵀr, an LP whose optimal vertex reduces to a (W) filling, so g(k|_T) ≥ Σ_j k_j gDr^(j) and a
+   G-negative K yields a G-negative exceptional on T plus one outside vertex of dimension one); coevaluation lemma
+   ((V, Y) exceptional with dim Hom = p = G(V) > 0, the coevaluation V → Y^p is epic when u has an outgoing arrow,
+   so Ext¹(W, V) ↠ Ext¹(W, Y^p) and each G-negative vertex has ≥ p(−G_i) arrows into u); after deleting the
+   bidirectional neighbours of u and failing the sink test, at most one negative vertex r (G_r = −1, exactly p
+   arrows to u when p > 0) on a Dynkin tree T with highest-root coordinate 1 at r; then O(n²) one-sign calls on
+   explicit acyclic induced subquivers decide the cyclic fixed-exterior problem in polynomial time (completeness by
+   the case split "some b ∈ J ∩ O → T′" / "T′ predecessor-closed in J" plus capacity). Implementation
+   `checks/p11_cyclic.py` (prover); coordinator's `checks/p11_cyclic_indep_check.py`: 400 random cyclic collapses
+   (inherited G: m_ij ≥ [−G_i]₊[G_j]₊), 203 YES with valid exceptional witnesses, 197 NO uncontradicted by brute
+   force, plus a deep pass of 260 NO answers (174 cyclic with G(u) > 0) uncontradicted up to entries 7. So the
+   fixed-exterior test is polynomial for every block configuration, cyclic collapses included.
+   **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
+   regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
+   independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
    general; non-Dynkin S (infinitely many boundary types); neutral vertices.
    Occurrence
