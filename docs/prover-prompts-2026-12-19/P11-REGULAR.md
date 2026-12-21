@@ -759,6 +759,41 @@ Both sequences have pattern 1. Originally $(A,B)=(1,m-1)$. In the opposite categ
 
 The checker computes the $T_i^T$ as the last two rows of $(E[k\ C_1\ C_2])^{-1}$. The first row is $(k-\sum_i m_iT_i)^T$. It checks (S) on a basis in both orientations and solves the restricted system for $m=3,4,5,10,64,1024,2^{100}$. [Exact instance check](checks/p11_schofield_check.py)
 
+### A simultaneous bit bound in pattern 2
+
+**Theorem.** Suppose every Schofield sequence of the chosen minimum has pattern 2. With the support and constants of the pattern-1 theorem,
+
+$$\|k\|_\infty\le d H(1+D)^{d-1}.$$
+
+**Proof.** Again choose $A\ge B$ by duality. Use the simples $S_i$ of $K^\perp$ dual to its projective generators $B_i$, so $\chi(B_j,S_i)=\delta_{ji}$ and $\chi(k,S_i)=0$. In support coordinates, the dual of (S) is
+
+$$E^{-1}h^T=h(k)k-\sum_i h(C_i)S_i.\tag{S'}$$
+
+Indeed pairing on the left with $k$ and with each $B_j$ gives $h(k)$ and $m_j h(k)-h(C_j)=h(B_j)$ respectively. In pattern 2 we have $A=a_i u_i$, $B=b_i v_i$, $F(C_i)=-b_i u_i$ and $\Delta_i=-u_i v_i$. Substitution in (S') gives
+
+$$E^{-1}(BF-AG)^T=\sum_i\frac{AB}{a_i b_i} S_i,\qquad
+k=-\frac{E^{-1}F^T}{A}+\sum_i\frac{b_i}{a_i}S_i.$$
+
+The first identity bounds each $\|S_i\|_\infty$ by $H a_i b_i/B$ since the columns are nonnegative and the left side has maximum norm at most $AH$. When $b_i=1$ the contribution $(b_i/a_i)S_i$ to the second identity consequently has norm at most $H/B$. Otherwise $a_i=1$ by the multiplicity result, and $b_i\le B$, so $\|S_i\|_\infty\le H$.
+
+Let $I=\{i:b_i>1\}$ and write $k=z+\sum_{i\in I}b_i S_i$. The preceding estimates give $\|z\|_\infty\le H/(2A)+(d-1)H/B\le dH$. Pairing on the right with $S_j$ for $j\in I$ gives
+
+$$\sum_{i\in I} b_i\chi(S_i,S_j)=-\chi(z,S_j).$$
+
+The matrix is unitriangular in a topological order, with entries bounded in absolute value by $D$. The right side is bounded by $dD$. At each substitution $d$ plus the sum of the absolute coefficients found so far increases by a factor at most $1+D$. Thus $d+\sum_{i\in I}b_i\le d(1+D)^{|I|}$. Substitution gives the result. $\square$
+
+**Example exercising both branches.** Take the path $0\to1\to2\to3\to4\to5$ with successive multiplicities $1,m,m,1,1$ for $m\ge2$, and three additional arrows $0\to5$. The triple arrow gives wild type. Mutate at the two nonadjacent interior vertices $1,4$ to obtain the compatible simples $X=S_1$, $Y=S_4$.
+
+To check regularity, denote the path weights by $w_j$ on $j\to j+1$ and write $y=\Phi x$ for the ambient Coxeter operation. For $x\ge0$ with $x_0\ge x_5$ the Euler equations give $y_5=3x_0+w_4x_4-x_5\ge w_4x_4$. Descending from $j=4$ to $1$ gives
+
+$$y_j=w_{j-1}x_{j-1}+w_j y_{j+1}-x_j\ge w_{j-1}x_{j-1}.$$
+
+Thus $y_0=w_0y_1+3y_5-x_0\ge y_5$. This argument uses only $w_j\ge1$, so the reversed path gives the inverse invariant cone $x\ge0$, $x_5\ge x_0$. All translates of the two interior unit vectors are nonnegative, proving regularity.
+
+In the contraction for $\mathcal H$, the maps on $0\to1$ and $4\to5$ are invertible. On vertices $(0,2,3,5)$ the two signs require $m k_2>k_0$ and $k_3>k_5$. In particular $a=k_2$ and $b=k_3$ are positive. Restriction of a rigid representation to the edge $2\to3$ is rigid by projection of the change-of-basis differential, so $a^2+b^2-mab\ge1$. If $1\le a\le b\le m-1$, then $a^2+b^2-mab\le a^2-ab\le0$. Interchanging the entries proves $a+b\ge m+1$ in all cases. Both $(1,m)$ and $(m,1)$ extended by zero attain the minimum by the two-vertex calculation.
+
+On their support $F=(-m,0)$ and $G=(0,-1)$. The unique sequence has $U=S_2$, $V=S_3$, $A=ma\ge B=b$, and $\Delta=-m$. Its column $S_1$ in (S') is $(ma-b,a)^T$. For $(a,b)=(1,m)$ this is $(0,1)^T$ and the restricted system recovers $b=m$. For $(a,b)=(m,1)$ the column $(m^2-1,m)^T$ enters with coefficient $1/m$. The checker verifies both reconstructions at $m=2,3,10,2^{100}$. [Exact instance check](checks/p11_schofield_check.py)
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

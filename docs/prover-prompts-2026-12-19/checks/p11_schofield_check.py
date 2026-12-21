@@ -33,9 +33,11 @@ def calculate(euler, left, right, k, sequences):
         assert chi(V, U) == 0 and chi(U, U) == chi(V, V) == 1
         assert m > 0 and a * a + b * b - m * a * b == 1
         assert combine(a, U, b, V) == k
-        p, u = _dot(left, U), -_dot(right, U)
-        v, q = -_dot(left, V), _dot(right, V)
-        assert p >= 0 and q >= 0 and u > 0 and v > 0
+        fu, gu = _dot(left, U), _dot(right, U)
+        fv, gv = _dot(left, V), _dot(right, V)
+        pattern_one = fu >= 0 and gu < 0 and fv < 0 and gv >= 0
+        pattern_two = fu < 0 and gu == 0 and fv == 0 and gv < 0
+        assert pattern_one or pattern_two
         Bi = combine(m * a - b, U, a, V)
         Ci = combine(b, U, m * b - a, V)
         assert Ci == combine(m, k, -1, Bi)
@@ -44,7 +46,8 @@ def calculate(euler, left, right, k, sequences):
         assert chi(Bi, Bi) == chi(Ci, Ci) == 1
         delta = A * _dot(right, Bi) - B * _dot(left, Bi)
         assert delta == B * _dot(left, Ci) - A * _dot(right, Ci)
-        assert delta == u * v - p * q > 0
+        assert delta == gu * fv - fu * gv
+        assert (delta > 0) == pattern_one
         projectives.append(Bi)
         injectives.append(Ci)
         deltas.append(delta)
@@ -115,6 +118,47 @@ def check(m):
     print(f'  T_i={simples} dual T_i={dual_T} Delta={deltas} bound={bound} OK')
 
 
+def check_pattern_two(m):
+    """Both minimum solutions on the two interior vertices of a weighted path."""
+    euler = [[1, -m], [0, 1]]
+    inverse = ma.inv_unitri(euler)
+    left, right = (-m, 0), (0, -1)
+    H = 2 * norm(inverse) * m
+    D = H * H * (m + 2)
+    for a, b in ((1, m), (m, 1)):
+        k = (a, b)
+        seq = [((1, 0), (0, 1), a, b)]
+        projectives, injectives, _, deltas = calculate(euler, left, right, k, seq)
+        opposite_seq = [((0, 1), (1, 0), b, a)]
+        dual_B, dual_C, simples, dual_delta = calculate(
+            ma.transpose(euler), right, left, k, opposite_seq)
+        assert (dual_B, dual_C, dual_delta) == (injectives, projectives, deltas)
+        A, B = -_dot(left, k), -_dot(right, k)
+        assert A == m * a >= B == b
+        assert deltas == [-m]
+        S, = simples
+        assert S == (m * a - b, a)
+        assert _mv(inverse, combine(B, left, -A, right)) == tuple(m * s for s in S)
+        assert B * max(S) <= H * a * b
+        # Use A times the expansion (S') to keep all operations integral.
+        scaled_z = _mv(inverse, tuple(-x for x in left))
+        if b == 1:
+            assert B * max(S) <= H * a
+            scaled_z = combine(1, scaled_z, m, S)
+            recovered = scaled_z
+        else:
+            assert a == 1 and max(S) <= H
+            gram = _dot(S, _mv(euler, S))
+            coefficient = -_dot(scaled_z, _mv(euler, S))
+            assert gram == 1 and coefficient == A * b
+            recovered = combine(1, scaled_z, coefficient, S)
+        assert recovered == tuple(A * entry for entry in k)
+        assert max(k) <= 2 * H * (1 + D)
+        print(f'pattern 2 m={m} k={k} S={S} Delta={deltas[0]} OK')
+
+
 if __name__ == '__main__':
     for multiplicity in (3, 4, 5, 10, 64, 1024, 2**100):
         check(multiplicity)
+    for multiplicity in (2, 3, 10, 2**100):
+        check_pattern_two(multiplicity)

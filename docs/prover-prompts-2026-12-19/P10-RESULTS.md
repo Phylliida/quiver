@@ -322,8 +322,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    B_i = (ma−b)U + aV and dual summands C_i = mK − B_i; identity (S) E^(−T)hᵀ = h(k)k − Σ h(B_i)T_i; Δ_i = AG(B_i) −
    BF(B_i) ≥ A on I = {G(B_i) ≠ 0} (minimality excludes the smaller B_i or C_i); then a unitriangular system for the
    G(B_i). A ≥ B by duality (opposite category). Instance check (`checks/p11_schofield_check.py`, rerun,
-   `p11_schofield_check_out.txt`): pendant diamond m = 3, 4, 5, 10, 64, 1024, 2^100, all OK. **Open:** the mixed case
-   where some Schofield sequence has pattern 2.
+   `p11_schofield_check_out.txt`): pendant diamond m = 3, 4, 5, 10, 64, 1024, 2^100, all OK. *Pattern 2* (P11-REGULAR,
+   "A simultaneous bit bound in pattern 2"; proof read, algebra checked by hand): if every Schofield sequence has
+   pattern 2, ‖k‖∞ ≤ dH(1+D)^(d−1), via the dual identity (S′) E⁻¹hᵀ = h(k)k − Σ h(C_i)S_i with
+   (BF − AG)(C_i) = −u_iv_i (all one sign), k = −E⁻¹Fᵀ/A + Σ (b_i/a_i)S_i, and a unitriangular solve for the b_i > 1
+   terms. Example: path 0→…→5 with weights 1, m, m, 1, 1 plus 0 ⇒(3) 5, X = S₁, Y = S₄; both minimizers (1, m),
+   (m, 1) on support (2, 3), Δ = −m; checker rerun OK for m = 2, 3, 10, 2^100. **Open:** mixed minima (some sequences
+   in pattern 1, some in pattern 2), where the Δ_i have both signs.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
