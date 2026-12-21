@@ -275,7 +275,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    case). `checks/p11_fixed_check.py` (rerun by me, `p11_fixed_check_out.txt`) is a regression suite against
    expected values, not a brute-force comparison: generalized Kronecker slice levels up to 2^64 (16), affine tubes
    (56), and three pairs (the 5-vertex stall → True, pairing 0; the lookahead quiver Y with (x, y) = (2, 4) → False;
-   the layered L < 0 example → None, pairing 2).
+   the layered L < 0 example → None, pairing 2). Brute-force comparison (`checks/p11_fixed_compare.py`, rerun by me,
+   `p11_fixed_compare_out.txt`; BFS with `tlp_orders.moves` over all initial classes with p_x > p_y, all legal lifts
+   kept, words avoiding x): rank 4 (seed 131, depth 6, 236 pairs): True 117 (all trivially empty: comparison forced
+   at the start), False 80 (all survive), None 39 (all survive); rank 5 (seed 132, depth 5, 356 pairs): True 167 (all
+   empty), False 128 (all survive), None 61 (1 empty, 8 stall at lengths 1–4, 52 survive). The open case is common
+   (100/592 pairs) and contains real witnesses. Nontrivial True only in the 16-member weight family of the 5-vertex
+   example (all stall at (3,1,3,0,4)).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

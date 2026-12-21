@@ -551,3 +551,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover sketch: affine component of ⊥X with regular Y (tube rank r, quasi-length l<r; [Y] ≤ δ so coordinate at δ_i=1 vertex is 0/1, both occur ⇒ compatible maps to σ^b I_i for large b; f(δ)<0 ⇒ reach negative; else preinjectives f≥0 and reachable regulars in Y's tube; rank 2 only Y; larger rank via wing + AR). Coherent; waiting for exact test write-up.
 - 'Finite and affine components' read (growth lemma ✓ via Ψ^q = I + δλ; z_b argument ✓ Hom = z_b, Ext = z_{b+1}, separation; tube traversal ✓; r=2 ✓). Recorded; gap now only wild quasi-simple. Committed.
 - p11_fixed.py / p11_fixed_check.py rerun OK (regression vs expected values, not brute force). Recorded; committed. Asked prover for brute-force comparison.
+- prover brute-force comparison p11_fixed_compare.py (seed 131 r4 d6; 132 r5 d5): True verdicts all trivially empty initially (no class with p_x>p_y); False all survived; None 100/592, of which 9 (rank 5) have stalls. Weight sweep: 16 nontrivial True all stall at (3,1,3,0,4). Rerunning myself (bg).
+- p11_fixed_compare rerun identical to prover's report. Recorded; committed.

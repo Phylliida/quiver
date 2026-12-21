@@ -1,0 +1,39 @@
+random seed 131 rank 4
+inputs 50 depth 6 ordered pairs 236 initial classes counted per pair 169
+counts {('False', 'survives'): 80, ('None', 'survives'): 39, ('True', 'empty'): 117}
+reasons {'direct Hom': 117, 'preinjective': 80, 'regular reachability': 39}
+nonempty witness lengths {}
+random seed 132 rank 5
+input 21 pair (2, 4) starts 1 verdict None shortest through 5 (1, 3)
+input 29 pair (4, 1) starts 1 verdict None shortest through 5 (0, 3)
+input 34 pair (1, 3) starts 1 verdict None shortest through 5 (0, 4, 0)
+input 35 pair (1, 3) starts 4 verdict None shortest through 5 (4, 2, 0, 4)
+input 35 pair (1, 4) starts 2 verdict None shortest through 5 (4, 2, 0, 4)
+input 49 pair (1, 4) starts 1 verdict None shortest through 5 (3,)
+input 49 pair (4, 1) starts 2 verdict None shortest through 5 (0, 2)
+input 49 pair (4, 2) starts 1 verdict None shortest through 5 (0,)
+inputs 50 depth 5 ordered pairs 356 initial classes counted per pair 337
+counts {('False', 'survives'): 128, ('None', 'empty'): 1, ('None', 'stall'): 8, ('None', 'survives'): 52, ('True', 'empty'): 167}
+reasons {'direct Hom': 167, 'preinjective': 128, 'regular reachability': 61}
+nonempty witness lengths {('None', 1): 2, ('None', 2): 3, ('None', 3): 1, ('None', 4): 2}
+five-vertex family
+input (1, 1) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (1, 2) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (1, 3) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (1, 4) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (2, 1) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (2, 2) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (2, 3) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (2, 4) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (3, 1) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (3, 2) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (3, 3) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (3, 4) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (4, 1) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (4, 2) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (4, 3) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+input (4, 4) pair (2, 1) starts 3 verdict True shortest through 5 (3, 1, 3, 0, 4)
+inputs 16 depth 5 ordered pairs 16 initial classes counted per pair 48
+counts {('True', 'stall'): 16}
+reasons {'regular translation': 16}
+nonempty witness lengths {('True', 5): 16}
