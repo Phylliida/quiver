@@ -730,6 +730,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    answers NO (ranks 5–8: 5, 18, 21, 25; deleting all positive-F sources and positive-G sinks instead loses 84),
    reproduced by me (`checks/p11_nonC_classify_out.txt`). S is identified by F_i|X| > |U_i| (epic evaluation) and
    G_j|Y| > |U_j| (monic coevaluation), using the mono-or-epi dichotomy and Hom(U_i, X) = 0 = Hom(Y, U_j).
+   *Structure at a used localized source* (prover; checked by hand): if K is exceptional and i is a source with
+   dim K_i = a, then 0 → N → K → U_i^a → 0 with N = K|_{Q−i}; for N ≠ 0 the map K_i → O = ⊕_j N_j^{m_ij} is
+   injective (a kernel vector splits off U_i); N is rigid (restriction), so with r = dim O the Euler norm gives
+   a(r − a) = dim End N − 1 (at most two a for given N), and End K is the stabilizer in End N of the a-plane, so K
+   is exceptional iff some a-plane has scalar stabilizer. F(K) = F(N) + aF_i, G(K) = G(N) + aG_i. Example
+   (5,34,4,2): a = 4, N = P₁ ⊕ P₂⁴, r = 12, a(r − a) = 32 = 33 − 1. Since N is the generic rigid module of its
+   dimension vector, this restates "(a, n) is a real Schur root"; it does not bound the search over n. Observed
+   (prover's 69 samples): 56 witnesses use one localized vertex, 13 use two; used sources have G < 0 and used
+   sinks F < 0; localized dimensions range up to 80.
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
