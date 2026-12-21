@@ -1,0 +1,8 @@
+q(X) 1 q(Y) 1 chi(X,Y) 0 chi(Y,X) 0
+X regular (30 steps both ways); (I+Phi)^-1 = ['1', '0', '-1/3', '3']
+Y regular (30 steps both ways); (I+Phi)^-1 = ['-1/3', '1/3', '-2', '16/3']
+E_H [[1, -19], [0, 1]] F [3, -1] G [-6, 3]
+invariant norms -47 -297
+min ab with norm -47: 3  min cd with norm -297: 18  sum 21 > 19
+NO: F = 3p - q < 0 and G = -6p + 3q < 0 have no solution with p, q >= 0
+OK

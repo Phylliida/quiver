@@ -1,0 +1,8 @@
+P [[1, 2, 4, 11], [0, 1, 2, 4], [0, 0, 1, 2], [0, 0, 0, 1]] I [[1, 0, 0, 0], [2, 1, 0, 0], [4, 2, 1, 0], [11, 4, 2, 1]] R dims [0, 1, 0, 0] L dims [0, 0, 1, 0]
+S1 chi(S, tau^2 S) = 9
+S1 regular; F >= 0 on tau^k, G >= 0 on tau^-k, k = 1..24; mouth F -1 G 0
+S2 chi(S, tau^2 S) = 9
+S2 regular; F >= 0 on tau^k, G >= 0 on tau^-k, k = 1..24; mouth F 0 G -1
+two-sign exceptional vectors of total dimension <= 3: [(0, 1, 2, 0), (0, 2, 1, 0)]
+OK
+extra: pairing formula, (Psi v)_0 = 6a+18b, and the family (0,j,j+1,0)/(0,j+1,j,0) for j <= 7: OK

@@ -433,8 +433,33 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    0 ≥ 0 there) and B = ⊥(Q_0, …, Q_{l−1}); the two-sign problem has no solution if Y ∈ L, and otherwise is the same
    problem (same feasible objects) for the endpoints (Q_{l−1}, Y) in D = ⊥L, of rank n − (l − 1). Dually at Y. So both
    endpoints may be assumed quasi-simple. In the scope example τS_1 = S_2 (numerically), X = [2]S_1, L = ⟨S_1⟩.
-   **Open:** neutral vertices (F = G = 0), whether quasi-simple endpoints give (C) in some presentation, and pairs
-   (F, G) not separated by a cut.
+   *(C) fails even for quasi-simple endpoints* (P11-REGULAR, "A connected obstruction to (C) with quasi-simple
+   endpoints"; checked numerically, `checks/p11_second_obstruction_check.py`, `checks/p11_third_obstruction_check.py`,
+   bounds by hand): on 0 → 1 → 2 → 3 plus 2 × (0 → 3) with X = (3,3,3,1), Y = S_1, H is the 5-Kronecker with
+   F E_H⁻¹ Fᵀ = −17 < −15 (a YES instance, solution (1,0,0,2)); on 01(2), 03, 12(3), 13 with X = (0,1,0,1),
+   Y = (0,3,1,0), H is the 19-Kronecker, (C) would need ≥ 21 arrows, and the instance is NO (q > 3p and q < 2p).
+   *Transjective test* (P11-REGULAR, "Simultaneous strict inequalities on transjective modules"; proof read; the
+   decision argument checked by hand, the coordinate lower bound ⌊(b − d)/4d²⌋ and the cutoff (T) read for
+   structure): on any connected full subquiver a transjective two-sign exceptional can be found or excluded in
+   polynomial bit time, rows may overlap. Ingredients: Hom(U, R) / Hom(L, U) represent F < 0 / G < 0; |L| =
+   Σ max(0, −G(I_i)); slices with a G-negative member form a final interval starting at the least preprojective index
+   a of a summand of L; slices with an F-negative member form an initial interval; all members of slice a + 4d² + d are
+   G-negative, so slices a … a + 4d² + d suffice; a ≤ d + 4d²(ℓ + 1), found by doubling with an entry cutoff and
+   binary search. **Consequence:** if some preprojective has G < 0 or some preinjective has F < 0, the test decides
+   feasibility among *all* exceptionals (a regular solution forces an F-negative member in every slice). The
+   remaining regime: L has no preprojective and R no preinjective summand, and solutions are regular modules U with
+   Hom(L_reg, U) ≠ 0 ≠ Hom(U, R_reg).
+   *Two examples in that regime* (proofs read): (a) "Solutions outside the components of both representing modules":
+   H = 0 ⇒ 1 ⇒ 2 ⇒ 3 plus 3 × (0 → 3), F = 2k_0 − k_1, G = 2k_3 − k_2, R = S_1, L = S_2 regular quasi-simple with
+   χ(S, τ²S) = 9, so only the mouths are exceptional in their components, and these have F ≥ 0 forward, G ≥ 0
+   backward; the minimum solutions (0,1,2,0), (0,2,1,0) and the family (0, j, j + 1, 0), (0, j + 1, j, 0) lie in
+   infinitely many other quasi-simple components (χ(k, τ²k) = 52j² + 52j + 9) (`checks/p11_sandwich_check.py`).
+   (b) "A solution requiring the full support and regular type": the six-vertex (−−) core as H; every solution is
+   sincere and regular (R = (0,1,2,0,0,0), L = (0,0,0,1,0,2) regular, by the factor-3 recurrence from the
+   characteristic polynomial z^d − 5z^{d−1} + 4Σ_{i=2}^{d−2} z^i − 5z + 1; polynomial and growth table rechecked in
+   ranks 6 and 8, `checks/p11_sincere_regular_check.py`), so no full-subquiver transjective search finds it.
+   **Open:** sincere regular solutions sandwiched between L_reg and R_reg (the prover is looking for a selection rule
+   for one solution); neutral vertices; pairs (F, G) not separated by a cut outside the transjective test.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

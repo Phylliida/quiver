@@ -1136,6 +1136,94 @@ This also covers the Dynkin list by the positive-root count and the finite orbit
 
 **Proof.** A solution meets both sides. The restriction to either side is rigid by projection of the change-of-basis differential. Every indecomposable summand on the first side meets $b$, since otherwise it would split off the entire solution. By additivity some such exceptional summand has negative $F$. The second side gives the dual assertion. Conversely use modules from the two finite tests. Their disjoint supports give Hom-orthogonality and the crossing arrows give precisely $q=m\dim U_b\dim V_c$ extensions in the crossing direction and zero in the other. The two-vertex construction produces an exceptional class $[U]+q[V]$, satisfying both strict signs in either orientation. Since $q\le TD_0^2$ the claimed bound follows. $\square$
 
+### Simultaneous strict inequalities on transjective modules
+
+**Theorem.** On any connected full subquiver of the hereditary presentation of $\mathcal H$, one can find a transjective exceptional module satisfying $F<0$ and $G<0$, or decide that none exists, in polynomial bit time. In finite type the test decides feasibility outright. In infinite type, if any preprojective has $G<0$ or any preinjective has $F<0$, the test also decides feasibility among all exceptional modules. The rows may overlap and the theorem requires no bound on the number or multiplicities of crossing arrows.
+
+**Proof.** Test all indecomposables in Dynkin type. In infinite type let $d$ be the rank, $E_0$ the Euler matrix, $\Psi=-E_0^{-1}E_0^T$, and $s=4d^2+d$. Use $P_i,I_i$ for the projectives and injectives of the subquiver and $\sigma$ for its translation. The preprojective slice $b\ge0$ consists of the $d$ modules $U_{bi}=\sigma^{-b}P_i$. The columns of $\Psi^{-b}E_0^{-T}$ are their dimension vectors.
+
+By the one-sign lemma and its dual there are representing modules $R,L$ on this subquiver such that for exceptional $U$,
+
+$$F(U)<0\iff\operatorname{Hom}(U,R)\ne0,\qquad
+G(U)<0\iff\operatorname{Hom}(L,U)\ne0.$$
+
+In particular the total dimension of $L$ is computable from $G$ alone. Indeed $\operatorname{Hom}(L,I_i)\cong\operatorname{Ext}^1(I_i,Y)^*$, where the extension is ambient. Consequently
+
+$$\ell=|L|=\sum_i\max(0,-G(I_i)).$$
+
+The indices $b$ with some $G$-negative member form a final interval. Its first index $a$, when it exists, is exactly the least preprojective index among the indecomposable summands of $L$. Only preprojective summands of index $c\le b$ can map to $U_{bi}$ by separation and directedness. Conversely such a summand gives
+
+$$\dim\operatorname{Hom}(\sigma^{-c}P_j,U_{bi})=(\Psi^{-(b-c)}[P_i])_j.$$
+
+This is positive for some $i$ since the slice matrix is invertible and nonnegative. It is positive for **all** $i$ once $b\ge c+s$ by sincerity.
+
+The indices with some $F$-negative member form an initial interval. Indeed if $U_{bi}$ maps nontrivially to a summand $V$ of $R$, then for every $0\le c\le b$ the derived translate $\sigma^c V$ is a nonzero module. This follows from separation and the levels of the preprojectives. Some $P_j$ maps nontrivially to that module, giving $F(U_{cj})<0$. The same argument gives an $F$-negative member in every slice if any regular $U$ has $F(U)<0$, since then $V$ cannot be preprojective.
+
+If the final interval is empty, there is no preprojective solution. Otherwise test both inequalities on each member of slices $a,\ldots,a+s$. A solution at a later index would give some $F$-negative member at $a+s$, where all members are already $G$-negative. This proves completeness and also shows that a regular solution implies a preprojective one whenever $a$ exists. Apply the argument to the opposite quiver with the rows exchanged for the preinjective test. This proves all the assertions on feasibility.
+
+**Bounded search for the first index.** Put $M=\Psi^{-1}$. The one-sign proof gives a uniform lower bound on every coordinate of $M^b[P_i]$ for $b\ge d$, namely $\lfloor(b-d)/(4d^2)\rfloor$. Indeed on the affine subdiagram every period of length at most $4d^2$ adds at least one to each coordinate, starting with nonnegative vectors. Adding arrows preserves the bound. In the block inverse for an added vertex the off-diagonal blocks inherit the bound at index $b-1$ since $J(0)=1$. For the new diagonal block $J$, use $J\ge vHu-z\ge zH_{ii}-z$ coefficientwise, where $i$ is an adjacent old vertex. Thus each vertex addition costs at most one index for $b\ge2$. There are at most $d$ additions. It follows that if the first index exists then
+
+$$a\le U=d+4d^2(\ell+1).$$
+
+A bit cutoff is needed even when the final interval is empty. Write $D=2+d+\|E_0\|_1+\|E_0^{-1}\|_1+\|M\|_1+\|M^{-1}\|_1+\ell$, with entrywise absolute sums, and $H=D^2(d-1)!(2D)^{d-1}$. For spectral radius $r$ of $M$, an existing first index satisfies $r^a\le H^d$. In affine type $r=1$. In wild type apply the earlier adjugate norm estimate to the summand $\sigma^{-a}P_j$ of $L$, whose total dimension is at most $\ell$. Thus if $a$ exists, the triangular power estimate for $0\le b\le 2a$ gives
+
+$$\max_{ij}|(M^b)_{ij}|\le d H^{2d}(1+4UD)^d.\tag{T}$$
+
+Test $b=0$ first. If the test is negative, double the positive trial index from $1$ until a slice has some $G$-negative member or a tested index reaches $U$. Before testing a newly squared power, if its maximum absolute entry exceeds (T), conclude that the interval is empty. Indeed an existing $a\ge1$ would give a first successful trial of index at most $2a$. After success, binary search between the last unsuccessful and first successful indices by the final-interval property. The tested indices and all partial exponents for binary powering are at most $2a$. After failure at index at least $U$ the interval is empty. The cutoff has polynomial bit length, so even the first power exceeding it costs polynomial bit time by one squaring. There are $O(1+\log U)$ trials and search comparisons. The last $s$ single iterations beyond $a$ add at most $s\log_2(1+D)$ bits to the maximum entry length, up to rounding. This proves polynomial bit complexity. [Slice-index estimates](#recovering-the-slice-index-in-polynomial-bit-time) · [Sincerity and representation](#one-strict-inequality-with-prescribed-support-and-the-bridge-test) $\square$
+
+**Scope of the search.** If the transjective test fails but a regular solution exists, $L$ has no preprojective summand and $R$ has no preinjective summand. Only their regular summands can witness the two required Hom spaces by separation. In the [interval family](#the-necessary-support-can-be-arbitrarily-large) the unique solution and both factors in every Schofield decomposition of it are regular in the full perpendicular category. Indeed all their classes are supported on the interior vertices, so all translates in both directions are nonnegative by the two invariant cones. Thus even the two factors may both lie outside the full quiver's transjective lists.
+
+### Solutions outside the components of both representing modules
+
+Take the path $0\to1\to2\to3$ with each edge doubled and with three additional arrows $0\to3$. Realize this quiver as $\mathcal H$ by replacing the two outer bundles in the ambient quiver by $0\xrightarrow{2}x\to1$ and $2\to y\xrightarrow{2}3$. Use the nonadjacent simples $X=S_x$ and $Y=S_y$. The two cones of the [weighted path example](#example-exercising-both-branches) give their regularity. In fact the cone proof works for any number of interior vertices and all positive path multiplicities. Contraction gives
+
+$$F(k)=2k_0-k_1,\qquad G(k)=2k_3-k_2.$$
+
+Evaluation at the projectives and injectives as in the transjective test gives $R=S_1$ and $L=S_2$. The same cones in $\mathcal H$ give regularity of both simples. Hence every solution is regular by separation. We show that the regular components of $L,R$ contain no solution.
+
+Write $E_0$ for the contracted Euler matrix and $\Psi=-E_0^{-1}E_0^T$. For $v=(0,a,b,0)^T$ multiplication gives
+
+$$\chi(v,\Psi^2v)=9a^2+34ab+9b^2.$$
+
+In particular each simple has second-translate pairing nine. For a quasi-simple exceptional $W$ the quasi-length $l$ Euler norm is $1-\sum_{j=2}^l\chi(W,\sigma^jW)$ with every summand nonnegative by the [wing calculation](#removing-a-wing-of-a-nonsimple-regular-endpoint). Thus the only exceptional modules in these two components are translates of the two mouth simples. For $w=\Psi v$ with $v\ge0$, $v_0\ge v_3$, the cone calculation gives $w_3\ge2v_0$ and $w_0=2w_1+3w_3-v_0\ge 2w_1$. Every strictly positive translate of either simple therefore has $F\ge0$. By reversal every strictly negative translate has $G\ge0$. At translate zero one row vanishes on each simple.
+
+The exceptional classes $(0,j,j+1,0)^T$ and $(0,j+1,j,0)^T$ for $j\ge1$ come from the two-arrow edge by extension by zero. They satisfy both strict inequalities. The two classes at $j=1$ are precisely the minimum solutions. Indeed both interior coordinates must be positive. At size at most three any nonzero outer coordinate would violate the inequality on that side, and $(0,1,1,0)^T$ has norm zero. Moreover the displayed classes give solutions in infinitely many regular components. Their second-translate pairings are $52j^2+52j+9$. Each is quasi-simple, since the quasi-top of any exceptional of length at least two satisfies $\operatorname{Hom}(W,\sigma^2W)=0$, and in rank four a length-two exceptional has class $(I+\Psi)[W]$. More directly, the dimensions in any decomposition as a sum of consecutive mouth translates must all vanish at $0,3$. But for $a,b\ge0$ with $a+b>0$, the zeroth coordinate of $\Psi(0,a,b,0)^T$ is $6a+18b>0$. Thus no two consecutive terms are possible. Mouth terms in a common regular component are translates, so the distinct second-translate pairings for distinct $j$ distinguish components.
+
+### A solution requiring the full support and regular type
+
+**Proposition.** Even allowing all full subquivers, extension by zero of transjective solutions misses some feasible two-sign instances.
+
+**Proof.** Use the six core vertices of [the minimum with both end projections negative](#both-end-projections-can-be-negative). Take the ambient arrows
+
+$$0\to x\to1,\quad 2\xrightarrow{2}1,\quad 0\to4,\quad 3\to y\to4,\quad 3\xrightarrow{2}5.$$
+
+The ambient rank is eight. Both this quiver and the contraction at $X=S_x,Y=S_y$ are wild, as witnessed by negative Euler norm on their all-ones vectors. The contracted arrows are $0\to1$, $2\xrightarrow{2}1$, $0\to4$, $3\to4$ and $3\xrightarrow{2}5$. The rows are $F(k)=k_0-k_1$ and $G(k)=k_4-k_3$. By evaluation on the projectives and injectives the two representing modules have classes
+
+$$[R]=(0,1,2,0,0,0)^T,\qquad [L]=(0,0,0,1,0,2)^T.$$
+
+The two maps $2\to1$ in $R$ are independent functionals because $\operatorname{Hom}(S_2,R)=0$ by $F(S_2)=0$. Dually the two maps $3\to5$ in $L$ span the plane because $\operatorname{Hom}(L,S_5)=0$ by $G(S_5)=0$. In particular both modules are indecomposable.
+
+Here is one regularity check for both ranks. For rank $d=6$ use the contracted Coxeter matrix $M$ and $v_0=[R]$. For $d=8$ use the ambient Coxeter matrix $M$ and $v_0=e_x$, appending $x,y$ to the numerical ordering. Let $J$ interchange $0,4$, $1,3$ and $2,5$, and also $x,y$ when present. Reversal gives $JMJ=M^{-1}$. In both ranks $M^2Jv_0=v_0$ and $M^{-1}v_0=e_0+e_4$. Hence $v_{-2-j}=Jv_j$ for $v_j=M^jv_0$. It suffices to check the forward sequence.
+
+In both ranks the characteristic polynomial is
+
+$$z^d-5z^{d-1}+4\sum_{i=2}^{d-2}z^i-5z+1.$$
+
+Direct multiplication gives the following initial checks. Entries of each list are successive minima over all coordinates, with $c$ as indicated.
+
+| $d$ | $c$ | $\min v_j$, $0\le j\le c$ | $\min(v_j-3v_{j-1})$, $c<j<c+d$ |
+|---|---|---|---|
+| 6 | 3 | $0,0,0,6$ | $0,9,48,199,711$ |
+| 8 | 4 | $0,0,0,0,6$ | $0,0,0,9,48,199,768$ |
+
+If the $d$ consecutive columns starting at $j\ge c$ satisfy these growth inequalities, the polynomial gives
+
+$$v_{j+d}=5v_{j+d-1}-4\sum_{i=2}^{d-2}v_{j+i}+5v_{j+1}-v_j\ \ge\ 3v_{j+d-1}.$$
+
+Indeed the sum is bounded by $v_{j+d-1}\sum_{i\ge1}3^{-i}=v_{j+d-1}/2$, and $5v_{j+1}-v_j\ge0$. Induction proves nonnegativity for every forward iterate. Reversal now proves that $X,Y$ are regular in the ambient quiver and $L,R$ regular in the contraction. Consequently every exceptional solution is regular in the contraction by the two representing Hom spaces and separation.
+
+Both signs force $k_1,k_3>0$. Connected support forces $k_0,k_4>0$ since the only joining arrow is $0\to4$. If $k_2=0$, a complement of the image of $0\to1$ splits off at $1$ because $k_1>k_0$. If $k_5=0$, the nonzero kernel of $3\to4$ splits off at $3$. Thus every solution is sincere. The core construction above gives the minimum $(1,4,2,4,1,2)^T$ by its explicit maps and the lower bound of seven dimensions on each half. This proves the assertion. $\square$
+
 ### Active supports and several crossing arrows
 
 Use the two rows $F,G$ on $\mathcal H$ and their restrictions to full subquivers as in the one-sign lemma. Call a vertex **active for $F$** in a specified subquiver if it belongs to the support of an exceptional module $W$ there with $F(W)<0$. Use the same definition for $G$. The one-sign lemma computes these sets by taking unions of the supports in its polynomial lists.
@@ -1182,6 +1270,58 @@ $$\operatorname{Ext}^1(Q_i,V)^*\cong\operatorname{Hom}(V,Q_{i+1})=0,\qquad
 Hence the two subcategories are orthogonal in both directions. They generate ${}^\perp X$ because adjoining a complete exceptional sequence of the perpendicular to one of $\mathcal L$ gives a complete exceptional sequence there. The category of direct sums from these two factors is already closed under kernels, cokernels and extensions by orthogonality. This proves the product assertion. [Hubery–Krause, hereditary subcategories and completeness](../papers/hubery-krause-1310.1907/main.tex#L1397)
 
 A feasible indecomposable must belong to $\mathcal B$ since $F\ge0$ on $\mathcal L$. It then has $G=0$ if $Y\in\mathcal L$. Otherwise $Y\in\mathcal B$ by indecomposability. The module $Q_{l-1}$ belongs to $\mathcal D$ by the path calculation. It is orthogonal to $Y$ in both directions by orthogonality of $X,Y$, the filtration and the two vanishings above. In $\mathcal D$ its left perpendicular is exactly $\mathcal B$. On that category $\chi(X,-)=\chi(Q_{l-1},-)$ by the same vanishings. The condition of belonging to $Y^\perp$ and the second row are unchanged by full exact extension-closed inclusion. This proves the reduction. The rank follows from the length of the removed exceptional sequence. Duality interchanges the endpoints and the two rows. $\square$
+
+### A connected obstruction to (C) with quasi-simple endpoints
+
+**Proposition.** There are compatible Hom-orthogonal quasi-simple regulars $X,Y$ for which $\mathcal H$ is connected and every hereditary presentation obtained by changing the ambient section violates (C).
+
+**Proof.** Use the unit path $0\to1\to2\to3$ with two more arrows $0\to3$. Write $E$ for its Euler matrix. The all-ones vector has negative Euler norm, so the quiver is wild. Take $Y=S_1$ and take $X$ of dimension $(3,3,3,1)^T$ with identities on the first two arrows and the three coordinate functionals on the arrows ending at $3$. The identities identify the three endomorphisms at vertices $0,1,2$. The functionals force this common endomorphism to be scalar. Since $\chi(X,X)=1$, $X$ is exceptional. Both Hom spaces between $X$ and $Y$ vanish by the identities incident to $1$, and both Euler pairings vanish. This proves compatibility, and the rigid sum extends to a cluster.
+
+Here $\Phi=-E^{-1}E^T$ has characteristic polynomial $z^4-5z^3-3z^2-5z+1$. For $D=\Phi$ or $\Phi^{-1}$, the first columns $v_j=D^j v_0$ are as follows.
+
+| $v_0$ | $D$ | $v_1$ | $v_2$ | $v_3$ |
+|---|---|---|---|---|
+| $[X]$ | $\Phi$ | $(21,8,8,8)$ | $(118,55,42,42)$ | $(666,312,249,236)$ |
+| $[X]$ | $\Phi^{-1}$ | $(2,2,0,3)$ | $(6,4,7,16)$ | $(30,33,42,86)$ |
+| $[Y]$ | $\Phi$ | $(0,0,1,0)$ | $(2,0,0,1)$ | $(9,5,3,3)$ |
+| $[Y]$ | $\Phi^{-1}$ | $(1,0,0,2)$ | $(3,3,5,9)$ | $(18,20,24,51)$ |
+
+The last column dominates the preceding three in each row. The recurrence $v_{j+4}=5v_{j+3}+3v_{j+2}+5v_{j+1}-v_j$ preserves this property and nonnegativity. This proves regularity in both cases. The simple $Y$ is quasi-simple. A regular exceptional in rank four has quasi-length at most two. Quasi-length two for $X$ would require $[X]=(I+\Phi)[W]$ with $W$ the quasi-top, whereas $(I+\Phi)^{-1}[X]=(1/3,2,1/3,0)^T$. Thus $X$ is quasi-simple too. [Quasi-length bound](../papers/buan-reiten-affine-math0507113/br.tex#L121)
+
+The class lattice of $\mathcal H$ is the integral solution space of $\chi(w,X)=\chi(Y,w)=0$. Indeed adjoining $X$ on the left and $Y$ on the right to an exceptional basis of $\mathcal H$ gives an integral basis by the unitriangular Euler matrix, and the equations set the two extra coefficients to zero. This description transports under every ambient section change since $X,Y$ stay regular modules and the equivalences preserve the Euler form. In our coordinates the equations read $-2w_0+2w_2+w_3=0$ and $w_1-w_2=0$. Take the lattice basis $P$ with columns $(1,0,0,2)^T$ and $(0,1,1,-2)^T$. Direct multiplication gives
+
+$$V=P^TEP=\begin{pmatrix}1&-1\\-6&7\end{pmatrix},\qquad f=[X]^TEP=(-13,16),\qquad fV^{-1}f^T=-17.$$
+
+Under a unimodular basis change $T$, the data become $(T^TVT,fT)$. Both $fV^{-1}f^T$ and the absolute off-diagonal entry of $V-V^T$ are invariant. The latter is five. Thus every topologically ordered simple basis gives the connected five-arrow quiver with Euler matrix $\left(\begin{smallmatrix}1&-5\\0&1\end{smallmatrix}\right)$. The negative invariant forces opposite signs on the two entries of the new row. Condition (C) would require the row to be $(p,-q)$ with $p,q>0$ and $pq\le5$, since all arrows point forward. But then
+
+$$-17=p^2+q^2-5pq\ge-3pq\ge-15,$$
+
+a contradiction. $\square$
+
+**Feasibility in this example.** Use the class $(1,0,0,2)^T$ with the two coordinate inclusions on the parallel arrows. This module $K$ has only scalar endomorphisms and Euler norm one. In a map $K\to X$, the identity in $X$ at $0\to1$ kills the component at $0$, and the two inclusions then kill the component at $3$. Also $\operatorname{Hom}(Y,K)=0$ by disjoint supports. The two perpendicular equations therefore put $K$ in $\mathcal H$, with $F(K)=-13$ and $G(K)=-1$.
+
+**Infeasibility with the same obstruction to (C).** Consider instead the acyclic arrows $0\xrightarrow{2}1$, $0\to3$, $1\xrightarrow{3}2$ and $1\to3$. Put $X=(0,1,0,1)^T$ with identity at $1\to3$, and $Y=(0,3,1,0)^T$ with the three coordinate projections at $1\to2$. Both endomorphism algebras are scalar, both Euler norms equal one and both mutual Euler pairings vanish. A map $X\to Y$ vanishes by the three projections, and a map $Y\to X$ vanishes by the identity. The two modules extend to a cluster.
+
+The triple edge gives wild type. The Coxeter polynomial is $z^4-13z^3-19z^2-13z+1$. In the notation of the previous table, direct multiplication gives
+
+| $v_0$ | $D$ | $v_1$ | $v_2$ | $v_3$ |
+|---|---|---|---|---|
+| $[X]$ | $\Phi$ | $(16,8,3,0)$ | $(230,111,21,24)$ | $(3291,1602,312,317)$ |
+| $[X]$ | $\Phi^{-1}$ | $(3,6,18,8)$ | $(17,90,252,99)$ | $(262,1289,3615,1452)$ |
+| $[Y]$ | $\Phi$ | $(51,24,8,3)$ | $(705,342,64,72)$ | $(10128,4929,962,975)$ |
+| $[Y]$ | $\Phi^{-1}$ | $(6,12,35,18)$ | $(36,183,514,201)$ | $(531,2622,7352,2952)$ |
+
+Again the recurrence preserves nonnegativity and dominance of the last column, proving regularity. The vectors $(I+\Phi)^{-1}[X]=(1,0,-1/3,3)^T$ and $(I+\Phi)^{-1}[Y]=(-1/3,1/3,-2,16/3)^T$ exclude quasi-length two, so both endpoints are quasi-simple.
+
+The perpendicular equations $w_3=3w_0$ and $3w_1=8w_2+3w_3$ give the lattice parametrization
+
+$$w=(p,3p+8q,3q,3p)^T,\qquad p,q\in\mathbb Z.$$
+
+Every module has $p,q\ge0$, while the two strict inequalities $3p-q<0$ and $-6p+3q<0$ require $q>3p$ and $q<2p$. Thus there is no solution. In these coordinates the Euler matrix and the rows are
+
+$$V=\begin{pmatrix}1&-19\\0&1\end{pmatrix},\qquad f=(3,-1),\qquad g=(-6,3).$$
+
+The skew invariant gives $19$ arrows. The two row invariants are $fV^{-1}f^T=-47$ and $gV^{-1}g^T=-297$. In any topologically ordered simple basis both rows must have entries of opposite signs. Under (C) the first would have signs $(+,-)$ and the second $(-,+)$. For absolute entries $a,b$ the invariant is $a^2+b^2-19ab\ge-17ab$. The two products would therefore sum to at least $\lceil47/17\rceil+\lceil297/17\rceil=21$, exceeding $19$. In particular the two rows overlap in every such basis, and (C) fails in every ambient section.
 
 ### Structure and decision on a directed cut
 

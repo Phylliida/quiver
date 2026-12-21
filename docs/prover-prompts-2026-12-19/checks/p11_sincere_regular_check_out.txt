@@ -1,0 +1,4 @@
+R [0, 1, 2, 0, 0, 0] L [0, 0, 0, 1, 0, 2]
+H (rank 6): R regular class True  L regular class True
+ambient (rank 8): R regular class True  L regular class True
+OK
