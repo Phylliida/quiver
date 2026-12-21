@@ -310,7 +310,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    h + d(1+t)^d(1+th²) (Bongartz completion by the universal extension of Λ); verifier: V = LᵀEL upper unitriangular
    and nonnegative, integer descent with row 1ᵀL, LP a permutation. Soundness by reversing signed exceptional
    mutations plus Happel–Ringel; completeness by the positive-height lemma. **Still open for the two-sign problem:** a
-   polynomial bit bound on some feasible k (would give NP), and a search or direct feasibility test (for P).
+   polynomial bit bound on some feasible k (would give NP), and a search or direct feasibility test (for P). *Schofield
+   decompositions of a smallest solution* (P11-REGULAR, same name; proof read): for a minimal K with
+   0 → V^b → K → U^a → 0 (orthogonal exceptional pair, m = dim Ext¹(U, V)), the signs of (F, G) on (U, V) are
+   (p, −u), (−v, q) or (−u, 0), (0, −v); if p, q > 0 then U is injective or V projective in H (else the joint
+   surjection gives m ≥ pv + qu > a/b + b/a = m + 1/(ab)); otherwise (a, b) ∈ {(1, m), (m, 1)}; always
+   max(a, b) ≤ 2m²C. The bound still depends on the factors (m, C), so no polynomial bit bound yet.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
