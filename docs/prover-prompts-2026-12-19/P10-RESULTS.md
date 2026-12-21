@@ -588,8 +588,19 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    quiver minus {u, v} meeting both C_u and C_v gives a solution (sincere exceptional there, reflected back), and
    this component test is exact for solutions with k′_u = k′_v = 0. Hand example: a → u, n → u, v → b, v → n with
    F = k_a − k_u, G = k_b − k_v; component {n} gives the solution (u, n, v) = (1, 1, 1) on the path v → n → u.
-   Open within (a): solutions with k′_u > 0 or k′_v > 0 (paths through the reflected vertices), mixed orientations
-   (u not a sink or v not a source).
+   *Tests after the two reflections* (P11-REGULAR, same title; proof read and checked by hand): with u a source and
+   v a sink after reflection, F′ = x − rᵀk_T, G′ = y − sᵀk_W (T, W the components of Q − {u, v} meeting C_u, C_v; N
+   the rest). Test A (an exceptional on T ∪ {u} meeting u with F′ < 0) is polynomial: x = 1 by the marked-set lemma,
+   components of T add at u, an infinite component always succeeds ([S_u] + q[H], H a late sincere preprojective
+   with rᵀ[H] ≥ 2), Dynkin components via the Dynkin optimizer with objective −rᵀ; A ⟺ total gain > 1. Dual test
+   D on W ∪ {v}. Rules: A plus some W–u adjacency gives a solution (rank-two root across u → W), dually D plus T–v;
+   if T has no edge to v every solution needs A, dually for W; if both cross attachments are absent, a solution
+   exists iff A, D and some component of N is adjacent to both u and v (gluing x copies of the A-witness at u and y
+   copies of the D-witness at v to a sincere exceptional on N_c ∪ {u, v}). So the case is decided unless both cross
+   attachments (T–v and W–u) occur and both A and D fail, in which case T and W are single Dynkin trees with r, s a
+   single unit at a vertex of highest-root coefficient 1.
+   Open within (a): that last case (both cross attachments, A and D fail, two unit-marked Dynkin trees), and mixed
+   orientations (u not a sink or v not a source before reflection).
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
