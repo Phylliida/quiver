@@ -599,8 +599,27 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    copies of the D-witness at v to a sincere exceptional on N_c ∪ {u, v}). So the case is decided unless both cross
    attachments (T–v and W–u) occur and both A and D fail, in which case T and W are single Dynkin trees with r, s a
    single unit at a vertex of highest-root coefficient 1.
-   Open within (a): that last case (both cross attachments, A and D fail, two unit-marked Dynkin trees), and mixed
-   orientations (u not a sink or v not a source before reflection).
+   *Completing the two-reflection test* (P11-REGULAR, same title; proof read and checked by hand step by step,
+   constructions also checked numerically): in that last case u → t and w → v are the only arrows from u to T and
+   from W to v. Rule 1: if the T-path from t to a v-neighbour omits a vertex of T (dually for W), accept (contract
+   the path, keep one extra neighbour h; explicit dimension vectors with norm 1 + x² − x(p+q+r) resp.
+   1 + x² − x(p+q) = 1). Otherwise both trees are paths u → t — … — i ⇒^p v and u ⇒^q j — … — w → v, and the rule
+   is: YES iff (the T path has an edge pointing toward u and (q ≥ 2 or u has a neutral neighbour)) or (dually for W
+   with p and v). Positive cases by explicit constructions (extension i = Y^p, t = X ⊕ Y^p; Kronecker (b, 1) for a
+   connector; the quotient construction for a neutral arm u ⇒^d z with y = p+1, x = y + d²). Negative cases: full
+   rank of every arrow map, the plateau/injectivity lemma, neutral components contribute ≤ 0 (End injects into the
+   crossing spaces); both arms forward ⇒ monotone dimensions, squares covered by products, norm ≤ 0; both backward
+   with p = q = 1 and no neutral at the ends ⇒ cycle norm = ½Σ jumps² ≥ 2; T backward, W forward, q = 1, no neutral
+   at u ⇒ interval decomposition of the T arm with a formal end Y^p: proper prefixes are excluded (a shortest one
+   gives a rank-one endomorphism at u that extends along the W chain of surjections with zero at v), so all x
+   intervals at u are full, End ≤ x² + (P−x)² + x(P−x) (one Hom direction between a full interval and a suffix),
+   and the T-arm contribution is ≤ −xP < −x², contradicting norm 1. Coordinator checks:
+   `checks/p11_residual_trees_check.py` (rule-1 constructions, 24 cases), `p11_residual_full_rule_check.py` (arm
+   constructions; the rule vs brute force on 64 instances with neutral arms/connectors, all consistent, two box
+   artifacts resolved by explicit witnesses), `p11_inward_outward_no_check.py` (48 NO instances, bounded),
+   `p11_neutral_arm_out.txt`, `p11_residual_rule_check.py`. So the normalized sink/source two-reflection case is
+   decided in polynomial time, neutral regions included.
+   Open within (a): mixed orientations (u not a sink or v not a source before reflection), and u, v adjacent.
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
