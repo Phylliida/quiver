@@ -1,0 +1,7 @@
+K (1, 4, 2, 1, 0) q 1 F -3 G -1 End 1
+two-sign exceptionals total<=8: [(1, 4, 2, 1, 0)]
+charpoly z**7 - 3*z**6 - 3*z**5 - 5*z**4 - 5*z**3 - 3*z**2 - 3*z + 1  matches: True
+e_x fwd minima j=0..6 [0, 0, 0, 2, 6, 27, 108]  all nonneg to 30: True  v6 dominates v0..v5: True
+e_x bwd minima j=0..6 [0, 0, 0, 0, 0, 2, 9]  all nonneg to 30: True  v6 dominates v0..v5: True
+e_y fwd minima j=0..6 [0, 0, 0, 3, 14, 54, 222]  all nonneg to 30: True  v6 dominates v0..v5: True
+e_y bwd minima j=0..6 [0, 0, 0, 0, 0, 5, 18]  all nonneg to 30: True  v6 dominates v0..v5: True

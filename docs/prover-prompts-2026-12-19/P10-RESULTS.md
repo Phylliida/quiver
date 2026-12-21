@@ -475,8 +475,23 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (z → a → b ⇒^m c → d, F = −k_z, G = −k_d, unique minimum (1,1,1,m,m) for m = 2..5, `checks/p11_cutdim_check.py`;
    uniqueness proof read for structure), but a dimension-one witness (m,m,m,1) exists; random test of the
    dimension-one lemma, 40 instances, no counterexample (`checks/p11_dimone_witness_check.py`, one bound artefact).
+   *Marked sets and larger separators* (P11-REGULAR, same title; proofs read, every step checked by hand):
+   (i) **marked-set lemma**: for a vertex set S and any functional f, if an f-negative exceptional meets S, one has
+   Σ_{v∈S} dim = 1 (cut-vertex proof with h = Σ_S in place of the v-coordinate; h is primitive on the support
+   lattice). (ii) **two prescribed marks can force a large gcd**: v → z ← w with m arrows each,
+   f = 2m(m²−1)(v + w) − (2m² − 1)z; the unique f-negative exceptional meeting both v and w is (m, m, 2m² − 1)
+   (reflection at z, t = 1 from t² − 1 ≤ t(t − 1)); full list for m = 2, 3 is S_z, (1,0,m), (0,1,m), (m,m,2m² − 1)
+   (`checks/p11_twomark_check.py`). (iii) **gluing over a full subquiver** S separating A from D: 0 → End K →
+   End U ⊕ End V → End W → Ext¹(K,K) → Ext¹(U,U) ⊕ Ext¹(V,V) → Ext¹(W,W) → 0, so K is exceptional iff both sides
+   are rigid and End U ⊕ End V → End W is onto with scalar kernel; W is rigid, hence determined by its dimension
+   vector (dense orbit). (iv) **different supports on a two-vertex separator**: a → b ⇒ c → e ← d ← a, F = k_a − k_b,
+   G = k_e − d, S = {c, d}: no pair of negative indecomposables with the same marked support, yet (1,4,2,1,0) is a
+   solution (unique two-sign exceptional of total ≤ 8), with D ∪ S restriction S_c² ⊕ S_d; ambient regularity of
+   S_x, S_y: Coxeter polynomial z⁷ − 3z⁶ − 3z⁵ − 5z⁴ − 5z³ − 3z² − 3z + 1 and the minima table reproduced exactly,
+   nonnegative to 30 steps (`checks/p11_separator2_inline_out.txt`).
    **Open:** F and G overlapping across separators of size ≥ 2 with only regular solutions (not caught by the
-   transjective, bridge, several-crossing, cut-vertex or wing tests); neutral vertices.
+   transjective, bridge, several-crossing, cut-vertex or wing tests): one needs rigid, possibly decomposable side
+   modules with equal boundary dimension vector and the surjectivity condition on End W; neutral vertices.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

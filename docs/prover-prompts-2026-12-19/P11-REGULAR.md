@@ -1191,6 +1191,51 @@ In fact the combined map on $b\to c$ has full rank by rigidity of this edge rest
 
 For an ambient realization take the longer path $s\xrightarrow{W}x\to z\to a\to b\xrightarrow{m}c\to d\to y\xrightarrow{W}t$ with three additional arrows $s\to t$ and $W=2m+3$. The weighted path cones give regularity of the compatible simples $S_x,S_y$. The strict signs after contraction are $k_z>Wk_s$ and $k_d>Wk_t$. Every minimum has size at most $W$ by extension of the displayed vector by zero. Thus the two exterior coordinates vanish, recovering exactly the five-vertex minimum on the indicated full subquiver.
 
+### Marked sets and larger separators
+
+**Marked-set lemma.** Let $S$ be a set of vertices and $f$ any linear functional. If an exceptional $K$ meeting $S$ has $f(K)<0$, there is such a witness with
+
+$$h(K)=\sum_{v\in S}\dim K_v=1.$$
+
+Indeed, minimize positive $h(K)$ and then total dimension. In the cut-vertex proof replace the coordinate at $v$ by $h$. Every negative factor has $h=0$. If $U$ meets $S$ then $U+mV$ in classes has negative value and marked sum $h(K)/a$, so $a=1$. The other case gives $b=1$. The marked sum on every Bongartz summand is therefore divisible by $h(K)$. The restriction of $h$ to the support lattice takes value one on a marked coordinate vector. Its values on a lattice basis must have gcd one, proving the lemma. This also works after deleting any subset of the vertices. [Cut-vertex argument](#gluing-at-a-cut-vertex)
+
+**Prescribing two positive marks.** For an unrestricted linear functional, requiring both marks to occur can force arbitrarily large gcd. Take $m\ge2$ arrows from each of $v,w$ to the sink $z$ and no other edges. Write the three dimensions as $a,b,c$, with $a,b>0$, and set
+
+$$f=2m(m^2-1)(a+b)-(2m^2-1)c.$$
+
+The unique negative exceptional vector meeting both marks is $(m,m,2m^2-1)$. To see this, reflect at $z$. The new dimension $t=m(a+b)-c$ is nonnegative, and the reflected indecomposable still meets both marks. Thus $t>0$ and $a,b\le mt$, since a complement to the images at either sink would split off. The inequality is $(2m^2-1)t<m(a+b)$. Put $d_1=mt-a$, $d_2=mt-b$. Then $m(d_1+d_2)<t$ and the Euler norm equation gives
+
+$$t^2-1=a d_1+b d_2\le mt(d_1+d_2)\le t(t-1).$$
+
+So $t=1$ and $d_1=d_2=0$. Conversely the projective at $z$ in the reversed quiver has these dimensions and reflects back to the required exceptional module. This calculation concerns arbitrary rows. The marked-set lemma allows a witness on just one mark, here $(1,0,m)$ or $(0,1,m)$.
+
+**Gluing over a full subquiver.** Partition the vertices as $A,S,D$, with no edges between $A,D$. Let $U,V$ be modules on $A\cup S,S\cup D$ with an identification of their restrictions to $S$ with a single module $W$. Write $K$ for the glued module. Its two-term endomorphism complex is the kernel of the difference of restrictions from the direct sum of the two side complexes to the complex on $S$. This difference is surjective in both degrees, since each vertex or arrow block on $S$ extends as a linear map by zero on the other blocks. The resulting sequence is
+
+$$\begin{aligned}
+0\to\operatorname{End}(K)&\to\operatorname{End}(U)\oplus\operatorname{End}(V)
+\xrightarrow{\mathrm{res}_U-\mathrm{res}_V}\operatorname{End}(W)\\
+&\to\operatorname{Ext}^1(K,K)\to\operatorname{Ext}^1(U,U)\oplus\operatorname{Ext}^1(V,V)\to\operatorname{Ext}^1(W,W)\to0.
+\end{aligned}$$
+
+Consequently, for $K\ne0$, exceptionality is equivalent to rigidity of both sides and surjectivity with scalar kernel of the displayed difference on endomorphisms. Necessity of rigidity on the sides follows by the restriction argument for the change-of-basis differential. Sufficiency follows from exactness. For an independent $S$ the middle target is $\bigoplus_{i\in S}\operatorname{End}(W_i)$.
+
+**Different supports on a two-vertex separator.** Use the quiver
+
+$$a\to b\xrightarrow{2}c\to e\leftarrow d\leftarrow a,\qquad F=k_a-k_b,\quad G=k_e-k_d.$$
+
+Let $A=\{a,b\}$, $S=\{c,d\}$ and $D=\{e\}$. On $S\cup D$ the indecomposables are the intervals of $c\to e\leftarrow d$, so the only $G$-negative one is $S_d$. On $A\cup S$ a module meeting just $d$ among the marks is supported on $d\leftarrow a\to b$. Every indecomposable there meeting $d$ has $k_a\ge k_b$. Thus the two sides have no pair of negative indecomposables with the same nonempty marked support.
+
+Nevertheless $(1,4,2,1,0)$ in order $a,b,c,d,e$ is exceptional and satisfies both signs. Identify the space at $b$ with the sum of two copies of the plane at $c$, use the two projections, send $1$ at $a$ to $(e_1,e_2)$ at $b$, and use the identity from $a$ to $d$. Commutation with the projections forces the same plane endomorphism on the two copies. The chosen line forces that plane endomorphism to be scalar. The Euler norm is one. The restriction to $S\cup D$ is $S_c^2\oplus S_d$.
+
+To realize the rows in the two-sign problem, subdivide $a\to b$ and $d\to e$ by $x,y$ respectively. Take the two nonadjacent simples $S_x,S_y$. The ambient quiver is wild by the all-ones Euler norm. Its Coxeter polynomial is $z^7-3z^6-3z^5-5z^4-5z^3-3z^2-3z+1$. For $v_j=M^jv_0$, $M$ the Coxeter matrix or its inverse, direct multiplication gives the following coordinate minima from $j=0$ through $6$, in the two directions respectively.
+
+| $v_0$ | Forward | Backward |
+|---|---|---|
+| $e_x$ | $0,0,0,2,6,27,108$ | $0,0,0,0,0,2,9$ |
+| $e_y$ | $0,0,0,3,14,54,222$ | $0,0,0,0,0,5,18$ |
+
+In all cases $v_6$ dominates $v_0,\ldots,v_5$ coordinatewise, as is also seen by multiplying the six powers. The recurrence preserves nonnegativity and that dominance, proving regularity of both simples. Contraction gives the indicated quiver and rows. [Contraction](#a-rank-test-for-simple-endpoints)
+
 ### Simultaneous strict inequalities on transjective modules
 
 **Theorem.** On any connected full subquiver of the hereditary presentation of $\mathcal H$, one can find a transjective exceptional module satisfying $F<0$ and $G<0$, or decide that none exists, in polynomial bit time. In finite type the test decides feasibility outright. In infinite type, if any preprojective has $G<0$ or any preinjective has $F<0$, the test also decides feasibility among all exceptional modules. The rows may overlap and the theorem requires no bound on the number or multiplicities of crossing arrows.
