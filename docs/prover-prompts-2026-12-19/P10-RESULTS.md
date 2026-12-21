@@ -682,12 +682,23 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (`p11_bypass_check.py`, `p11_mixed_contraction_check.py`, `p11_euler_exclusion_check.py`, residual-rule checks)
    cover its terminal subroutines. Example with both overlap directions: a → u → b, a → v → b, F = a − u, G = b − v
    (rows a − b, b − a after both bypasses; NO, brute force ≤ 8, `checks/p11_two_direction_overlap_out.txt`).
-   So choice point (a) is closed for rows with I ∩ J = ∅. Open: common positives I ∩ J ≠ ∅ (the prover's splitting
-   h_in → h_out preserves (C) and lifts solutions, converse not proved; a direct route via reflection at the sink u,
-   which makes I′ = {u}, is announced). Scope (prover): wing removal, the transjective tests and separator transport
+   *Polynomial decision under (C) with arbitrary overlaps* (P11-REGULAR, same title; proof read and checked by hand):
+   the same holds for all rows satisfying (C), common positives included. After the initial tests, either the
+   one-direction structure argument or, with no opposite overlaps, the activity of h ∈ I ∩ J on T + h and W + h
+   gives A = {u}, F_u = −1, G_u = 0 (up to duality), or both activity tests pass and dimension-one witnesses at h glue
+   (checked: no arrows between T and W, norm 1 + 1 − 1, End scalar, F(K) = F(U) since F|_W = 0, G(K) = G(V)). Then with
+   d_i = m_iu − [F_i]₊ ≥ 0 and D = supp d: D = ∅ ⇒ composition through u (reject if u is a sink); u a sink ⇒ reflect
+   (F′ = k_u − Σ d_i k_i, positive supports now disjoint, (C) inherited; checked) and hand over to the
+   disjoint-positive theorem; u with an out-arrow ⇒ bypass and one G-negative test meeting D, terminal (necessity by
+   the shortcut contradiction and the capacity lemma, checked). At most n deletions and one extra reflection; same
+   entry bound. So choice point (a) is closed for all rows satisfying (C). Scope (prover): wing removal, the transjective tests and separator transport
    do not in general produce rows satisfying (C); instances violating (C), such as the recorded 19-Kronecker NO
    instance, are outside this theorem.
-   **Open:** (a) only for rows with common positives (see above); (c) the quantified choices (preprojective types, multiplicities,
+   **Open (scope, P11-REGULAR "Scope of item 19"):** under (C), checked in the given presentation or componentwise,
+   the two-sign problem is now decided in polynomial time with no enumeration of side data. What remains is
+   components failing (C) (regular solutions after the transjective search and wing removal; the recorded 5- and
+   19-Kronecker examples fail (C) under every section change and are decided individually). There the crossed-side
+   criterion still quantifies over side data: (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
