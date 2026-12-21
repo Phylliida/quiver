@@ -425,8 +425,16 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    injective outgoing map at u and surjective incoming map at v. Polynomial. **Scope:** (C) can fail in every section:
    on 0 → 1 → … → 5 with three arrows 0 → 5, X = [1, 2], Y = S_4, the identity χ(S_1, w) − χ(w, S_1) = −χ(w, X) makes
    the transported S_1 an isolated simple of every H with F = 1 while F(S_3) = −1 (checked by hand; regularity
-   numerics `checks/p11_nonsimple_regular_check.py`). **Open:** neutral vertices (F = G = 0), presentations violating
-   (C), and pairs (F, G) not separated by a cut.
+   numerics `checks/p11_nonsimple_regular_check.py`). *Wing removal* (P11-REGULAR, "Removing a wing of a nonsimple regular
+   endpoint", with the wing step of "Reaching the quasi-top"; proof read, every step checked by hand): if X = [l]W has
+   quasi-length l ≥ 2, the wing quotients [i]W are exceptional; with a_j = χ(W, τ^j W), a_0 = 1, a_1 = −1, a_j ≥ 0 for
+   j ≥ 2 (Kerner 2.1) and 1 = χ(X, X) = 1 − Σ_{j=2}^{l} a_j, so Q_i = τ^i W (i < l) form a hereditary path 0 → … → l − 1
+   with X the projective-injective interval. Then ⊥X = L × B with L = ⟨Q_0, …, Q_{l−2}⟩ of type A_{l−1} (F = coordinate
+   0 ≥ 0 there) and B = ⊥(Q_0, …, Q_{l−1}); the two-sign problem has no solution if Y ∈ L, and otherwise is the same
+   problem (same feasible objects) for the endpoints (Q_{l−1}, Y) in D = ⊥L, of rank n − (l − 1). Dually at Y. So both
+   endpoints may be assumed quasi-simple. In the scope example τS_1 = S_2 (numerically), X = [2]S_1, L = ⟨S_1⟩.
+   **Open:** neutral vertices (F = G = 0), whether quasi-simple endpoints give (C) in some presentation, and pairs
+   (F, G) not separated by a cut.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
