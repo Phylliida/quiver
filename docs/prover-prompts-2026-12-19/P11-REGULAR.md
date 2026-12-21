@@ -854,6 +854,33 @@ $$0=\chi(V_i,U_j)=b_i a_j-a_i b_j\chi(B_i,B_j).$$
 
 The path count is thus $\chi(B_i,B_j)=r_i/r_j$. Convexity keeps every such path inside $M$. For consecutive indices each path must be a single arrow. Concatenating these arrows along the chain already accounts for the entire path count between any two indices by telescoping the ratios. This proves the assertion about the induced quiver. $\square$
 
+### Divisibility and signs along the chain
+
+For $L_i\subsetneq L_j$ the preceding proof gives $\chi(V_i,U_j)=0$. Pair the decomposition $k=a_j[U_j]+b_j[V_j]$ on the left with $V_i$, using $\chi(V_i,K)=b_i$. Pair $k=a_i[U_i]+b_i[V_i]$ on the right with $U_j$, using $\chi(K,U_j)=a_j$. This gives
+
+$$\chi(V_i,V_j)=b_i/b_j,\qquad \chi(U_i,U_j)=a_j/a_i.$$
+
+Thus $b_j\mid b_i$ and $a_i\mid a_j$. In chain order the $b_i$ increase and the $a_i$ decrease, both weakly. Each index has $b_i=1$ or $a_i=1$. The former indices form a prefix, the latter a suffix, with overlap exactly at $m_i=1$.
+
+**Arrow bounds.** Our convention for the common perpendicular quiver is
+
+$$n_{ji}=\#\{\text{arrows }j\to i\}=\dim\operatorname{Ext}^1(T_j,T_i)=\dim\operatorname{Ext}^1(S_j,S_i).$$
+
+On the chain an arrow $j\to i$ goes from the earlier, larger $L_j$ to the later, smaller $L_i$. The following inequalities hold on the full index set.
+
+$$\begin{aligned}
+ G(T_j)<0<G(T_i)&\quad\Longrightarrow\quad n_{ji}\ge -G(T_j)G(T_i),\\
+ F(S_j)>0>F(S_i)&\quad\Longrightarrow\quad n_{ji}\ge -F(S_j)F(S_i).
+\end{aligned}$$
+
+**Proof.** For $p=G(T_i)>0$, the exceptional pair $(T_i,Y)$ has coevaluation $T_i\to Y^p$ either monic or epic. An injection would give a surjection $\operatorname{Ext}^1(Y^p,W)\twoheadrightarrow\operatorname{Ext}^1(T_i,W)$ for every $W$ in the support category. The first space vanishes by $W\in Y^\perp$. This would make $T_i$ projective in the support category, contradicting $\operatorname{Hom}(T_i,K)=0$ since $K$ is sincere there. Thus the coevaluation is epic. Heredity gives
+
+$$\operatorname{Ext}^1(T_j,T_i)\twoheadrightarrow\operatorname{Ext}^1(T_j,Y^p).$$
+
+The first space has dimension $n_{ji}$ by extension closure. The second has dimension $-pG(T_j)$ by the exceptional-pair dichotomy. Duality interchanges $T,S$ and $G,F$ and reverses the arrows, giving the second inequality. $\square$
+
+If both signs of $G(T_i)$ occur on $M$, there is precisely one negative and one positive entry, in that order and consecutive. Indeed every negative index has an arrow to every positive index and the induced quiver is a directed chain. The corresponding statement for $F(S_i)$ has the signs in reverse order. Consequently, during the addition of the pattern-2 indices the increments of $G(D(I))$ are either all of one weak sign or zero except for an increase followed by a decrease at two successive indices of $M$. The same alternatives hold for $F(D^*(I))$ since its increments are $m_iF(S_i)$.
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

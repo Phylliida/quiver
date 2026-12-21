@@ -338,7 +338,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    hand): the submodules L_i = V_i^(b_i) ⊂ K (i pattern 2) are totally ordered; with r_i = b_i/a_i, the quiver of K^⊥
    restricted to pattern 2 is a directed chain in order of decreasing L_i, with r_i/r_j arrows between consecutive
    indices and r_i/r_j paths between any two (from χ(V_i, U_j) = 0, i.e. b_ia_j − a_ib_jχ(B_i, B_j) = 0).
-   **Open:** a bound for mixed minima (behaviour of G(D(I)) and F(D*(I))).
+   *Divisibility and signs along the chain* (P11-REGULAR, same name; proof read, conventions checked): for
+   L_i ⊊ L_j, χ(V_i, V_j) = b_i/b_j and χ(U_i, U_j) = a_j/a_i, so b increases and a decreases along the chain (b = 1 on a
+   prefix, a = 1 on a suffix). With n_ji = dim Ext¹(T_j, T_i) = dim Ext¹(S_j, S_i) = #arrows j → i (earlier, larger L_j
+   to later L_i): G(T_j) < 0 < G(T_i) ⇒ n_ji ≥ −G(T_j)G(T_i), since the coevaluation T_i → Y^p is epic (monic would
+   make T_i projective on the support, contradicting Hom(T_i, K) = 0); dually for F(S). On the chain this leaves one
+   adjacent negative-then-positive pair at most, so G(D(I)) and F(D*(I)) are monotone along pattern 2 or rise once and
+   then fall once. **Open:** a bound for mixed minima.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
