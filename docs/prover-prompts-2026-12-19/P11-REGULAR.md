@@ -959,6 +959,54 @@ The first Schofield sequence uses the submodule $(0,1,1)$ and quotient $S_a^{m+1
 
 The checker computes the Euler-dual rows by direct inversion for every predecessor-closed cut. It verifies both dual expansions, the interval pairings, the path and the first end-layer identity in both orientations. With $m=2,3,5,2^{20},2^{100}$ and the interior case $(p,q)=(1,2)$ this gives 22 oriented examples, 102 cuts and 102 intervals. [Mixed checks](checks/p11_mixed_check.py)
 
+### Projecting from one side of a mixed minimum
+
+Use the support category and the constants $d,E,N,H$ of the pattern-1 theorem, and write $J=L\sqcup R$ outside the nonempty chain $M$. Choose $L$ predecessor closed and $R$ successor closed in the whole perpendicular quiver, with $F(C_h)\ge0$ on $L$ and $G(B_h)\ge0$ on $R$. For example $L=Q^c$ and $R=Q\setminus M$ work by convexity. The opposite category exchanges the two choices of side. We use the same letters for objects and their classes in linear formulas.
+
+**One-sided estimate.** Suppose $\|S_h\|_\infty\le W$ for $h\in R$, or $\|T_h\|_\infty\le W$ for $h\in L$, where $W\ge1$. Define
+
+$$J_E=\sum_{i,j}|E_{ij}|,\quad P_W=(1+d J_E W^2)^{d+1},\quad D_W=H(P_W N J_E)^{d+1},\quad U_W=d^2D_W^2.$$
+
+Then
+
+$$\boxed{\|k\|_1\le U_W(1+J_E U_W^2).}$$
+
+In particular this transfers a polynomial bit bound on either indicated set of columns to a polynomial bit bound on the whole minimum. An empty side admits $W=1$.
+
+**Projection.** By duality take the hypothesis on $S_R$. Put
+
+$$\Pi_R(v)=v-\sum_{h\in R}\chi(v,S_h) B_h.$$
+
+This kills $B_h$ for $h\in R$ and fixes the remaining $B_h$. It kills each $S_h$ on $R$ by the projective resolution $S_h=B_h-\sum_j n_{hj}B_j$ and successor closure. Off $R$ it sends $S_l$ to $S_l+\sum_{h\in R}n_{lh}B_h\ge0$. It fixes every $Z_i$, since the layers lie in the span of $k$ and the $C_j$ for $j\in M$, and $\chi(k,S_h)=0$, $\chi(C_j,S_h)=-\delta_{jh}$. Hence the second end-layer identity gives the coordinatewise inequality
+
+$$\Pi_R(-E^{-1}F^T)\ge (A/a_1) Z_0\ge Z_0.$$
+
+The last step uses $-F(Z_0)=A/a_1\in\mathbb Z_{>0}$.
+
+**Propagation.** Let $c$ be the length of the prefix on which $b_i=1$, allowing $c=0$ and $c=t$. Then $a_{c+1}=1$. Write $\Phi_{\rm path}$ for the Coxeter operation of the hereditary path on the $Z_i$, acting in their span, and $\Phi=-E^{-1}E^T$. We claim
+
+$$\Pi_R\Phi Z_i\ge e_{i+1}Z_{i+1}\qquad(0\le i<c).$$
+
+For a vector $v$ in the path span, $\Phi v-\Phi_{\rm path}v$ is right Euler-orthogonal to the path span, by the Coxeter identity in both categories. That orthogonal space has basis $(S_h)_{h\in J}$ by the preceding pairings, independence and dimension. For $h\in L$ the coefficient of $S_h$ in the difference is
+
+$$-\chi(C_h,\Phi v-\Phi_{\rm path}v)=\chi(v,C_h).$$
+
+Indeed $\chi(C_h,k)=0$, and $\chi(C_h,C_j)$ counts paths from $j$ to $h$, zero for $j\in M$. For $v=Z_i$ with $i<c$ this coefficient is nonnegative. With $p_{hj}$ the number of paths from $h$ to $j$, the coefficient at $i=0$ is $p_{h1}$ since $C_1=Z_0$ if $c>0$. For $1\le i<c$, subtracting the two consecutive submodule classes gives $Z_i=C_{i+1}-(a_i/a_{i+1})C_i$. Thus the coefficient is $p_{h,i+1}-(a_i/a_{i+1})p_{hi}\ge0$, since every path to $i$ extends along each of the $a_i/a_{i+1}$ arrows to $i+1$.
+
+On the path itself write $I_i$ for its injective at $i$. From its upper bidiagonal Euler matrix,
+
+$$\Phi_{\rm path} Z_i=e_{i+1} I_{i+1}-I_i=e_{i+1} Z_{i+1}+(e_{i+1}^2-1)I_i.$$
+
+Projecting the difference kills the coefficients on $R$ and preserves nonnegativity of the contributions on $L$. This proves the claim. Dually the projection $v\mapsto v-\sum_{h\in L}\chi(T_h,v)C_h$ applied to $\Phi^{-1}Z_i$ gives at least $e_i Z_{i-1}$ whenever $a_i=1$.
+
+**Bit cost and the remaining tail.** On $R$ the simple Euler entries have magnitude at most $J_E W^2$. Hence there are at most $d J_E W^2$ outgoing arrows at a vertex of $R$, all remaining in $R$. Counting paths of length at most $d-1$ gives $\|B_h\|_\infty\le W(1+d J_E W^2)^d$ for $h\in R$. Since $|\chi(v,S_h)|\le J_E W\|v\|_\infty$, this yields $\|\Pi_R\|_\infty\le P_W$. Also $\|\Phi\|_\infty\le N J_E$. The starting inequality and propagation give
+
+$$\bigg(\prod_{j=1}^i e_j\bigg)\|Z_i\|_\infty\le (H/2)P_W(P_W N J_E)^i\le D_W\qquad(0\le i\le c).$$
+
+The product through $c$ is $a_1/a_{c+1}=a_1$, including for an empty prefix. Thus $a_1\le D_W$ because $Z_c$ is a nonzero integral column. The layers through $c$ have weights $b_i a_{i+1}=a_{i+1}\le a_1$, so their total dimension is at most $U_W$.
+
+If $c=t$ this includes all of $K$. Otherwise $a_{c+1}=1$, $b_{c+1}=m_{c+1}>1$. Write $U=U_{c+1},V=V_{c+1},m=m_{c+1}$. Then $[U]$ is the sum of the layers through $c$, so $\|[U]\|_1\le U_W$. Both $[U]+m[V]$ and $m[U]+[V]$ occur as exceptional classes by the two-vertex calculation, and both meet the two strict inequalities by pattern 2. Minimality of the former forces $\|[V]\|_1\le\|[U]\|_1$. Thus $m=-\chi(U,V)\le J_E U_W^2$, proving the claimed bound. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

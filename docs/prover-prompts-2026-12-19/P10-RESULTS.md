@@ -364,7 +364,17 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    1 − m), the Schofield tables and patterns, and the end-term identity −E^(−T)Gᵀ/B = [Z_t]/b_t + Σ_(h∉M)(…) by
    telescoping. Second independent check (`p11_mixed_indep_check2.py`): (2, 2, 1, 1) on a → b ⇒ c ← d and (m + 1, 1, 1)
    in the crossing family (m = 2..7) are exceptional with no smaller q = 1 candidate.
-   **Open:** a bound for mixed minima.
+   *One-sided reduction for mixed minima* (P11-REGULAR, "Projecting from one side of a mixed minimum"; proof read,
+   every step checked by hand): with L ⊇ … predecessor closed (F(C_h) ≥ 0), R successor closed (G(B_h) ≥ 0), e.g.
+   L = Qᶜ, R = Q∖M: **if ‖S_h‖∞ ≤ W on R (or ‖T_h‖∞ ≤ W on L), then ‖k‖₁ ≤ U_W(1 + J_E U_W²)**, where
+   J_E = Σ|E_ij|, P_W = (1 + dJ_EW²)^(d+1), D_W = H(P_W N J_E)^(d+1), U_W = d²D_W². Proof: Π_R(v) = v − Σ_R χ(v, S_h)B_h
+   kills the R columns, fixes the layers, keeps L columns ≥ 0, ‖Π_R‖ ≤ P_W; Π_R(−E⁻¹Fᵀ) ≥ Z_0; Π_RΦZ_i ≥ e_(i+1)Z_(i+1)
+   up to the end c of the b = 1 prefix (Φ_path Z_i = e I_(i+1) − I_i, checked numerically on 888 random weighted
+   paths, `checks/p11_path_phi_check.py`); hence a_1 = e_1⋯e_c ≤ D_W and the layers through c have size ≤ U_W; past c,
+   K = U + mV with mU + V also a two-sign solution, so |V| ≤ |U| and m ≤ J_E U_W². So the mixed case reduces to a
+   polynomial bit bound on the outside columns of one side. Columns with G(B_h) > 0 on R (resp. F(C_h) > 0 on L) are
+   already bounded (B_h projective, resp. C_h injective, on the support: the evaluation/coevaluation with Y resp. X
+   is epi/mono). **Open:** h ∈ R with G(B_h) = 0 and h ∈ L with F(C_h) = 0 (a bound on either side suffices).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
