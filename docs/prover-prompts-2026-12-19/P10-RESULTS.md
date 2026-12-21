@@ -290,7 +290,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    cluster with a middle simple (l² + r² > lr + ia ≥ 2lr); at the first neutral occurrence the surviving regular
    variables share a height e and the strategy switches to the distinguished seed g (e = 1) or g + Δ1_T (e = 0).
    Numerical (`p11_layer_lp_check.py … 1`, wild inputs only): 50 members, 2,592 classes, 307 LP, all TLP, no
-   non-LP class TLP (`p11_layer_lp_dmin1.txt`).
+   non-LP class TLP (`p11_layer_lp_dmin1.txt`). *The direct arrows cannot be dropped* (prover, checked by brute
+   force in `checks/p11_layer_nodirect_check.py`): Q with L = (0,1,2,6), P = (3,4), R = (5), unit L → P → R,
+   internal 0→2, 1→2, 2→6 and no L → R arrows; B = μ_P(Q) is wild, the order (4,0,1,2,6,5,3) is LP (transjective
+   verdict None), and the word (5,0,5,4,5,0,1,4,1,2,4,2,0,5,0,4,5,0,6,1) has 1 or 2 reachable classes through step 19
+   and none at the final letter 1 (every sign and wiggle retained); `word_test` also rejects it.
 21. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

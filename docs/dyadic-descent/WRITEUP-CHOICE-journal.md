@@ -515,3 +515,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - P11-LAYERS ≥1 version read: full rank (variations map ker A into im A), opposite signs ⇒ ker and coker in the sum; S_u comparison l²+r² > lr+ia; hand-over to g or g+Δ1_T at first neutral. Looks right. dmin=1 test still running.
 - dmin=1: 50 wild members, 2,592 classes, 307 LP all TLP, 0 non-LP TLP. Item 20 extended; committed.
 - TLPSURF3: tlpOnline_typeD (sufficiency), exists_heightsD_of_tlp, exists_refD, gauge_dflip reviewed (12 axiom checks clean). Committing; necessity next.
+- prover 7-vertex no-direct-arrow counterexample verified by brute force (LP, stall at step 20; word_test False). Recorded under item 20; committed.
