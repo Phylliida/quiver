@@ -1,0 +1,2 @@
+cyclic_fixed_exterior vs brute force: {'total': 400, 'yes': 203, 'no': 197, 'yes_outside_bound': 1} OK
+deep NO check (B=7 for n<=4, 5 for n=5): {'total': 500, 'cyc': 432, 'Gpos': 247, 'Gzero': 134, 'Gneg': 119, 'no': 260, 'no_cyc_Gpos': 174} OK
