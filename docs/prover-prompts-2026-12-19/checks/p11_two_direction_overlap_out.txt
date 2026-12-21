@@ -1,0 +1,1 @@
+a->u->b, a->v->b, F=a-u, G=b-v: solutions with entries <= 8: none (reduced rows a-b and b-a sum to zero)

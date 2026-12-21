@@ -657,10 +657,31 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    combined outgoing map an isomorphism; converse: L and R injective, the composite is rigid by a dominance argument,
    every summand has F′ < 0 by the idempotent-lifting argument, one has G < 0). (C) is inherited. So the remaining
    endpoint cases reduce the rank by one, at the price of possibly overlapping rows.
-   Open within (a): the overlapping rows produced by the rank reduction (prover is working on one opposite-sign
-   overlap, same-sign overlaps and the sink case); whether the recursion stays polynomial (one recursive call per
-   level?).
-   **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
+   *Polynomial decision with disjoint positive supports* (P11-REGULAR, same title; consolidated theorem; proof read
+   step by step and checked by hand except where noted): for an acyclic Q with integer rows F, G satisfying (C) and
+   I ∩ J = ∅ (I = F⁺, J = G⁺), existence of an exceptional K with F(K), G(K) < 0 is decidable in polynomial bit
+   time, with arbitrary neutral vertices, all orientations and either or both opposite-sign overlaps (I ∩ B, A ∩ J).
+   (C)-rows are realized by contracting two nonadjacent inserted simples (checked: (C) gives arrows I → A and B → J,
+   so x, y can be inserted in a topological order; this uses I ∩ J = ∅). Moves: initial tests (A ∩ B; both overlap
+   directions ⇒ the recorded rank test for simple endpoints; deletion tests on Q − J and Q − I); disjoint rows ⇒
+   all-or-none activity of I and J (structure theorem + boundary lemma); exactly one side active ⇒ reject (checked:
+   the G-negative summand of K|Q−I lies in W, which has no edges to I, so it splits off); both active ⇒ accept by a
+   chain of rank-two gluings along a minimal path (preferred endpoints, capacity lemma; read for structure); both
+   inactive ⇒ normalized: adjacency, two-reflection theorem, bypass test or prescribed-input composition. One
+   overlap direction I ∩ B ≠ ∅: structure theorem gives A = {u}, m_iu = F_i; u with an out-arrow: composition, or
+   accept if there is an extra input (checked: failure would give B = {r} with exactly G_z arrows r → z, but (C) plus
+   the shortcut r → u → z give more); u a sink: reflect (F′ = k_u − Σ (m_iu − [F_i]₊) k_i, checked), then the test on
+   Q − u, the cut-vertex criterion, or B = {v} with u → v, then an extra-output bypass (reject on failure via dual
+   capacity, checked) or a prescribed-output deletion that keeps u ∈ I ∩ B. Measure 2|Q₀| (2|Q₀| − 1 pending after a
+   reflection): every nonterminal move deletes a vertex, so ≤ 2n moves; entries ≤ B₀(1 + M)ⁿ (B₀ = max of M, input
+   multiplicities and absolute row entries, M = max(1, positive row coefficients)), squared once in a terminal
+   bypass. No end-to-end numerical test (no implementation); the component checks recorded above
+   (`p11_bypass_check.py`, `p11_mixed_contraction_check.py`, `p11_euler_exclusion_check.py`, residual-rule checks)
+   cover its terminal subroutines. Example with both overlap directions: a → u → b, a → v → b, F = a − u, G = b − v
+   (rows a − b, b − a after both bypasses; NO, brute force ≤ 8, `checks/p11_two_direction_overlap_out.txt`).
+   So choice point (a) is closed for rows with I ∩ J = ∅. Open: common positives I ∩ J ≠ ∅ (the prover's splitting
+   h_in → h_out preserves (C) and lifts solutions; the converse is not yet proved).
+   **Open:** (a) only for rows with common positives (see above); (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
