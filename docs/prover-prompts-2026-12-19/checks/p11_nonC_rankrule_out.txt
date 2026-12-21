@@ -1,0 +1,2 @@
+a->u->b, a->v->b, F=a-u, G=b-v: decide = False | cone_exclusion = None
+sample (5,34,4,2): I&B = {0, 1} A&J = {2} | rank-test rule would answer False (true answer YES, witness (4,1,8)); (C) at 0->2 needs 3 has 1
