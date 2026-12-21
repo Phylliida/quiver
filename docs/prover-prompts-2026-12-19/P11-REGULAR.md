@@ -1751,6 +1751,46 @@ All crossings of the neutral part are still available. Endomorphisms of the rest
 
 For example take $i\to u\to j\leftarrow v\leftarrow i$ with unit arrows and rows $k_i-k_u,k_j-k_v$. A neutral neighbor can change the answer. Adding the unit path $u\to n\to v$ gives an exceptional solution with dimension one on this path and zero elsewhere. Its arrows along the path are identities, and the Euler norm is one. [Numerical check](checks/p11_euler_exclusion_check.py)
 
+### Bypassing a vertex with both kinds of incidence
+
+Use the normalized disjoint rows of the two-reflection setting, with $u,v$ nonadjacent. Work in the connected component containing both, rejecting if they belong to different components. Write $A$ for the positive support of $F$ and $D$ for the positive support of $G$. The prescribed arrows are $i\xrightarrow{F_i}u$ for $i\in A$ and $v\xrightarrow{G_j}j$ for $j\in D$. Other neighbors may be neutral.
+
+**Bypass test.** Suppose $u$ has an outgoing arrow and the set $I$ of in-neighbors of $u$ outside $A$ is nonempty. Delete $u$, adding a separate shortcut for every directed two-path through it. Feasibility is equivalent to the existence on this new quiver of an exceptional $G$-negative module meeting $I$. The dual test applies when $v$ has an incoming arrow and has an out-neighbor outside $D$.
+
+**Proof.** The bypass is acyclic by the original topological order. It is connected because every former in-neighbor is now adjacent to every former out-neighbor. Representations on it identify with the full subcategory on which the combined incoming map at $u$ is an isomorphism. Indeed give $u$ the sum of all incoming spaces, indexed by the arrows, with summand inclusions. Each outgoing map is specified freely on the summands by the shortcut maps. This gives the inverse to composition along the two-paths, including on morphisms. Vertexwise exactness and the exact sequence of combined incoming maps give an exact, extension-closed embedding. Thus both Hom and first extension spaces are preserved. The row $G$ is inherited since $G_u=0$, and
+
+$$F(k)=-\sum_{i\in I}m_{iu}k_i$$
+
+on this subcategory. This proves sufficiency and permits the polynomial one-sign test on the bypass.
+
+For necessity assume every member of $I$ is inactive for $G$ on the bypass. Fix $i\in I$. Every former out-neighbor $z$ of $u$ is inactive since $i\to z$ and activity for $G$ is predecessor closed. Suppose some former in-neighbor $h$ is active. Then $h\to z$ implies $G_z>0$ by the boundary lemma. Apply the dual of “Structure on one side” on the bypass. The lower bound for $G$ there still holds because all prescribed arrows from $v$ survive. It follows that the only active neighbor of $z$ is $v$, contradicting $h\ne v$. Thus every neighbor of $u$ is inactive on the bypass.
+
+Let $T$ be the active region of the bypass for $G$. It contains $v$ and is predecessor closed in the original quiver, as the bypass changes only arrows away from $T$. A solution with support $J$ has $v\in T\cap J$ and $u\in J\setminus T$. Apply the capacity lemma to $T\cap J$ in $J$. It supplies a $G$-negative exceptional supported in $(T\cap J)\cup\{j\}$ meeting an exterior $j$. Since $G_j\ge0$, the connected support must meet $T$ as well. Consequently $j\ne u$, and the induced quiver on these vertices agrees with the bypass. The same exceptional would make $j$ active there, a contradiction. $\square$
+
+There are at most $n$ one-sign calls. The new multiplicities are bounded by $\beta+\beta^2$ for maximum input multiplicity $\beta$. The dual proof reverses the quiver and exchanges $F,G$ and $u,v$.
+
+A direct construction is available when both extra sets $I$ and $J'=\{j\notin D:m_{vj}>0\}$ are nonempty. Apply both bypasses, using the combined outgoing isomorphism at $v$. They commute by nonadjacency. The two rows become the negatives of the extra sums. Any connected component after both deletions meeting $I$ and $J'$ gives a solution by lifting a sincere exceptional. In the absence of neutral neighbors of $u,v$, this succeeds whenever $u$ has an outgoing arrow or $v$ has an incoming arrow. Indeed in the former case $J'\subseteq A$, so each of its vertices and each vertex in $I$ acquires a shortcut to a common out-neighbor of $u$. The other case follows by duality.
+
+**Example.** Take the unit paths $v\to a\to u$, $v\to b\to u$, and the arrows $v\to c,u\to c$, with $F=a-u$ and $G=b+c-v$ in dimensions. Use dimensions $(u,v,a,b,c)=(2,3,1,1,1)$, coordinate forms at $v$, the two coordinate inclusions into $u$, and $(1,1)$ on $u\to c$. Endomorphisms are diagonal at $v,u$, and the last arrow makes all the scalars equal. The Euler norm is $16-15=1$, and both values are $-1$. Deleting $c$ leaves a unit cycle with two strict positive jumps in the traversal $b,v,a,u,b$, forcing Euler norm at least two by the half-sum of squared jumps. Changing just the incoming dimension at $u$ by the reflection formula would replace 2 by zero and increase the norm by two from the lost outgoing product. The bypass retains the two unrestricted maps to $c$.
+
+For the ambient realization use $v\to a\to x\to u$, $v\to y\to b\to u$, $y\to c,u\to c$. Before adding $c$, the two paths form an affine cycle and the simples at $x,y$ have defect zero. The translate argument for the branch family gives regularity after adding $c$. Contracting at $x,y$ gives the specified quiver and rows. [Regularity under enlargement](#branches-at-an-independent-separator)
+
+### Composing through an endpoint with prescribed inputs
+
+Suppose $u$ is a vertex of an acyclic quiver with $G_u=0$. Put $p=\sum_i m_{iu}k_i$, $o=\sum_j m_{uj}k_j$ and $x=k_u$. For the row $F(k)=p-x$, replace the quiver by the bypass at $u$ and the row by $F'=p-o$, retaining $G$ off $u$. This preserves existence of an exceptional solution of the two strict inequalities. In the opposite quiver the dual rule handles prescribed outputs. This reduction is valid for arbitrary $G$ with $G_u=0$.
+
+**Proof.** A solution on the bypass lifts by making the combined outgoing map an isomorphism. This is the dual of the preceding embedding. In particular $x=o$ after lifting. Conversely let $K$ be a solution with combined maps
+
+$$P\xrightarrow{L} K_u\xrightarrow{R} O,\qquad \dim P=p,\quad \dim O=o.$$
+
+Here $P,O$ are the incoming and outgoing direct sums, one copy per arrow. Rigidity implies full rank of $L$, which is injective by $x>p$. The combined map $R$ is injective as well. A nonzero vector in its kernel times a nonzero functional killing the image of $L$ would be an endomorphism supported at $u$. This contradicts scalar endomorphisms since $G(k)<0$ requires support away from $u$.
+
+Composing gives a rigid module on the bypass. Indeed for any variation $D$ of the shortcuts, interpreted as a single block matrix, vary $R$ by $DL^-$ for a left inverse $L^-$ and fix $L$. The variation of $RL$ is $D$. All retained arrows can vary independently too. By rigidity these variations come from changes of basis, whose component at $u$ cancels in the composite. Thus the differential on the bypass is surjective.
+
+Decompose the resulting rigid module into indecomposables. Injectivity of $RL$ gives $p_i\le o_i$ on each summand for its incoming and outgoing dimension totals. Equality on a summand would put its entire outgoing space inside $\operatorname{im}(RL)$. The idempotent projecting to that summand acts on $O$ by a map $e_O$ with image in $\operatorname{im}(R)$. Thus it preserves $\operatorname{im}(R)$, and $R^{-1}e_O R$, using the inverse on the image, defines an idempotent at $u$. Commutation with $RL$ and injectivity of $R$ give commutation with $L$, so the projection lifts to $K$. Since $o\ge x>p$, the equality summand would be proper, contradicting indecomposability. Every summand therefore has $F'<0$. At least one has $G<0$ by additivity, proving the claim. $\square$
+
+If the original rows satisfy (C), the new rows do also. The new positive and negative supports of $F'$ are the in- and out-neighbors of $u$. The new shortcuts give exactly the products $m_{iu}m_{uj}$ required of this row, while the original arrows give the lower bound from $G$. In the inherited setting the outgoing-isomorphism embedding also retains the ambient Euler rows. A sequence of bypasses has polynomial bit cost. Each arrow after the deletions corresponds to a path in the original quiver whose internal vertices were deleted. Counts are bounded by the total number of paths, at most $n(1+T)^n$ for $T$ original arrows counted with multiplicity.
+
 ### Tests after the two reflections
 
 Continue with $u$ a source and $v$ a sink after reflection. Write $x=k'_u$, $y=k'_v$. Suppose no component in the preceding test meets both bundles. Denote by $T$ the union of the components after deletion of $u,v$ that meet $C_u$, by $W$ the analogous union for $C_v$, and by $N$ the remaining components. The transformed rows are

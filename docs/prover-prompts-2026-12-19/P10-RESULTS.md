@@ -634,8 +634,32 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    `checks/p11_mixed_orientation_no_out.txt`); adding a neutral path u → n → v gives the solution (1,1,1) on it.
    Bounded random test of the hypotheses: 150 instances, none (`checks/p11_euler_exclusion_check.py`). This is the
    case complementary to the sink/source theorem.
-   Open within (a): the remaining mixed orientations (u with extra arrows in both directions, or v), and neutral
-   neighbours of u or v in the setting of the Euler exclusion.
+   *Bypassing a vertex with both kinds of incidence* (P11-REGULAR, same title; proof checked by hand): normalized
+   disjoint rows, u, v nonadjacent, neutral vertices allowed. If u has an out-arrow and the set I of in-neighbours of
+   u outside supp F⁺ is nonempty, a solution exists iff the bypass at u (delete u, one shortcut per two-path through
+   it) has a G-negative exceptional meeting I (at most n one-sign calls). Sufficiency: the bypass is the full exact
+   extension-closed subcategory where the combined incoming map at u is an isomorphism, on which
+   F = −Σ_I m_iu k_i. Necessity: if every i ∈ I is G-inactive on the bypass, all out-neighbours of u are inactive
+   (predecessor closure), all in-neighbours too (dual structure theorem: an inactive positive vertex touches the
+   active set only at v), so the active region T avoids u and its neighbours and is predecessor closed in the
+   original quiver; the capacity lemma on T ∩ supp K gives a G-negative witness on T plus one exterior j ≠ u, which
+   lives unchanged on the bypass, a contradiction. Dual test at v. With both extra sets nonempty, the double bypass
+   gives a direct construction (any component meeting both extra sets), which always succeeds without neutral
+   neighbours when u has an out-arrow or v an in-arrow. Example (needs the extra out-arrow u → c): v → a → u,
+   v → b → u, v → c, u → c, F = a − u, G = b + c − v, solution (u,v,a,b,c) = (2,3,1,1,1); deleting c leaves no
+   solution; partial reflection at u fails on it (`checks/p11_partial_reflection_out.txt`); ambient realization via
+   regular simples (read for structure). Checks: `checks/p11_mixed_contraction_check.py` (double-bypass construction,
+   120 random instances), `checks/p11_bypass_check.py` (bypass test vs brute force: 80 instances, 42 bypass witnesses
+   lifted, 37 with neither, 1 box artifact resolved with a larger box, no contradiction).
+   *Composing through an endpoint with prescribed inputs* (P11-REGULAR, same title; proof checked by hand): if
+   G_u = 0 and F = p − k_u with p the full weighted in-sum at u (every arrow into u prescribed), then solutions on Q
+   with rows (F, G) correspond to solutions on the bypass at u with rows (F′ = p − o, G), o the weighted out-sum (lift:
+   combined outgoing map an isomorphism; converse: L and R injective, the composite is rigid by a dominance argument,
+   every summand has F′ < 0 by the idempotent-lifting argument, one has G < 0). (C) is inherited. So the remaining
+   endpoint cases reduce the rank by one, at the price of possibly overlapping rows.
+   Open within (a): the overlapping rows produced by the rank reduction (prover is working on one opposite-sign
+   overlap, same-sign overlaps and the sink case); whether the recursion stays polynomial (one recursive call per
+   level?).
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
