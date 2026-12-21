@@ -46,7 +46,28 @@ the potential), `lwalk_isSome`, `walks_some` (skew B only: both walks return wit
 `val_tlpRank4FastC`, `cost_tlpRank4FastC_le` (skew B: cost ≤ n²(n²(4L+40)+2n+1), L = log₂(Σ|B_ij|+1)).
 **M4 DONE** (1,778 new lines; Index/CheckAxioms extended, backups in lean/old/TLPRank4/tlp4-backup/;
 24 axiom checks clean). Build: `lake build QuiverMutation.TLPRank4.CheckAxioms QuiverMutation.TLPRank4.Index`.
-Next: M1 (two-index words in all ranks) — design phase.
+M1: NOT started in Lean (context budget spent on M4). Plan for a successor below ("M1 plan").
+
+## M1 plan (for a successor)
+Reformulation (exact, via `run_iff_sol` with g = cutDeg o, p = 0): ∀ words w on {f,s}, `Sol B g w 0`.
+Only p_f, p_s move; exterior–exterior degrees after any prefix are sign-independent (new arrow
+u→v via k gets g_uk + g_kv, p_k cancels), so they are fixed tests. State space: position t of the
+line of f, s (`IsLine` with c t alternating; arbitrary rank: n-2 exterior rows, each `RecSeq r`),
+slot heights (h_t, h_{t+1}); forward move t→t+1: new h_{t+2} with 0 ≤ h_{t+2}-h_t ≤ 1; backward:
+inverse (minus gauge, as `bwd1`). Edge constraints at t = unary bounds on h_t, h_{t+1} (exterior
+arrows) + central difference bound; end constraints at the final position (two-paths). Words =
+walks from 0; lifts may depend on the whole walk (Sol is existential over the whole word).
+Steps: (1) word ↔ walk + `Sol` ↔ lift of the walk (fold of `fstep`, `fstep_fstep` for back steps);
+(2) r = 0 (B f s = 0): short words [], [f], [s], [f,s], [s,f] suffice (P10-PROOF "Computing the whole
+table", first paragraph); needs: commuting mutations, f-incident data unchanged by μ_s, and
+path-independence of exterior formal degrees ([f,s] vs [s,f]; uses windings / `isRef_ftrans`);
+EndOK is NOT decomposable (two-paths f→u→s), so the end state must be exactly a short test's;
+(3) r > 0: reduce to monotone walks to R and R-then-back-to-q (difference-graph distances
+0 / ⌈(i-j)/2⌉ on h, P10 "whole table" second part); (4) bounded R: r = 1 period 10 (determinant
+invariant B_ij - (x_i z_j - z_i x_j)/r) and shortest failure ≤ 160; r ≥ 2 compression of positive
+stretches (R^j = R² for the cut-set relation; reuse `Jump.lean` for r = 2 and the stability bound
+for r ≥ 3); (5) `twoIndexOK` = finitely many `solCons` checks (`sol_iff_satAll`), `twoIndexOK_iff`.
+Estimate: ≥ 2000 lines.
 
 ## Plan
 M4 first (smaller), then M1; report after each.
@@ -69,3 +90,4 @@ M4 design (2026-12-20). Only the r ≥ 2 branch of `LineOK` changes (r = 0: 1 po
    positions ≤ 2(Φ₀+1) per line.
 
 ## Log
+- 2026-12-20: M4 done (Jump, Walk, DecideFast, WalkBound, DecideFastCost; Index/CheckAxioms extended). #eval sanity: B_m family false (fast = slow for m ≤ 6), fast handles entries 10^12 instantly; acyclic paths/stars/tournaments true. M1 left as plan.
