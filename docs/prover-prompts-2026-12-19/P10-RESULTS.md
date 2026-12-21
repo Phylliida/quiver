@@ -741,8 +741,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    sinks F < 0; localized dimensions range up to 80. In all 82 uses the restriction N lives on one vertex (70,
    simple powers) or on one two-vertex bundle j → l of multiplicity m (12, dimension (p,q) with q ≥ mp, splitting
    as P_j^p ⊕ S_l^{q−mp}, or dually); so t ≤ 2 summand types (74 with t = 1, 8 with t = 2) and every witness in the
-   open case has support ≤ 3 (prover's tabulation, not rerun by me). Conjecture (S3, open): if decide(Q − S) is NO
-   and a solution exists, one exists on a localized vertex plus at most two further vertices.
+   open case has support ≤ 3 (prover's tabulation, not rerun by me). Conjecture (S3): if decide(Q − S) is NO and a
+   solution exists, one exists on a localized vertex plus at most two further vertices. REFUTED (prover's
+   construction, bounded check by me, `checks/p11_S3_check_out.txt`): reduced quiver a ⇒ b, t₁ ⇒ t₂ → t₃ → b,
+   F = 2a − b, G = b − a − t₃, with b a localized sink (ambient realization still being checked by the prover).
+   Deleting b leaves no F-negative vertex, so b is mandatory. Exceptional solutions with entries ≤ 6: (0,1,2,4,4),
+   (0,1,6,4,4), (0,2,3,6,6), (0,3,2,4,4), (0,3,6,4,4), (0,4,3,6,6), all with support {b, t₁, t₂, t₃}. The vector
+   (0,1,1,2,2) first proposed has Euler norm 0 and is not a solution.
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
