@@ -1,4 +1,5 @@
 import QuiverMutation.TLPRank4.Decide
+import QuiverMutation.TLPRank4.DecideFastCost
 
 /-!
 # Index: TLP recognition on at most four vertices (TLP3)
@@ -18,4 +19,16 @@ arbitrary rank", "Full recognition on at most four vertices"; [P10-RESULTS] item
 * `Main` (M3): **`tlp_rank4_iff`**, `tlp_rank4_iff_fpok`, **`tlpOnline_iff_tlp_rank4`**.
 * `DecideLine`, `Decide` (M3): finite windows of the line; **`tlpRank4Test_iff`**,
   **`decidable_tlp_rank4`**.
+-/
+
+/-!
+## TLP4: a rank-four test scanning polynomially many positions (M4)
+
+* `Jump`: the affine jump of `2k` steps for central weight two, **`IsLine.jump`**, `IsLine.jump_back`.
+* `Walk`: walks along a line with jumps, `IsLine.lwalk_fwd`, `IsLine.lwalk_bwd`, `IsLine.window_good`.
+* `DecideFast`: **`tlpRank4Fast_iff`**, `tlpRank4Fast_eq` (agrees with `tlpRank4Test`),
+  `allowed_iff_lineOKFast`.
+* `WalkBound`: potential `phiR`, `phiS_next`, **`walks_some`** (the walks stop within their fuel).
+* `DecideFastCost`: `tlpRank4FastC` (step counter), `val_tlpRank4FastC`,
+  **`cost_tlpRank4FastC_le`** (at most `n² (n² (4 log₂(∑|B_ij|+1) + 40) + 2n + 1)` positions).
 -/

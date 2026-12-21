@@ -34,9 +34,38 @@ TLPSURF4, which works in `lean/QuiverMutation/TLPSurf/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-Not started (2026-12-20).
+2026-12-20: M4 in progress. `Jump.lean` BUILDS (403 lines): `jumpM`, `jumpM_jumpM`, `jumpM_zero`,
+`IsLine.c_cases`, `IsLine.two_step`, `IsLine.jump`, `IsLine.jump_back`. `Walk.lean` BUILDS (stabP, sfe,
+jumpK, RecSeq.aff2/rowpos_fwd/rowpos_bwd/posAt_fwd/posAt_bwd, WSt, lwalk, WRel, GoodAt, lwalk_fwd,
+lwalk_bwd, window_good). `DecideFast.lean` BUILDS: `lineOKFast`, `allowed_iff_lineOKFast`, `FinCondFast`,
+`finCondFast_iff`, `tlpRank4Fast`, `tlpRank4Fast_eq` (= tlpRank4Test), `tlpRank4Fast_iff`. #eval: B_m
+(exp. example) false for m ≤ 6 (both tests), m = 10^5, 10^12 fast; walks ≤ 10 states, fuel 28–56.
+`WalkBound.lean` BUILDS: `phiR`, `phiR_step`, `phiR_jump`, `WInv`, `phiS_next` (every walk step lowers
+the potential), `lwalk_isSome`, `walks_some` (skew B only: both walks return within `walkFuel`).
+`DecideFastCost.lean` BUILDS: `lwalkC`, `lineOKFastC`, `condC`, `finCondFastC`, `tlpRank4FastC`,
+`val_tlpRank4FastC`, `cost_tlpRank4FastC_le` (skew B: cost ≤ n²(n²(4L+40)+2n+1), L = log₂(Σ|B_ij|+1)).
+**M4 DONE** (1,778 new lines; Index/CheckAxioms extended, backups in lean/old/TLPRank4/tlp4-backup/;
+24 axiom checks clean). Build: `lake build QuiverMutation.TLPRank4.CheckAxioms QuiverMutation.TLPRank4.Index`.
+Next: M1 (two-index words in all ranks) — design phase.
 
 ## Plan
-M4 first if it is the smaller step, else M1; report after each.
+M4 first (smaller), then M1; report after each.
+
+M4 design (2026-12-20). Only the r ≥ 2 branch of `LineOK` changes (r = 0: 1 position, r = 1: 5).
+1. `Jump.lean` (IsLine level, exterior = {x, y} via `hall`): `jumpM M c c' k` replaces, for exterior u,
+   q = M u c, p = M c' u by q + 2k(q-p), p + 2k(q-p) (and the skew entries); two-step lemma for r = 2:
+   if each exterior row is zero or positive on [s-1, s+2] then Bt(s+2) = jumpM (Bt s) 1, same sign
+   pattern, Gt(s+2) = Gt s on arrows (exterior–exterior entries unchanged: both rows enter c; G on
+   centre arrows via `lam` constancy as in `cfs_step`; central degree 0). Jump lemma by induction;
+   backward via jumpM (jumpM M a) b = jumpM M (a+b).
+2. `Walk.lean`: state (M, G, c, c', t); forward step (mutate, fstep, swap), backward step (mutate c',
+   cob (fstep) (ind c' 1), swap), jumps (r = 2 only, k = ⌊min_u s_u / 2⌋, s_u = ⌊(q-1)/(q... )⌋ number
+   of further positive steps of a descending positive row). Stop when both rows `StabF` (resp. reflected).
+   `window_good`: 0 ∈ W ∧ (∀ t ∉ W, Good t ∧ Good (t-1)) ⇒ window (Good = PosAt x ∧ PosAt y).
+3. `DecideFast.lean`: `LineOKFast` = walks (fuel F) both ways, PTest at visited states; fallback to slow
+   `LineOK` if fuel exhausted (correctness independent of bounds). `tlpRank4Fast_iff`.
+4. Cost: potential φ_r(p,q) per row (0 stable; ≤4 in the nonpositive phase; r = 2 descending: 5+min(s,2);
+   r ≥ 3 descending: log₂ p + 5); every walk iteration lowers φ_x+φ_y ⇒ no fallback for fuel > Φ₀, and
+   positions ≤ 2(Φ₀+1) per line.
 
 ## Log

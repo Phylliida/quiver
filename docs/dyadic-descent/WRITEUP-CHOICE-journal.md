@@ -524,3 +524,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - launching TLPSURF4 (affine A) + TLP4 (two-index all ranks, polynomial rank-4 test) — both inside Danielle's '1 and 2' scope.
 - prover: Ω(n²)-bit lower bound for exact prefix summaries (8k+2 vertices, 2^(k²) histories distinguished by suffix success) — matches (n+2)² upper bound; writing proof. Note: acyclic input, so not a lower bound for deciding TLP itself (linear there). Waiting.
 - quadratic lower bound read; p11_prefix.py rerun OK (k=1, k=2); reps shortcut at k=2 justified by mutPlus_lwEquiv + constraint completeness. Recorded item 19; committed.
+- TLP4 M4 reviewed: tlpRank4Fast_iff (skew, MA, n≤4), cost bound O(n⁴ log size) unconditional for skew B; 24 axiom checks clean. Committed. Prover: DAG-reachability generalization of the lower bound + wild realization (3m+7, regular bits) — waiting for proof.
