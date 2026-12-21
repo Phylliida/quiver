@@ -1,0 +1,2 @@
+partial-reflection example (2, 3, 1, 1, 1) norm 1 End 1 F -1 G -1
+without c (four-cycle, entries <= 8): none
