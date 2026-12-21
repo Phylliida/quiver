@@ -255,7 +255,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    `Paper.Descent.perm_of_nonneg`) and the arrow inequality θ_i < θ_j < ρ²θ_i (flow proof, as in the Lean
    `ArrowIneq`); then X moved first (w_i = e_i − V_ix e_x) and a second descent inside ⊥X. Instance check
    (`checks/p11_perp_check.py`, python -I, `p11_perp_check_out.txt`): both contractions OK and 369 seeded
-   perpendicular computations at ranks 4–9 OK (rerun by me).
+   perpendicular computations at ranks 4–9 OK (rerun by me). *Slice index in polynomial bit time* (P11-REGULAR,
+   "Recovering the slice index in polynomial bit time"; proof read): wild: ρ^a = |χ(v⁺, y)/χ(v⁺, P_j)| with
+   |χ(v⁺, P_j)| ≥ H^(1−d), so a·log ρ ≤ d log H, and ρ − 1 ≥ (D+1)^(1−d); affine: Ψ^q = I + δλ with q | lcm(1,…,2d²)
+   (φ(m) ≥ √(m/2)), a = mq + r with m ≤ max yᵢ; powers bounded via unitary triangularization
+   (‖M^k‖ ≤ r^k Σ_{i<d} C(k,i)(2‖M‖)^i). So the transjective slice test is polynomial from (B, x, y).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

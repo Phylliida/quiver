@@ -544,3 +544,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLP5 progress: TwoIndex{Line,Slot,Pairs,Reduce,Stable,Ge2} build, no sorry (~1.7k); r=1, r=0, assembly remaining. Backup commit.
 - TLPSURF4 session 1 done: sufficiency all p,q; nec (1),(2); full iff for p,q ≤ 3; 22 axiom checks clean. Committed. Launching TLPSURF5 for condition (3) necessity.
 - perp presentation rewritten without CP 6.1 (own descent proof + Lean perm_of_nonneg + arrow ineq); check incl. 369 seeded OK (rerun). Recorded as read for structure; committed.
+- prover sketch: level a in the transjective slice test computable in poly time (a·log ρ poly via algebraic norm of χ(v⁺,·) ratio; log(a+1) poly via ρ−1 ≥ H^-poly; doubling + binary search with repeated squaring, entries ~ρ^k k^n). Coherent; waiting for write-up.
+- slice index section read (norm bound ✓, affine order q ✓, triangularization bound ✓). Recorded item 19; committed.

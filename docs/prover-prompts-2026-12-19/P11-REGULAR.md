@@ -317,6 +317,24 @@ $$\dim\operatorname{Hom}(\sigma^{a-d}I_i,\sigma^b I_u)=\dim\operatorname{Hom}(\s
 
 These numbers cannot all vanish, since the injective classes form a basis and the Coxeter operator is invertible. Thus a reachable vertex of the last slice has negative $f$. This proves the slice test. Given the hereditary presentation, the starting level and the values of $f$ on its slice, one needs only $O(d^2)$ vertices and at most $d$ iterations of the Coxeter matrix or its inverse to obtain all required values. $\square$
 
+### Recovering the slice index in polynomial bit time
+
+The presentation algorithm supplies the Euler matrix $E_0$ of the smaller component and the simple coordinates $y=[Y]$. The following details allow a binary index in the slice test. Write $\Psi=-E_0^{-1}E_0^T$. Determine the representation type by the inertia of $E_0+E_0^T$. In infinite type a preprojective $Y=\sigma^{-a}P_j$ has $\Psi^k y$ nonnegative for $0\le k\le a$ and nonpositive for all $k>a$, since crossing a projective produces an injective shifted by $-1$. The preinjective test uses $\Psi^{-1}$ instead. All translates of a regular module stay nonnegative.
+
+In wild type use $v^+,v^->0$ for the positive eigenvectors at $\rho,\rho^{-1}$ of $\Psi$. The signs of $(\chi(v^-,y),\chi(v^+,y))$ are $(-,-)$ for preprojectives, $(+,+)$ for preinjectives and $(+,-)$ for regulars by the Perron functionals lemma. For a preprojective,
+
+$$\rho^a=\left|\chi(v^+,y)/\chi(v^+,P_j)\right|.$$
+
+There is an identical ratio with $v^-$ and $I_j$ for a preinjective. Take the two vectors from nonzero columns of $\operatorname{adj}(\rho I-\Psi)$ and $\operatorname{adj}(\rho I-\Psi^{-1})$, changing signs for positivity. Put $D=2+d+\|E_0\|_1+\|E_0^{-1}\|_1+\|\Psi\|_1+\|\Psi^{-1}\|_1+\|y\|_1$, using entrywise absolute sums. Each conjugate of $\rho$ has modulus at most $D$ by the matrix norm bound. Each numerator and denominator is a nonzero algebraic integer with all conjugates bounded by $H=D^2(d-1)!(2D)^{d-1}$ by minors and the projective and injective column formulas. Thus $|\chi(v^+,P_j)|\ge H^{1-d}$, and likewise $|\chi(v^-,I_j)|\ge H^{1-d}$ by the nonzero integral norm. It follows that $a\log\rho\le d\log H$. Also $\rho-1\ge(D+1)^{1-d}$ by the same norm argument, so $\log(2+a)$ is polynomially bounded.
+
+In affine type use the primitive positive radical vector $\delta$. The sign of $\chi(\delta,y)$ is negative for preprojectives, positive for preinjectives and zero for regulars. Here is a verification with a size bound. On the lattice modulo $\delta$ the positive definite form has finite integral isometry group. The action there has order dividing $q=\operatorname{lcm}(1,\ldots,2d^2)$, since each eigenvalue is a root of unity of degree at most $d$ and $\varphi(m)\ge\sqrt{m/2}$ by the prime factor formula. Consequently $\Psi^q=I+\delta\lambda$ with an integral row $\lambda$ annihilating $\delta$. This row is nonzero since $\Psi^q[P_i]$ is negative for every projective. It is proportional to $\chi(\delta,-)$ since both are fixed rows and $\ker(\Psi-I)$ is one-dimensional. The assertions on signs follow by evaluation at the projectives and injectives, and by two-sided nonnegativity for regulars. For either transjective case write $a=mq+r$, $0\le r<q$. In the preprojective case $y=\Psi^{-r}[P_j]-m\lambda([P_j])\delta$, with the coefficient of $m\delta$ at least one. Dually $y=\Psi^r[I_j]+m\lambda([I_j])\delta$ in the preinjective case, again with positive coefficient. Thus $m\le\max y_i$ and the index has polynomial bit length.
+
+For either type, double the exponent in the relevant direction until reaching a negative class, then binary search for $a$. At exponent $a$ the projective or injective vector identifies $j$ by the unit coordinate of $E_0^T[P_j]$ or $E_0[I_j]$. To bound arithmetic in the doubling and search, let $M=\Psi^{\pm1}$ and $r$ its spectral radius. In a unitary triangularization of $M$, the strictly upper part has norm at most $2\|M\|_2$. Any product interleaving diagonal factors with $d$ strictly upper factors vanishes. Thus
+
+$$\|M^k\|_2\le r^k\sum_{i=0}^{d-1}\binom{k}{i}(2\|M\|_2)^i.$$
+
+For $k\le 2(a+1)$ this has polynomial bit length, since $r=1$ in affine type and $a\log r$ is polynomially bounded in wild type. This proves the bit bound for all powers needed, including the starting slice. The final $d$ iterations also have polynomial bit cost. Thus the slice test, including index recovery, is polynomial directly from the initial matrix and the two specified labels.
+
 ### Regular starting points and a zero dominant coefficient
 
 Now suppose $\mathcal C$ is wild and $Y$ is regular in $\mathcal C$. Write $\Psi$ for the Coxeter operator there, $y=[Y]$, $M=\Psi^{-1}$ and $\rho>1$ for the simple strictly dominant eigenvalue of $M$. Set
