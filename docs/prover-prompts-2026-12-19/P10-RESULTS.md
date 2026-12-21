@@ -334,7 +334,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    {C_i}_{i∈I} ∪ {K} ∪ {B_j}_{j∉I} is tilting; its duals at K are D(I) = k − Σ_{i∈I} m_iT_i and
    D*(I) = −ΦD(I) = k − Σ_{j∉I} m_jS_j (I checked both against the defining pairings), signed exceptional by moving K
    to the end with exceptional-pair mutations. Adding pattern-2 indices raises F(D(I)) and lowers G(D*(I)) weakly.
-   **Open:** the behaviour of G(D(I)) and F(D*(I)), i.e. a bound for mixed minima.
+   *Pattern 2 is a chain* (P11-REGULAR, "The pattern-2 submodules form a chain"; proof read, each step checked by
+   hand): the submodules L_i = V_i^(b_i) ⊂ K (i pattern 2) are totally ordered; with r_i = b_i/a_i, the quiver of K^⊥
+   restricted to pattern 2 is a directed chain in order of decreasing L_i, with r_i/r_j arrows between consecutive
+   indices and r_i/r_j paths between any two (from χ(V_i, U_j) = 0, i.e. b_ia_j − a_ib_jχ(B_i, B_j) = 0).
+   **Open:** a bound for mixed minima (behaviour of G(D(I)) and F(D*(I))).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

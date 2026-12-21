@@ -834,6 +834,26 @@ The identities $\chi(T_i,B_j)=-\delta_{ij}$ and $\chi(C_j,S_i)=-\delta_{ij}$ fol
 
 Finally $S_i,T_i$ are nonnegative. For $i\in P\cap Q$, the exceptional-pair dichotomy gives $\operatorname{Hom}(X,C_i)=0=\operatorname{Hom}(B_i,Y)$. The socle injection $T_i\hookrightarrow C_i$ and the top quotient $B_i\twoheadrightarrow S_i$ imply $\operatorname{Hom}(X,T_i)=0=\operatorname{Hom}(S_i,Y)$. Thus $F(T_i)\le0$ and $G(S_i)\le0$. Adding $i$ changes the indicated pairings by $-m_i F(T_i)\ge0$ and $m_iG(S_i)\le0$. $\square$
 
+### The pattern-2 submodules form a chain
+
+Let $M=P\cap Q$, and for $i\in M$ let $L_i\subset K$ be the submodule $V_i^{b_i}$ of the Schofield sequence. Put $r_i=b_i/a_i$. All dimensions and submodules in this argument are in the category on the support of $K$.
+
+**Proposition.** The $L_i$ are totally ordered by inclusion. Number the indices in order of strictly decreasing submodule size. The induced quiver on $M$ is a directed chain in that order, with $r_i/r_j$ parallel arrows from $j$ to $i$ for each consecutive pair $j,i$. For any earlier $j$ and later $i$, the number of directed paths from $j$ to $i$ is $r_i/r_j$.
+
+**Proof.** Every submodule $L\subseteq K$ satisfies $F(L)\le0$ and $G(L)\ge-B$. Indeed $\operatorname{Hom}(X,L)=0$ and $\operatorname{Hom}(K/L,Y)=0$ by the corresponding vanishings for $K$. Each $L_i$ attains both bounds, since $F(V_i)=G(U_i)=0$. Additivity on the exact sequence of intersection and sum implies that $L_i\cap L_j$ and $L_i+L_j$ attain both bounds too.
+
+Define the column $z(L)$ by $z_h(L)=-\chi(T_h,L)$ for all $d-1$ indices, using both patterns. It is nonnegative since $\operatorname{Hom}(T_h,K)=0$. As a rational linear map on classes, $z$ has kernel $\mathbb Q k$ by $\chi(T_h,C_s)=\delta_{hs}$. The rank-two formulas give
+
+$$[V_i]=b_i k-a_i[C_i],\qquad [U_i]=a_i k-b_i[B_i],\qquad z(L_i)=a_i b_i e_i.$$
+
+In particular the classes of distinct $L_i$ differ. For $L=L_i\cap L_j$, the inequalities $0\le z(L)\le z(L_i)+z(L_j)$ express $z(L)$ as $\lambda z(L_i)+\mu z(L_j)$ with $\lambda,\mu\ge0$. The same equation holds for their classes, since the difference is in $\mathbb Q k$ and $F$ vanishes on all three classes while $F(k)<0$. Applying $G$ now gives $\lambda+\mu=1$. The total dimension of $L$ is at least the smaller of the two total dimensions. Thus the intersection equals the smaller submodule, proving comparability and strictness.
+
+Suppose $L_i\subsetneq L_j$. Every map $V_i\to K$ lands in $L_i$ since $\operatorname{Hom}(V_i,U_i)=0$. Also $\operatorname{Ext}^1(V_i,L_j)=0$ by $V_i\hookrightarrow L_j$, rigidity of $L_j$ and heredity. Applying $\operatorname{Hom}(V_i,-)$ to the sequence for $j$ therefore gives $\operatorname{Hom}(V_i,U_j)=0$. Heredity gives $\operatorname{Ext}^1(V_i,U_j)=0$ as well, first using $V_i\hookrightarrow K$ and then $K\twoheadrightarrow U_j$. Consequently
+
+$$0=\chi(V_i,U_j)=b_i a_j-a_i b_j\chi(B_i,B_j).$$
+
+The path count is thus $\chi(B_i,B_j)=r_i/r_j$. Convexity keeps every such path inside $M$. For consecutive indices each path must be a single arrow. Concatenating these arrows along the chain already accounts for the entire path count between any two indices by telescoping the ratios. This proves the assertion about the induced quiver. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
