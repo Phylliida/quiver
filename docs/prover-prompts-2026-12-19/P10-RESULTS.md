@@ -750,7 +750,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (0,1,1,2,2) first proposed has Euler norm 0 and is not a solution. The family extends to any path length k
    (a ⇒ b, t₁ ⇒ t₂ → … → t_k → b, rows 2a − b, b − a − t_k): (0,1,2,4,…,4) has norm 1, End 1, F = −1, G = −3 for
    k = 3, 4, 5, 6, 8 (checked); the prover's (0,1,1,2,…,2) has norm 0 for every k. Necessity of all k + 1 vertices:
-   prover's flag argument (read for structure). Regularity of the ambient endpoints for every k (prover: ΦX is I_b
+   prover's flag argument (read for structure). The corrected witness is exceptional for every k (checked by hand:
+   t₁ = k², the later path spaces k² ⊕ k² via the two inclusions and identities, t_k → b by (x, y) ↦ x₁ + y₂; an
+   endomorphism is diag(M, M) on the path and compatibility at b forces both rows of M to be scalar). The family is
+   still decided by existing tests: deleting a (extension by zero keeps both signs) leaves F = −b, G = b − t_k,
+   where the marked one-sign test at b answers YES. Regularity of the ambient endpoints for every k (prover: ΦX is I_b
    on the path t₁ ⇒ t₂ → … → t_k → b, ΦY = S₂ a defect-zero regular simple of an affine triangle, both preserved on
    enlargement by the one-sided arrow-addition identity): read for structure, not checked.
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
