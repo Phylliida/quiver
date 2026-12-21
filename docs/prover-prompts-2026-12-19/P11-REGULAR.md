@@ -1035,6 +1035,68 @@ Substitution into (S') proves the first identity since $F(C_i)=-Ar_i$ on $M$ and
 
 There is a separate bound for the columns with strict positive pairing on their own side. If $G(B_h)>0$, the coevaluation $B_h\to Y^{G(B_h)}$ must be monic. An epimorphism would make $\operatorname{Ext}^1(K,Y^{G(B_h)})\ne0$ a quotient of $\operatorname{Ext}^1(K,B_h)=0$. The monomorphism gives $\operatorname{Ext}^1(B_h,W)=0$ for all $W$ on the support by heredity and $W\in Y^\perp$. Thus $B_h$ is projective there and $\|S_h\|_\infty\le\|B_h\|_\infty\le N$. Dually, $F(C_h)>0$ gives an epimorphism $X^{F(C_h)}\twoheadrightarrow C_h$, injectivity of $C_h$ on the support and $\|T_h\|_\infty\le N$.
 
+### A mixed minimum forcing both outside blocks
+
+Let $m,n\ge2$ and $W=m+n+2$. Use the four core vertices $a,b,c,d$ with arrows
+
+$$a\xleftarrow{m} b\longrightarrow c\xleftarrow{n} d.$$
+
+Add $s,x,y,z$ with arrows $s\xrightarrow{3}z$, $s\xrightarrow{W}x\to a$, $s\to b$, $s\to d\to y\xrightarrow{W}z$, $a\to z$ and $c\to z$. The unique-source and unique-sink cone argument above applies. Mutate $x,y$ to introduce the compatible regular simples $X=S_x,Y=S_y$. In the contraction, $k_x=Wk_s$ and $k_y=Wk_z$ in ambient coordinates. The two strict signs therefore require $k_a>Wk_s$ and $k_d>Wk_z$. Among candidates of total dimension at most $W$ in the contraction, both exterior coordinates vanish. Indecomposability then forces the whole core into the support. The restricted rows are $F=-e_a^T$ and $G=-e_d^T$.
+
+Rigidity on the two outer edges gives $k_a+k_b\ge m+1$ and $k_c+k_d\ge n+1$. The vector $k=(m,1,1,n)$ attains both inequalities. Use the $m$ coordinate inclusions on $b\to a$, the identity on $b\to c$, and the $n$ coordinate projections on $d\to c$. These force every endomorphism to be scalar. The Euler norm is one, so the representation is exceptional and minimizes total dimension.
+
+Number the three Schofield sequences in the order of the edges $ba,bc,dc$. At each cut use the submodule on the head side. The factors in the table are exceptional by the same coordinate-map argument and the Euler norm. Their supports are disjoint, with all crossing arrows from the quotient side to the submodule side, and the displayed representation has nonzero crossing maps. These three sequences exhaust the support count.
+
+| $h$ | $[U_h]$ | $[V_h]$ | $(a_h,b_h)$ | $\Delta_h$ |
+|---|---|---|---|---|
+| 1 | $(0,1,1,n)$ | $(1,0,0,0)$ | $(1,m)$ | $n$ |
+| 2 | $(m,1,0,0)$ | $(0,0,1,n)$ | $(1,1)$ | $-mn$ |
+| 3 | $(0,0,0,1)$ | $(m,1,1,0)$ | $(n,1)$ | $m$ |
+
+Here $M=\{2\}$. Since $F(C_1)=1-m^2<0$ and $G(B_3)=1-n^2<0$, the unique split is $R=\{1\}$ and $L=\{3\}$. Both of the potentially problematic zero pairings occur, $G(B_1)=F(C_3)=0$. We have $B_1=S_1=e_a$ and $C_3=T_3=e_d$. The end layers are $Z_0=(m,1,0,0)$ and $Z_t=(0,0,1,n)$, so the sign test gives
+
+$$\widehat Z_0=Z_0-m e_a=e_b,\qquad \widehat Z_t=Z_t-n e_d=e_c.$$
+
+### Both end projections can be negative
+
+**Proposition.** There is a minimum of total dimension $14$ for which the unique admissible split gives $\widehat Z_0=-e_1$ and $\widehat Z_t=-e_3$.
+
+**Ambient quiver.** Use six core vertices $0,\ldots,5$ and four others $s,x,y,z$. Take
+
+$$0\to x\to1,\quad 2\xrightarrow{2}1,\quad 0\to4,\quad 3\to y\to4,\quad 3\xrightarrow{2}5.$$
+
+Add the triple arrow $s\to z$, unit arrows from $s$ to $0,2,3$, unit arrows from $1,4,5$ to $z$, and arrows $s\xrightarrow{14}1$ and $3\xrightarrow{14}z$. This has unique source $s$ and sink $z$, so the invariant cones above give regularity of $X=S_x$ and $Y=S_y$. Mutating the nonadjacent $x,y$ from the acyclic seed gives the compatible pair. In $\mathcal H={}^\perp X\cap Y^\perp$ we contract $0\to x$ and $y\to4$. Thus $F(k)=k_0-k_1$, $G(k)=k_4-k_3$, and the core in the contraction is
+
+$$2\xrightarrow{2}1\leftarrow0\longrightarrow4\leftarrow3\xrightarrow{2}5.$$
+
+Any feasible vector has $k_1,k_3>0$. At total dimension at most $14$, rigidity on the two 14-arrow edges forces $k_s=k_z=0$ by the two-vertex lower bound.
+
+**Minimality.** A feasible exceptional module on the core must meet both halves. Delete the single arrow $0\to4$. The two restrictions are rigid by projection of the change-of-basis differential. Every indecomposable summand on the left meets vertex $0$, since a summand vanishing there would split off from the whole representation. As $k_1>k_0$, some summand has dimensions $(a,b,c)$ on $(0,1,2)$ with $b>a>0$. This summand is exceptional, so
+
+$$(b-c)^2=1+a(b-a).$$
+
+If $a+b+c\le7$ then $a\le3$. For $a=1$ the right side is $b$, so $b=4$ and $c=2$. For $a=2$ the possibilities for the right side are $3,5,7$. For $a=3$ we would have $b=4,c=0$, which fails the equation. Thus the left half needs at least seven dimensions. Duality with $(0,1,2)$ corresponding to $(4,3,5)$ gives the same bound on the right.
+
+Take $k=(1,4,2,4,1,2)$. On the left the two maps from vertex $2$ include the two copies of the plane into their direct sum, and $0\to1$ sends $1$ to $(e_1,e_2)$ for a basis $e_1,e_2$ of the plane. Endomorphisms have the same plane map on both copies. Preserving the indicated line forces that map to be scalar. Take the dual on the right and the identity on the joining arrow, making the two scalars equal. Each half has Euler norm one and the joining arrow subtracts one, so the whole module is exceptional. This attains the minimum. The size-seven calculation and the uniqueness of the exceptional module on each half also fix the minimizing isomorphism class, since every nonzero joining map gives the same class up to scaling.
+
+**Schofield sequences.** The five rows below number the indices of the perpendicular quiver from one. The coordinates of the classes follow the core labels from zero.
+
+| $h$ | $[U_h]$ | $[V_h]$ | $(a_h,b_h)$ | $\Delta_h$ |
+|---|---|---|---|---|
+| 1 | $(1,0,0,4,1,2)$ | $(0,2,1,0,0,0)$ | $(1,2)$ | $6$ |
+| 2 | $(0,3,2,0,0,0)$ | $(1,1,0,4,1,2)$ | $(1,1)$ | $-9$ |
+| 3 | $(1,4,2,0,0,0)$ | $(0,0,0,4,1,2)$ | $(1,1)$ | $-9$ |
+| 4 | $(1,4,2,1,1,0)$ | $(0,0,0,3,0,2)$ | $(1,1)$ | $-9$ |
+| 5 | $(0,0,0,2,0,1)$ | $(1,4,2,0,1,0)$ | $(2,1)$ | $6$ |
+
+In row 1 take the full spaces at $1,2$ as submodule. In the ordered basis $(e_1,e_2)$ of the space at $2$ this gives two copies of $V_1$. The quotient is the right half with the isomorphism $0\to4$. In row 2 take the right half, the space at $0$ and the line spanned by $(e_1,e_2)$ at $1$. The quotient $U_2$ has the two inclusions followed by projection modulo that line. Any endomorphism on its generating space at $2$ must preserve the kernel line under the doubled map, so is scalar. Row 3 is the cut at $0\to4$. Duality gives rows 4 and 5. All factors have scalar endomorphisms and Euler norm one. For row 2, the images from $2$ span the quotient at $1$, and the arrow from $0$ spans the submodule there. Thus both Hom spaces vanish between the factors. The other pairs have disjoint support or follow by duality. In row order, $\chi(V_h,U_h)=0$ throughout and $-\chi(U_h,V_h)=2,1,1,1,2$. These nonsplit sequences exhaust the five given by the support count.
+
+**Signs.** Here $A=B=3$. The pattern-2 chain consists of rows $2,3,4$ in that order. The first row has $F(C_1)=-4$ and the last $G(B_5)=-4$, forcing $R=\{1\}$ and $L=\{5\}$. The top and socle identities give $S_1=B_1=V_1$ and $T_5=C_5=U_5$, with $G(B_1)=F(C_5)=0$. The end layers are $Z_0=U_2$ and $Z_t=V_4$. As $\chi(B_1,U_2)=\chi(V_4,C_5)=2$,
+
+$$\widehat Z_0=U_2-2V_1=-e_1,\qquad \widehat Z_t=V_4-2U_5=-e_3.$$
+
+In particular, the positive coefficients on the outside columns coexist with two strictly negative contributions from signed roots. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
