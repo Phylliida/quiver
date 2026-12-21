@@ -1,0 +1,34 @@
+T_in=0 W_in=0 p=1 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=1 q=1 conn=1 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=1 q=2 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=1 q=2 conn=1 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=2 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=2 q=1 conn=1 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=2 q=2 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=0 p=2 q=2 conn=1 (entries<=4): rule NO, brute none
+T_in=0 W_in=1 p=1 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=1 p=1 q=1 conn=1 (entries<=4): rule NO, brute (1, 2, 2, 3, 1, 2, 1)   <-- MISMATCH
+T_in=0 W_in=1 p=1 q=2 conn=0 (entries<=4): rule NO, brute none
+T_in=0 W_in=1 p=1 q=2 conn=1 (entries<=4): rule NO, brute (1, 2, 2, 4, 2, 2, 1)   <-- MISMATCH
+T_in=0 W_in=1 p=2 q=1 conn=0 (entries<=4): rule YES, brute (1, 4, 4, 3, 1, 2)
+T_in=0 W_in=1 p=2 q=1 conn=1 (entries<=4): rule YES, brute (1, 4, 4, 3, 1, 2, 0)
+T_in=0 W_in=1 p=2 q=2 conn=0 (entries<=4): rule YES, brute (1, 4, 4, 4, 2, 2)
+T_in=0 W_in=1 p=2 q=2 conn=1 (entries<=4): rule YES, brute (1, 4, 4, 4, 2, 2, 0)
+T_in=1 W_in=0 p=1 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=1 W_in=0 p=1 q=1 conn=1 (entries<=4): rule NO, brute (2, 3, 1, 2, 2, 1, 1)   <-- MISMATCH
+T_in=1 W_in=0 p=1 q=2 conn=0 (entries<=4): rule YES, brute (2, 3, 1, 4, 4, 1)
+T_in=1 W_in=0 p=1 q=2 conn=1 (entries<=4): rule YES, brute (2, 3, 1, 4, 4, 1, 0)
+T_in=1 W_in=0 p=2 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=1 W_in=0 p=2 q=1 conn=1 (entries<=4): rule NO, brute (2, 4, 2, 2, 2, 1, 1)   <-- MISMATCH
+T_in=1 W_in=0 p=2 q=2 conn=0 (entries<=4): rule YES, brute (2, 4, 2, 4, 4, 1)
+T_in=1 W_in=0 p=2 q=2 conn=1 (entries<=4): rule YES, brute (2, 4, 2, 4, 4, 1, 0)
+T_in=1 W_in=1 p=1 q=1 conn=0 (entries<=4): rule NO, brute none
+T_in=1 W_in=1 p=1 q=1 conn=1 (entries<=4): rule YES, brute (1, 2, 1, 2, 1, 1, 1)
+T_in=1 W_in=1 p=1 q=2 conn=0 (entries<=4): rule YES, brute (2, 3, 1, 4, 4, 1)
+T_in=1 W_in=1 p=1 q=2 conn=1 (entries<=4): rule YES, brute (1, 2, 1, 3, 2, 1, 1)
+T_in=1 W_in=1 p=2 q=1 conn=0 (entries<=4): rule YES, brute (1, 4, 4, 3, 1, 2)
+T_in=1 W_in=1 p=2 q=1 conn=1 (entries<=4): rule YES, brute (1, 3, 2, 2, 1, 1, 1)
+T_in=1 W_in=1 p=2 q=2 conn=0 (entries<=4): rule YES, brute (1, 4, 4, 4, 2, 2)
+T_in=1 W_in=1 p=2 q=2 conn=1 (entries<=4): rule YES, brute (1, 3, 2, 3, 2, 1, 1)
+first rule (both inward + connector): agree 28, mismatch 4
+revised rule (one inward side + (other bundle >= 2 or connector)): agree 32 of 32
