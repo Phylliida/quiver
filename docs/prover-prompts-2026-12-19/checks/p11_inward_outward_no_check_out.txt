@@ -1,0 +1,49 @@
+L=1 orient=(1,) M=0 p=1 arm=0 (entries<=5): none
+L=1 orient=(1,) M=0 p=1 arm=1 (entries<=4): none
+L=1 orient=(1,) M=0 p=2 arm=0 (entries<=5): none
+L=1 orient=(1,) M=0 p=2 arm=1 (entries<=4): none
+L=1 orient=(1,) M=0 p=3 arm=0 (entries<=5): none
+L=1 orient=(1,) M=0 p=3 arm=1 (entries<=4): none
+L=1 orient=(1,) M=1 p=1 arm=0 (entries<=4): none
+L=1 orient=(1,) M=1 p=1 arm=1 (entries<=3): none
+L=1 orient=(1,) M=1 p=2 arm=0 (entries<=4): none
+L=1 orient=(1,) M=1 p=2 arm=1 (entries<=3): none
+L=1 orient=(1,) M=1 p=3 arm=0 (entries<=4): none
+L=1 orient=(1,) M=1 p=3 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=0 p=1 arm=0 (entries<=4): none
+L=2 orient=(0, 1) M=0 p=1 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=0 p=2 arm=0 (entries<=4): none
+L=2 orient=(0, 1) M=0 p=2 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=0 p=3 arm=0 (entries<=4): none
+L=2 orient=(0, 1) M=0 p=3 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=1 arm=0 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=1 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=2 arm=0 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=2 arm=1 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=3 arm=0 (entries<=3): none
+L=2 orient=(0, 1) M=1 p=3 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=0 p=1 arm=0 (entries<=4): none
+L=2 orient=(1, 0) M=0 p=1 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=0 p=2 arm=0 (entries<=4): none
+L=2 orient=(1, 0) M=0 p=2 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=0 p=3 arm=0 (entries<=4): none
+L=2 orient=(1, 0) M=0 p=3 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=1 arm=0 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=1 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=2 arm=0 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=2 arm=1 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=3 arm=0 (entries<=3): none
+L=2 orient=(1, 0) M=1 p=3 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=0 p=1 arm=0 (entries<=4): none
+L=2 orient=(1, 1) M=0 p=1 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=0 p=2 arm=0 (entries<=4): none
+L=2 orient=(1, 1) M=0 p=2 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=0 p=3 arm=0 (entries<=4): none
+L=2 orient=(1, 1) M=0 p=3 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=1 arm=0 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=1 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=2 arm=0 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=2 arm=1 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=3 arm=0 (entries<=3): none
+L=2 orient=(1, 1) M=1 p=3 arm=1 (entries<=3): none
+48 instances, no solution within the bounds; OK
