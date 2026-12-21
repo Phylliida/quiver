@@ -738,7 +738,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (5,34,4,2): a = 4, N = P₁ ⊕ P₂⁴, r = 12, a(r − a) = 32 = 33 − 1. Since N is the generic rigid module of its
    dimension vector, this restates "(a, n) is a real Schur root"; it does not bound the search over n. Observed
    (prover's 69 samples): 56 witnesses use one localized vertex, 13 use two; used sources have G < 0 and used
-   sinks F < 0; localized dimensions range up to 80.
+   sinks F < 0; localized dimensions range up to 80. In all 82 uses the restriction N lives on one vertex (70,
+   simple powers) or on one two-vertex bundle j → l of multiplicity m (12, dimension (p,q) with q ≥ mp, splitting
+   as P_j^p ⊕ S_l^{q−mp}, or dually); so t ≤ 2 summand types (74 with t = 1, 8 with t = 2) and every witness in the
+   open case has support ≤ 3 (prover's tabulation, not rerun by me). Conjecture (S3, open): if decide(Q − S) is NO
+   and a solution exists, one exists on a localized vertex plus at most two further vertices.
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
