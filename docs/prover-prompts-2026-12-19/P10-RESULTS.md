@@ -374,7 +374,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    K = U + mV with mU + V also a two-sign solution, so |V| ≤ |U| and m ≤ J_E U_W². So the mixed case reduces to a
    polynomial bit bound on the outside columns of one side. Columns with G(B_h) > 0 on R (resp. F(C_h) > 0 on L) are
    already bounded (B_h projective, resp. C_h injective, on the support: the evaluation/coevaluation with Y resp. X
-   is epi/mono). **Open:** h ∈ R with G(B_h) = 0 and h ∈ L with F(C_h) = 0 (a bound on either side suffices).
+   is epi/mono). *Sign test at the two ends* (P11-REGULAR, same name; proof read, algebra checked by hand):
+   Ẑ_0 = Z_0 − Σ_R χ(B_h, Z_0)S_h and Ẑ_t = Z_t − Σ_L χ(Z_t, C_h)T_h are signed exceptional classes (Z_0 = U_1 mutated left
+   across the exceptional sequence B_R: Hom(Z_0, B_h) = 0, χ(Z_0, B_h) = −b_1p_(h1) = 0), and
+   −E⁻¹Fᵀ = (A/a_1)Ẑ_0 + Σ_L F(C_h)S_h + Σ_R (−F(B_h))S_h, with −F(B_h) = av − (ma−b)p > 0 for every pattern-1 index
+   (from ap < bv) (via Σ_M r_iS_i = r_1B_1 − r_1Σ_R p_(1h)S_h: paths from 1 leave the chain once); dually for G.
+   So **Ẑ_0 ≥ 0 bounds S_R by H/2, and Ẑ_t ≥ 0 bounds T_L by H/2**, and either gives the polynomial bit bound for
+   the minimum. **Open:** the simultaneous negative case Ẑ_0 ≤ 0 and Ẑ_t ≤ 0.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

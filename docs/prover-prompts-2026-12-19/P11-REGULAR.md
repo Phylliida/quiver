@@ -1007,6 +1007,34 @@ The product through $c$ is $a_1/a_{c+1}=a_1$, including for an empty prefix. Thu
 
 If $c=t$ this includes all of $K$. Otherwise $a_{c+1}=1$, $b_{c+1}=m_{c+1}>1$. Write $U=U_{c+1},V=V_{c+1},m=m_{c+1}$. Then $[U]$ is the sum of the layers through $c$, so $\|[U]\|_1\le U_W$. Both $[U]+m[V]$ and $m[U]+[V]$ occur as exceptional classes by the two-vertex calculation, and both meet the two strict inequalities by pattern 2. Minimality of the former forces $\|[V]\|_1\le\|[U]\|_1$. Thus $m=-\chi(U,V)\le J_E U_W^2$, proving the claimed bound. $\square$
 
+**Sign test at the two ends.** In the same notation, put $u=A/a_1$, $v=B/b_t$ and define
+
+$$\widehat Z_0=Z_0-\sum_{h\in R}\chi(B_h,Z_0)S_h,\qquad
+\widehat Z_t=Z_t-\sum_{h\in L}\chi(Z_t,C_h)T_h.$$
+
+These are signed exceptional classes. We have
+
+$$\begin{aligned}
+-E^{-1}F^T&=u\widehat Z_0+\sum_{h\in L} F(C_h)S_h+\sum_{h\in R}(-F(B_h))S_h,\\
+-E^{-T}G^T&=v\widehat Z_t+\sum_{h\in R} G(B_h)T_h+\sum_{h\in L}(-G(C_h))T_h.
+\end{aligned}$$
+
+Consequently $\widehat Z_0\ge0$ gives $\|S_h\|_\infty\le H/2$ on $R$, and $\widehat Z_t\ge0$ gives $\|T_h\|_\infty\le H/2$ on $L$. Either case gives the preceding bound with $W=H/2$.
+
+**Proof.** The $B_h$ on $R$ in exceptional order can precede $Z_0=U_1$. Indeed $\operatorname{Hom}(Z_0,B_h)=0$ by $K\twoheadrightarrow Z_0$ and $B_h\in K^\perp$. Also $\chi(Z_0,B_h)=-b_1\chi(B_1,B_h)=0$ since there is no path from $h$ to $1$. Moving $Z_0$ to the left across this sequence by exceptional-pair mutations gives its signed class modulo the span of $B_R$, with zero pairing against each $B_h$ on the left. This uniquely specifies $\widehat Z_0$, since $S_R$ spans the same lattice by successor closure and $\chi(B_j,S_h)=\delta_{jh}$. Duality gives the assertion for $\widehat Z_t$.
+
+For $h\in R$ write $p_{1h}$ for the path count from $1$ to $h$. Resolve $S_i=B_i-\sum_j n_{ij}B_j$ on the chain. The internal terms telescope because $r_i n_{i,i+1}=r_{i+1}$. In the outside terms use the expansion of each projective into simples. Every path from $1$ to $h$ leaves the chain exactly once, through an arrow into $R$, so
+
+$$\sum_{i\in M}r_i S_i=r_1 B_1-\sum_{h\in R}r_1 p_{1h} S_h.$$
+
+Now $Z_0=a_1 k-b_1 B_1$ gives $\chi(B_h,Z_0)=a_1m_h-b_1p_{1h}$. Thus
+
+$$\widehat Z_0/a_1=k-\sum_{i\in M}r_i S_i-\sum_{h\in R}m_h S_h.$$
+
+Substitution into (S') proves the first identity since $F(C_i)=-Ar_i$ on $M$ and $F(C_h)+A m_h=-F(B_h)$. The second follows in the opposite category. For every pattern-1 index we have $F(B_h)=(ma-b)p-av<0$ by $ma-b=(a^2-1)/b$ and $ap<bv$, and dually $G(C_h)<0$. The estimates now follow from nonnegativity of the other summands and the maximum norm bound $H/2$ on each left side. $\square$
+
+There is a separate bound for the columns with strict positive pairing on their own side. If $G(B_h)>0$, the coevaluation $B_h\to Y^{G(B_h)}$ must be monic. An epimorphism would make $\operatorname{Ext}^1(K,Y^{G(B_h)})\ne0$ a quotient of $\operatorname{Ext}^1(K,B_h)=0$. The monomorphism gives $\operatorname{Ext}^1(B_h,W)=0$ for all $W$ on the support by heredity and $W\in Y^\perp$. Thus $B_h$ is projective there and $\|S_h\|_\infty\le\|B_h\|_\infty\le N$. Dually, $F(C_h)>0$ gives an epimorphism $X^{F(C_h)}\twoheadrightarrow C_h$, injectivity of $C_h$ on the support and $\|T_h\|_\infty\le N$.
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.
