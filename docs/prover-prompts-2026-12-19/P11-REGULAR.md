@@ -1731,7 +1731,7 @@ Indeed collapse $V$ to a mark and restrict to the acyclic support of the given s
 
 **Two reflections.** Suppose the row supports are disjoint, each row has a negative entry and (C) holds within each support. Suppose also that each support, considered alone, contains an inactive vertex for its own row. By the preceding structure theorem on the support of $F$, the sole negative vertex $u$ has coefficient $-1$, and the other coefficients there equal the respective arrow counts $m_{iu}$. Indeed an inactive vertex $r$ has $F_r>0$ and the projective estimate gives $1\ge\sum_{F_i<0} F_i^2$. The first rank-two root on each other vertex and $u$ then forces equality of each arrow count with the corresponding coefficient, as proved above. Dually $G$ has sole negative vertex $v$ of coefficient $-1$ and $G_j=m_{vj}$ on its positive support.
 
-Assume $u$ is a sink, $v$ a source and the two are nonadjacent. The following sufficient test permits neutral regions. Remove $u,v$ and check whether some connected component meets both sets
+If $u,v$ are adjacent with multiplicity $m$, the first Kronecker root on these two vertices with coordinates $(1,m)$ gives $F=-1$, $G=-m$ in either orientation. In the remaining reflection test assume $u$ is a sink and $v$ a source. The following sufficient test permits neutral regions. Remove $u,v$ and check whether some connected component meets both sets
 
 $$C_u=\{i\notin\operatorname{supp} F:m_{iu}>0\},\qquad C_v=\{j\notin\operatorname{supp} G:m_{vj}>0\}.$$
 
@@ -1808,6 +1808,42 @@ $$x^2+(P-x)^2+x(P-x).$$
 Indeed each Hom space between intervals has dimension at most one, since a map is constant on their overlap. Between a full interval and a proper suffix, the edge just before the suffix kills one of the two directions. If it points into the suffix, a map from the full interval to the suffix must vanish there. If it points out, the reverse map must vanish. This gives the single cross term. The Euler norm of the formal path is at most this endomorphism dimension. Subtracting $x^2+P^2$ bounds the internal squares less all arrow products on the $T$ arm by $-xP<-x^2$. The corresponding contribution on $W$ is at most $-y^2$, since all its maps are surjections and the incoming products cover the internal squares with the final product $wy$ left over. Including the two endpoint squares and the neutral bound contradicts norm one.
 
 This proves the rule. All constructions use tree paths, adjacency tests, the preceding polynomial side tests and integer arithmetic on the input multiplicities. The formula decides existence without enumerating neutral subsets or dimension vectors. $\square$
+
+### Branches at an independent separator
+
+Consider the arrows
+
+$$a\to v\to e,\qquad w\xrightarrow{q}e,\qquad a\to t_j\xrightarrow{m_j}w\quad(1\le j\le k),$$
+
+with $k,q,m_j\ge1$, separator $\{v,w\}$, and signs $F=a-v$, $G=qe-w$. Vertex letters also denote dimensions. On the first side the only negative indecomposable is $S_v$, since a complement of the incoming image at the sink $v$ splits off. Dually on the second side the only negative indecomposable is $S_w$.
+
+**Threshold.** Feasibility is equivalent to $\sum m_j^2\ge2$. In fact every subset $J$ with $M=\sum_{j\in J}m_j^2\ge2$ works. Take $a=0$, $v=e=1$, $t_j=q m_j$ on $J$ and zero elsewhere, and $w=qM$. Use the identity on $v\to e$ and identify the space at $w$ with the direct sum of $m_j$ copies of each selected space at $t_j$. Use the summand inclusions and choose the $q$ maps to $e$ so that the $q m_j$ functionals on each $t_j$ form a dual basis. This forces scalar endomorphisms. The squares at the $t_j$ sum to $q^2M=qw$, and the products on the bundles into $w$ sum to $w^2$, giving Euler norm one.
+
+Conversely any solution has $a<v\le e$ by the rank-one test at $v$. At $w$ the incoming map must be onto since $w>qe$. With a lone unit branch this requires $t_1\ge w$. The map $t_1\to w$ must be an isomorphism, since otherwise $t_1>w>a$ gives a rank-one obstruction at $t_1$. An endomorphism supported on these two identified spaces can now kill the image from $a$ and map into the nonzero common kernel of the $q$ maps to $e$. This excludes a solution.
+
+The signs arise by subdividing $a\to v$ via $x$ and replacing $w\xrightarrow q e$ by $w\to y\xrightarrow q e$. The underlying ambient unit cycle for one unit branch is affine and the two interior simples $S_x,S_y$ have zero defect. They stay regular upon adding arrows and adjoining vertices while preserving acyclicity and connectedness. Indeed for the original Euler matrix $E$, the series $h=(E+zE^T)^{-1}E u$ for a regular simple column $u$ has coefficients the forward translates and constant term $u$. Extend by zero on new vertices and initially give the new vertices just the identity Euler block. Write $E'=E-D$ for the enlargement, $D\ge0$, and let $h'$ be the new series. Then
+
+$$h'-h=(E'+zE'^T)^{-1}\big(D(h-u)+zD^T h\big)$$
+
+is coefficientwise nonnegative by the slice series proof. The opposite quiver gives the inverse translates. Contraction at $x,y$ gives the stated rows. [One-sign and slice series](#one-strict-inequality-with-prescribed-support-and-the-bridge-test)
+
+**Nonunique early sets.** For $q=1$ and all $m_j=2$, exactly $k$ solutions minimize total dimension. Each has $(a,v,e,w)=(0,1,1,4)$ with one $t_j=2$ and all others zero. Its first side is $S_v\oplus P_{t_j}^2$. Indeed the threshold construction realizes each choice. Conversely for total at most eight, $a<v\le e<w$ and $2\sum_jt_j\ge w$ imply $a=0$ and $w\le4$. If $w=4$, these bounds force $v=e=1$ and $\sum t_j=2$, and the Euler norm requires $\sum t_j^2=4$. If $w=3$, then $e=1$ or 2. For $e=1$, $2\le\sum t_j\le3$ and the norm requires $\sum t_j(6-t_j)=6$, whereas the left hand side is at least eight. For $e=2$ only $v=1,\sum t_j=2$ is possible, with the same left hand side required to equal five. Finally $w=2$ forces $v=e=1$ and $\sum t_j(4-t_j)=2$ with $\sum t_j\le4$, impossible. [Small cases](checks/p11_early_nonunique_check.py)
+
+**Two neutral types can be necessary.** Take two unit branches and $q=1$. Both $t_1,t_2$ are positive in every solution by the lone-branch obstruction. On the first side the map $a\to v$ is injective by rigid restriction, so split off $S_v^{v-a}$. The rest has the identity at $a\to v$ after identification of spaces. Thus each of its indecomposable summands has $F=0$. Suppose this rest were $Z^n$ for one exceptional $Z$. The full Euler norm equation gives
+
+$$n^2-1=v(e-v+a)+e(w-e).$$
+
+For $a>0$ the right hand side is at least $va>a^2\ge n^2$. For $a=0$ the only possible $Z$ is the full interval on $t_1\to w\leftarrow t_2$, so $t_1=t_2=w$. Their two square contributions cancel the two branch products. Norm one on the remaining type A path $v\to e\leftarrow w$ is impossible with $w>e\ge v>0$ by the interval root list. The threshold witness has exactly the two neutral types $P_{t_1},P_{t_2}$. [Direct enumeration](checks/p11_twofiller_check.py)
+
+**Larger targets.** Keep $a<v$ and ask for $w>Te$ with an arbitrary nonnegative target $T$, keeping the quiver fixed. If $\sum m_j^2\ge4$, the star on $w,t_1,\ldots,t_k$ has infinite type, as seen by evaluating the Euler norm at $w=2,t_j=m_j$. For a late preprojective $U$ with $u=\dim U_w$ arbitrarily large, take the interval $V$ on $v\to e$. The pair has $qu$ extensions from $U$ to $V$ and none back, so $qu[U]+[V]$ gives $w=qu^2,e=v=1,a=0$. Every target is attained. [Threshold checks](checks/p11_threshold_check.py)
+
+For two unit branches the sharp maximum under $a<v$ is $w/e=2q$, attained by the threshold construction. Suppose $w>2qe$. As before $a<v\le e$, and both maps to $w$ from the $t_j$ are injective since $t_j>w$ would give a rank-one obstruction. Identify their images with spaces $T_j$ spanning the space at $w$. At least one, say $T_i$, has dimension greater than $qe$. If $w-\dim T_j>a$ for the other index, choose a nonzero functional at $w$ killing $T_j$ and the image from $a$ through $T_i$. Choose a nonzero vector of $T_i$ in the common outgoing kernel. The resulting rank-one map preserves both branch images and induces maps on the two $t$ spaces killing the inputs from $a$. This contradicts scalar endomorphisms. Thus $t_j\ge w-a>qe$ and by symmetry both $t_i\ge w-a$.
+
+Put $s_i=w-t_i$ and $b=w-s_1-s_2=\dim(T_1\cap T_2)$. We have $b\le qe$, since otherwise a nonzero common kernel vector in the intersection and a functional killing both inputs from $a$ give the same contradiction, using $w>2a$. Thus $2a>qe$, forcing $q=1$ and $a<e<2a$. Write $C=a^2+v^2+e^2-av-ve\le a^2+e^2-ae$. The Euler norm is
+
+$$C+w(b-2a-qe)+\sum_i s_i(a+s_i)\le C+b(w-2a)-qew\le C-2aqe<0.$$
+
+The last inequality uses $a^2+e^2-3ae<0$ on the stated interval. This proves the bound. [Two-branch checks](checks/p11_twobranch_bound_check.py)
 
 ### A case where the unique solution in the perpendicular category is regular
 

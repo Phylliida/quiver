@@ -524,7 +524,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    subset with Σ m_j² ≥ 2 works, and with an arbitrary target T, Σ m_j² ≥ 4 always works via large preprojectives
    (`checks/p11_threshold_check.py`, which also tests the regularity monotonicity lemma: a regular simple stays
    regular after adding arrows or vertices, 212 random cases; identity h′ − h = H′(D(h − u) + zDᵀh) checked by
-   hand); for two unit branches w ≤ 2qe is sharp (`checks/p11_twobranch_bound_check.py`).
+   hand); for two unit branches w ≤ 2qe is sharp (`checks/p11_twobranch_bound_check.py`). Proofs now written in
+   P11-REGULAR "Branches at an independent separator": threshold construction (norm 1 checked by hand) and the
+   lone-unit-branch converse (a < v ≤ e, t_1 → w forced to be an isomorphism, rank-one endomorphism into the common
+   kernel; checked by hand); the non-uniqueness case analysis, the two-filler necessity (n² − 1 identity) and the
+   2qe bound proof read for structure.
    *Optimizing fillings of a fixed exterior module* (P11-REGULAR, same title; proof read; (W) and additivity checked
    independently, the type D sign analysis read for structure): for an exceptional exterior V with F(V) < 0, F = 0
    on the blocks and Dynkin blocks attached one way, the optimum of G over solutions restricting to V^t is
@@ -619,7 +623,9 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    artifacts resolved by explicit witnesses), `p11_inward_outward_no_check.py` (48 NO instances, bounded),
    `p11_neutral_arm_out.txt`, `p11_residual_rule_check.py`. So the normalized sink/source two-reflection case is
    decided in polynomial time, neutral regions included.
-   Open within (a): mixed orientations (u not a sink or v not a source before reflection), and u, v adjacent.
+   If u and v are adjacent (m arrows, either direction) the vector with k_u = 1, k_v = m and zero elsewhere is a
+   Kronecker root (projective or injective), with F = −1 and G = −m: immediate solution (checked).
+   Open within (a): mixed orientations (u not a sink or v not a source before reflection).
    **Open:** (a) the choice of the exterior V; (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
