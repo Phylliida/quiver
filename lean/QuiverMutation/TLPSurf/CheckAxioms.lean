@@ -1,5 +1,5 @@
 import QuiverMutation.TLPSurf.Index
-import QuiverMutation.TLPSurf.TypeDSuff
+import QuiverMutation.TLPSurf.TypeD
 
 /-! Axiom check for the TLPSURF headline theorems (only `propext`, `Classical.choice`, `Quot.sound`
 may appear). -/
@@ -17,3 +17,6 @@ may appear). -/
 #print axioms QuiverMutation.TLP.Punctured.exists_refD
 #print axioms QuiverMutation.TLP.Punctured.tlpOnline_typeD
 #print axioms QuiverMutation.TLP.Punctured.exists_heightsD_of_tlp
+#print axioms QuiverMutation.TLP.Punctured.test_of_tlpD
+#print axioms QuiverMutation.TLP.Punctured.tlp_typeD_iff
+#print axioms QuiverMutation.TLP.Punctured.tlp_iff_tlpOnline_typeD

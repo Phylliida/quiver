@@ -1,6 +1,6 @@
 import QuiverMutation.TLPSurf.TypeA
 import QuiverMutation.TLPSurf.LiftSpec
-import QuiverMutation.TLPSurf.DGauge
+import QuiverMutation.TLPSurf.TypeD
 
 /-!
 # TLPSURF: TLP criteria for surface-type mutation classes (index)
@@ -21,10 +21,14 @@ change by formal plus/minus); `exists_insert(_list)` (insertion of chords by fli
 **M1 (`TypeASuff`, `TypeA`, `LiftSpec`)**: `mT` (`= min {r : x ≤ T^r y}`, `mT_spec`), `phat`,
 `exists_ref`, `test_of_tlp`, **`tlp_typeA_iff`**, **`tlpOnline_typeA`**, `tlp_iff_tlpOnline_typeA`.
 
-**M2 type D, in progress (`DModel`, `DMat`, `DGeom`, `DQuad`, `DCompl`, `DFlip`, `DFaces`, `DMut`,
-`DMutS`, `DFlipMut`, `DGauge`)**: tagged triangulations `IsDTri n T` of the once-punctured `n`-gon in
-periodic coordinates; `polyD n T` (sum over faces); flips `dflip` with `isDTri_dflip`, `dflip_dflip`
-and **`polyD_dflip`** (every flip is the mutation); the bound `mD` (`mD_eq`).
+**M2 type D (`DModel`, `DMat`, `DGeom`, `DQuad`, `DCompl`, `DFlip`, `DFaces`, `DMut`, `DMutS`,
+`DFlipMut`, `DGauge`, `DNbr`, `DGaugeFlip`, `DSuff`, `DReach`, `TypeDSuff`, `DNec1`–`DNec10`,
+`TypeD`)**: tagged triangulations `IsDTri n T` of the once-punctured `n`-gon in periodic coordinates;
+`polyD n T` (sum over faces); flips `dflip` with `isDTri_dflip`, `dflip_dflip` and **`polyD_dflip`**
+(every flip is the mutation); the bound `mD`; gauge certificates of all flips (`gauge_dflip`);
+reference order from a folded fan (`exists_refD`); sufficiency via `phatD` (`tlpOnline_typeD`);
+necessity by words reaching folds and fans (`test_of_tlpD`); **`tlp_typeD_iff`**,
+**`tlpOnline_typeD`**, `tlp_iff_tlpOnline_typeD`.
 -/
 
 namespace QuiverMutation.TLP.Polygon
@@ -62,10 +66,23 @@ namespace QuiverMutation.TLP.Punctured
 
 open QuiverMutation
 
-/-- M2 (in progress): flips of tagged triangulations are mutations. -/
+/-- M2: flips of tagged triangulations are mutations. -/
 example {n m : ℕ} {T : Fin m → DArc} (hT : IsDTri n T) (hn : 2 ≤ n) (k : Fin m) :
     IsDTri n (dflip n T k) ∧ dflip n (dflip n T k) k = T ∧
       polyD n (dflip n T k) = mutate k (polyD n T) :=
   ⟨isDTri_dflip hT hn k, dflip_dflip hT hn k, polyD_dflip hT hn k⟩
+
+/-- M2: the type D TLP criterion. -/
+example {n m : ℕ} (hn : 3 ≤ n) {T : Fin m → DArc} (hT : IsDTri n T) (o : Equiv.Perm (Fin m)) :
+    TLP.TLP (polyD n T) o ↔ ∃ p : Fin m → ℤ,
+      (∀ i j, 0 < polyD n T i j → TLP.cutDeg o i j = mD n (T i) (T j) + p j - p i) ∧
+      ∀ i j, p i - p j ≤ mD n (T i) (T j) :=
+  tlp_typeD_iff hn hT o
+
+/-- M2: a passing order is online TLP. -/
+example {n m : ℕ} (hn : 2 ≤ n) {T : Fin m → DArc} (hT : IsDTri n T) {o : Equiv.Perm (Fin m)}
+    {p : Fin m → ℤ} (hd : TLP.HasCut (polyD n T) o (fun i j => mDg n T i j + p j - p i))
+    (htest : TestD n T p) : TLP.TLPOnline (polyD n T) o :=
+  tlpOnline_typeD hn hT hd htest
 
 end QuiverMutation.TLP.Punctured

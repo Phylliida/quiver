@@ -31,9 +31,13 @@ and TLP3, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-**TLPSURF3 (2026-12-20)**: sufficiency DONE (`tlpOnline_typeD` in `TypeDSuff.lean`, with
-`exists_refD`, `gauge_dflip`); remaining: necessity `TestD` ⇐ TLP, then `tlp_typeD_iff` in `TypeD.lean`.
-See "TLPSURF3 session" below for files and the necessity plan.
+**TLPSURF3 (2026-12-20): M2 (type D) DONE.** `tlp_typeD_iff` (n ≥ 3), `tlpOnline_typeD` (n ≥ 2),
+`tlp_iff_tlpOnline_typeD` in `TypeD.lean`/`TypeDSuff.lean`; `#print axioms` = [propext,
+Classical.choice, Quot.sound] (CheckAxioms.lean); Index.lean updated (old Index backed up to
+lean/old/TLPSurf/Index_v1.lean). Build: `lake build QuiverMutation.TLPSurf.Index
+QuiverMutation.TLPSurf.CheckAxioms`. **Next step: M3 (affine A), not started**, design in TLPSURF.md
+("Affine A model"). Reusable for M3: Deg.lean (family_tlpOnline, family_run), GCert/dstep_of_gcert
+(DGauge), test_by_word/test_by_word2 pattern (nec_word + LinProper.not_cut_cut).
 
 Older state (TLPSURF2, end of session 1): Everything below builds; no sorry/axioms; `CheckAxioms.lean`
 prints [propext, Classical.choice, Quot.sound] for `isDTri_dflip`, `dflip_dflip`, `polyD_dflip`.
@@ -132,7 +136,41 @@ M2: DFace → flips (three types) with flip = mutation → gauges → sufficienc
   chosen t never flipping kept labels (kept peripheral labels do not contain t, kept radii at t)) builds.
 - DNec4 (346 l: wL, wR, InsideW, noin_of_folded, per_facts, insideW_of_lift, insideW_trans, GoodL,
   GoodR, **left_fan**, **right_fan**) builds.
-- NEXT: DNec5 case analysis (plan below), DNec6 two spokes, TypeD.lean assembly.
+- DNec5 (176 l: folded_lt, fanL_edge/fanR_edge (fan arcs not crossing g are labels, by
+  maximality), test_by_word, KeepAt, exists_left_config/exists_right_config (fold at t + fan keeping
+  g ∈ {e,f}, word avoiding e, f)) builds.
+- DNec6 (≈220 l, builds): nec_disj (P4: x before y ⇒ p x - p y ≤ cnt sy - 2), adj_both (arrow after
+  a word ⇒ both bounds), nec_cend (P2), nec_cstart (P1). sits_at helper added to DNec5.
+  + nec_nest1, nec_nest2 (DNec6 345 l builds).
+- DNec7 (87 l): **nec_per**: TestD inequality for every pair of distinct peripheral labels (dispatch
+  by lifting f to start in [U, U+n)). BUILDS.
+- DNec8 (94 l): hdeg_of_hd, **nec_fpair** (R1, folded pair, n ≥ 3) BUILDS.
+- DNec9 (350 l, BUILDS): cnt_add, nec_rad_start, nec_rad_end, nec_rad_in1, nec_rad_in2 (all of R2).
+- NEXT: DNec10 = R3 two spokes: (1) reduce to exactly two radii e,f keeping them (flip other radii;
+  a spoke flipped into a radius would fold, impossible with e,f at different points); (2) exists_sector
+  for f gives a' = U = u+2n, c' = U+n, sector bases z=(U,W), z'=(W,U+n); arrow_S1 at a sector base
+  label with the spoke face (d = none) gives z→r_u, r_w→z resp. r_u→z', z'→r_w; mD values 0/1 via
+  mD_chain; boundary-base cases need the no-cut-cut fact (test_by_word2 from LinProper.not_cut_cut);
+  then TypeD.lean: test_of_tlpD dispatch (both peripheral: nec_per; radius/peripheral: window lift,
+  nec_rad_start/end/in1/in2; folded pair: nec_fpair; spokes: DNec10), tlp_typeD_iff.
+- (R2 plan) DNec9 = R2 (radius r at u vs peripheral y; fold at u keeping r,y via exists_left/right_config
+  with g = y; window lift of y: (Y1,Y2) in [A, A+n], A = u+n (nbr_S1 frame)): (a) Y1 = A: right fan ⇒
+  (Y2, A+n) edge (fanR_edge or boundary) ⇒ base face (A,Y2,A+n) ⇒ nbr_S1 arrow y→r ⇒ adj_both;
+  (b) Y2 = A+n: left fan ⇒ (A,Y1) edge ⇒ arrow r→y ⇒ adj_both; (c) strictly inside: (i) left fan:
+  z=(A,Y2) label, face (A,Y1,Y2) ⇒ z→y (arrow_S2 in the +n frame), l=(A,A+n-1) ⇒ l→r (nbr_S1),
+  left_mono z⊆l ⇒ p y - p r ≤ 2 - cnt sy = mD(y,r); (ii) right fan: z'=(Y1,A+n), y→z' (arrow_S1),
+  l'=(A+1,A+n) ⇒ r→l' (nbr_S1), right_mono l'⊃z' ⇒ p r - p y ≤ cnt sy = mD(r,y).
+  Then R3 two spokes (DNec10), TypeD.lean.
+- (old plan) NEXT: radius cases (DNec8): R1 folded pair, R2 radius vs peripheral (fold at the radius point, then
+  left/right fan; base face via fanL/R_edge + nbr_S1 for arrows), R3 two spokes; then TypeD.lean:
+  test_of_tlpD (dispatch on IsRad), tlp_typeD_iff, Index/CheckAxioms.
+- DNec10 (247 l): test_by_word2, two_radii, nec_spokes; TypeD (113 l): test_of_tlpD,
+  **tlp_typeD_iff**, tlp_iff_tlpOnline_typeD. ALL BUILD; M2 complete.
+- (old) NEXT: DNec6 = case lemmas P1–P4 stated with x at lift 2n, y at lift sy ∈ {2n,3n} (faces built from
+  edges: labels via fanL/R_edge, boundary sides, base chord; arrows via arrow_S1/S2/S3 at the 2n lift
+  of the relevant label (translate the frame by -n when that label sits at 3n); mD values via
+  mD_chain/mD_eq), then dispatch of all pairs (e at 2n, f lifted with start in [U, U+n)),
+  radius cases (R1–R3), TypeD.lean assembly.
   Case plan (pairs x,y; numbered; P(·) = p' + cnt on lifts):
   (P1) common start (u,v)⊂(u,v'): fold at v' (mod n), right_fan keeping x ⇒ inner apex of y is v ⇒
        arrow x→y (arrow_S2 at l=y) ⇒ test_of_adj (both directions).
