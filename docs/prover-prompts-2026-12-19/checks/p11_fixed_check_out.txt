@@ -1,0 +1,3 @@
+Kronecker levels 16 OK
+tube checks 56 OK
+fixed regular pairs 3 OK

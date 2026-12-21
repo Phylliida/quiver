@@ -271,6 +271,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    R forces f(σ^b I_i) → −∞ linearly, i.e. f(δ) < 0; conversely f(δ) < 0 gives a compatible step Y → σ^b I_i at b
    with z_b > 0 = z_{b+1} (z_b = (Ψ⁻ᵇy)_i, δ_i = 1); tubes of rank ≥ 3 are traversed by compatible wing steps; mouth
    classes found among the O(d²) defect-zero roots below δ.
+   Implementation `checks/p11_fixed.py` (`fixed_witness(B, x, y)`: True / False / None = the open wild quasi-simple
+   case). `checks/p11_fixed_check.py` (rerun by me, `p11_fixed_check_out.txt`) is a regression suite against
+   expected values, not a brute-force comparison: generalized Kronecker slice levels up to 2^64 (16), affine tubes
+   (56), and three pairs (the 5-vertex stall → True, pairing 0; the lookahead quiver Y with (x, y) = (2, 4) → False;
+   the layered L < 0 example → None, pairing 2).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

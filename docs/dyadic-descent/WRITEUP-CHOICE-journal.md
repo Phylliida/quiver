@@ -550,3 +550,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - 'Reaching the quasi-top' added by prover (Kerner 2003 Colloq. Math. 97). Recorded item 19 (gap narrowed to quasi-simple); committed.
 - prover sketch: affine component of ⊥X with regular Y (tube rank r, quasi-length l<r; [Y] ≤ δ so coordinate at δ_i=1 vertex is 0/1, both occur ⇒ compatible maps to σ^b I_i for large b; f(δ)<0 ⇒ reach negative; else preinjectives f≥0 and reachable regulars in Y's tube; rank 2 only Y; larger rank via wing + AR). Coherent; waiting for exact test write-up.
 - 'Finite and affine components' read (growth lemma ✓ via Ψ^q = I + δλ; z_b argument ✓ Hom = z_b, Ext = z_{b+1}, separation; tube traversal ✓; r=2 ✓). Recorded; gap now only wild quasi-simple. Committed.
+- p11_fixed.py / p11_fixed_check.py rerun OK (regression vs expected values, not brute force). Recorded; committed. Asked prover for brute-force comparison.
