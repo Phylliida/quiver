@@ -389,7 +389,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    index 1 is forced into R (F(C_1) = −(m² − 1) < 0) with G(B_1) = G(S_a) = 0, and index 3 into L with F(C_3) = F(S_d) = 0,
    so both hard cases occur at once. Still Ẑ_0 = e_b, Ẑ_t = e_c (++): both identities check by hand against
    I_a = (1, m, 0, 0) and P_d = (0, 0, n, 1). Ambient realization pending.
-   **Open:** the simultaneous negative case Ẑ_0 ≤ 0 and Ẑ_t ≤ 0 (needs nonempty L and R).
+   *The (−−) case occurs* (prover; checked numerically, `checks/p11_negneg_indep_check.py`): arrows 0 → 1, 2 ⇒ 1, 0 → 4,
+   3 → 4, 3 ⇒ 5, F = k_0 − k_1, G = k_4 − k_3, minimum k = (1, 4, 2, 4, 1, 2) (exceptional; none of the 184 smaller
+   two-sign vectors with q = 1 is exceptional). Unique split R = {1}, L = {5}, B_1 = S_1 = (0, 2, 1, 0, 0, 0),
+   C_5 = T_5 = (0, 0, 0, 2, 0, 1), Z_0 = (0, 3, 2, 0, 0, 0); Ẑ_0 = −e_1, Ẑ_t = −e_3, and both end identities hold exactly
+   (−E⁻¹Fᵀ = (0, 1, 2, 0, 0, 0) = −3e_1 + 2B_1, −E⁻ᵀGᵀ = (0, 0, 0, 1, 0, 2) = −3e_3 + 2C_5). So **the sign test alone does
+   not close the mixed case**. Ambient realization and full proof pending.
+   **Open:** a polynomial bit bound for mixed minima with Ẑ_0 ≤ 0 and Ẑ_t ≤ 0.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

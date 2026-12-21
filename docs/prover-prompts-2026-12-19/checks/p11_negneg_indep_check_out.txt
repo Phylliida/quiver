@@ -1,0 +1,8 @@
+q(k) 1 F -3 G -3 End(k) 1
+smaller two-sign q=1 candidates 184 exceptional among them []
+q(B1) 1 q(Z0) 1 chi(B1,Z0) 2 F(Z0) -3 F(B1) -2
+Zhat0 (0, -1, 0, 0, 0, 0)
+-E^-1 F^T (0, 1, 2, 0, 0, 0)  minus (A/a1)Zhat0 + (-F(B1))B1 = (0, 0, 0, 0, 0, 0)
+-E^-T G^T (0, 0, 0, 1, 0, 2)
+C5 cand (0, 0, 0, 2, 0, 1) q 1 G -2 remainder after 3*(-e3): (0, 0, 0, 4, 0, 2)
+C5 cand (0, 0, 0, 1, 0, 2) q 1 G -1 remainder after 3*(-e3): (0, 0, 0, 4, 0, 2)
