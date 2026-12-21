@@ -691,7 +691,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (F′ = k_u − Σ d_i k_i, positive supports now disjoint, (C) inherited; checked) and hand over to the
    disjoint-positive theorem; u with an out-arrow ⇒ bypass and one G-negative test meeting D, terminal (necessity by
    the shortcut contradiction and the capacity lemma, checked). At most n deletions and one extra reflection; same
-   entry bound. So choice point (a) is closed for all rows satisfying (C). Scope (prover): wing removal, the transjective tests and separator transport
+   entry bound. So choice point (a) is closed for all rows satisfying (C).
+   Implementation and tests: the prover's `checks/p11_condition_c.py` (decide(euler, F, G, trace)) against exhaustive
+   search, by my harnesses. Random (C)-instances (`checks/p11_condition_c_indep_check.py`, 300 instances, n = 3–5):
+   249 YES and 48 NO agree, 3 YES first outside the box then confirmed by explicit witnesses, 0 refutations; random
+   inputs mostly stop in the initial tests. Targeted deep branches (`checks/p11_condition_c_deep_indep_check.py` on
+   the prover's deep_cases(), 32 cases, n ≤ 7, 14 branches including the extra-input test, the pending reflection
+   and its dual, gluing at a shared positive and the two-reflection terminal): every case visits its branch and
+   agrees with brute force; 2 six-vertex two-path YES cases needed the explicit witness (9,4,4,1,3,4) (norm 1,
+   End 1, F = −1, G = −3, checked). Bounded evidence for the NO answers. Scope (prover): wing removal, the transjective tests and separator transport
    do not in general produce rows satisfying (C); instances violating (C), such as the recorded 19-Kronecker NO
    instance, are outside this theorem.
    **Open (scope, P11-REGULAR "Scope of item 19"):** under (C), checked in the given presentation or componentwise,

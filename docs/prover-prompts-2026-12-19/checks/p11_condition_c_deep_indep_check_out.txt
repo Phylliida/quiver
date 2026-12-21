@@ -1,0 +1,19 @@
+UNRESOLVED two paths n = 6 E = [[1, 0, 0, 0, 0, 0], [0, 1, 0, -1, 0, -1], [-2, 0, 1, 0, 0, -1], [0, 0, 0, 1, -1, 0], [-1, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]] F = (-1, 0, 2, 0, 0, 0) G = (0, -1, 0, 1, 0, 0)
+UNRESOLVED two paths n = 6 E = [[1, 0, 0, 0, 0, 0], [0, 1, 0, -1, 0, -1], [-2, 0, 1, 0, 0, 0], [0, 0, 0, 1, -1, 0], [-1, 0, 0, 0, 1, 0], [0, 0, -1, 0, 0, 1]] F = (-1, 0, 2, 0, 0, 0) G = (0, -1, 0, 1, 0, 0)
+both active                      cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+common component                 cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+empty bundle                     cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+extra input test                 cases   4  trace   4  expected   4  brute-consistent   4  unresolved   0
+glue shared positive             cases   4  trace   4  expected   4  brute-consistent   4  unresolved   0
+missing side witness             cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+neutral connector                cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+one active                       cases   2  trace   2  expected   2  brute-consistent   2  unresolved   0
+pending dual                     cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+proper tree path                 cases   4  trace   4  expected   4  brute-consistent   4  unresolved   0
+rank-two join                    cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+reflected cut vertex             cases   1  trace   1  expected   1  brute-consistent   1  unresolved   0
+reflected deletion test          cases   2  trace   2  expected   2  brute-consistent   2  unresolved   0
+two paths                        cases   8  trace   8  expected   8  brute-consistent   6  unresolved   2
+refutations: 0
+resolution of unresolved two-paths YES: (9, 4, 4, 1, 3, 4) arrows [(1, 3), (1, 5), (2, 0), (2, 0), (2, 5), (3, 4), (4, 0)] norm 1 End 1 F -1 G -3
+resolution of unresolved two-paths YES: (9, 4, 4, 1, 3, 4) arrows [(1, 3), (1, 5), (2, 0), (2, 0), (3, 4), (4, 0), (5, 2)] norm 1 End 1 F -1 G -3
