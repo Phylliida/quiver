@@ -1,0 +1,1 @@
+mixed minima 22 cuts 102 intervals 102 OK

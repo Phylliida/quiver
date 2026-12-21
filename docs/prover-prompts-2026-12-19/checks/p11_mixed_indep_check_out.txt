@@ -1,0 +1,23 @@
+m 2 k (2, 1, 1, 1) End(k) 1
+   candidate (1, 1, 0, 1) End 2
+m 3 k (3, 1, 1, 1) End(k) 1
+   candidate (1, 1, 1, 2) End 3
+m 4 k (4, 1, 1, 1) End(k) 1
+   candidate (1, 2, 0, 2) End 5
+   candidate (2, 1, 0, 2) End 5
+m 5 k (5, 1, 1, 1) End(k) 1
+   candidate (1, 1, 0, 2) End 5
+   candidate (1, 1, 3, 1) End 5
+   candidate (1, 1, 3, 2) End 5
+   candidate (1, 4, 0, 2) End 5
+   candidate (2, 1, 1, 3) End 7
+   candidate (4, 1, 0, 2) End 5
+m 6 k (6, 1, 1, 1) End(k) 1
+   candidate (1, 1, 2, 3) End 6
+   candidate (1, 3, 0, 3) End 10
+   candidate (3, 1, 0, 3) End 10
+m 7 k (7, 1, 1, 1) End(k) 1
+   candidate (1, 1, 1, 3) End 7
+   candidate (1, 1, 3, 3) End 7
+   candidate (2, 1, 2, 4) End 11
+   candidate (3, 1, 1, 4) End 13

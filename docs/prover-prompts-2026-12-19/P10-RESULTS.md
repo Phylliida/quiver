@@ -351,8 +351,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    nilpotent filtration ideal in End = M_n(k) in the other), with Ext only between consecutive layers,
    e_i = (a_i/a_(i+1))(b_i/b_(i−1)) arrows Z_(i−1) → Z_i. So K lies in a hereditary path category on Z_0 → ⋯ → Z_t
    with class (b_ia_(i+1))_i, F nonzero only at Z_0 (= −A/a_1), G only at Z_t (= −B/b_t).
-   **Open:** a bound for mixed minima. A mixed example is announced, with checker pending: (m, 1, 1, 1) on a ⇒ b → c ← d
-   (m arrows a → b), F = −x_a, G = −x_d.
+   *Mixed examples* (`checks/p11_mixed_check.py`, rerun, `p11_mixed_check_out.txt`: 22 cases, 102 cuts, 102 intervals OK;
+   the Schofield sequences are entered by hand): (m, 1, 1, 1) on a ⇒ b → c ← d (m arrows a → b), F = −x_a, G = −x_d;
+   an interior interval of norm 4 (weights 1, 2, 1); a pattern-1 → pattern-2 arrow on a → b → c plus m arrows a → c.
+   My independent check (`p11_mixed_indep_check.py`, generic End over GF(1000003)): (m, 1, 1, 1) is exceptional and
+   every smaller vector with q = 1, x_a, x_d ≥ 1 has generic End > 1, for m = 2..7 (so it is the minimum in the given
+   support category; ambient realization and minimality proof pending in P11-REGULAR).
+   **Open:** a bound for mixed minima.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
