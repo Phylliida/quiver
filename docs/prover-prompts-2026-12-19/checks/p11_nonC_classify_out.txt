@@ -1,0 +1,6 @@
+rank 4 pairs 12 {'Euler': 6, 'linear': 6}
+rank 5 pairs 50 {'Euler': 15, 'linear': 14, 'support 1': 13, 'support 2': 7, 'support 3': 1}
+rank 6 pairs 60 {'Euler': 11, 'linear': 8, 'support 1': 13, 'support 2': 25, 'support 3': 3}
+rank 7 pairs 108 {'Euler': 12, 'linear': 7, 'support 1': 45, 'support 2': 42, 'support 3': 2}
+rank 8 pairs 103 {'Euler': 11, 'linear': 5, 'support 1': 47, 'support 2': 38, 'support 3': 2}
+total 333 {'Euler': 55, 'linear': 40, 'support 1': 118, 'support 2': 112, 'support 3': 8} OK

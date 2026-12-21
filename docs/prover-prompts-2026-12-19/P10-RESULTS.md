@@ -718,8 +718,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    wedge up to 40 are (4,1,8), (12,2,17), (13,2,17), (15,4,31), (17,4,32), of which only (4,1,8) and (15,4,31) are
    exceptional (`checks/p11_nonC_group4_out.txt`); so real roots in the wedge need not be exceptional. This is
    evidence, not a decision procedure: completeness of the three certificates outside (C), and a bound on the
-   witness entries, are open. Prover reports ranks 7 and 8 too (108 and 102 more pairs, all classified, witness
-   supports ≤ 3, e.g. (0,20,0,0,1,9) with values −24, −2); not yet reproduced by me (not in the script's samples).
+   witness entries, are open. Extended samples (ranks 7 and 8, seeds 415, 416; rerun by me,
+   `checks/p11_nonC_classify_out.txt`): 333 pairs in total = 40 linear + 55 Euler + 118/112/8 witnesses of support
+   1/2/3, none undecided. Support is not bounded in general, though: the long-path family
+   (`checks/p11_long_path_check.py`; L → s (3), s → t₁ (2), s → r (3), t₁ → … → t_k → r, F = 2L − 4s − t₁,
+   G = r − t_k) has every solution containing all of t₁, …, t_k (bounded check k = 4, 5). It is still decided: the
+   only (C) violations sit at the localized source L, and the (C) decision on Q − L answers YES (extension by zero).
+   Known NO instances outside (C): the 19-arrow example in both endpoint orders, and K₃ with F = 2a − 3b,
+   G = 2b − 3a. The 5-arrow example is YES ((1,0,0,2)). Open: solutions that must use the localized sources and
+   sinks S (after decide(Q − S) answers NO).
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic

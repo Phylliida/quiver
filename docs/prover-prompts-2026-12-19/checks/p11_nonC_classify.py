@@ -1,4 +1,4 @@
-"""Reproduce the 122 inherited pairs outside (C) and check their certificates.
+"""Reproduce the inherited pairs outside (C) and check their certificates.
 
 See P11-REGULAR.md, 'Where the multiplicity bound can fail'.  The labels of a
 sample are (ambient rank, qualifying input number, first label, second label).
@@ -20,12 +20,16 @@ from p11_support import perpendicular, small_root, two_sided
 from p11_transjective import _data, ma
 
 
-SAMPLES = ((843, 180, 4), (713, 120, 5), (718, 90, 6))
+SAMPLES = ((843, 180, 4), (713, 120, 5), (718, 90, 6), (415, 140, 7), (416, 110, 8))
 THREE_VERTEX_WITNESSES = {
     (5, 34, 4, 2): (4, 1, 8),
     (6, 44, 1, 5): (0, 3, 1, 1),
     (6, 61, 3, 0): (9, 0, 1, 6),
     (6, 67, 0, 2): (0, 9, 1, 2),
+    (7, 59, 4, 6): (7, 1, 0, 0, 11),
+    (7, 65, 1, 3): (5, 1, 0, 0, 4),
+    (8, 27, 4, 7): (1, 2, 0, 0, 0, 2),
+    (8, 70, 7, 5): (0, 20, 0, 0, 1, 9),
 }
 
 
@@ -114,7 +118,7 @@ def classify(key, euler, f, g, bad):
     if witness is None:
         witness = THREE_VERTEX_WITNESSES[key]
         edges = [(i, j) for i, row in enumerate(euler) for j, entry in enumerate(row)
-                 for _ in range(-entry)]
+                 if witness[i] and witness[j] for _ in range(-entry)]
         # Nullity one modulo the prime gives an integral maximal minor.
         assert dim_end(witness, edges, Random(795)) == 1
     assert _dot(witness, _mv(euler, witness)) == 1
@@ -130,7 +134,7 @@ def main():
             part[classify(key, euler, f, g, bad)] += 1
         print('rank', sample[2], 'pairs', sum(part.values()), dict(sorted(part.items())))
         counts.update(part)
-    assert counts == {'linear': 28, 'Euler': 32, 'support 1': 26, 'support 2': 32, 'support 3': 4}
+    assert counts == {'linear': 40, 'Euler': 55, 'support 1': 118, 'support 2': 112, 'support 3': 8}
     print('total', sum(counts.values()), dict(sorted(counts.items())), 'OK')
 
 
