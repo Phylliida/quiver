@@ -300,6 +300,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    line by line): a trace invariant tr(D⁻¹BA) restricts supports of modules with N ⊕ S_u rigid; an induced copy of
    the 7-vertex configuration forces equal heights on its two middle vertices; if the graph of such forced pairs on
    P is connected, TLP reduces to the constant-middle-height potential test (O(n⁷) to find the selections).
+   Instance check reproduced (`checks/p11_layer_connected.py`, output `p11_layer_connected_out.txt`): n = 8, same L, R
+   and P = (3,4,7) with complete forced graph; all 40,320 orders, 17,304 wiggle classes, 13 LP; the 6 mixed-height
+   LP classes each fail a length-21 word (every sign and wiggle retained; 12 failures among 78 class–word pairs,
+   exactly the high-first/low-second pairs), and the 7 constant-height classes are certified seed orders (explicit
+   acyclic root, principal-coefficient mutation, Gram order), hence TLP by `seedOrder_tlp`.
 21. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

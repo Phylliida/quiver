@@ -1,0 +1,4 @@
+rank 8 permutations 40320 classes 17304 LP 13
+words 6 length 21 class-word pairs 78
+{'failed words': 12, 'seed certified': 7, 'mixed rejected': 6}
+OK
