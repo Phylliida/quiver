@@ -718,7 +718,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    wedge up to 40 are (4,1,8), (12,2,17), (13,2,17), (15,4,31), (17,4,32), of which only (4,1,8) and (15,4,31) are
    exceptional (`checks/p11_nonC_group4_out.txt`); so real roots in the wedge need not be exceptional. This is
    evidence, not a decision procedure: completeness of the three certificates outside (C), and a bound on the
-   witness entries, are open. Remaining quantifiers: (c) the quantified choices (preprojective types, multiplicities,
+   witness entries, are open. Prover reports ranks 7 and 8 too (108 and 102 more pairs, all classified, witness
+   supports ≤ 3, e.g. (0,20,0,0,1,9) with values −24, −2); not yet reproduced by me (not in the script's samples).
+   *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
+   on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
+   evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
+   (U_j projective, j a sink). Otherwise restriction and pushout give a surjection
+   Ext¹(U_i, U_j) → Ext¹(X^p, U_j) ⊕ Ext¹(U_i, Y^q) (checked: lift the first-component correction through
+   Ext¹(X^p, J), using Ext¹(X, Y) = 0, then through Ext¹(U_i, J) by heredity), which is (C) at (i, j). So deleting
+   those sources and sinks leaves a full subquiver satisfying (C). Remaining quantifiers: (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in

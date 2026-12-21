@@ -1942,6 +1942,42 @@ Now the active region of the bypass is predecessor closed also in the original q
 
 For general endpoints the transjective search can leave a regular case. Wing removal reduces rank when an endpoint has larger quasi-length. The connected five-arrow and nineteen-arrow examples already have quasi-simple endpoints and violate (C) under every ambient section change. The former has an explicit witness and the latter is excluded by incompatible linear inequalities. Thus these examples exhibit a limitation of (C) with known decisions. The general remaining two-sign question concerns regular solutions on components failing (C) after the available tests and reductions. For such components the crossed-side criterion still quantifies over the side data. Its scope depends on a separator, while (C) depends on arrow counts. The further problems of longer compatible-map paths and of comparison paths through arbitrary mutation words also remain. [Transjective search](#simultaneous-strict-inequalities-on-transjective-modules) · [Wing removal](#removing-a-wing-of-a-nonsimple-regular-endpoint) · [Connected examples](#a-connected-obstruction-to-c-with-quasi-simple-endpoints) · [Crossed-side choices](#exterior-and-support-choices-in-the-two-sign-test)
 
+### Where the multiplicity bound can fail
+
+Return to the inherited rows on $\mathcal H={}^\perp X\cap Y^\perp$ of the [two-comparison proposition](#two-hom-comparisons-in-a-common-cluster), with $X,Y$ orthogonal in both directions. Write $U_i$ for the simples of $\mathcal H$. Sources and sinks refer to its own quiver, with isolated vertices counted as both.
+
+**Localization.** If the ordered pair $(i,j)$ violates (C), at least one of the following holds.
+
+* $F_i>0$ and the evaluation $X^{F_i}\to U_i$ is epic. Then $i$ is a source.
+* $G_j>0$ and the coevaluation $U_j\to Y^{G_j}$ is monic. Then $j$ is a sink.
+
+This includes violations at pairs with $m_{ij}=0$. In particular deleting the sources with positive $F$ and the sinks with positive $G$ leaves a full subquiver satisfying (C).
+
+**Proof.** Write $p=[F_i]_+$ and $q=[G_j]_+$. By the exceptional-pair dichotomy these are the dimensions of $\operatorname{Hom}(X,U_i)$ and $\operatorname{Hom}(U_j,Y)$. If $p>0$ and the evaluation is epic, then for every $D\in\mathcal H$ heredity gives a surjection from $\operatorname{Ext}^1(D,X^p)=0$ to $\operatorname{Ext}^1(D,U_i)$. Thus $U_i$ is injective. Dually a monic coevaluation with $q>0$ makes $U_j$ projective. The simple injectives are precisely at sources, and the simple projectives at sinks.
+
+In the remaining case the evaluation is monic and the coevaluation epic, including zero multiplicities. Pullback and pushout give a surjection
+
+$$\operatorname{Ext}^1(U_i,U_j)\longrightarrow
+\operatorname{Ext}^1(X^p,U_j)\oplus\operatorname{Ext}^1(U_i,Y^q).$$
+
+Indeed prescribe the second component by heredity. With $J=\ker(U_j\to Y^q)$ the correction of the first component lifts through $\operatorname{Ext}^1(X^p,J)$ by $\operatorname{Ext}^1(X,Y)=0$ and then through $\operatorname{Ext}^1(U_i,J)$ by heredity. The correction pushes to zero in the second component. The source has dimension $m_{ij}$ by extension closure. The target has dimension $p[-F_j]_+ + [-G_i]_+q$ by the same dichotomy. This proves (C) at the pair. $\square$
+
+**A polynomial exclusion by restriction.** For any two rows put $D=\{i:F_i<0\text{ or }G_i<0\}$. Restricting a feasible dimension vector to $D$ preserves the two strict inequalities, since the omitted coordinates contribute nonnegatively to both. Restricting the representation preserves rigidity by projection of the change-of-basis differential. Thus the restricted dimension is nonzero and has **strictly positive** Euler norm, equal to its endomorphism dimension.
+
+Generate the extreme rays of the pointed cone
+
+$$\mathcal P=\{x\ge0:F_D x\le0,\ G_D x\le0\}.$$
+
+A ray has support size at most three. On its positive support the active row equations have a one-dimensional common kernel, since otherwise perturbation in both directions preserves positivity and the inactive strict inequalities. Enumerate unit vectors, kernels of single row equations on pairs, and kernels of the two independent equations on triples by two-by-two minors. Keep only positive vectors on the specified support satisfying the two weak inequalities, scaled to primitive integral representatives. This gives $O(|D|^3)$ rays of polynomial bit length. If either row vanishes on every ray, reject. Otherwise the sum of all rays satisfies both strict inequalities, deciding real linear feasibility. Finally reject if every two listed rays $x,y$, allowing $x=y$, satisfy
+
+$$ x^T(E_D+E_D^T)y\le0. $$
+
+Indeed the Euler norm is then nonpositive on every nonnegative linear combination, hence throughout $\mathcal P$. This obstruction uses only the necessary norm bound for the restriction.
+
+**A nonempty wedge with negative Euler norm.** In the nineteen-arrow example interchange the endpoints, keeping the ambient quiver. Now $X=(0,3,1,0)$ and $Y=(0,1,0,1)$. Perpendicularity gives $w_2=6w_0$ and $w_1=3w_2$. In fact the perpendicular category is the nineteen-arrow category in coordinates $a=w_0,b=w_3$. The three maps $1\to2$ combine to an isomorphism $W_1\to W_2^3$ by $\operatorname{Hom}(Y,W)=0$ and equal dimensions. The two maps $0\to1$ then have six components to $W_2$. The condition $\operatorname{Hom}(W,X)=0$ says that these components span $W_2$, since such a morphism is specified by a functional on $W_2$ killing their images. Thus $W_0^6\to W_2$ is also an isomorphism. The maps $0\to3$ and $1\to3$ give nineteen free blocks from $W_0$ to $W_3$, and the two isomorphisms reconstruct the entire representation and its morphisms. The rows on $(a,18a,6a,b)$ become $F=(6,-3)$ and $G=(-3,1)$. The strict wedge is $2<b/a<3$. The Euler norm $a^2+b^2-19ab$ is negative throughout this wedge. The required arrow count is $21$. Reflecting the source transforms the rows to $(-6,111)$ and $(3,-56)$ and raises the required count on the reversed arrow to $834$. [Original endpoint order](#a-connected-obstruction-to-c-with-quasi-simple-endpoints)
+
+The [classification checker](checks/p11_nonC_classify.py) uses the generator in [the fixed-pair comparison](checks/p11_fixed_compare.py), at (seed, qualifying inputs, ambient rank) equal to $(843,180,4),(713,120,5),(718,90,6)$. For each ordered pair of compatible Hom-orthogonal regular labels it computes the two-sided hereditary presentation and retains every violation of (C). Among the resulting 122 instances, 28 fail linear feasibility, 32 more fail the Euler test, and the others admit exceptional witnesses on one, two and three vertices in 26, 32 and 4 cases respectively. The three-vertex witnesses have Euler norm one and a change-of-basis differential of full row rank at a specialization modulo $1000003$. Each surviving maximal minor certifies a nonzero polynomial over the rationals. The smaller supports use the [rank-two test](#testing-supports-of-size-at-most-two).
+
 ### Branches at an independent separator
 
 Consider the arrows
