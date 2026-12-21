@@ -294,7 +294,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    force in `checks/p11_layer_nodirect_check.py`): Q with L = (0,1,2,6), P = (3,4), R = (5), unit L → P → R,
    internal 0→2, 1→2, 2→6 and no L → R arrows; B = μ_P(Q) is wild, the order (4,0,1,2,6,5,3) is LP (transjective
    verdict None), and the word (5,0,5,4,5,0,1,4,1,2,4,2,0,5,0,4,5,0,6,1) has 1 or 2 reachable classes through step 19
-   and none at the final letter 1 (every sign and wiggle retained); `word_test` also rejects it.
+   and none at the final letter 1 (every sign and wiggle retained); `word_test` also rejects it. The cut-set table in
+   P11-LAYERS ("An obstruction with missing direct arrows") has the same number of reachable classes as my brute
+   force at every step. *Missing direct arrows in general* (P11-LAYERS, last two sections; read for structure, not
+   line by line): a trace invariant tr(D⁻¹BA) restricts supports of modules with N ⊕ S_u rigid; an induced copy of
+   the 7-vertex configuration forces equal heights on its two middle vertices; if the graph of such forced pairs on
+   P is connected, TLP reduces to the constant-middle-height potential test (O(n⁷) to find the selections).
 21. **[open]** Polynomial recognition of TLP for n ≥ 5 in general (remaining: wild inputs with unequal regular
    heights; non-wild classes beyond types A, D, Ã, D̃) (done: rank ≤ 4, types A, D, affine A, affine D
    pending a line-by-line review). Self-contained prompt for a parallel run: `P11-TLP-GENERAL.md`.

@@ -75,3 +75,50 @@ $$ b_{lr}-\sum_{v\in P} b_{vl} b_{rv}\ge 1.$$
 For efficiency, first check $b_{lr}\ge 1+b_{ul}b_{ru}$ for every pair of opposite neighbors of the candidate $u$, before summing over the entire proposed middle layer. This costs $O(n^2)$ per candidate. In a genuine presentation a triple $u,l,r$ as above has unique largest weight $b_{lr}>b_{ul}b_{ru}$. In particular both $l$ and $r$ would fail this preliminary check on that triple if proposed as middle labels. Thus if a presentation exists, every surviving candidate identifies its true layers. Take one survivor, verify the full sums once and check all recovered layers and directions. Conversely a successful test gives $Q$ by the displayed subtraction and reversal of the middle incidences.
 
 After recognition, integrate $d-g$ and check (1) and the internal edge bounds. The preceding arguments prove necessity and sufficiency. The input and the sums of products have the stated bit sizes. [Implementation](checks/p11_layers.py)
+
+## A trace restriction when direct arrows may be missing
+
+In this section allow arbitrary nonnegative multiplicities from $L$ to $R$ in $Q$, keeping both incidence families of $P$ complete. Fix $u\in P$. Let $N$ be a representation with $N\oplus S_u$ rigid. Use $l,r$ as above, let $i,a$ count the weighted dimensions at the incoming and outgoing neighbors of $u$, and put $t=\sum_{v\in P\setminus\{u\}}\dim N_v$.
+
+**Lemma.** If $l=r>0$ or $i=a>0$, then $t=0$. Moreover the support of $N$ contains no pair $v\in L,w\in R$ joined by a direct arrow.
+
+**Proof.** Contract $u$ as in [the common-sign lemma](P11-REGULAR.md#a-common-sign-for-compatible-summands). The composites form the blocks of an $a\times i$ matrix. In the second case take this whole matrix for $D$. In the first case select one incoming and one outgoing copy for each outer vertex and take the corresponding $r\times l$ submatrix for $D$. In either case all entries may be varied independently, so $D$ is invertible by the full-rank argument above.
+
+Suppose $t>0$. Choose a matrix $A$ from the domain of $D$ to the sum of the remaining middle spaces by taking one arrow per block. Choose a matrix $B$ from that sum to the codomain of $D$ in the same way. If a vertex occurs with several copies, use just the first copy in each of $A,B$, putting zero blocks elsewhere. Then $\operatorname{tr}(D^{-1}BA)$ is invariant under base changes at the vertices. On the open set where $D$ is invertible this is a nonconstant rational function. Indeed one can realize a single matrix unit as $BA$ and choose $D^{-1}$ with a nonzero entry at the transposed position. Scaling $A$ then varies the trace. Rigidity gives a dense open orbit in the affine space of arrow matrices, contradicting nonconstancy. Here one may extend the field to an algebraic closure, since surjectivity of the change-of-basis differential is preserved. The dense orbit follows by the dimension formula for the orbit, whose stabilizer is the open set of invertible endomorphisms. The same trace argument with a single supported direct arrow in place of $BA$ proves the last assertion. $\square$
+
+## An obstruction with missing direct arrows
+
+Take $L=(0,1,2,6)$, $P=(3,4)$, $R=(5)$. All arrows in $L\to P\to R$ have multiplicity one. The only other arrows of $Q$ are $0\to2,1\to2,2\to6$, also of multiplicity one. In $B=\mu_P(Q)$ every arrow from $L$ to $R$ has multiplicity two. The order $(4,0,1,2,6,5,3)$ is LP and fails TLP.
+
+Indeed the reference $P,L,R$ has the prescribed windings by cyclically rotating $L,R,P$, the seed order from $Q$. The proposed order has heights one except at vertex 3, of height zero. Its cuts are $30,31,32,36,54$, writing $ij$ for $i\to j$. They contain no successive pair. The table gives every reachable cut set after $t$ requests. A slash separates distinct sets. To check each row, apply matrix mutation at the listed next label, using plus when no outgoing arrow there is cut and minus when no incoming arrow there is cut. Take the union of the successors using the degree rule, including both signs whenever possible. [Degree rule](P11-TLP-GENERAL.md#31-the-cyclic-class-and-linear-properness-proved)
+
+```text
+ t  next    cut sets
+ 0    5     30 31 32 36 54
+ 1    0     04 14 24 35 64
+ 2    5     14 20 24 30 54 64
+ 3    4     04 14 15 24 25 35 64 65
+ 4    5     15 25 35 65
+ 5    0     14 24 34 64
+ 6    1     04 14 24 34 64 / 10 14 20 24 34 50 60 64
+ 7    4     01 04 21 24 31 34 54 64 / 20 21 24 31 34 50 54 60 64
+ 8    1     01 21 31 61 / 20 21 31 40 50 60 61
+ 9    2     04 24 34 / 10 20 24 34 60
+10    4     02 04 14 32 34 54 62 / 10 14 32 34 50 54 60 62
+11    2     02 32 62 / 10 32 40 50 60 62
+12    0     04 34 64 / 10 20 34 50 60 64
+13    5     14 24 34 54 64
+14    0     14 15 24 25 34 64 65
+15    4     04 05 14 24 34 / 10 14 20 24 34 60
+16    5     05 35 / 10 20 35 40 60
+17    0     01 04 31 / 31 50 60
+18    6     31 54 64
+19    1     14 31 54 56
+20    -     no lifts
+```
+
+At time 19 the consecutive cuts $3\to1\to4$ block the last request. Exchanging the names $3,4$ gives the other mixed assignment.
+
+**Consequence for larger layers.** Allow direct multiplicities zero in $Q$ and suppose $|P|\ge2$. If an induced subquiver of $Q$ on four left, two middle and one right vertex has the displayed form, the two middle heights must agree in every TLP order of $B$. Indeed (1) holds as before because the mutated cross layers are complete. If the selected heights differ, all the outer heights equal one. First request every middle vertex outside the selection, once each. On the selected labels the only possible changes are to the arrows from left to right. Each selected such arrow still has the two contributions from the retained middle labels, so it keeps its direction and degree. Thus every surviving lift restricts to the starting class of the table, up to the exchange of $3,4$. Request its twenty letters. Any full lift would restrict to a lift on the selected labels, a contradiction. This restriction uses only legality of each requested step, so it applies with arbitrary lookahead. The same conclusion holds on reversing the quiver and the order.
+
+In particular, join two middle vertices when such a selection exists, in either direction. If this graph is connected, TLP is equivalent to the potential test above with constant middle heights, by the acyclic seed argument. Checking all selections in the acyclic presentation takes $O(n^7)$ operations. For arbitrary connections each connected component still gives a forced equality class.

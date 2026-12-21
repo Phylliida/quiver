@@ -516,3 +516,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - dmin=1: 50 wild members, 2,592 classes, 307 LP all TLP, 0 non-LP TLP. Item 20 extended; committed.
 - TLPSURF3: tlpOnline_typeD (sufficiency), exists_heightsD_of_tlp, exists_refD, gauge_dflip reviewed (12 axiom checks clean). Committing; necessity next.
 - prover 7-vertex no-direct-arrow counterexample verified by brute force (LP, stall at step 20; word_test False). Recorded under item 20; committed.
+- P11-LAYERS missing-direct-arrow sections: table counts match my brute force; trace lemma + consequence read for structure only. Recorded; committed.
