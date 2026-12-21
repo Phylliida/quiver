@@ -244,7 +244,11 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    transjective in a representation-infinite component of ⊥X (rank d), only the first d + 1 slices from Y need to be
    tested (complete). For Y regular in a wild component, with L = lim ρ⁻ᵏ f(Ψ⁻ᵏ y) = P(ρ)/D′(ρ) (polynomial-time sign):
    L ≥ 0 ⇒ no stall witness; L < 0 ⇒ a witness exists if some reachable regular exceptional W has Hom(W, σ²W) = 0
-   (AR sequences through W are rigid). **Gap:** L < 0 with no such W is undecided, and L < 0 alone does NOT give a
+   (AR sequences through W are rigid). *Reaching the quasi-top* (P11-REGULAR, same name; proof read; Kerner,
+   Colloq. Math. 97 (2003) 207–220, §1 and Lemma 2.1): a regular exceptional Y of quasi-length ≥ 2 reaches its
+   quasi-top W through compatible epimorphisms, and Hom(W, σ²W) = 0 (norm of [2]W is 1 − χ(W, σ²W) = 1, and
+   Ext¹(W, σ²W) ≅ D Hom(σW, W) = 0), so L < 0 gives a witness for such Y. **Gap** (narrowed): quasi-simple Y all of
+   whose reachable regular exceptionals are quasi-simple with χ(·, σ²·) > 0. L < 0 alone does NOT give a
    witness (prover's example, checked in `checks/p11_Lneg_counterexample_check.py`): root l→x, l→y, x→r, y→r, l→r
    (unit), X = S_x, Y = S_y; in ⊥X = (l→y→r, l⇒r) f(Ψ⁻ᵏY) = 0, −1, −6, −35, −204, … (u_{k+2} = 6u_{k+1} − u_k) and
    χ_A(Y, σ²Y) = 2, yet B = μ_{x,y}Q has 5 TLP classes = 5 LP classes (exact), including both mixed ones. Also needed for an algorithm: a

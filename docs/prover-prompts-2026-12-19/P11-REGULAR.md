@@ -357,6 +357,16 @@ $$0\longrightarrow W\longrightarrow B\longrightarrow\sigma^{-1}W\longrightarrow0
 
 The forward extension group of its end terms vanishes by the stated Hom condition and duality. The reverse extension space has dimension one by duality and exceptionality, and the sequence spans it. Applying Hom in both directions now shows $\operatorname{Ext}^1(W,B)=\operatorname{Ext}^1(B,W)=\operatorname{Ext}^1(\sigma^{-1}W,B)=\operatorname{Ext}^1(B,\sigma^{-1}W)=0$. In the two connecting maps the respective identities map onto the extension class. Consequently $B$ is rigid. Any indecomposable summand of $B$ gives a pair of graph steps from $W$ to $\sigma^{-1}W$ by minimality of the almost split maps. The hypothesis is invariant under translation, so all $\sigma^{-k}W$ are reachable. Their $f$-values are eventually negative. $\square$
 
+### Reaching the quasi-top
+
+Suppose $L<0$ and a regular exceptional module $U$ of quasi-length at least two is reachable in the smaller graph. This includes $U=Y$. Then the negative target is reachable.
+
+Write $U=[l]W$ for the module of quasi-length $l$ with quasi-top $W$. In the regular component $\mathbb ZA_\infty$ there are epimorphisms $[i]W\to[i-1]W$ and monomorphisms $\sigma[i-1]W\to[i]W$ for $2\le i\le l$. Here $[1]W=W$. The two arrows at $i=2$ form the almost split sequence $0\to\sigma W\to[2]W\to W\to0$. These are the standard wing maps. [Kerner, *Endomorphism rings of regular modules over wild hereditary algebras*, §§1–2](https://www.impan.pl/shop/en/publication/transaction/download/product/87692)
+
+Set $A=[i]W$, $B=[i-1]W$ and assume $A$ exceptional. The epimorphism gives $\operatorname{Ext}^1(A,B)=0$. The injection $\sigma B\to A$ and the brick property of $A$ force $\operatorname{Hom}(A,\sigma B)=0$, since the image of the injection is proper. Thus $\operatorname{Ext}^1(B,A)=0$. The epimorphism now gives $\operatorname{Ext}^1(B,B)=0$ too. Induction shows that the whole chain down to $W$ consists of allowed steps. Moreover $\operatorname{Ext}^1(\sigma W,W)$ is a quotient of $\operatorname{Ext}^1([2]W,[2]W)=0$ by heredity, using the injection and epimorphism at $i=2$. This is the required vanishing $\operatorname{Hom}(W,\sigma^2W)=0$ by duality. Apply the sign test.
+
+In particular, if $L<0$ but the negative target is unreachable, **every** reachable regular exceptional $U$ is quasi-simple and satisfies $\chi_{\mathcal C}(U,\sigma^2U)>0$. Indeed a quasi-simple brick has $\operatorname{Hom}(U,\sigma^{-1}U)=0$ by Kerner's Lemma 2.1, giving $\operatorname{Ext}^1(U,\sigma^2U)=0$ by translation and duality. The Hom space to $\sigma^2U$ must then be nonzero by the sign test. Thus $L<0$ and $\chi_{\mathcal C}(y,\Psi^2y)\le0$ give a sufficient test using just the computed matrices.
+
 ### Why the regular converse needs a further condition
 
 Take the acyclic root with five unit arrows $l\to x$, $l\to y$, $x\to r$, $y\to r$, $l\to r$. Mutate $x,y$ and use the order $(x,l,r,y)$. The [layer theorem](P11-LAYERS.md) gives TLP and identifies $X=S_x,Y=S_y$ as compatible regular variables with $p_X=1,p_Y=0$. Thus the negative target is unreachable in the smaller graph.
