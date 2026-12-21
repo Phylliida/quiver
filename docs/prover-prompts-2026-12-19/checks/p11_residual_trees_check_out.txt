@@ -1,0 +1,3 @@
+(1) explicit constructions: 24 cases (p,q in {1,2}, r in {0,1,2}, both orientations) exceptional with both signs
+(2) both trees singletons: 9 (p,q) pairs in {1,2,3}^2, no solution with entries <= 6
+OK
