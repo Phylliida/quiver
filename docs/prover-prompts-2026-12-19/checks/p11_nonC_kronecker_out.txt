@@ -1,0 +1,2 @@
+19-Kronecker: F' (-3, 56) G' (6, -111) (C) need before 21 defect 2 | after 834 defect 815
+K_3, F=2a-3b, G=2b-3a: LP-feasible points [(1, 1), (2, 2), (3, 3)] | real roots with both signs, entries < 60: [] | (C) needs 12 has 3
