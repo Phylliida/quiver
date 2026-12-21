@@ -1,0 +1,2 @@
+k=1 n=10 prefixes=2 length=6 matrices=1 queries=2 OK
+k=2 n=18 prefixes=16 length=20 matrices=1 queries=64 OK

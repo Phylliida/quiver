@@ -217,7 +217,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    construction, the bit rule p′_k = p_k + s − s_g, the regular-to-regular exchange via a surviving neighbour (common
    early section, negative dual columns). Numerical (`checks/p11_regular_compare.py`, brute-force lookahead lifts on
    random words): n = 4, 5,328/5,328 (60 wild inputs, words of length ≤ 7) incl. 1,680/1,680 on the 28 verdict-None
-   orders; n = 5, 2,904/2,904 (25 inputs, length ≤ 6) incl. 720/720 on the 12 verdict-None orders. Occurrence
+   orders; n = 5, 2,904/2,904 (25 inputs, length ≤ 6) incl. 720/720 on the 12 verdict-None orders. *Quadratic
+   lower bound* (P11-REGULAR, "A quadratic lower bound for summaries of specified prefixes"; proof read): on 8k + 2
+   vertices (acyclic, unit arrows) 2^(k²) prefixes of length 2k + 4k² reach the same labelled matrix and are separated
+   by length-8 suffixes, so exact prefix summaries for the specified-word problem need Ω(n²) bits, matching the
+   (n+2)² upper bound below; not a bound for deciding TLP (linear on acyclic inputs). Instance check
+   (`checks/p11_prefix.py`, run under python -I, output `p11_prefix_out.txt`): k = 1 (n = 10, 2 prefixes, 2
+   queries) and k = 2 (n = 18, 16 prefixes, 64 queries) OK; at k = 2 one representative per legal sign suffices
+   because the successor class does not depend on it (Lean `mutPlus_lwEquiv`/`mutMinus_lwEquiv`), and the
+   constraint-based representative exists whenever a legal one does. Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
    the rerun with the eliminating `word_test` reproduces both counts (`p11_regular_n4_elim.txt`,

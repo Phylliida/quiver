@@ -522,3 +522,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - TLPSURF3: necessity infrastructure DNec1–4 builds (no sorry); case analysis next. Committing as backup.
 - TLPSURF3 DONE: tlp_typeD_iff reviewed (hyps 3 ≤ n, IsDTri; test p_i−p_j ≤ mD = min{s : x ≤ Tˢy}, degrees mD + Δp on arrows; matches item 14); 15 axiom checks clean. Committed. No agents running. Remaining from Danielle's '1 and 2': affine A (M3).
 - launching TLPSURF4 (affine A) + TLP4 (two-index all ranks, polynomial rank-4 test) — both inside Danielle's '1 and 2' scope.
+- prover: Ω(n²)-bit lower bound for exact prefix summaries (8k+2 vertices, 2^(k²) histories distinguished by suffix success) — matches (n+2)² upper bound; writing proof. Note: acyclic input, so not a lower bound for deciding TLP itself (linear there). Waiting.
+- quadratic lower bound read; p11_prefix.py rerun OK (k=1, k=2); reps shortcut at k=2 justified by mutPlus_lwEquiv + constraint completeness. Recorded item 19; committed.

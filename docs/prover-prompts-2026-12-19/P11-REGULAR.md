@@ -43,6 +43,45 @@ The stored graph takes at most $(n+2)^2$ bits. Given the cluster data, one elimi
 
 The function `word_test(B, order, word)` uses this elimination for the binary inputs above. On other orders in the prescribed cyclic class it uses the difference-table update. For orders outside that class it checks each sign by adding the required out-neighbor versus in-neighbor precedences, taking a linear extension when possible, and keeping all successor wiggle classes. Components admit independent lifts since moves in different components commute. [Implementation](checks/p11_regular.py) · [Comparison with direct lifts](checks/p11_regular_compare.py)
 
+## A quadratic lower bound for summaries of specified prefixes
+
+Consider an exact summary of a mutation prefix that, given a suffix, determines whether the concatenated word has any proper lift from a fixed initial class ending LP. Allow the query procedure to know the initial instance, current labelled matrix and length of the prefix for free. The next example requires $\Omega(n^2)$ bits of additional information in the worst case. This concerns the specified-word problem. The initial matrices below are acyclic, so the all-words TLP question on them has the linear-time recognition test.
+
+**Theorem.** For each $k\ge1$ one instance on $8k+2$ labels has $2^{k^2}$ prefixes of the same length reaching the same labelled matrix, pairwise distinguishable by suffixes of length eight. Each prefix has a lift ending LP. Every arrow of the starting matrix has weight one.
+
+**Construction.** For $1\le i,j\le k$ use the chains
+
+$$a_i\to b_i\to c_i\to d_i,\qquad e_j\to f_j\to g_j\to h_j.$$
+
+Include every $d_i\to e_j$ and all $a_i\to H$ and $Z\to h_j$. Start in the order $H$, then all left chains, then all right chains, then $Z$, with each chain in its displayed order. Exactly $a_i\to H$ and $Z\to h_j$ are cut. Throughout use the [degree and sign rules](P11-TLP-GENERAL.md#31-the-cyclic-class-and-linear-properness-proved), which apply because the initial matrix is acyclic and its support cycles lie in the uncut bipartite graph.
+
+Request all $c_i$ and all $f_j$ once. They are pairwise nonadjacent with all incident degrees zero, so their sign bits $x_i,y_j$ can be chosen independently. Denote the new matrix by $M$. In place of the two middle incidences of the two chains we now have the following triangles, with degrees in parentheses.
+
+$$b_i\xrightarrow{(0)}d_i\xrightarrow{(x_i)}c_i\xrightarrow{(1-x_i)} b_i,
+\qquad e_j\xrightarrow{(0)}g_j\xrightarrow{(y_j)} f_j\xrightarrow{(1-y_j)}e_j.$$
+
+The other incidences and degrees persist. Every one of these $2^{2k}$ distinct classes is LP since the cut edges have disjoint tails and heads as sets.
+
+**Imposing one comparison.** At $M$ request $d_i,e_j,e_j,d_i$. The two initial requests can be made exactly when $x_i\le y_j$. In fact the first bit $s$ must be at least $x_i$, and either such bit is legal since $b_i\to d_i$ has degree zero. At $e_j$ the arrow $e_j\to d_i$ now has degree $s$ and the incoming arrow $f_j\to e_j$ has degree $1-y_j$. All other incidences at $e_j$ have degree zero, including the new $b_i\to e_j$. Thus the second request requires $s=0$ or $y_j=1$. Whenever the two steps are possible they can be retraced with opposite signs.
+
+Every lift that finishes the block returns to the same class it started from. Compare with a retracing lift. Their degree difference at the return to $M$ is $\Delta p$, with $p$ zero off $d_i,e_j$, since only a requested coordinate can change in the relative height update. The three degrees on $b_i\to d_i\to e_j\to g_j$ were zero, so
+
+$$0=p_{b_i}\le p_{d_i}\le p_{e_j}\le p_{g_j}=0.$$
+
+The same argument applies to the padding word $d_i,d_i,d_i,d_i$, which always has a retracing lift.
+
+For a subset $S\subseteq [k]\times[k]$, take the setup followed by the $k^2$ blocks in lexicographic order, using the comparison block on $S$ and padding elsewhere. The length is $2k+4k^2$. The reachable classes at $M$ are exactly the assignments satisfying $x_i\le y_j$ for all $(i,j)\in S$. They include the all-zero assignment.
+
+**Reading a comparison.** To query $(i,j)$, append
+
+$$a_i,b_i,b_i,a_i,\quad g_j,h_j,h_j,g_j.$$
+
+The first request is forced minus by $a_i\to H$. It gives $b_i\to a_i$ degree one, so the second request needs $c_i\to b_i$ forward, i.e. $x_i=1$. This suffices since every other incoming degree there is zero. The first four requests only affect the left part, leaving the incidences and degrees at $g_j,h_j$ fixed. At $g_j$ a minus step would give $h_j\to g_j$ degree one while $Z\to h_j$ stays cut. The request at $h_j$ therefore requires a preceding plus, possible exactly when $y_j=0$. That plus makes the only outgoing arrow at $h_j$ forward. Both halves can be retraced whenever these tests pass, giving an LP endpoint.
+
+Consequently the suffix succeeds precisely when $(i,j)\notin S$. For a missing pair take just $x_i=1$ among the left bits and just $y_j=0$ among the right bits. Two different subsets have a distinguishing query. Their summaries must be distinct, giving the $k^2$-bit lower bound. Isolated labels may be added to reach intermediate orders. $\square$
+
+[Exact check at $k=1,2$](checks/p11_prefix.py)
+
 ## Keeping one regular variable fixed
 
 Fix distinct regular variables $X,Y$ in a cluster. Consider the comparison $p_X\le p_Y$ by itself, with the initial heights at the other labels free. We first ask when some word avoiding $X$ admits no proper lift from **any** initial class with $p_X>p_Y$. At the final cluster of this question the only requirement is that the last requested move was legal. Call such a word a **stall witness**. The distinction from an LP endpoint matters when the last matrix has a blocked direction which the word has yet to request.
