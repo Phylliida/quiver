@@ -662,7 +662,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    I ∩ J = ∅ (I = F⁺, J = G⁺), existence of an exceptional K with F(K), G(K) < 0 is decidable in polynomial bit
    time, with arbitrary neutral vertices, all orientations and either or both opposite-sign overlaps (I ∩ B, A ∩ J).
    (C)-rows are realized by contracting two nonadjacent inserted simples (checked: (C) gives arrows I → A and B → J,
-   so x, y can be inserted in a topological order; this uses I ∩ J = ∅). Moves: initial tests (A ∩ B; both overlap
+   so x can be inserted after I and before A, and y after B and before J, independently; this needs only A ∩ B = ∅,
+   which the initial test handles, and works with common positives too: B → h → A for h ∈ I ∩ J. Correction of the
+   first version of this entry, which said the realization uses I ∩ J = ∅; that hypothesis is used elsewhere, in
+   the structure theorem on Q − J and in the invariant "no common positives"). Moves: initial tests (A ∩ B; both overlap
    directions ⇒ the recorded rank test for simple endpoints; deletion tests on Q − J and Q − I); disjoint rows ⇒
    all-or-none activity of I and J (structure theorem + boundary lemma); exactly one side active ⇒ reject (checked:
    the G-negative summand of K|Q−I lies in W, which has no edges to I, so it splits off); both active ⇒ accept by a
@@ -680,7 +683,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    cover its terminal subroutines. Example with both overlap directions: a → u → b, a → v → b, F = a − u, G = b − v
    (rows a − b, b − a after both bypasses; NO, brute force ≤ 8, `checks/p11_two_direction_overlap_out.txt`).
    So choice point (a) is closed for rows with I ∩ J = ∅. Open: common positives I ∩ J ≠ ∅ (the prover's splitting
-   h_in → h_out preserves (C) and lifts solutions; the converse is not yet proved).
+   h_in → h_out preserves (C) and lifts solutions, converse not proved; a direct route via reflection at the sink u,
+   which makes I′ = {u}, is announced). Scope (prover): wing removal, the transjective tests and separator transport
+   do not in general produce rows satisfying (C); instances violating (C), such as the recorded 19-Kronecker NO
+   instance, are outside this theorem.
    **Open:** (a) only for rows with common positives (see above); (c) the quantified choices (preprojective types, multiplicities,
    regular N′ ∈ ⊥Z) in the general crossed criterion. Earlier formulation of the open crossed case: on an
    independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
