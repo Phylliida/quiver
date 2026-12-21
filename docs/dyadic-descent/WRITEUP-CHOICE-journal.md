@@ -526,3 +526,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - quadratic lower bound read; p11_prefix.py rerun OK (k=1, k=2); reps shortcut at k=2 justified by mutPlus_lwEquiv + constraint completeness. Recorded item 19; committed.
 - TLP4 M4 reviewed: tlpRank4Fast_iff (skew, MA, n≤4), cost bound O(n⁴ log size) unconditional for skew B; 24 axiom checks clean. Committed. Prover: DAG-reachability generalization of the lower bound + wild realization (3m+7, regular bits) — waiting for proof.
 - TLP4 final: M4 done (already committed dec9b13e); M1 not started (plan in TLP4.md). Will launch TLP5 for M1 after TLP4's stop notification (cap 2: TLPSURF4 running).
+- TLP4 stopped; launching TLP5 (M1 two-index words in all ranks). Running: TLPSURF4 + TLP5 (2/2).
