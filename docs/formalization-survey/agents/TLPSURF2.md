@@ -124,5 +124,82 @@ M2: DFace → flips (three types) with flip = mutation → gauges → sufficienc
   flips to an a-arc), exists_face_pos, fan_arrow, fanD_topological, **exists_refD**) builds.
 - TypeDSuff (124 l: exists_heightsD_of_tlp, **tlpOnline_typeD**, track_runD, nec_word, test_of_adj)
   builds; CheckAxioms updated (all [propext, Classical.choice, Quot.sound]).
+- DNec1 (229 l: nbr_bd, quad_of_per, quad_excl, arrow_S1/S2/S3 = arrows between a peripheral label
+  on a face side (lift 2n) and the labels on the other sides) builds.
+- DNec2 (143 l: cnt_vals, **left_mono**, **right_mono**: universal monotonicity along nested arcs
+  with a common end, from degrees in {0,1}) builds.
+- DNec3 (299 l: Cont, cont_of_edge, clear_t, spoke_at, fold_spokes, **exists_fold_at**: fold at a
+  chosen t never flipping kept labels (kept peripheral labels do not contain t, kept radii at t)) builds.
+- DNec4 (346 l: wL, wR, InsideW, noin_of_folded, per_facts, insideW_of_lift, insideW_trans, GoodL,
+  GoodR, **left_fan**, **right_fan**) builds.
+- NEXT: DNec5 case analysis (plan below), DNec6 two spokes, TypeD.lean assembly.
+  Case plan (pairs x,y; numbered; P(·) = p' + cnt on lifts):
+  (P1) common start (u,v)⊂(u,v'): fold at v' (mod n), right_fan keeping x ⇒ inner apex of y is v ⇒
+       arrow x→y (arrow_S2 at l=y) ⇒ test_of_adj (both directions).
+  (P2) common end (u,v)⊃(u',v): fold at u, left_fan keeping y ⇒ inner apex of x is u' ⇒ arrow x→y
+       (arrow_S2 at l=x) ⇒ test_of_adj.
+  (P3) strictly nested x⊃y: (i) fold at u, left_fan keeping y: z=(u,v') with face (u,u',v'), arrow
+       z→y (arrow_S2 at z) + left_mono z⊂x ⇒ p y - p x ≤ 1; (ii) fold at v, right_fan keeping y:
+       z'=(u',v), face (u',v',v), arrow y→z' (arrow_S1 at y) + right_mono x⊃z' ⇒ p x - p y ≤ 1.
+  (P4) disjoint x=(u,v) before y=(u',v') (v ≤ u', v' ≤ u+n): fold at u, left_fan keeping y ⇒ face
+       (u,u',v') with z=(u,u'), arrow y→z (arrow_S3 at y), left_mono x⊆z ⇒ P(x) ≤ P(y); the other
+       direction is the same lemma for (y, x+n) (fold at u').
+  (R1) folded pair: base face (A,b,A+n) from flipData_S1, n ≥ 3 ⇒ a label on a base side, nbr_S1 ⇒
+       both radii adjacent to it in the same direction ⇒ |Δ| ≤ 1 (no word).
+  (R2) radius r at u vs peripheral y: fold at u keeping r,y; y starts at u: right_fan keeping y ⇒
+       base apex v ⇒ arrow y→r (nbr_S1) ⇒ test_of_adj; y ends at u: left_fan ⇒ arrow r→y; y strictly
+       inside: nested (i)/(ii) with mono through the base face (left/right_mono + nbr_S1).
+  (R3) two spokes r_u, r_w (u<w): flip other spokes until exactly two (keep r_u, r_w); sector bases
+       z=(u,w), z'=(w,u+n) (n ≥ 3 ⇒ one is a label); arrows z→r_u, r_w→z, r_u→z', z'→r_w
+       (arrow_S1 with d = none); bounds from {0,1} degrees plus no cut-cut 2-path at the linearly
+       proper endpoint (linProper_iff_not_cut_cut; extend nec_word to return LinProper).
+- Next (DNec4): window fans in the fold at t keeping one peripheral arc g. Window coordinates
+  `wL t x = if t ≤ x.a then x.a + n else x.a + 2n`, `wR` likewise (window [t+n, t+2n]);
+  `InsideW t x g := wL g ≤ wL x ∧ wR x ≤ wR g ∧ coords differ`. Left fan: good = starts at t ∨ = g ∨
+  radius ∨ InsideW x g; flip the longest bad k (quad_of_per: config ac impossible (containing label
+  starts like k, is bad and longer, or makes k inside g); config bd: containing label l starts at t
+  or is a radius ⇒ flip (flipData_fin_bd) starts at t). Right fan: mirror (good = wR = t+2n; config
+  bd impossible; config ac ⇒ flip ends at t). Conclusion: ∀ kept-good i, i ∉ ks; final ∀ i good.
+  Then DNec5: the case analysis using inner apexes of final configurations + arrow_S1/2/3 +
+  left/right_mono + test_of_adj; then TypeD.lean with `tlp_typeD_iff`.
 - Next: necessity (`TestD` from TLP): needs a D-insertion lemma (words avoiding e, f reaching a
   triangulation where e, f are adjacent or chained through z); see "Necessity plan" below.
+
+### Necessity plan (TLPSURF3, written before starting it)
+Goal `test_of_tlpD : TLP (polyD n T) o → HasCut (mDg + δp) → TestD n T p` (needs `3 ≤ n` at least:
+for n = 2 the quiver has no arrows and heights are arbitrary; headline `tlp_typeD_iff` will be stated
+as `TLP ↔ ∃ p, HasCut ∧ TestD` like type A, with `4 ≤ n` as in [P10]).
+Tools already proved: `nec_word` (word avoiding e, f ⇒ heights p' = p at e, f, degrees in {0,1}),
+`test_of_adj` (an arrow between e, f gives both bounds), `nbr_ac`/`nbr_S1` (arrows at a label from its
+quad), `exists_quad_per` (quad of a peripheral label; in folded form config bd at a vertex t is
+impossible for arcs starting at t since the containing edge would contain t), `exists_fan_at`.
+Key facts for chains: for an arrow i → j with `LCh (T i) s (T j) t` the degree is
+`P(j,t) - P(i,s) ∈ {0,1}` (`P = p' + cnt`), so P is monotone along chains of arrows going up in the
+lifted order. Linear properness also forbids 2-paths with both degrees 1
+(`linProper_iff_not_cut_cut`), needed for two spokes (paper: sector bases).
+Planned lemmas:
+1. `fan_mono`: T' folded at t, labels i, j with `(T' i).a = (T' j).a = t`, `(T' i).b < (T' j).b`
+   ⇒ `p' i ≤ p' j` (induction on `(T' j).b`: quad of j is `(t, w, x, y)` (config ac); w = b_i gives
+   the arrow i → j by `nbr_ac`; w > b_i gives a label (t, w) in between; w < b_i crosses).
+2. Relative fan reachability `exists_rfan`: folded at t, K = labels kept; flip the longest label that
+   is not in K, does not start at t and is not inside a K-arc (window [t, t+n]); its flip starts at t.
+3. Folding at t keeping K (paper: keep spoke at t, remove other spokes; or create the spoke at t by a
+   sector-base flip after inserting two sides) — the hardest remaining piece.
+4. Case analysis: disjoint/common end/nested peripheral pairs via fold at the start of e and chains
+   e → fan → (t, g) → f; radius vs peripheral via fold at the radius point; two spokes via the 4-cycle
+   / 2-path argument; folded pair via a common neighbour.
+Refined necessity plan (TLPSURF3): P(X) := p' + cnt on lifts; test ⟺ P(X_e) ≤ P(Y) for Y the minimal
+lift of f above X_e. Universal (no word) facts: an arrow i→j with LCh(i,j) gives P(i) ≤ P(j) ≤ P(i)+1;
+**left-mono**: labels (P,x) ⊂ (P,y) (common start, any T) have P((P,x)) ≤ P((P,y)) (induction via the
+inner face (P,w,y) of the longer one; nbr_ac at l = (P,w) whose outer face is (P,w,y));
+**right-mono**: (x,Q) ⊃ (y,Q) gives P((x,Q)) ≤ P((y,Q)) (needs nbr_bd = nbr_ac for k at (b,d),
+derivable by flipping). Words: (R1) `fold_at t` keeping labels not containing t (clear t by flipping
+the SHORTEST label containing t: its inner apex is t so the flip ends/starts at t; then S1-flip of the
+tag at a ≠ t gives a spoke at t; then flip other spokes); (R2) left fan at t in the folded window with
+one kept arc K (bad = not K, not starting at t, not inside K; flip the longest bad); (R3) right fan
+(mirror). Cases: common start (u,v)⊂(u,v'): fold at v', right fan K={e} ⇒ face (u,v,v') ⇒ arrow;
+common end (u,v)⊃(u',v): fold at u, left fan K={f} ⇒ arrow; disjoint v ≤ u' (window of u): fold at u,
+left fan K={f} ⇒ f → (u,u') (31) + left-mono; other direction = same lemma for (f, e+n); nested
+(u,v)⊃(u',v'): (i) fold u, left fan K={f}: (u,v')→f + left-mono; (ii) fold v, right fan K={f}:
+f→(u',v) + right-mono; radius at u vs arcs: fold at u, radius = base, nbr_S1 + fans; folded pair:
+common neighbour on the base face (n ≥ 3); two spokes: make them consecutive with ≥ 3 spokes (arrow).

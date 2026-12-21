@@ -519,3 +519,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - P11-LAYERS missing-direct-arrow sections: table counts match my brute force; trace lemma + consequence read for structure only. Recorded; committed.
 - prover n=8 check p11_layer_connected.py (P=(3,4,7), complete forced graph; 13 LP classes: 6 mixed fail via words, 7 pass via seed certificates). Running it myself (bg).
 - n=8 connected check reproduced (needed runpy wrapper: -I drops the script dir). Recorded; committed.
+- TLPSURF3: necessity infrastructure DNec1–4 builds (no sorry); case analysis next. Committing as backup.
