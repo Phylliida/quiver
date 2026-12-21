@@ -1,0 +1,4 @@
+m 2 (m,1,m,0) exceptional; exceptionals with 0 < v, w < m (entries <= 5 ): []
+m 3 (m,1,m,0) exceptional; exceptionals with 0 < v, w < m (entries <= 7 ): []
+m 4 (m,1,m,0) exceptional; exceptionals with 0 < v, w < m (entries <= 9 ): []
+OK

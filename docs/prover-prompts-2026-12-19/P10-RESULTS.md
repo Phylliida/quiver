@@ -489,9 +489,26 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    solution (unique two-sign exceptional of total ≤ 8), with D ∪ S restriction S_c² ⊕ S_d; ambient regularity of
    S_x, S_y: Coxeter polynomial z⁷ − 3z⁶ − 3z⁵ − 5z⁴ − 5z³ − 3z² − 3z + 1 and the minima table reproduced exactly,
    nonnegative to 30 steps (`checks/p11_separator2_inline_out.txt`).
-   **Open:** F and G overlapping across separators of size ≥ 2 with only regular solutions (not caught by the
-   transjective, bridge, several-crossing, cut-vertex or wing tests): one needs rigid, possibly decomposable side
-   modules with equal boundary dimension vector and the surjectivity condition on End W; neutral vertices.
+   *Large boundary dimensions and cone-blind gluing* (prover examples, checked): on the independent separator {v, w}
+   of v → a → w, v → d → w (m arrows each), exceptionals with v, w > 0 have max(v, w) ≥ m (proof checked by hand;
+   `checks/p11_bigboundary_check.py`, m = 2, 3, 4), so boundary vectors cannot be enumerated (but have polynomial bit
+   length); and gluing is not determined by boundary cones: K_n = (1, n, n, n, 0) on the five-vertex quiver of
+   `checks/p11_gluecone_check.py` has rigid sides for n = 3, 4 but q = 1 only at n = 4 (−2 at n = 3).
+   *Collapsing a prescribed boundary category* (P11-REGULAR, same title; proof read, every step checked by hand;
+   statement: for rigid ⊕W_j on S with wide closure D of rank h (simples Z_i, z_si = dim (Z_i)_s), representations
+   with restriction in D ≅ representations of the quiver with S replaced by u_1..u_h, Ext¹_D(Z_i, Z_j) arrows
+   u_i → u_j, Σ_s m_bs z_si arrows b → u_i (and dually), rows f'_{u_i} = Σ_s f_s z_si; Hom, Ext¹ and rows preserved;
+   boundary ⊕W_j^{t_j} ⇔ new dimensions Σ t_j w_j; rank changes by h − |S|): evaluation at s is exact hence
+   P ⊗_Λ − with P projective, multiplicities z_si; extension closure from exactness of restriction; rigid
+   restrictions are rigid, rigid ⇒ dense orbit ⇒ boundary fixed by its dimension vector. **Cycle lemma:** the
+   support of a rigid module induces an acyclic subquiver (deform a supported simple cycle by A_i + t e_{i+1}λ_i,
+   λ_i(e_i) = 1; the trace of the composite has t^r-coefficient 1, a nonconstant invariant, contradicting the dense
+   orbit). **Consequence:** for one exceptional boundary type W with acyclic collapse, the cut-vertex test at u_1
+   decides two-sign solutions with restriction W^t (t = 1 possible) in polynomial time; for Dynkin S all O(|S|²)
+   types can be tried; for h = 2 the internal multiplicity is |χ(W_1, W_2) − χ(W_2, W_1)|.
+   **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
+   G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
+   general; non-Dynkin S (infinitely many boundary types); neutral vertices.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

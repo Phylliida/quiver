@@ -1236,6 +1236,38 @@ To realize the rows in the two-sign problem, subdivide $a\to b$ and $d\to e$ by 
 
 In all cases $v_6$ dominates $v_0,\ldots,v_5$ coordinatewise, as is also seen by multiplying the six powers. The recurrence preserves nonnegativity and that dominance, proving regularity of both simples. Contraction gives the indicated quiver and rows. [Contraction](#a-rank-test-for-simple-endpoints)
 
+### Collapsing a prescribed boundary category
+
+Let $A,S,D$ partition the vertices of the acyclic presentation of $\mathcal H$, with no arrows between $A$ and $D$. Work over an algebraically closed field $\mathbf k$. Write $m_{ij}$ for the arrow multiplicities. Assume $G|_A=F|_D=0$ when applying the cut-vertex criterion below.
+
+**Theorem.** Prescribe pairwise nonisomorphic indecomposables $W_1,\ldots,W_h$ on the full subquiver on $S$ with $\bigoplus_j W_j$ rigid. Let $\mathcal D$ be their wide closure, the smallest full subcategory closed under kernels, cokernels and extensions containing them. Write $Z_1,\ldots,Z_h$ for its simple objects in exceptional order, and $z_{si}=\dim(Z_i)_s$. The full subcategory of representations whose restriction to $S$ belongs to $\mathcal D$ is exactly equivalent to the finite-dimensional representations of the following quiver.
+
+* Keep the vertices and arrows outside $S$. Replace $S$ by $u_1,\ldots,u_h$ with $\dim\operatorname{Ext}^1_{\mathcal D}(Z_i,Z_j)$ arrows $u_i\to u_j$.
+* At each outside vertex $b$ use $\sum_{s\in S}m_{bs}z_{si}$ arrows $b\to u_i$ and $\sum_{s\in S}z_{si}m_{sb}$ arrows $u_i\to b$.
+* For either row $f=F,G$ use the old outside coefficients and set $f'_{u_i}=\sum_{s\in S} f_s z_{si}$.
+
+The equivalence preserves Hom, first extensions and the values of both rows. For the prescribed boundary types, write $w_j=[W_j]$ in the $Z_i$ basis. An exceptional representation of the new quiver corresponds to one with restriction $\bigoplus_j W_j^{t_j}$ precisely when its new vertex dimensions are $\sum_j t_j w_j$. To use all types impose $t_j\in\mathbb Z_{>0}$. Every exceptional representation of the original quiver with these boundary types occurs this way. The change in rank is $-|S|+h$.
+
+**Proof.** By acyclicity of the endomorphism quiver, order the summands of the prescribed rigid sum into an exceptional sequence. Its wide closure is hereditary of rank $h$, equivalent to the module category of the acyclic quiver given by the simple extension spaces. The classes $w_j$ form a lattice basis since their Euler matrix is upper unitriangular. This also proves $h\le |S|$. For $h=|S|$ completeness gives the entire category on $S$. [Hubery–Krause, hereditary subcategories and completeness](../papers/hubery-krause-1310.1907/main.tex#L1397)
+
+Denote a module in the new boundary coordinates by $N$ and its image in $\mathcal D$ by $\bar N$. Evaluation $N\mapsto\bar N_s$ is exact. For the boundary path algebra $\Lambda$ this functor is naturally $P\otimes_\Lambda N$ for a finite right projective $P$. Indeed take $P$ to be the value of the functor on the left regular module, with right action from right multiplications. The natural tensor formula on free modules extends by cokernels of free presentations. Exactness makes $P$ flat, hence projective over the finite-dimensional algebra. Evaluating on each simple determines the multiplicity of the corresponding right projective as $z_{si}$. Choosing a decomposition once gives natural identifications
+
+$$\bar N_s\simeq\bigoplus_{i=1}^h N_{u_i}^{\,z_{si}}.$$
+
+Consequently the unrestricted linear map on each arrow incident to the boundary is precisely a list of independent blocks with the multiplicities displayed above. Naturality identifies the conditions on morphisms block by block. Conversely identify the restriction of an original module with some $\bar N$ and read off the blocks. This gives an exact equivalence. The original full subcategory is extension closed because restriction is exact and $\mathcal D$ is extension closed. Thus extensions computed there agree with the ambient ones. The same dimension identities give the row formulas.
+
+Restriction of a rigid module to an induced subquiver is rigid by the change-of-basis differential. Hence the module on the new boundary vertices is rigid. The given sum with multiplicities $t_j$ is also rigid. Two rigid representations of a fixed dimension vector on a quiver are isomorphic because their orbits are open in the same irreducible affine space. This proves the condition on the boundary dimensions. $\square$
+
+**Acyclicity and support.** Test the displayed quiver for acyclicity before using hereditary algorithms for finite acyclic quivers. Equivalently, in the directed graph on $u_1,\ldots,u_h$ start with its internal arrows and add an edge $u_i\to u_j$, allowing $i=j$, for every directed return through one or more outside vertices. Such a return is an original directed path from a vertex of $\operatorname{supp} Z_i$ to one of $\operatorname{supp} Z_j$ with nonempty interior lying wholly outside $S$. The test succeeds exactly when this graph is acyclic. This follows by compressing and expanding the outside portions of directed closed walks, since the outside subquiver is acyclic.
+
+Even when the test fails, the support of every rigid module of the new quiver induces an acyclic subquiver. Suppose a simple directed cycle of length $r$ is supported. At each of its vertices choose a vector $e_i$ and a functional $\lambda_i$ with $\lambda_i(e_i)=1$. Replace every map $A_i$ around the cycle simultaneously by
+
+$$A_i(t)=A_i+t e_{i+1}\lambda_i,$$
+
+using indices modulo $r$. The coefficient of $t^r$ in the trace of the composite is $\operatorname{tr}(e_1\lambda_1)=1$, independently of all original maps. The trace is invariant under changes of bases, so this nonconstant polynomial on the representation space forbids a dense orbit. Rigidity gives an open dense orbit by the same differential argument, a contradiction. This works also for a loop.
+
+**One boundary type.** For $h=1$ we have $Z_1=W_1$. Assume the collapsed quiver is acyclic. To decide whether a two-sign exceptional solution exists with restriction $W_1^t$ for some $t>0$, apply the two one-sign tests at $u_1$ on the two collapsed sides. The cut-vertex proof applies to the transformed rows because the collapsed sides are full exact extension-closed subcategories and the representing functors restrict to them. On success one may choose $t=1$. The time is polynomial in the input and the bit length of the supplied dimension vector. For Dynkin $S$ one may test all exceptional boundary types this way when their collapses are acyclic, since there are $O(|S|^2)$ positive roots. For $h=2$ the internal multiplicity is $|\chi(W_1,W_2)-\chi(W_2,W_1)|$ by invariance of the absolute skew entry in rank two. In particular mutually Hom-orthogonal rigid summands give two independent vertices.
+
 ### Simultaneous strict inequalities on transjective modules
 
 **Theorem.** On any connected full subquiver of the hereditary presentation of $\mathcal H$, one can find a transjective exceptional module satisfying $F<0$ and $G<0$, or decide that none exists, in polynomial bit time. In finite type the test decides feasibility outright. In infinite type, if any preprojective has $G<0$ or any preinjective has $F<0$, the test also decides feasibility among all exceptional modules. The rows may overlap and the theorem requires no bound on the number or multiplicities of crossing arrows.
