@@ -1,0 +1,1 @@
+150 random instances satisfying the hypotheses (n = 4..7, entries <= 4 for n <= 5, <= 3 otherwise): no solution; OK

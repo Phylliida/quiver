@@ -1,0 +1,1 @@
+mixed-orientation example i->u->j<-v<-i, F=k_i-k_u, G=k_j-k_v: solutions with entries <= 8: none
