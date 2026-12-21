@@ -32,15 +32,19 @@ necessity by words reaching folds and fans (`test_of_tlpD`); **`tlp_typeD_iff`**
 **`tlpOnline_typeD`**, `tlp_iff_tlpOnline_typeD`.
 
 **M3 affine type A (`AnnModel`, `AnnArr`, `AnnFlip`, `AnnCut`, `AnnGauge`, `AnnState`, `AnnStrat`,
-`AnnStrat2`, `AnnStrat3`, `AnnSuff`, `AnnRef`, `AnnNec1`–`AnnNec4`, `AffineA`; TLPSURF4)**: annulus
-triangulations cut along a bridge `c` (`AnnTri p q c T`), matrix `annB` (chord sum, the cut sits on
-two sides), reference degrees `gP` of [P10], test `Test`; flips away from the cut are mutations
-(`annB_aflip`), re-cutting along another bridge keeps the matrix (`annB_recut`), so every mutation is
-a flip (`ASt.step_B`); weak gauge certificates (`wcert_aflip`); the strategy for all ten
+`AnnStrat2`, `AnnStrat3`, `AnnSuff`, `AnnRef`, `AnnNec1`–`AnnNec9`, `AffineA`; TLPSURF4,
+TLPSURF5)**: annulus triangulations cut along a bridge `c` (`AnnTri p q c T`), matrix `annB`
+(chord sum, the cut sits on two sides), reference degrees `gP` of [P10], test `Test`; flips away
+from the cut are mutations (`annB_aflip`), re-cutting along another bridge keeps the matrix
+(`annB_recut`), so every mutation is a flip (`ASt.step_B`); weak gauge certificates
+(`wcert_aflip`); the strategy for all ten
 quadrilateral types (`AnnStrat2`, `AnnStrat3`); reference order from the zigzag (`ASt.exists_refA`);
 **`tlpOnline_affineA`** (sufficiency), **`tlp_affineA_nec`** (consistency, spread, peripheral ≤
-bridge), **`tlp_affineA_iff_small`** (full criterion for boundaries with ≤ 3 marked points).
-Missing: necessity of equal peripheral heights on a boundary with ≥ 4 marked points.
+bridge), **`tlp_affineA_iff_small`** (full criterion for boundaries with ≤ 3 marked points);
+necessity of equal peripheral heights on a boundary with ≥ 4 marked points by staged comparisons
+(`ASt.Rel`, `AnnNec5`; disjoint arcs `relD1`, `relD2`; nested arcs `relN1`, `relN2` with flips and
+translations by re-cutting; `ASt.nec_outer`, `ASt.nec_inner`); **`tlp_affineA_iff`** (the full
+criterion) and **`tlp_iff_tlpOnline_affineA`**.
 -/
 
 namespace QuiverMutation.TLP.Polygon
@@ -122,5 +126,18 @@ example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : A
     TLP.TLP (annB p q c T) o ↔ ∃ H : Fin (m + 1) → ℤ,
       (∀ i j, 0 < annB p q c T i j → TLP.cutDeg o i j = gP p T i j + H j - H i) ∧ Test p q T H :=
   tlp_affineA_iff_small hT hp3 hq3 o
+
+/-- M3: the TLP criterion for affine type A (all boundary sizes). -/
+example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    (o : Equiv.Perm (Fin (m + 1))) :
+    TLP.TLP (annB p q c T) o ↔ ∃ H : Fin (m + 1) → ℤ,
+      (∀ i j, 0 < annB p q c T i j → TLP.cutDeg o i j = gP p T i j + H j - H i) ∧ Test p q T H :=
+  tlp_affineA_iff hT o
+
+/-- M3: TLP and online TLP agree for affine type A. -/
+example {m p q : ℕ} {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    (o : Equiv.Perm (Fin (m + 1))) :
+    TLP.TLP (annB p q c T) o ↔ TLP.TLPOnline (annB p q c T) o :=
+  tlp_iff_tlpOnline_affineA hT o
 
 end QuiverMutation.TLP.Annulus

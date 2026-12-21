@@ -34,54 +34,20 @@ TLP4, which works in `lean/QuiverMutation/TLPRank4/`). Additional:
 - If a statement is false as written, stop and report with evidence.
 
 ## Current state
-**End of session 1 (2026-12-20).** All files build, no sorry; `#print axioms` = [propext,
-Classical.choice, Quot.sound] for annB_aflip, annB_recut, ASt.step_B, ASt.exists_refA,
-tlpOnline_affineA, tlp_affineA_nec, tlp_affineA_iff_small (CheckAxioms.lean). Build:
-`lake build QuiverMutation.TLPSurf.Index QuiverMutation.TLPSurf.CheckAxioms`.
-Index/CheckAxioms updated (old versions in lean/old/TLPSurf/Index_v2.lean, CheckAxioms_v1.lean).
-Headlines in `AffineA.lean`: **tlpOnline_affineA** (sufficiency, all p q), **tlp_affineA_nec**
-(consistency + spread + peripheral ≤ bridge), **tlp_affineA_iff_small** (full criterion for
-p ≤ 3, q ≤ 3). MISSING: necessity of condition (3) (equal peripheral heights on a boundary with
-≥ 4 marked points), then `tlp_affineA_iff` (same statement as tlp_affineA_iff_small without
-hp3, hq3) and `tlp_iff_tlpOnline_affineA`.
-Files: AnnModel, AnnArr, AnnFlip, AnnCut, AnnGauge, AnnState, AnnStrat, AnnStrat2, AnnStrat3,
-AnnSuff, AnnRef, AnnNec1–AnnNec4, AffineA (≈ 3960 lines).
-Earlier progress notes: AnnModel, AnnArr, AnnFlip, AnnCut,
-AnnGauge (Sits, AnnTri.nc, exists_arr, no_arr,
-gC, gP_eq_gC, WCert(+inv), dstep_of_wcert, **wcert_ac**, **wcert_aflip** (cst ∈ {0,−1})),
-AnnState, AnnStrat*, AnnSuff, AnnRef as listed in the design.
-`AnnNec1` (exists_heights_of_tlp, recutTo, transfer, nec_le, exists_insert, face_* lemmas,
-sits_of_edge), `AnnNec2` (nec_ins, deg_face, nec_cut_bridge), `AnnNec3` (lst_tac, nec_cut_out,
-nec_cut_in), `AnnNec4` (recut_data, nec_br_per, nec_br_br, **nec_spread**, **nec_per_le**) BUILD.
-So necessity of consistency + conditions (1), (2) is DONE; only condition (3) (constancy on a
-boundary with ≥ 4 marked points) remains, then `tlp_affineA_iff`.
+**End of TLPSURF5 session (2026-12-20). M3 COMPLETE.** All files build, no sorry; `#print axioms` =
+[propext, Classical.choice, Quot.sound] for all 26 entries of `TLPSurf/CheckAxioms.lean`, including the new
+`ASt.nec_outer`, `ASt.nec_inner`, **`tlp_affineA_iff`**, **`tlp_iff_tlpOnline_affineA`** (in `AffineA.lean`).
+Build: `lake build QuiverMutation.TLPSurf.Index QuiverMutation.TLPSurf.CheckAxioms`.
+Backups: lean/old/TLPSurf/AffineA_v1.lean, Index_v3.lean, CheckAxioms_v2.lean.
+New files (TLPSURF5): AnnNec5 (227, staged-comparison framework `ASt.Pos`/`ASt.Rel` + combinators, face
+inequalities, flips of a label), AnnNec6 (139, disjoint arcs `relD1`, `relD2`, wrap cores `d2core_out/in`),
+AnnNec7 (202, nested local cases `n1a`–`n1e`, `n2a`–`n2e`), AnnNec8 (116, `Rel.recut`, translations
+`alignL/R_out/in`), AnnNec9 (191, `relN1`, `relN2`, `relBd`, `nec_bd`, `nec_outer`, `nec_inner`).
+Headline statements unchanged: tlp_affineA_iff = tlp_affineA_iff_small without hp3, hq3.
+Nothing left for M3. (Earlier session-1 state below in the Log.)
 
-**EXACT NEXT STEP: condition (3), outer (`nec_outer`: 4 ≤ p, IsOut A, IsOut B ⇒ H A = H B); inner
-is the mirror with q.** In the cut polygon two outer labels A=(a1,a2), B=(b1,b2) are nested or
-disjoint (noncrossing). Tools needed and verified by hand:
-(a) `nec_le2`/`nec_le3` (multi-stage words): for w = w1 ++ w2 (++ w3) use htlp.2 w, LRun.split,
-    track_run on each stage: heights H1 (end of w1, degrees in {0,1}), H2 (end, degrees + no
-    cut-cut), H2 = H1 off w2; Hyp gets all stages; conclusion H e − H f ≤ c0 with e ∉ w1, f ∉ w.
-    (Needed because TLP is not inherited along runs; constraints at intermediate states come
-    from the same run.)
-(b) Disjoint, X=(x1,x2) left of Y=(y1,y2) (x2 ≤ y1), single stage in the same cut:
-    - H X ≤ H Y: insert (x2,y1) [if y1−x2 ≥ 2], X'=(x1,y1), (x1,N−1), (y1,N−1), (y2,N−1);
-      X → X' (face x1<x2<y1, ab→ac, lex 0), x:=(y1,N−1): x → X' (face x1<y1<N−1, bc→ab, gC 1),
-      Y → x (face y1<y2<N−1, ab→ac, gC 0); no cut-cut on Y → x → X' ⇒ H X' ≤ H Y.
-      (x1 = 0: (x1,N−1) is the cut s1; x2 = y1: X' = X.)
-    - H Y ≤ H X ("wrap" through the cut): insert (y2,p), Y''=(y1,p), (y1,p+1), (0,x1), X''=(0,x2),
-      (x2,N−1); Y → Y'' (lex 0), X'' → X (face 0<x1<x2, ac→bc, lex 0) i.e. H X'' ≤ H X,
-      X'' → c (face (0,x2,N−1), ab→ac, gC 0), c → Y'' (face (y1,p,p+1), bc→ab via s2, gC 1);
-      no cut-cut on X'' → c → Y'' ⇒ H Y'' ≤ H X''. (y2 = p: Y''=Y; x1 = 0: X''=X.)
-(c) Nested A ⊋ B (a1 ≤ b1 < b2 ≤ a2), p ≥ 4: paper's cases on L = a2−a1, b = b2−a1:
-    b2 = a2: face (a1,b1,a2) gives H A ≤ H B; b1 = a1: face (a1,b2,a2) gives H B ≤ H A;
-    a2−b2 ≥ 2: stage 1 insert (a1,b2), C=(b2,a2) [face A→C: H A ≤ H C], stage 2 keep B, C: wrap
-    test (b) with X=B, Y=C gives H C ≤ H B; a2−b2 = 1 (a2 < p): stage 1 insert E=(a1,b2),
-    F=(a1,a2+1) [A→F: H A ≤ H F], stage 2 = flip A (letter A; new chord C=(b2,a2+1), face
-    F→C lex 0: H F ≤ H' A), stage 3: disjoint test B left of C (wrap) ⇒ H' A ≤ H B;
-    remaining sub-cases (a2 = p, L = p) per paper (insert A'=[a1+1,a2] or B'=[b1,b2−1]); the
-    other inequality by mirrored configurations (or a reflection transport lemma).
-Then `AffineA.lean`: `tlp_affineA_iff` (statement fixed in AffineA.lean docstring plan below).
+Session-1 summary (TLPSURF4): AnnModel … AnnNec4, AffineA (tlpOnline_affineA, tlp_affineA_nec,
+tlp_affineA_iff_small); necessity of consistency + conditions (1), (2) in AnnNec1–4.
 ## Plan
 Model (annulus triangulations, flips, flip = mutation) → gauges → sufficiency → reference order → necessity →
 `tlp_affineA_iff`.
@@ -122,3 +88,32 @@ Test(H') only needs: |v − H j| ≤ 1, per ≤ bridge for k's new kind, T3 for 
   sufficiency (tlpOnline_of_test) and the reference order (exists_refA) done.
 - 2026-12-20: AnnModel (209), AnnArr (286), AnnFlip (213), AnnCut (~720), AnnGauge (~390),
   AnnState (221) build; no sorry.
+
+## TLPSURF5 session
+- 2026-12-20: started; reading AnnNec1–4, AffineA, P10-PROOF "All ranks of affine type A".
+- TLPSURF5 design (2026-12-20). **Rel framework** (AnnNec5): `Pos y H W` := ∃ o, HasCut y.B o (y.D H) ∧
+  (∃ o', LRun y.B o W o' ∧ LinProper (mutateSeq W y.B) o'); `Rel y e f c₀` := ∃ W, ∀ H, Pos y H W → H e − H f ≤ c₀.
+  Combinators: Rel.apply (TLP x ⇒ conclusion), Rel.final (degrees + no cut-cut at y), Rel.pre (word avoiding e,f),
+  Rel.congr (same B, same gP on arrows: recut), Rel.faceL/faceR (face inequality at y composed), Rel.ins (CPS
+  insertion stage via exists_insert). Face facts for peripheral chords of one boundary: ab ≤ ae ≤ be, ab ≤ be.
+  **Generic boundary** (lo, s) ∈ {(0,p), (p+1,q)}, hi = lo+s. Boundary-specific: D2 core (X=(lo,x2), Y=(y1,hi):
+  X → c → Y; outer faces (0,x2,N−1),(y1,p,p+1); inner faces (p,p+1,x2),(0,y1,N−1)), alignL/alignR (recut at
+  bridge (a1,N−1)/(a2,N−1) outer, (0,a1)/(0,a2) inner). Generic: D1 (2 face stages via X'=(x1,y2)), D2 (faces to
+  (lo,x2),(y1,hi) + core), N1 (A ⊋ B, H A ≤ H B): (a) b2=a2 face; (b) a2−b2≥2: R=(b2,a2) + D2(B,R);
+  (c) a2 ≤ hi−2: R'=(a2,a2+2) + D2(B,R'); (d) a2−b2=1, |B|≥3: B'=(b1,b2−1) ≤ B + (b); (e) a2=hi−1, |B|=2: flip
+  trick (F=(a1,hi), flip A→C=(hi−2,hi), D2(B,C)); a2=hi, a1>lo: alignL → (c)/(e); full A: A'=(b1,hi) + alignL.
+  N2 (H B ≤ H A) mirror: (a') b1=a1; (b') L=(a1,b1) + D2(L,B); (c') a1 ≥ lo+2: (a1−2,a1); (d') B'=(b1+1,b2);
+  (e') a1=lo+1 flip bd→ac; a1=lo: alignR; full: A'=(lo,b2).
+- TLPSURF5: AnnNec5 (227, framework Pos/Rel + face/flip/label lemmas) and AnnNec6 (139: relD1, relD2,
+  D2Core, d2core_out, d2core_in) BUILD. Next: AnnNec7 nested cases N1 (a)–(e), N2 (a')–(e').
+- TLPSURF5: AnnNec7 (202: n1a–n1e, n2a–n2e) BUILDS. Next AnnNec8: Rel.recut, AlignL/AlignR defs (translate
+  all chords inside [a1,a2] so a1 ↦ lo, resp. a2 ↦ lo+s) for outer (bridges (a1,N−1)/(a2,N−1)) and inner
+  (bridges (0,a1)/(0,a2)); AnnNec9: relN1/relN2 (cases notEnd → n1c/n1a/n1b/n1d/n1e; end → alignL; full →
+  A'=(b1,hi)), relBd (disjoint D1/D2, nested N1/N2), nec_outer/nec_inner.
+- TLPSURF5: AnnNec8 (116: Rel.recut, recutTo_T, AlignL/AlignR, align_core, alignL/R_out/in) BUILDS.
+  Writing AnnNec9 (relN1_ne/relN1_end/relN1, relN2_ns/relN2_start/relN2, relBd, nec_bd, nec_outer, nec_inner).
+- TLPSURF5: AnnNec9 (191: relN1, relN2, relBd, nec_bd, **nec_outer**, **nec_inner**) BUILDS, no sorry.
+  Next: AffineA (backup to lean/old/TLPSurf/AffineA_v1.lean): tlp_affineA_iff, tlp_iff_tlpOnline_affineA;
+  Index/CheckAxioms update.
+- TLPSURF5 (end): AffineA extended (tlp_affineA_iff, tlp_iff_tlpOnline_affineA), Index/CheckAxioms updated;
+  CheckAxioms builds, all 26 axiom lines = [propext, Classical.choice, Quot.sound].

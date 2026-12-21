@@ -1,4 +1,4 @@
-import QuiverMutation.TLPSurf.AnnNec4
+import QuiverMutation.TLPSurf.AnnNec9
 
 /-!
 # Affine type A: the TLP criterion for annulus triangulations (TLPSURF4, M3)
@@ -20,9 +20,11 @@ four marked points).
   peripheral heights at most bridge heights (necessity of consistency and conditions (1), (2)).
 * **`tlp_affineA_iff_small`**: the full criterion when both boundaries have at most three marked
   points (condition (3) is then empty).
-
-Not yet formalized: necessity of condition (3) for boundaries with at least four marked points
-(plan in `docs/formalization-survey/agents/TLPSURF4.md`), hence the general `tlp_affineA_iff`.
+* **`tlp_affineA_iff`** (TLPSURF5): the full criterion [P10, affine A, Theorem]: TLP holds iff the
+  cut degrees are `gP + δH` for heights `H` passing the test; necessity of condition (3) (equal
+  peripheral heights on a boundary with at least four marked points) is `ASt.nec_outer`,
+  `ASt.nec_inner` (`AnnNec5`–`AnnNec9`, "Necessary bounds within a boundary").
+* **`tlp_iff_tlpOnline_affineA`**: TLP and online TLP agree on annulus triangulations.
 -/
 
 namespace QuiverMutation.TLP.Annulus
@@ -60,5 +62,35 @@ theorem tlp_affineA_iff_small {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ}
     exact ⟨H, hd, h1, h2, fun h => absurd h (by omega), fun h => absurd h (by omega)⟩
   · rintro ⟨H, hd, ht⟩
     exact (tlpOnline_affineA hT hd ht).tlp
+
+/-- **The TLP criterion for affine type A** [P10, "All ranks of affine type A", Theorem]: for a
+triangulation of the annulus with `p` outer and `q` inner marked points, cut along the bridge `c`,
+an order is totally linearly proper iff its cut degrees on the arrows are `gP + δH` for heights `H`
+with spread at most one, peripheral heights at most bridge heights, and equal peripheral heights on
+each boundary with at least four marked points. -/
+theorem tlp_affineA_iff {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ} (hT : AnnTri p q c T)
+    (o : Equiv.Perm (Fin (m + 1))) :
+    TLP (annB p q c T) o ↔ ∃ H : Fin (m + 1) → ℤ,
+      (∀ i j, 0 < annB p q c T i j → cutDeg o i j = gP p T i j + H j - H i) ∧ Test p q T H := by
+  constructor
+  · intro htlp
+    set x : ASt p q m := ⟨c, T, hT⟩
+    obtain ⟨H, hd⟩ := x.exists_heights_of_tlp htlp
+    exact ⟨H, hd, x.nec_spread htlp hd, x.nec_per_le htlp hd,
+      fun hp4 i j hi hj => x.nec_outer htlp hd hp4 hi hj,
+      fun hq4 i j hi hj => x.nec_inner htlp hd hq4 hi hj⟩
+  · rintro ⟨H, hd, ht⟩
+    exact (tlpOnline_affineA hT hd ht).tlp
+
+/-- **TLP and online TLP agree** on annulus triangulations [P10, affine A, Theorem: "The test also
+decides existence of an online strategy"]. -/
+theorem tlp_iff_tlpOnline_affineA {c : Fin (m + 1)} {T : Fin (m + 1) → ℕ × ℕ}
+    (hT : AnnTri p q c T) (o : Equiv.Perm (Fin (m + 1))) :
+    TLP (annB p q c T) o ↔ TLPOnline (annB p q c T) o := by
+  constructor
+  · intro htlp
+    obtain ⟨H, hd, ht⟩ := (tlp_affineA_iff hT o).1 htlp
+    exact tlpOnline_affineA hT hd ht
+  · exact fun h => h.tlp
 
 end QuiverMutation.TLP.Annulus

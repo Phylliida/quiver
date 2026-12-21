@@ -29,3 +29,8 @@ may appear). -/
 #print axioms QuiverMutation.TLP.Annulus.tlpOnline_affineA
 #print axioms QuiverMutation.TLP.Annulus.tlp_affineA_nec
 #print axioms QuiverMutation.TLP.Annulus.tlp_affineA_iff_small
+-- M3 (affine type A), TLPSURF5
+#print axioms QuiverMutation.TLP.Annulus.ASt.nec_outer
+#print axioms QuiverMutation.TLP.Annulus.ASt.nec_inner
+#print axioms QuiverMutation.TLP.Annulus.tlp_affineA_iff
+#print axioms QuiverMutation.TLP.Annulus.tlp_iff_tlpOnline_affineA
