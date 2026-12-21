@@ -244,7 +244,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    transjective in a representation-infinite component of ⊥X (rank d), only the first d + 1 slices from Y need to be
    tested (complete). For Y regular in a wild component, with L = lim ρ⁻ᵏ f(Ψ⁻ᵏ y) = P(ρ)/D′(ρ) (polynomial-time sign):
    L ≥ 0 ⇒ no stall witness; L < 0 ⇒ a witness exists if some reachable regular exceptional W has Hom(W, σ²W) = 0
-   (AR sequences through W are rigid). **Gap:** L < 0 with no such W is undecided. Also needed for an algorithm: a
+   (AR sequences through W are rigid). **Gap:** L < 0 with no such W is undecided, and L < 0 alone does NOT give a
+   witness (prover's example, checked in `checks/p11_Lneg_counterexample_check.py`): root l→x, l→y, x→r, y→r, l→r
+   (unit), X = S_x, Y = S_y; in ⊥X = (l→y→r, l⇒r) f(Ψ⁻ᵏY) = 0, −1, −6, −35, −204, … (u_{k+2} = 6u_{k+1} − u_k) and
+   χ_A(Y, σ²Y) = 2, yet B = μ_{x,y}Q has 5 TLP classes = 5 LP classes (exact), including both mixed ones. Also needed for an algorithm: a
    hereditary quiver presentation of ⊥X (Schofield; not spelled out).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits

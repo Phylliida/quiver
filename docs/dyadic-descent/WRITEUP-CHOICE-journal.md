@@ -536,3 +536,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover resolved R gaps (1),(2): I = im(coev), Ext¹(I,X)=0 (I ⊂ X^h, heredity), Hom(I,X)≅Hom(τX,X) ⇒ Hom(K,X)=0, Ext¹(K,X)≅Ext¹(τX,X); with universality Hom(R,X)=Ext¹(R,X)=0. Checked. (3) vanishing residue + slice-test points (a)–(c) pending.
 - prover: dominant-coefficient dichotomy for regular Y in wild ⊥X: R has a regular/preinj summand ⇒ lim f(Ψ^{-k}Y)/ρ^k < 0; else f ≥ 0 on all reachable (no maps regular → preproj). So coefficient ≥ 0 ⇒ no reachability. Converse (coefficient < 0 ⇒ reachable) still needs Hom_A(Y,τ_A²Y)=0. Partial; asked about Kerner-type vanishing.
 - perp-target sections read: (*) ✓, slice test ✓ (transjective Y complete), regular Y: L≥0 ⇒ none ✓, L<0 ⇒ yes only with Hom(W,σ²W)=0 hypothesis (gap). Recorded item 19; committed.
+- prover counterexample to 'L<0 ⇒ witness' verified (f seq, χ_A(Y,σ²Y)=2, 5 TLP = 5 LP incl. mixed). Recorded; committed.
