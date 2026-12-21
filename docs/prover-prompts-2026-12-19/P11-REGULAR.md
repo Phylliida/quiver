@@ -335,6 +335,39 @@ $$\|M^k\|_2\le r^k\sum_{i=0}^{d-1}\binom{k}{i}(2\|M\|_2)^i.$$
 
 For $k\le 2(a+1)$ this has polynomial bit length, since $r=1$ in affine type and $a\log r$ is polynomially bounded in wild type. This proves the bit bound for all powers needed, including the starting slice. The final $d$ iterations also have polynomial bit cost. Thus the slice test, including index recovery, is polynomial directly from the initial matrix and the two specified labels.
 
+### Finite and affine components
+
+For Dynkin $\mathcal C$ use its finite Auslander–Reiten quiver. Every irreducible arrow is an allowed step by the same argument as in the slice test, taking a translate of a projective to be zero in the module category. Every nonzero map between distinct indecomposables factors through a path in this quiver in the sense that at least one such path exists. Thus test $f$ on all successors of $Y$. The standard Dynkin description uses the positive vertices of the repetition quiver starting with the projectives and ending at the injectives. Generate the columns of $\Psi^{-b}E_0^{-T}$, stopping each orbit at its first negative vector. The number of indecomposables is the number of positive roots, $O(d^2)$ by the Dynkin list. This gives polynomial bit time. [Dynkin description and hereditary conventions](../../writeup/acyclicity.tex#L258)
+
+For affine $\mathcal C$ it remains to treat regular $Y$. We use the standard structure theorem for Euclidean hereditary algebras. Regulars form mutually Hom-orthogonal standard tubes. In a tube of rank $r$ the exceptional modules have quasi-lengths $1,\ldots,r-1$. The mouth classes $w_j$ are cycled by $\Psi$ and sum to $\delta$. A module of quasi-length $l$ has class the sum of $l$ consecutive mouth classes. Its least positive period is $r$, and $r\le d$. These facts also follow from the cyclic uniserial model of the tube and the usual Euclidean root description. [Ringel, *Tame algebras and integral quadratic forms*, §3](https://doi.org/10.1007/BFb0072870)
+
+**Preinjective growth lemma.** A preinjective summand of $R$ in this affine component forces $f(\delta)<0$. In fact, for each $i$ and residue class modulo $q$, $f(\sigma^b I_i)$ tends linearly to minus infinity as $b$ increases through that residue class. Conversely $f(\delta)<0$ implies this growth and gives a compatible step from the regular $Y$ to a negative preinjective.
+
+**Proof.** For a summand $V=\sigma^a I_u$ of $R$ and $b\ge a$,
+
+$$\dim\operatorname{Hom}(\sigma^b I_i,V)=(\dim\sigma^{b-a}I_i)_u.$$
+
+Increasing $b$ by $q$ adds $\lambda([I_i])\delta_u>0$ to this coordinate, by the index calculation above. Equation $(*)$ bounds $\max(0,-f(\sigma^b I_i))$ from below by that coordinate. Since advancing $b$ by $q$ adds $\lambda([I_i])f(\delta)$ to $f(\sigma^b I_i)$, its slope must be negative. The same exact increment gives the growth whenever $f(\delta)<0$.
+
+Choose $i$ with $\delta_i=1$. The nonnegative periodic sequence $z_b=(\Psi^{-b}y)_i$ has sum $l$ over a period $r$, with $0<l<r$. Hence for arbitrarily large $b$ we have $z_b>0$ and $z_{b+1}=0$. Translation and duality give
+
+$$\begin{aligned}
+\dim\operatorname{Hom}(Y,\sigma^b I_i)&=\dim\operatorname{Hom}(\sigma^{-b}Y,I_i)=z_b,\\
+\dim\operatorname{Ext}^1(\sigma^b I_i,Y)&=\dim\operatorname{Hom}(Y,\sigma^{b+1}I_i)=z_{b+1}.
+\end{aligned}$$
+
+The forward extension vanishes by separation since $\operatorname{Hom}(\sigma^b I_i,\sigma Y)=0$. Thus a sufficiently late such $b$ gives a compatible step to a negative vertex. $\square$
+
+**Affine test.** There is a path to a negative vertex exactly when $f(\delta)<0$, or when $r\ge3$ and some mouth class of the tube of $Y$ has negative value.
+
+Indeed any path leaving the tube goes to preinjectives and stays there. By $(*)$ a negative preinjective must map to a preinjective summand of $R$ by separation. The growth lemma therefore handles all such paths. For $r\ge3$ the arrows in the tube between successive quasi-lengths at most $r-1$ give compatible steps. For an epimorphism from the longer term $A$ to the shorter $B$ there is an injection $\sigma B\to A$. Rigidity of $A$ gives $\operatorname{Ext}^1(A,B)=0$ by the epimorphism. Also $\operatorname{Hom}(A,\sigma B)=0$ by the injection and the brick property of $A$, giving the reverse vanishing. For the injection use the dual argument. Thus one can descend to the mouth, pass between consecutive mouth terms through quasi-length two, and ascend to every exceptional object in the tube. Additivity of $f$ on sums of mouth classes proves the test. For $r=2$ the only reachable regular is $Y$, since the two distinct mouth terms are Hom-orthogonal and $Y$ already satisfies $f(Y)\ge0$.
+
+To implement the test find the period $r$ by successive translations of $y$, then solve $\sum_{j=0}^{r-1}\Psi^j y=l\delta$. Enumerate the positive real roots of defect zero strictly below $\delta$. At a vertex $i$ with $\delta_i=1$ the finite Dynkin deletion supplies all such roots with coordinate $i$ zero. For those with coordinate one take complements in $\delta$ since $\delta-w$ has the same Euler norm as $w$. Retain nonzero candidates with nonnegative coordinates strictly below $\delta$ in the partial order and defect zero. Each is the class of a regular indecomposable by the Euclidean classification. This gives $O(d^2)$ candidates. Choose one $w$ of period $r$ satisfying
+
+$$\sum_{j=0}^{r-1}\Psi^j w=\delta,\qquad \sum_{j=0}^{l-1}\Psi^j w=y.$$
+
+The first sum forces quasi-length one. Such candidates exist, and each belongs to the correct tube by the second sum and uniqueness of the indecomposable of a real root. Use the translates of a retained candidate as the mouth classes. This calculation is polynomial by the rank bound on periods and the finite root count. $\square$
+
 ### Regular starting points and a zero dominant coefficient
 
 Now suppose $\mathcal C$ is wild and $Y$ is regular in $\mathcal C$. Write $\Psi$ for the Coxeter operator there, $y=[Y]$, $M=\Psi^{-1}$ and $\rho>1$ for the simple strictly dominant eigenvalue of $M$. Set

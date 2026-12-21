@@ -248,7 +248,8 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    Colloq. Math. 97 (2003) 207–220, §1 and Lemma 2.1): a regular exceptional Y of quasi-length ≥ 2 reaches its
    quasi-top W through compatible epimorphisms, and Hom(W, σ²W) = 0 (norm of [2]W is 1 − χ(W, σ²W) = 1, and
    Ext¹(W, σ²W) ≅ D Hom(σW, W) = 0), so L < 0 gives a witness for such Y. **Gap** (narrowed): quasi-simple Y all of
-   whose reachable regular exceptionals are quasi-simple with χ(·, σ²·) > 0. L < 0 alone does NOT give a
+   whose reachable regular exceptionals are quasi-simple with χ(·, σ²·) > 0, in a **wild** component (the Dynkin and
+   affine components are settled, below). L < 0 alone does NOT give a
    witness (prover's example, checked in `checks/p11_Lneg_counterexample_check.py`): root l→x, l→y, x→r, y→r, l→r
    (unit), X = S_x, Y = S_y; in ⊥X = (l→y→r, l⇒r) f(Ψ⁻ᵏY) = 0, −1, −6, −35, −204, … (u_{k+2} = 6u_{k+1} − u_k) and
    χ_A(Y, σ²Y) = 2, yet B = μ_{x,y}Q has 5 TLP classes = 5 LP classes (exact), including both mixed ones. Also needed for an algorithm: a
@@ -264,6 +265,12 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    |χ(v⁺, P_j)| ≥ H^(1−d), so a·log ρ ≤ d log H, and ρ − 1 ≥ (D+1)^(1−d); affine: Ψ^q = I + δλ with q | lcm(1,…,2d²)
    (φ(m) ≥ √(m/2)), a = mq + r with m ≤ max yᵢ; powers bounded via unitary triangularization
    (‖M^k‖ ≤ r^k Σ_{i<d} C(k,i)(2‖M‖)^i). So the transjective slice test is polynomial from (B, x, y).
+   *Finite and affine components* (P11-REGULAR, same name; proof read; Ringel LNM 1099 §3): Dynkin: test f on all
+   AR-successors of Y (O(d²) roots). Affine, regular Y in a tube of rank r: a negative vertex is reachable iff
+   f(δ) < 0 or (r ≥ 3 and some mouth class of Y's tube has f < 0). Preinjective growth lemma: a preinjective summand of
+   R forces f(σ^b I_i) → −∞ linearly, i.e. f(δ) < 0; conversely f(δ) < 0 gives a compatible step Y → σ^b I_i at b
+   with z_b > 0 = z_{b+1} (z_b = (Ψ⁻ᵇy)_i, δ_i = 1); tubes of rank ≥ 3 are traversed by compatible wing steps; mouth
+   classes found among the O(d²) defect-zero roots below δ.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
