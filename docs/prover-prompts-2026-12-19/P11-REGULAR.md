@@ -881,6 +881,45 @@ The first space has dimension $n_{ji}$ by extension closure. The second has dime
 
 If both signs of $G(T_i)$ occur on $M$, there is precisely one negative and one positive entry, in that order and consecutive. Indeed every negative index has an arrow to every positive index and the induced quiver is a directed chain. The corresponding statement for $F(S_i)$ has the signs in reverse order. Consequently, during the addition of the pattern-2 indices the increments of $G(D(I))$ are either all of one weak sign or zero except for an increase followed by a decrease at two successive indices of $M$. The same alternatives hold for $F(D^*(I))$ since its increments are $m_iF(S_i)$.
 
+### The hereditary path on the successive quotients
+
+Suppose $M$ has $t\ge1$ indices, numbered $1,\ldots,t$ in chain order. Append $L_0=K$ and $L_{t+1}=0$, with $b_0=a_{t+1}=1$ and $b_{t+1}=0$. Put $R_{ij}=L_i/L_j$ for $0\le i<j\le t+1$ and $R_i=R_{i,i+1}$.
+
+**Proposition.** Every $R_{ij}$ is the direct sum of $b_i a_j$ copies of a single exceptional module. Write $R_i=Z_i^{w_i}$ with $w_i=b_i a_{i+1}$. The modules $Z_0,\ldots,Z_t$ are pairwise Hom-orthogonal. They are the simples of a full extension-closed hereditary subcategory on the directed path $0\to1\to\cdots\to t$. Its arrow count from $i-1$ to $i$ is
+
+$$e_i=\frac{a_i}{a_{i+1}}\frac{b_i}{b_{i-1}}.$$
+
+The two functionals restrict to $F(Z_0)=-A/a_1$ and $G(Z_t)=-B/b_t$, with every other value zero. The class of $K$ in this category is $(w_0,\ldots,w_t)^T$.
+
+**Interval pairings.** For $1\le i<j\le t$, the path count in the reverse direction is zero. Expand $[V_i]=b_i k-a_i[C_i]$ and $[V_j]=b_j k-a_j[C_j]$. Since $\chi(C_i,C_j)=0$, we have
+
+$$\chi(V_i,V_j)=b_i(b_j-a_jm_j)=\frac{b_i(1-a_j^2)}{b_j},\qquad
+\chi(V_j,V_i)=\frac{b_j}{b_i}.$$
+
+The first equality uses $b_j^2-m_j a_j b_j=1-a_j^2$. Multiplying by $b_i b_j$ and including the end cases gives
+
+$$\chi(L_i,L_j)=b_i^2(1-a_j^2),\qquad \chi(L_j,L_i)=b_j^2\quad(i<j),\qquad \chi(L_i,L_i)=b_i^2.$$
+
+At $i=0$ these follow from $\chi(K,U_j)=a_j$ and $\chi(V_j,K)=b_j$. The convention at $t+1$ gives zero in both directions. Subtracting gives $\chi(R_{ij},R_{ij})=(b_i a_j)^2$.
+
+**Rigidity and multiplicity.** Write $R=R_{ij}$. Since $R\hookrightarrow K/L_j$ and $\operatorname{Hom}(L_j,K/L_j)=0$, we have $\operatorname{Hom}(L_j,R)=0$. The quotient $L_i\twoheadrightarrow R$ and heredity give $\operatorname{Ext}^1(L_i,R)=0$ by rigidity of $L_i$. Applying $\operatorname{Hom}(-,R)$ to $0\to L_j\to L_i\to R\to0$ now gives $\operatorname{Ext}^1(R,R)=0$.
+
+For internal $i<j$, $\dim\operatorname{Hom}(V_j,V_i)=b_j/b_i$ by the pairing and $\operatorname{Ext}^1(V_j,V_i)=0$ from the inclusion in $L_i$. The $b_j$ components of the monomorphism $V_j^{b_j}\to V_i^{b_i}$ form a basis of $\operatorname{Hom}(V_j,V_i^{b_i})$. Indeed they are linearly independent by injectivity and there are $b_i(b_j/b_i)=b_j$ dimensions. A change of basis in the domain therefore presents this map as $b_i$ copies of the evaluation $V_j^{b_j/b_i}\to V_i$. Its cokernel $R$ is a sum of $b_i$ copies.
+
+Dually $R$ is the kernel of $U_j^{a_j}\twoheadrightarrow U_i^{a_i}$. Here $\operatorname{Ext}^1(U_j,U_i)=0$ by the surjection and rigidity of $U_j$, so $\dim\operatorname{Hom}(U_j,U_i)=a_i/a_j$. Changing basis in the codomain gives $a_j$ copies of the coevaluation $U_j\to U_i^{a_i/a_j}$. Thus $R$ is a sum of $a_j$ copies as well. The end cases follow directly from $L_i=V_i^{b_i}$ and $K/L_j=U_j^{a_j}$, with $R_{0,t+1}=K$.
+
+At least one of $b_i,a_j$ equals one, by the prefix and suffix property. Thus $R=W^{b_i a_j}$ for a rigid module $W$. Its Euler norm is one by the interval pairing, so $\dim\operatorname{End}(W)=1$. This proves the first assertion.
+
+**Hom and extensions.** Fix $i<j$ among $0,\ldots,t$. Every map $L_{i+1}\to K$ lands in $L_{i+1}$. As $L_j\subseteq L_{i+1}$ and $L_{i+1}$ is rigid, $\operatorname{Ext}^1(L_j,L_{i+1})=0$. The same lifting argument as for the chain gives $\operatorname{Hom}(L_j,K/L_{i+1})=0$ since every map $L_j\to K$ lands in $L_j$. Hence $\operatorname{Hom}(R_j,R_i)=0$.
+
+Every endomorphism of $R_{i,j+1}$ preserves each intermediate $L_h/L_{j+1}$. Its composite from $L_h$ to $K/L_h$ vanishes. The endomorphisms strictly lowering this filtration form a nilpotent two-sided ideal, which vanishes because $\operatorname{End}(R_{i,j+1})$ is a full matrix algebra. A map $R_i\to R_j$ would yield such an endomorphism by projecting to the first quotient and including the last submodule. Thus $\operatorname{Hom}(R_i,R_j)=0$ as well.
+
+The interval pairings give $\chi(R_j,R_i)=0$ and
+
+$$\chi(R_i,R_j)=(b_i^2-b_{i+1}^2)(a_{j+1}^2-a_j^2)-\mathbf 1_{j=i+1} b_j^2a_j^2.$$
+
+The product vanishes since $b_{i+1}>b_i$ implies $a_j=a_{j+1}=1$. Division by $w_iw_j$ gives precisely the stated arrow counts by Hom-orthogonality. The Hom-orthogonal exceptional sequence generates the indicated hereditary category, with inherited extension spaces. The filtration of $K$ gives its class, and the values $F(L_i)=0$, $G(L_i)=-B$ on the internal stages give the asserted restrictions. $\square$ [Hereditary subcategories](../papers/hubery-krause-1310.1907/main.tex#L1397)
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

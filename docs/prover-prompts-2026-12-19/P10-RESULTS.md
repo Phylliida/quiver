@@ -344,7 +344,15 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    to later L_i): G(T_j) < 0 < G(T_i) ⇒ n_ji ≥ −G(T_j)G(T_i), since the coevaluation T_i → Y^p is epic (monic would
    make T_i projective on the support, contradicting Hom(T_i, K) = 0); dually for F(S). On the chain this leaves one
    adjacent negative-then-positive pair at most, so G(D(I)) and F(D*(I)) are monotone along pattern 2 or rise once and
-   then fall once. **Open:** a bound for mixed minima.
+   then fall once. *Hereditary path on the successive quotients* (P11-REGULAR, same name; proof read, every step
+   checked by hand): with L_0 = K, L_(t+1) = 0, every interval L_i/L_j is rigid and equals W^(b_ia_j) for one
+   exceptional W (interior norm from χ(C_i, C_j) = 0 for i < j, giving χ(L_i, L_j) = b_i²(1 − a_j²)); the layers
+   L_i/L_(i+1) = Z_i^(b_ia_(i+1)) are pairwise Hom-orthogonal (lifting through Ext¹(L_j, L_(i+1)) = 0 in one direction,
+   nilpotent filtration ideal in End = M_n(k) in the other), with Ext only between consecutive layers,
+   e_i = (a_i/a_(i+1))(b_i/b_(i−1)) arrows Z_(i−1) → Z_i. So K lies in a hereditary path category on Z_0 → ⋯ → Z_t
+   with class (b_ia_(i+1))_i, F nonzero only at Z_0 (= −A/a_1), G only at Z_t (= −B/b_t).
+   **Open:** a bound for mixed minima. A mixed example is announced, with checker pending: (m, 1, 1, 1) on a ⇒ b → c ← d
+   (m arrows a → b), F = −x_a, G = −x_d.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
