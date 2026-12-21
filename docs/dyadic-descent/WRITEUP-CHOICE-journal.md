@@ -540,3 +540,5 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover sketch: polynomial construction of a hereditary presentation of ⊥X (tilting classes as full exceptional sequence, 'v6.1 Coxeter-plane sweep', move X first, descend within ⊥X). Waiting for details; asked for self-contained refs + instance check.
 - TLPSURF4 milestone 2: affine A sufficiency (tlpOnline_of_test, exists_refA) builds, no sorry; committing as backup; necessity next.
 - perp presentation: rests on CP draft 6.1 (unrefereed, unformalized, other session's manuscript). Check script passes 2 examples. Recorded as conditional; committed. Suggested to prover: base it on the Lean-formalized descent of the P-time paper instead.
+- prover will redo the perp presentation on the Lean-formalized descent (Paper/Descent, perm_of_nonneg) instead of CP 6.1, with polynomial bounds and the 369 seeded tests in the checker. Waiting.
+- TLP5 progress: TwoIndex{Line,Slot,Pairs,Reduce,Stable,Ge2} build, no sorry (~1.7k); r=1, r=0, assembly remaining. Backup commit.
