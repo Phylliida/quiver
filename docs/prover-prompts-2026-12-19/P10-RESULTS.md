@@ -249,12 +249,13 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    (unit), X = S_x, Y = S_y; in ⊥X = (l→y→r, l⇒r) f(Ψ⁻ᵏY) = 0, −1, −6, −35, −204, … (u_{k+2} = 6u_{k+1} − u_k) and
    χ_A(Y, σ²Y) = 2, yet B = μ_{x,y}Q has 5 TLP classes = 5 LP classes (exact), including both mixed ones. Also needed for an algorithm: a
    hereditary quiver presentation of ⊥X. *Presentation of ⊥X* (P11-REGULAR, "Computing the hereditary presentation
-   from the input"; read for structure): polynomial construction via the sweep of the project manuscript CP draft 6.1
-   (`docs/dyadic-descent/manuscript/v6.1/`, which describes itself as AI-assisted, not refereed, not formally checked)
-   applied to the tilting classes, then a descent inside ⊥X. **Conditional on CP §§2, 6–8.** Instance check
-   (`checks/p11_perp_check.py`, python -I, `p11_perp_check_out.txt`): the 4-vertex layered example recovers the
-   contraction; the 5-vertex example recovers it up to reversing source 0; simple embeddings, Euler matrices, Y and f
-   agree. The prover's further 369 random computations (ranks 4–9) were not rerun by me.
+   from the input"; read for structure, not line by line): polynomial construction **no longer using CP draft 6.1**.
+   An integer descent with its own proof in the section (gap identity, route lemma, sweep count), a choice of n + 1
+   scales t for the height row A + tF so that one hidden heart is strictly positive, the endpoint lemma (Lean
+   `Paper.Descent.perm_of_nonneg`) and the arrow inequality θ_i < θ_j < ρ²θ_i (flow proof, as in the Lean
+   `ArrowIneq`); then X moved first (w_i = e_i − V_ix e_x) and a second descent inside ⊥X. Instance check
+   (`checks/p11_perp_check.py`, python -I, `p11_perp_check_out.txt`): both contractions OK and 369 seeded
+   perpendicular computations at ranks 4–9 OK (rerun by me).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

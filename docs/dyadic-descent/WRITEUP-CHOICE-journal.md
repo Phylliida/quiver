@@ -543,3 +543,4 @@ Sections: 1 Intro, 2 Bases & certificate, 3 Coxeter transformation of wild acycl
 - prover will redo the perp presentation on the Lean-formalized descent (Paper/Descent, perm_of_nonneg) instead of CP 6.1, with polynomial bounds and the 369 seeded tests in the checker. Waiting.
 - TLP5 progress: TwoIndex{Line,Slot,Pairs,Reduce,Stable,Ge2} build, no sorry (~1.7k); r=1, r=0, assembly remaining. Backup commit.
 - TLPSURF4 session 1 done: sufficiency all p,q; nec (1),(2); full iff for p,q ≤ 3; 22 axiom checks clean. Committed. Launching TLPSURF5 for condition (3) necessity.
+- perp presentation rewritten without CP 6.1 (own descent proof + Lean perm_of_nonneg + arrow ineq); check incl. 369 seeded OK (rerun). Recorded as read for structure; committed.

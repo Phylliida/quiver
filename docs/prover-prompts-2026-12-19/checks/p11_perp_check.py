@@ -58,8 +58,44 @@ def check(q, x, y, word, reverse=()):
     print('ambient rank', n, 'reversed', reverse, 'perpendicular rank', n - 1, 'f', f, 'OK')
 
 
+def random_checks():
+    from random import Random
+    from p10_check import rand_acyclic
+    from p11_transjective import _data
+    from tlp_orders import tup
+
+    rng = Random(1526)
+    count = 0
+    for n in range(4, 10):
+        for _ in range(24):
+            b = rand_acyclic(rng, n, wmax=3)
+            for _ in range(6):
+                b = mut(b, rng.randrange(n))
+            spectral = ma.ExactOrder(b, ma.winding_order(b), dominance=False)
+            if spectral.type != 'wild':
+                continue
+            _, regular, order, _, _ = _data(tup(b))
+            hom = ma.inv_unitri(ma.companion(b, order))
+            for x in regular:
+                result = perpendicular(b, x)
+                assert ma.frac_det(result['euler']) == 1
+                vectors = result['projected']
+                labels = list(vectors)
+                for y in regular - {x}:
+                    assert min(vectors[y]) >= 0 or max(vectors[y]) <= 0
+                u = [order.index(i) for i in labels]
+                k = order.index(x)
+                expected = [[hom[j][i] - hom[k][i] * hom[j][k] for j in u] for i in u]
+                projected = list(vectors.values())
+                pairings = ma.mat_mul(result['euler'], ma.transpose(projected))
+                assert ma.mat_mul(projected, pairings) == expected
+                count += 1
+    print('seed 1526, ranks 4 through 9, perpendiculars', count, 'OK')
+
+
 if __name__ == '__main__':
     layered = root(4, [(0, 1, 1), (0, 2, 1), (1, 3, 1), (2, 3, 1), (0, 3, 1)])
     check(layered, 1, 2, (1, 2))
     five = root(5, [(0, 3, 2), (0, 4, 3), (1, 2, 1), (1, 4, 1), (2, 4, 1), (3, 1, 1)])
     check(five, 2, 1, (2, 1), (0,))
+    random_checks()

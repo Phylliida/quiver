@@ -12,12 +12,28 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here))
 from p11_transjective import _data, ma
 
-sys.path.insert(0, str(here.parents[1] / 'dyadic-descent' / 'manuscript' / 'v6.1'))
-from plane import OnWall
+sys.path.insert(0, str(here.parents[1] / 'dyadic-descent' / 'shorter'))
+from integral import Stop, Sweeps, rounded
 
 
 def _gram(form, columns):
     return ma.mat_mul(ma.transpose(columns), ma.mat_mul(form, columns))
+
+
+def _integer_sweep(form, row):
+    log = {}
+    Sweeps(form, log, True).run(row)
+    return log['P']
+
+
+def _positive_heights(heights, basis, root):
+    for column in zip(*basis):
+        value = []
+        for polynomial, coefficient in zip(heights, column):
+            value = ma.padd(value, ma.pscale(polynomial, coefficient))
+        if root.sign(value) <= 0:
+            return False
+    return True
 
 
 def _ambient_frame(form, anchor):
@@ -32,24 +48,29 @@ def _ambient_frame(form, anchor):
         return root.reduce([-sum(row[t][i] * form[t][j] for t in range(j + 1))
                             for row in adjugate])
 
-    # The regular anchor has positive diagonal in the rank-one matrix K.
+    n = len(form)
     assert root.sign(entry(anchor, anchor)) > 0
-    heights = [ma.padd(entry(i, anchor), entry(anchor, i)) for i in range(len(form))]
-    log = {'comparisons': 0}
-    sweep = OnWall(form, log, True)
-    sweep.run(heights, root.sign, max(map(abs, ma.upper(form))))
-    return log['P']
-
-
-class _PositiveSweep(OnWall):
-    """Use ordinary integer heights and allow a disconnected output."""
-
-    def finish(self):
-        basis = ma.transpose([self.X[i] for i in self.order])
-        euler = _gram(self.U, basis)
-        assert all(x == int(i == j) if i >= j else x <= 0
-                   for i, row in enumerate(euler) for j, x in enumerate(row))
-        return basis
+    factors = [(entry(i, anchor), entry(anchor, i)) for i in range(n)]
+    size = 2 + n + sum(map(abs, polynomial))
+    size += sum(abs(z) for m in (form, ma.inv_unitri(form)) for row in m for z in row)
+    limit = 8 * n * (2 * n + 6) * size.bit_length()
+    # Try a small scale first.  A successful trial must also pass the exact
+    # sign test in the recovered basis, independently of rounding precision.
+    bits = 16
+    while True:
+        for j in range(n + 2):
+            heights = [ma.padd(ma.pscale(a, n + 2), ma.pmul(b, [n + 2 - j, 0, j]))
+                       for a, b in factors]
+            row = rounded(heights, n + 2, 1 << bits, root)
+            try:
+                basis = _integer_sweep(form, row)
+            except Stop:
+                continue
+            if _positive_heights(heights, basis, root):
+                return basis
+        if bits == limit:
+            raise ArithmeticError('No certified hereditary section in the grid')
+        bits = min(limit, 2 * bits)
 
 
 def perpendicular(B, x, *, ambient_basis=None):
@@ -79,14 +100,9 @@ def perpendicular(B, x, *, ambient_basis=None):
                    for j in remaining] for i in range(n)]
     reduced = _gram(form, projection)
     signed = ma.mat_mul(classes, projection)
-    heights = [[sum(col)] for col in ma.transpose(signed)]
-    assert all(h[0] for h in heights)
+    heights = [sum(col) for col in ma.transpose(signed)]
     assert all(min(col) >= 0 or max(col) <= 0 for col in ma.transpose(signed))
-    # Even for very small reduced entries the initial ambient heights
-    # may be large. Include their bit lengths in the safety cap.
-    cap = max(max(map(abs, row)) for row in reduced + signed)
-    basis = _PositiveSweep(reduced, {'comparisons': 0}, False).run(
-        heights, lambda p: (p[0] > 0) - (p[0] < 0), cap)
+    basis = _integer_sweep(reduced, heights)
     simples = ma.mat_mul(signed, basis)
     assert min(map(min, simples)) >= 0
     euler = _gram(ambient, simples)
