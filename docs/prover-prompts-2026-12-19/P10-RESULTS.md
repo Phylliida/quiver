@@ -540,6 +540,18 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    brute-force-attaining vector, on 24 random Dynkin blocks. Growth (prover post, not yet written up, checked by
    hand): an infinite-type F-neutral block attached one way to V with a nonzero crossing and G·p_B < 0 always gives
    a solution V + N·U.
+   *Dynkin blocks with both directions of attachment* (P11-REGULAR, same title; proof read; the splitting U = L ⊕ R
+   with Hom(R, L) = 0 checked by hand; completion/sufficiency and the type D reduction read for structure): with
+   λ = C⁻¹l, μ = C⁻¹r, the exceptional fillings (x, 1) are exactly x = (1 − a⁻¹)λ + (1 − b)μ over length-additive
+   abd = c with return count lᵀ(1 − ab)μ = 0 (M); optimized by a tripled-disk interval DP (cubic in type A), type D
+   by reduction to type A through a reflection t meeting the negative singleton (O(n⁴)), type E by enumeration;
+   cyclic collapses allowed. Prover's checker passes (D₄/D₅: 336 / 2,079 factorizations per orientation, 256 mixed D
+   comparisons). Coordinator checks: splitting on 19 random mixed A₃ blocks (`checks/p11_mixed_split_check.py`); (M)
+   equals brute force on 17 mixed A₃ blocks (`checks/p11_mixed_weyl_check.py`, Coxeter convention calibrated on
+   (W)); `optimum_mixed` equals the brute-force minimum with an attaining vector on 53 random mixed A₃/A₄/D₄ blocks,
+   47 with an oriented cycle through the mark (`checks/p11_dynkin_mixed_indep_check.py`). Hence for a fixed
+   exceptional exterior V (F(V) < 0, F = 0 on the blocks) every Dynkin block configuration is decided in polynomial
+   time.
    **Open:** the crossed case on an independent separator with h = |S| (no rank drop): F-witnesses mark only u_1,
    G-witnesses only u_2, sides need neutral rigid fillers (as in (1,4,2,1,0)); boundary types with h ≥ 2 in
    general; non-Dynkin S (infinitely many boundary types); neutral vertices.

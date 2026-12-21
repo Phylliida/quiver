@@ -1478,6 +1478,59 @@ In Euclidean coordinates the rows $i<m$ in the disk recurrence have costs $u_i v
 
 The implementation returns the minimum and a realizing dimension vector. The checker tests all signed interval elements in four orientations at each of ranks four through six by taking each of their images of a vector with distinct positive coordinates as a maximizing objective. It also compares the interval algorithm with reflection descent through rank seven and checks the exceptional interval sizes $833,4160,25080$. [Optimizer](checks/p11_dynkin.py) · [Checker](checks/p11_dynkin_check.py)
 
+### Dynkin blocks with both directions of attachment
+
+Allow the mark $u$ of dimension one to send $l_i$ arrows to $i$ and receive $r_i$ arrows from $i$, with $l,r$ nonnegative integral columns. Keep the preceding notation $E,C,c$ and write $\lambda=C^{-1}l,\ \mu=C^{-1}r$. For a Dynkin block the set of dimension vectors $x$ admitting an exceptional filling $(x,1)$ is precisely
+
+$$\boxed{\ x=(1-a^{-1})\lambda+(1-b)\mu,\qquad
+  abd=c,\quad \ell(a)+\ell(b)+\ell(d)=\ell(c),\quad l^T(1-ab)\mu=0.\ }\tag{M}$$
+
+Here $a,b,d$ are Weyl group elements. For a fixed exterior module and several blocks, the previous additivity and marked-dimension argument applies with these sets. If the collapse creates directed cycles, apply the marked-dimension lemma on the support of the given rigid solution, which induces an acyclic subquiver by the cycle argument. The arithmetic bounds for optimizing $gx$ are the same as for one-way attachments. [Cycle argument](#collapsing-a-prescribed-boundary-category)
+
+**Necessity.** Write $U$ for the block restriction. It is rigid. Encode the incoming and outgoing arrow maps as $\psi:P\to U,\ \phi:U\to I$ for $P=\bigoplus P_i^{l_i}$ and $I=\bigoplus I_i^{r_i}$. As in the one-way proof the endomorphism differential gives an isomorphism
+
+$$\operatorname{End}(U)\longrightarrow\operatorname{Hom}(P,U)\oplus\operatorname{Hom}(U,I),\qquad h\longmapsto(h\psi,\phi h).$$
+
+Indeed, after allowing variations of the block bases, rigidity on the block reduces the differential to the crossing arrows. The change of basis at $u$ acts there by a scalar already supplied by a scalar endomorphism of $U$, with the signs of the two sets of arrows opposite. Surjectivity follows from rigidity of the filling. The kernel with the basis at $u$ held fixed is zero by the scalar endomorphism condition.
+
+Take the preimage $e$ of $(\psi,0)$. Injectivity gives $e^2=e$ and $eh(1-e)=0$ for all $h$. Thus $U=L\oplus R$ with $L=eU,\ R=(1-e)U$, and $\operatorname{Hom}(R,L)=0$. In particular the two parts have disjoint summand types. The diagonal blocks of the isomorphism identify $\operatorname{End}(L)$ with $\operatorname{Hom}(P,L)$ and $\operatorname{End}(R)$ with $\operatorname{Hom}(R,I)$. Indeed $\psi$ lands in $L$ and $\phi$ kills $L$, so the remaining block $\operatorname{Hom}(L,R)$ only maps to $\operatorname{Hom}(P,R)\oplus\operatorname{Hom}(L,I)$.
+
+List the distinct summands in exceptional order with those of $L$ first, followed by those of $R$. Let $a,b$ be the respective products of reflections. Their concatenation extends to a complete exceptional sequence, giving the length equality. The two diagonal isomorphisms give the two terms of (M) by (W) and (N). Dualizing the incoming block reverses its exceptional order and gives $a^{-1}$.
+
+Let $Q$ be the matrix of simple columns of the wide closure of the concatenated sequence. In that basis the Euler matrix is $E_Q=Q^TEQ$. The attachment counts become $Q^Tl,Q^Tr$. The number of paths leaving the mark and making their first return to it is
+
+$$l^T Q E_Q^{-1} Q^Tr=l^T(1-ab)\mu,$$
+
+by path counting and the triangular reflection identity. Every vertex of the collapsed block is supported, since the summands of $U$ span its lattice. A return would therefore contradict rigidity by the cycle argument.
+
+**Sufficiency.** Choose reduced reflection words for $a,b,d$. The exceptional-sequence correspondence realizes the first two parts as an exceptional sequence $(\mathcal L,\mathcal R)$ on the block. Use its wide closure with simple columns $Q$. The two parts together are complete in this category. Collapse it with the mark as above. The path-count equation of (M) makes the resulting quiver acyclic, so the exceptional sequence extends there by one term. Move this new term by exceptional mutation to obtain $(\mathcal L,K,\mathcal R)$, preserving the indicated terms in the two lists. The mark dimension of $K$ is one. Indeed the other terms vanish at the mark and span the block lattice, and the complete sequence gives a unimodular basis. [Exceptional completion and mutation](../papers/hubery-krause-1310.1907/main.tex#L854)
+
+Return to the original quiver by the full exact extension-closed embedding. Write $x$ for the class of the block restriction of $K$. For $P_L,P_R$ the matrices of columns in the two lists, we have $P_R^TEP_L=0$ and
+
+$$x^TEP_L=l^TP_L,\qquad P_R^TEx=P_R^Tr$$
+
+by the exceptional order around $K$. Since $x$ lies in the span of the two lists, the equations uniquely specify its components there. Solving gives $P_L(P_L^TE^TP_L)^{-1}P_L^Tl$ and $P_R(P_R^TEP_R)^{-1}P_R^Tr$, exactly (M). Empty lists contribute zero. The same argument in arbitrary acyclic type gives the two triangular formulas and the return test in $Q$ coordinates without requiring an inverse of the symmetric form.
+
+**Optimization.** Use Euclidean vectors for the weights $\lambda,\mu$ and the functional $g$, writing $v$ for the vector of $g$. Since $ab=cd^{-1}$, first maximizing $\langle\mu,d c^{-1}\lambda\rangle$ minimizes the nonnegative return count, whose minimum is zero by $a=b=1$. Then maximize
+
+$$\langle\lambda,a v\rangle+\langle v,b\mu\rangle.$$
+
+Both objectives are sums of costs of individual signed permutation edges in the classical types. The additive constants from the weight coordinates are independent of the factorization. The inverse map to simple-root coordinates recovers $x$.
+
+**Three factors on a disk.** For a cycle $\gamma=(1\cdots m)$ use a disk in cyclic order $(i,0),(i,1),(i,2)$ for $i=1,\ldots,m$. Allow only monochromatic blocks. Denote the long cycle of all $3m$ letters by $\widehat\gamma$ and the permutation formed by the blocks by $w$. Write its three color permutations as $a,b,d$. The complement $w^{-1}\widehat\gamma$ advances the color by one, and its third power on color zero is $a^{-1}\gamma d^{-1}b^{-1}$. Thus the complement has at most $m$ cycles, and disk equality gives $\#w\ge2m+1$. Equality is equivalent to $abd=\gamma$ and length additivity. Indeed equality gives $m$ three-cycles and total transposition length $3m-(2m+1)=m-1$. Conversely these two factorization conditions give $m$ three-cycles and $\#w=2m+1$, hence disk equality. The identity factors followed by $\gamma$ attain the bound.
+
+Use the disk recurrence, restricting each edge to endpoints of the same color and counting one block for each closing edge. Optimize lexicographically for fewest blocks, least return count and least $gx$. This proves the cubic arithmetic bound in type A.
+
+**Reduction from type D.** On $n$ axes the negative singleton $f$ of $c$ must occur in some reflection of the concatenated reduced words. Rotate the factors up to twice using
+
+$$(a,b,d)\longmapsto(b,d,c^{-1}ac)$$
+
+so a factor containing such a reflection comes first. Conjugation by $c$ preserves the property of touching $f$. Slide the reflection $t$ to the front inside its factor via $st=t(tst)$. Enumerate the three rotations and $2(n-1)$ signed transpositions $t$ touching $f$. For each choice the remaining product $tc$ is a single positive signed $n$-cycle, since $t$ joins the two negative cycles. Its reflection length is $n-1$. Every reflection in a reduced word for $tc$ fixes its fixed line. Indeed the moved space lies in the span of the $n-1$ roots in the word by expanding the product, and equality follows by dimension. Take as axes the successive images of one coordinate vector under $tc$. In this basis $tc$ is an ordinary long cycle and its fixed line is the all-ones line. The reflections fixing this line are ordinary transpositions. Thus the three remaining factors are exactly the length-additive disk factorizations of $tc$. Prepending $t$ gives the required length equality since $\ell(c)=n$. Undo the rotations to recover the original three factors.
+
+Left multiplication by $t$, conjugation by $c$, and the signed change of axes all preserve the separate edge-cost form of each objective. Apply the tripled-disk algorithm in each run, then compare the optima across runs. The least return count across runs is zero. This gives $O(n^4)$ arithmetic operations. In types E enumerate $a\le w\le c$ in absolute order in the fixed finite group, with $b=a^{-1}w$. This finishes the proof. $\square$
+
+The implementation `optimum_mixed(euler, r_in, r_out, g)` uses twice the Euclidean weights to keep integral costs. To prioritize an integral objective, scale it by one more than twice an upper bound on the absolute value of the lower-priority score. The bound for a scalar product is the sum of absolute source values times the maximum absolute target value. Two such scalings suffice, preserving polynomial bit size. For types D₄ and D₅ the checker compares the returned value and vector with complete enumeration of 336 and 2,079 length-additive factorizations per orientation, respectively. [Implementation](checks/p11_dynkin.py) · [Checker](checks/p11_dynkin_check.py)
+
 ### Multiplicity hypothesis
 
 We write $m_{ij}$ for the number of arrows $i\to j$. The next test uses the following **multiplicity hypothesis** on the chosen presentation, where $[z]_+=\max(z,0)$.
