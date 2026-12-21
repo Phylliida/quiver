@@ -794,6 +794,46 @@ In the contraction for $\mathcal H$, the maps on $0\to1$ and $4\to5$ are inverti
 
 On their support $F=(-m,0)$ and $G=(0,-1)$. The unique sequence has $U=S_2$, $V=S_3$, $A=ma\ge B=b$, and $\Delta=-m$. Its column $S_1$ in (S') is $(ma-b,a)^T$. For $(a,b)=(1,m)$ this is $(0,1)^T$ and the restricted system recovers $b=m$. For $(a,b)=(m,1)$ the column $(m^2-1,m)^T$ enters with coefficient $1/m$. The checker verifies both reconstructions at $m=2,3,10,2^{100}$. [Exact instance check](checks/p11_schofield_check.py)
 
+### Order and duality for mixed Schofield sequences
+
+Use the same full subquiver on the support of $K$ as in the simultaneous bounds, with Euler matrix $E$, pairing $\chi$ and Coxeter operation $\Phi=-E^{-1}E^T$. All perpendiculars to $K$ in this subsection are taken inside this support. Pairings with $X,Y$ and the corresponding Hom and extension spaces are in the original ambient category. Both inclusions are full, exact and extension closed.
+
+Index the vertices of the hereditary quiver of $K^\perp$ by its projectives $B_i$, with simple tops $S_i$. Use $C_i$ and $T_i$ for the paired injectives and their simple socles in ${}^\perp K$. The two quivers agree with this indexing. Indeed $[C_i]=m_i k-[B_i]$ gives
+
+$$\chi(C_i,C_j)=\chi(B_i,B_j).$$
+
+Both sides count the paths from $j$ to $i$ in their respective quivers, by the injective and projective formulas for Hom. The path counts determine the arrow counts by inversion of the simple Euler matrix. In particular an arrow $i\to j$ gives a monomorphism $B_j\hookrightarrow B_i$ and an epimorphism $C_j\twoheadrightarrow C_i$.
+
+**Convexity.** The set $P=\{i:G(B_i)<0\}$ is predecessor closed and $Q=\{i:F(C_i)<0\}$ is successor closed. The pattern-2 indices are exactly $P\cap Q$, so every directed path between them stays in that set.
+
+**Proof.** The pairs $(B_i,Y)$ and $(X,C_i)$ are exceptional by the definition of $\mathcal H$. Thus their forward Euler values are negative exactly when the forward extension spaces are nonzero. Here we use the exceptional-pair Hom and extension dichotomy proved above. For $i\to j$, heredity gives surjections
+
+$$\operatorname{Ext}^1(B_i,Y)\twoheadrightarrow\operatorname{Ext}^1(B_j,Y),\qquad
+\operatorname{Ext}^1(X,C_j)\twoheadrightarrow\operatorname{Ext}^1(X,C_i).$$
+
+These give the two closure assertions. Pattern 2 has $G(B_i)=-a_i v_i<0$ and $F(C_i)=-b_i u_i<0$. For each pattern-1 index, the smaller-summand argument in the proof of the pattern-1 bound gives $G(B_i)<0\Rightarrow F(C_i)\ge0$. That argument uses minimality and just the one sequence. This proves the claim. $\square$
+
+**Tilting bases.** For every predecessor-closed set $I$ the following objects form a tilting basis in the support category,
+
+$$\mathcal B(I)=\{C_i:i\in I\}\cup\{K\}\cup\{B_j:j\notin I\}.$$
+
+Let $D(I)$ and $D^*(I)$ be the two classes Euler-dual to the position of $K$, characterized for $W\in\mathcal B(I)$ by
+
+$$\chi(D(I),W)=\chi(W,D^*(I))=\mathbf 1_{W=K}.$$
+
+Both are signed exceptional classes and
+
+$$D(I)=k-\sum_{i\in I}m_iT_i,\qquad
+D^*(I)=k-\sum_{j\notin I}m_jS_j=-\Phi D(I).$$
+
+Consequently $D(I)$ decreases coordinatewise under inclusion and $D^*(I)$ increases. When adding only pattern-2 indices, $F(D(I))$ increases weakly and $G(D^*(I))$ decreases weakly.
+
+**Proof.** Take $i\in I,j\notin I$. Apply $\operatorname{Hom}(-,B_j)$ to $0\to B_i\to K^{m_i}\to C_i\to0$. As $B_j\in K^\perp$, this gives $\operatorname{Hom}(C_i,B_j)=0$ and $\operatorname{Ext}^1(C_i,B_j)\cong\operatorname{Hom}(B_i,B_j)=0$, since a path from $j$ to $i$ would put $j$ in $I$. In the other direction $\operatorname{Ext}^1(B_j,C_i)=0$ follows from $\operatorname{Ext}^1(B_j,K)=0$ and heredity. All remaining pairs occur together in a Bongartz or dual Bongartz completion. The classes are a basis by replacing $B_i$ by $m_i k-[B_i]$ for each $i\in I$ in the original tilting basis. Hence the displayed rigid sum is tilting.
+
+The identities $\chi(T_i,B_j)=-\delta_{ij}$ and $\chi(C_j,S_i)=-\delta_{ij}$ follow from the formulas for the $C_j$. Together with $\chi(T_i,K)=\chi(K,S_i)=0$ and $\chi(B_j,K)=\chi(K,C_j)=m_j$, they verify both expansions on every member of $\mathcal B(I)$. The identity $\chi(v,w)=-\chi(w,\Phi v)$ then gives $D^*(I)=-\Phi D(I)$ by uniqueness. To see the signed-root assertion, order the tilting basis as an exceptional sequence and move $K$ to the last position by right mutations. At each step its class changes from $v$ to $v-\chi(v,w)w$ up to sign, where $w$ is the adjacent class on the right. These subtractions make it left orthogonal to all the other classes and preserve the pairing with $K$ on the right, since $\chi(w,K)=0$. The resulting class, up to sign, is $D(I)$. Moving $K$ to the first position by left mutations gives the dual assertion. [Exceptional-pair mutations](../papers/hubery-krause-1310.1907/main.tex#L826)
+
+Finally $S_i,T_i$ are nonnegative. For $i\in P\cap Q$, the exceptional-pair dichotomy gives $\operatorname{Hom}(X,C_i)=0=\operatorname{Hom}(B_i,Y)$. The socle injection $T_i\hookrightarrow C_i$ and the top quotient $B_i\twoheadrightarrow S_i$ imply $\operatorname{Hom}(X,T_i)=0=\operatorname{Hom}(S_i,Y)$. Thus $F(T_i)\le0$ and $G(S_i)\le0$. Adding $i$ changes the indicated pairings by $-m_i F(T_i)\ge0$ and $m_iG(S_i)\le0$. $\square$
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

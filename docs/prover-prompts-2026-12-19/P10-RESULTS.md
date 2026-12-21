@@ -327,8 +327,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    pattern 2, ‖k‖∞ ≤ dH(1+D)^(d−1), via the dual identity (S′) E⁻¹hᵀ = h(k)k − Σ h(C_i)S_i with
    (BF − AG)(C_i) = −u_iv_i (all one sign), k = −E⁻¹Fᵀ/A + Σ (b_i/a_i)S_i, and a unitriangular solve for the b_i > 1
    terms. Example: path 0→…→5 with weights 1, m, m, 1, 1 plus 0 ⇒(3) 5, X = S₁, Y = S₄; both minimizers (1, m),
-   (m, 1) on support (2, 3), Δ = −m; checker rerun OK for m = 2, 3, 10, 2^100. **Open:** mixed minima (some sequences
-   in pattern 1, some in pattern 2), where the Δ_i have both signs.
+   (m, 1) on support (2, 3), Δ = −m; checker rerun OK for m = 2, 3, 10, 2^100. *Mixed case, structure* (P11-REGULAR,
+   "Order and duality for mixed Schofield sequences"; proof read): P = {G(B_i) < 0} is predecessor closed and
+   Q = {F(C_i) < 0} successor closed in the quiver of K^⊥ (Happel–Ringel on the exceptional pairs (B_i, Y), (X, C_i)
+   plus heredity), and P ∩ Q = pattern 2, so pattern 2 is convex. For predecessor-closed I,
+   {C_i}_{i∈I} ∪ {K} ∪ {B_j}_{j∉I} is tilting; its duals at K are D(I) = k − Σ_{i∈I} m_iT_i and
+   D*(I) = −ΦD(I) = k − Σ_{j∉I} m_jS_j (I checked both against the defining pairings), signed exceptional by moving K
+   to the end with exceptional-pair mutations. Adding pattern-2 indices raises F(D(I)) and lowers G(D*(I)) weakly.
+   **Open:** the behaviour of G(D(I)) and F(D*(I)), i.e. a bound for mixed minima.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);
