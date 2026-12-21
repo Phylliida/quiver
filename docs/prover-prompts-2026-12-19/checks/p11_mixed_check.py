@@ -1,5 +1,6 @@
 """Mixed minima in P11-REGULAR. Exact Euler, interval and cut checks."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
@@ -66,7 +67,47 @@ def check_intervals(euler, f, g, k, sequences, chain, arrows):
     return len(layers)*(len(layers)+1)//2
 
 
-def check(euler, f, g, k, seq):
+def end_signs(euler, f, g, seq, chain, arrows, projectives, injectives, S, T):
+    """Check the two projected classes and both expansions for each allowed split."""
+    outside = sorted(set(range(len(seq))) - set(chain))
+    first, last = seq[chain[0]][0], seq[chain[-1]][1]
+    inverse = ma.int_inverse(euler)
+    signs = []
+    for mask in product((False, True), repeat=len(outside)):
+        left = {h for h, bit in zip(outside, mask) if bit}
+        right = set(outside) - left
+        if any(arrows[i][j] and ((i in right and j not in right) or
+                                 (j in left and i not in left))
+               for i, j in product(range(len(seq)), repeat=2)):
+            continue
+        if any(_dot(f, injectives[h]) < 0 for h in left):
+            continue
+        if any(_dot(g, projectives[h]) < 0 for h in right):
+            continue
+        start, end = first, last
+        for h in right:
+            start = combine(1, start, -pairing(euler, projectives[h], first), S[h])
+        for h in left:
+            end = combine(1, end, -pairing(euler, last, injectives[h]), T[h])
+        for root in (start, end):
+            assert min(root) >= 0 or max(root) <= 0
+            assert pairing(euler, root, root) == 1
+        first_sum = tuple(-_dot(f, first)*x for x in start)
+        last_sum = tuple(-_dot(g, last)*x for x in end)
+        for h in outside:
+            f_coeff = _dot(f, injectives[h]) if h in left else -_dot(f, projectives[h])
+            g_coeff = _dot(g, projectives[h]) if h in right else -_dot(g, injectives[h])
+            assert f_coeff >= int(h in right) and g_coeff >= int(h in left)
+            first_sum = combine(1, first_sum, f_coeff, S[h])
+            last_sum = combine(1, last_sum, g_coeff, T[h])
+        assert first_sum == tuple(-x for x in _mv(inverse, f))
+        assert last_sum == tuple(-x for x in _mv(ma.transpose(inverse), g))
+        signs.append(''.join('+' if sum(root) > 0 else '-' for root in (start, end)))
+    assert signs
+    return signs
+
+
+def check(euler, f, g, k, seq, *, sign_counts=None):
     projectives, injectives, T, delta = calculate(euler, f, g, k, seq)
     opposite = ma.transpose(euler)
     dual_seq = [(v, u, b, a) for u, v, a, b in seq]
@@ -91,6 +132,9 @@ def check(euler, f, g, k, seq):
             assert arrows[i][j] >= -_dot(g, T[i])*_dot(g, T[j])
         if _dot(f, S[i]) > 0 > _dot(f, S[j]):
             assert arrows[i][j] >= -_dot(f, S[i])*_dot(f, S[j])
+    signs = end_signs(euler, f, g, seq, chain, arrows, projectives, injectives, S, T)
+    if sign_counts is not None:
+        sign_counts.update(signs)
     intervals = check_intervals(euler, f, g, k, seq, chain, arrows)
     inverse = ma.int_inverse(euler)
     minus_phi = ma.mat_mul(inverse, opposite)
@@ -131,10 +175,12 @@ if __name__ == '__main__':
     for multiplicity in (2, 3, 5, 2**20, 2**100):
         cases.extend([family(multiplicity), crossing(multiplicity)])
     total_cuts = total_intervals = 0
+    sign_counts = Counter()
     for E, F, G, k, sequences in cases:
         reverse_sequences = [(v, u, b, a) for u, v, a, b in sequences]
         for data in ((E, F, G, k, sequences), (ma.transpose(E), G, F, k, reverse_sequences)):
-            cuts, intervals = check(*data)
+            cuts, intervals = check(*data, sign_counts=sign_counts)
             total_cuts += cuts
             total_intervals += intervals
     print('mixed minima', 2*len(cases), 'cuts', total_cuts, 'intervals', total_intervals, 'OK')
+    print('admissible splits', sum(sign_counts.values()), 'end signs', dict(sorted(sign_counts.items())))

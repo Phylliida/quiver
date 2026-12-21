@@ -380,7 +380,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    −E⁻¹Fᵀ = (A/a_1)Ẑ_0 + Σ_L F(C_h)S_h + Σ_R (−F(B_h))S_h, with −F(B_h) = av − (ma−b)p > 0 for every pattern-1 index
    (from ap < bv) (via Σ_M r_iS_i = r_1B_1 − r_1Σ_R p_(1h)S_h: paths from 1 leave the chain once); dually for G.
    So **Ẑ_0 ≥ 0 bounds S_R by H/2, and Ẑ_t ≥ 0 bounds T_L by H/2**, and either gives the polynomial bit bound for
-   the minimum. **Open:** the simultaneous negative case Ẑ_0 ≤ 0 and Ẑ_t ≤ 0.
+   the minimum. Checker extended (`p11_mixed_check.py`, rerun: 22 cases, 102 cuts, 102 intervals, 34 admissible L/R
+   splits, both expansions asserted exactly; end signs ++ 22, +− 6, −+ 6, −− 0). This is no evidence about the −− case:
+   every example has a single outside index, so one of L, R is empty and the corresponding Ẑ equals Z_0 or Z_t ≥ 0.
+   **Open:** the simultaneous negative case Ẑ_0 ≤ 0 and Ẑ_t ≤ 0 (needs nonempty L and R).
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits
    (checked: elimination with transitive closure preserves reachability among surviving and future occurrences);

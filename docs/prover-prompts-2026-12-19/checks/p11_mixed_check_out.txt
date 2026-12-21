@@ -1,1 +1,2 @@
 mixed minima 22 cuts 102 intervals 102 OK
+admissible splits 34 end signs {'++': 22, '+-': 6, '-+': 6}
