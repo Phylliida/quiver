@@ -1,6 +1,12 @@
 rank 4 pairs 12 {'Euler': 6, 'linear': 6}
+deletions {}
 rank 5 pairs 50 {'Euler': 15, 'linear': 14, 'support 1': 13, 'support 2': 7, 'support 3': 1}
+deletions {'original YES': 21, 'YES requiring localized vertex': 5, 'YES requiring positive end': 8}
 rank 6 pairs 60 {'Euler': 11, 'linear': 8, 'support 1': 13, 'support 2': 25, 'support 3': 3}
+deletions {'original YES': 41, 'YES requiring localized vertex': 18, 'YES requiring positive end': 22}
 rank 7 pairs 108 {'Euler': 12, 'linear': 7, 'support 1': 45, 'support 2': 42, 'support 3': 2}
+deletions {'original YES': 89, 'YES requiring localized vertex': 21, 'YES requiring positive end': 28}
 rank 8 pairs 103 {'Euler': 11, 'linear': 5, 'support 1': 47, 'support 2': 38, 'support 3': 2}
+deletions {'original YES': 87, 'YES requiring localized vertex': 25, 'YES requiring positive end': 26}
+all deletions {'original YES': 238, 'YES requiring localized vertex': 69, 'YES requiring positive end': 84}
 total 333 {'Euler': 55, 'linear': 40, 'support 1': 118, 'support 2': 112, 'support 3': 8} OK

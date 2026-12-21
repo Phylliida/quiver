@@ -13,6 +13,7 @@ from random import Random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from p11_condition_c import decide
 from p11_fixed import _dot, _mv
 from p11_fixed_compare import random_inputs
 from p11_mixed_indep_check import dim_end
@@ -43,7 +44,38 @@ def defects(euler, f, g):
     return pairs
 
 
-def outside_condition_c(seed, count, rank):
+def localized_sets(data, x, y, embedding, euler, f, g):
+    """Find the epic evaluations and monic coevaluations by total dimensions."""
+    dimension_x = sum(data['classes'][x])
+    dimension_y = sum(data['classes'][y])
+    sizes = [sum(column) for column in zip(*ma.mat_mul(data['simples'], embedding))]
+    sources = set()
+    sinks = set()
+    positive_ends = set()
+    for i, size in enumerate(sizes):
+        if f[i] > 0:
+            assert dimension_x*f[i] != size  # An isomorphism contradicts perpendicularity.
+            if dimension_x*f[i] > size:
+                sources.add(i)
+            if all(row[i] >= 0 for row in euler):
+                positive_ends.add(i)
+        if g[i] > 0:
+            assert dimension_y*g[i] != size
+            if size < dimension_y*g[i]:
+                sinks.add(i)
+            if min(euler[i]) >= 0:
+                positive_ends.add(i)
+    assert sources | sinks <= positive_ends
+    return sources, sinks, positive_ends
+
+
+def remaining_decision(euler, f, g, removed):
+    part = [i for i in range(len(f)) if i not in removed]
+    restricted = [[euler[i][j] for j in part] for i in part]
+    return decide(restricted, [f[i] for i in part], [g[i] for i in part])
+
+
+def outside_condition_c(seed, count, rank, *, with_deletions=False):
     for tag, matrix, pairs in random_inputs(seed, count, rank):
         order = _data(matrix)[2]
         hom = ma.inv_unitri(ma.companion(matrix, order))
@@ -54,10 +86,16 @@ def outside_condition_c(seed, count, rank):
                 continue
             if x not in first:
                 first[x] = perpendicular(matrix, x)
-            euler, f, g, _ = two_sided(first[x], y)
+            euler, f, g, embedding = two_sided(first[x], y)
             bad = defects(euler, f, g)
-            if bad:
-                yield (rank, tag, x, y), euler, f, g, bad
+            if not bad:
+                continue
+            case = ((rank, tag, x, y), euler, f, g, bad)
+            if with_deletions:
+                sites = localized_sets(first[x], x, y, embedding, euler, f, g)
+                yield case, sites
+            else:
+                yield case
 
 
 def _candidates(f, g):
@@ -128,12 +166,28 @@ def classify(key, euler, f, g, bad):
 
 def main():
     counts = Counter()
+    deletions = Counter()
     for sample in SAMPLES:
         part = Counter()
-        for key, euler, f, g, bad in outside_condition_c(*sample):
-            part[classify(key, euler, f, g, bad)] += 1
+        sample_deletions = Counter()
+        for case, (sources, sinks, positive_ends) in outside_condition_c(*sample, with_deletions=True):
+            key, euler, f, g, bad = case
+            assert all(i in sources or j in sinks for i, j in bad)
+            reason = classify(*case)
+            part[reason] += 1
+            exact = remaining_decision(euler, f, g, sources | sinks)
+            larger = remaining_decision(euler, f, g, positive_ends)
+            assert not larger or exact
+            assert not exact or reason.startswith('support')
+            if reason.startswith('support'):
+                sample_deletions['original YES'] += 1
+                sample_deletions['YES requiring localized vertex'] += not exact
+                sample_deletions['YES requiring positive end'] += not larger
         print('rank', sample[2], 'pairs', sum(part.values()), dict(sorted(part.items())))
+        print('deletions', dict(sample_deletions))
         counts.update(part)
+        deletions.update(sample_deletions)
+    print('all deletions', dict(deletions))
     assert counts == {'linear': 40, 'Euler': 55, 'support 1': 118, 'support 2': 112, 'support 3': 8}
     print('total', sum(counts.values()), dict(sorted(counts.items())), 'OK')
 

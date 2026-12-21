@@ -726,7 +726,10 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    only (C) violations sit at the localized source L, and the (C) decision on Q − L answers YES (extension by zero).
    Known NO instances outside (C): the 19-arrow example in both endpoint orders, and K₃ with F = 2a − 3b,
    G = 2b − 3a. The 5-arrow example is YES ((1,0,0,2)). Open: solutions that must use the localized sources and
-   sinks S (after decide(Q − S) answers NO).
+   sinks S (after decide(Q − S) answers NO). This case is frequent: in 69 of the 238 YES samples decide(Q − S)
+   answers NO (ranks 5–8: 5, 18, 21, 25; deleting all positive-F sources and positive-G sinks instead loses 84),
+   reproduced by me (`checks/p11_nonC_classify_out.txt`). S is identified by F_i|X| > |U_i| (epic evaluation) and
+   G_j|Y| > |U_j| (monic coevaluation), using the mono-or-epi dichotomy and Hom(U_i, X) = 0 = Hom(Y, U_j).
    *Localization* (P11-REGULAR "Where the multiplicity bound can fail"; proof checked by hand): for inherited rows
    on H = ⊥X ∩ Y^⊥ with X, Y orthogonal in both directions, a violation of (C) at (i, j) forces F_i > 0 with the
    evaluation X^{F_i} → U_i epic (then U_i is injective in H, i a source) or G_j > 0 with U_j → Y^{G_j} monic
