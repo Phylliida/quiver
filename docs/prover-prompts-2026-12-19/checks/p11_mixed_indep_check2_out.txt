@@ -1,0 +1,7 @@
+core(1,2) k (2, 2, 1, 1) q 1 End 1
+crossing m 2 k (3, 1, 1) q 1 End 1
+crossing m 3 k (4, 1, 1) q 1 End 1
+crossing m 4 k (5, 1, 1) q 1 End 1
+crossing m 5 k (6, 1, 1) q 1 End 1
+crossing m 6 k (7, 1, 1) q 1 End 1
+crossing m 7 k (8, 1, 1) q 1 End 1

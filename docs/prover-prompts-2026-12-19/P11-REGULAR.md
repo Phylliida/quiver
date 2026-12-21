@@ -920,6 +920,45 @@ $$\chi(R_i,R_j)=(b_i^2-b_{i+1}^2)(a_{j+1}^2-a_j^2)-\mathbf 1_{j=i+1} b_j^2a_j^2.
 
 The product vanishes since $b_{i+1}>b_i$ implies $a_j=a_{j+1}=1$. Division by $w_iw_j$ gives precisely the stated arrow counts by Hom-orthogonality. The Hom-orthogonal exceptional sequence generates the indicated hereditary category, with inherited extension spaces. The filtration of $K$ gives its class, and the values $F(L_i)=0$, $G(L_i)=-B$ on the internal stages give the asserted restrictions. $\square$ [Hereditary subcategories](../papers/hubery-krause-1310.1907/main.tex#L1397)
 
+### Mixed minima and the end terms of the chain
+
+For a nonempty chain $M=\{1,\ldots,t\}$, the two identities (S) and (S') can be expressed using its end layers. Put $J=\{h:h\notin M\}$ in the perpendicular quiver. Then
+
+$$\begin{aligned}
+-\frac{E^{-T}G^T}{B}&=\frac{[Z_t]}{b_t}+\sum_{h\in J}\left(\frac{G(B_h)}{B}T_h+\sum_{i\in M}\frac{n_{hi}}{r_i}[C_h]\right),\\
+-\frac{E^{-1}F^T}{A}&=\frac{[Z_0]}{a_1}+\sum_{h\in J}\left(\frac{F(C_h)}{A}S_h+\sum_{i\in M}n_{ih}r_i[B_h]\right).
+\end{aligned}$$
+
+Indeed $-G(B_i)/B=1/r_i$ on $M$. In $\sum_{i\in M}T_i/r_i$ substitute $T_i=[C_i]-\sum_h n_{hi}[C_h]$, the socle sequence of an indecomposable injective. Every internal coefficient cancels since $n_{ji}/r_i=1/r_j$ for consecutive $j,i$. This leaves $k-[C_t]/r_t=[V_t]/b_t=[Z_t]/b_t$ and the displayed terms involving $J$. The other identity is dual, using $-F(C_i)/A=r_i$ and $k-r_1[B_1]=[U_1]/a_1$.
+
+**Ambient construction.** We give two families of actual mixed minima. All unspecified arrow weights are one. Each acyclic root has a unique source $s$ and sink $z$ with a triple arrow $s\to z$, so is wild. Each interior simple is regular. Indeed for $v\ge0$ with $v_s\ge v_z$ put $w=\Phi_{\rm amb}v$. The sink equation gives $w_z\ge\sum_{u\ne s} n^{\rm amb}_{uz}v_u$. In reverse topological order each interior vertex $j$ has a successor contributing at least $v_j$ to $\sum_h n^{\rm amb}_{jh}w_h$, where $n^{\rm amb}_{jh}$ counts the ambient arrows $j\to h$. Thus $w_j\ge\sum_h n^{\rm amb}_{hj}v_h$. The source equation gives $w_s\ge 3w_z-v_s\ge w_z$ since $w_z\ge 2v_s$. Reversal gives the inverse cone, so all translates of each interior unit vector are nonnegative. Use $X=S_x$ and $Y=S_y$ at the indicated nonadjacent interior labels, which can be introduced together by mutating those labels from the acyclic seed.
+
+**A mixed minimum with two pattern-2 indices.** Take the core $a\xrightarrow{p}b\xrightarrow{q}c\leftarrow d$, where $(p,q)=(m,1)$ for $m\ge2$, or $(p,q)=(1,2)$. Set $W=pq+q+2$. Besides the core and triple arrow take
+
+$$s\xrightarrow{W}x\to a,\qquad s\to d\to y\xrightarrow{W}z,\qquad c\to z.$$
+
+By contraction the signs are $k_a>W k_s$ and $k_d>W k_z$. Any solution of total dimension at most $W$ has $k_s=k_z=0$. Its support contains $a,d$, hence the whole core by connectedness. The injective at $c$ on this support has dimension $k=(pq,q,1,1)$ and meets both signs. For $q=1$, rigidity on the $m$-arrow edge requires $k_a+k_b\ge m+1$ as in the pattern-2 example, giving the lower bound $W$. For $(p,q)=(1,2)$ the same argument gives $k_b+k_c\ge3$. The only vectors of size below six still possible are $(1,1,2,1)$ and $(1,2,1,1)$, both of Euler norm zero. Thus $k$ minimizes in each case.
+
+Cutting the three edges of the tree gives the following sequences, in order of the edges $ab,bc,dc$. The submodule uses the component on the head side. The paths to $c$ give the injective there, and on the tail side the paths factor through the cut, giving copies of the injective at the tail. The disjoint supports and the single crossing edge give the required orthogonal exceptional pairs. The support count gives completeness of the list.
+
+| $[U_i]$ | $[V_i]$ | $(a_i,b_i)$ | Pattern |
+|---|---|---|---|
+| $(1,0,0,0)$ | $(0,q,1,1)$ | $(pq,1)$ | 2 |
+| $(p,1,0,0)$ | $(0,0,1,1)$ | $(q,1)$ | 2 |
+| $(0,0,0,1)$ | $(pq,q,1,0)$ | $(1,1)$ | 1 |
+
+The chain layers have classes $e_a,e_b,e_c+e_d$ with multiplicities $pq,q,1$. In particular the interior quotient has norm four when $q=2$.
+
+**An arrow between the two patterns.** Use $m\ge2$, $W=m+3$ and take the following arrows in addition to $s\to z$ of weight three,
+
+$$s\xrightarrow{W} x\to b,\qquad s\to a\to y\to b\to z,\qquad a\xrightarrow{m}z.$$
+
+The signs are $k_b>W k_s$ and $k_a>k_b$. A solution of size at most $W$ therefore has $k_s=0$ and in the remaining coordinates $(a,b,z)$ its dimensions $(l,u,v)$ satisfy $l>u>0$. The support needs $v>0$ since the single-arrow restriction with $l>u>0$ is decomposable. Rigidity on the $m$-arrow edge gives $l+v\ge m+1$. Equality in a total size of $m+2$ requires $u=1$ and $\{l,v\}=\{1,m\}$, so $l=m,v=1$. But $(m,1,1)$ has Euler norm $1-m$. Thus the injective at $z$ of dimension $k=(m+1,1,1)$ is a minimum.
+
+The first Schofield sequence uses the submodule $(0,1,1)$ and quotient $S_a^{m+1}$. The second uses the submodule $(m,0,1)$ obtained from the direct paths $a\to z$ and has quotient $(1,1,0)$. In the second pair the $m$ coordinate functionals force a map to the submodule from the quotient to vanish, and the identity on $a\to b$ forces a map in the reverse direction to vanish. The Euler pairings from submodule to quotient and from quotient to submodule are respectively $0,-1$. These two sequences give patterns 1 and 2, respectively, with $T_1=e_a,T_2=e_b$ in this enumeration. Thus the perpendicular quiver has one arrow from the pattern-1 index to the pattern-2 index. Here $G(T_2)=1$, so adding the latter index decreases $G(D(I))$.
+
+The checker computes the Euler-dual rows by direct inversion for every predecessor-closed cut. It verifies both dual expansions, the interval pairings, the path and the first end-layer identity in both orientations. With $m=2,3,5,2^{20},2^{100}$ and the interior case $(p,q)=(1,2)$ this gives 22 oriented examples, 102 cuts and 102 intervals. [Mixed checks](checks/p11_mixed_check.py)
+
 ### A case where the unique solution in the perpendicular category is regular
 
 Use the unit path $0\to1\to2\to3\to4$ with three additional arrows $0\to4$. Take $X=S_1$ and $Y=S_3$. These simples are Hom-orthogonal and compatible. Orthogonality to $X$ on the left means that the map $0\to1$ of the representation is invertible, since the dual of its cokernel is $\operatorname{Hom}(K,S_1)$ and $\chi(K,S_1)=k_1-k_0$ for $k_i=\dim K_i$. Orthogonality to $Y$ on the right likewise means that $3\to4$ is invertible. Identifying the spaces along these isomorphisms gives the category of the unit path $0\to2\to4$ with three additional arrows $0\to4$. Inserting identity maps gives the inverse equivalence.

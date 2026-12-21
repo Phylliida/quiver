@@ -356,7 +356,14 @@ verdict. Rank ≤ 4 checks are unaffected (online = lookahead there).
    an interior interval of norm 4 (weights 1, 2, 1); a pattern-1 → pattern-2 arrow on a → b → c plus m arrows a → c.
    My independent check (`p11_mixed_indep_check.py`, generic End over GF(1000003)): (m, 1, 1, 1) is exceptional and
    every smaller vector with q = 1, x_a, x_d ≥ 1 has generic End > 1, for m = 2..7 (so it is the minimum in the given
-   support category; ambient realization and minimality proof pending in P11-REGULAR).
+   support category). *Ambient realizations* (P11-REGULAR, "Mixed minima and the end terms of the chain"; proof read):
+   wild acyclic roots with a triple arrow s → z, X = S_x, Y = S_y at regular interior simples (invariant cone
+   {v ≥ 0, v_s ≥ v_z}); padding arrows of weight W = pq + q + 2 (resp. m + 3) force the outer coordinates to vanish below
+   size W. I checked: the sign conditions from ⊥S_x ∩ S_y^⊥, minimality (Kronecker rigidity k_a + k_b ≥ m + 1; the
+   (1, 2) case leaves only (1, 1, 2, 1), (1, 2, 1, 1), both of norm 0; the crossing family excludes (m, 1, 1) of norm
+   1 − m), the Schofield tables and patterns, and the end-term identity −E^(−T)Gᵀ/B = [Z_t]/b_t + Σ_(h∉M)(…) by
+   telescoping. Second independent check (`p11_mixed_indep_check2.py`): (2, 2, 1, 1) on a → b ⇒ c ← d and (m + 1, 1, 1)
+   in the crossing family (m = 2..7) are exceptional with no smaller q = 1 candidate.
    **Open:** a bound for mixed minima.
    Occurrence
    elimination (section "Eliminating occurrences as they end"): the graph summary of a prefix takes ≤ (n+2)² bits

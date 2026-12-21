@@ -35,12 +35,13 @@ def dim_end(x, arrows, rng):
 def q(x, m):
     a, b, c, d = x
     return a*a + b*b + c*c + d*d - m*a*b - b*c - d*c
-rng = random.Random(1)
-for m in range(2, 8):
-    arrows = [(0, 1)]*m + [(1, 2), (3, 2)]
-    k = (m, 1, 1, 1)
-    print('m', m, 'k', k, 'End(k)', dim_end(k, arrows, rng))
-    tot = sum(k)
-    for x in product(range(tot), repeat=4):
-        if x[0] >= 1 and x[3] >= 1 and sum(x) < tot and q(x, m) == 1:
-            print('   candidate', x, 'End', dim_end(x, arrows, rng))
+if __name__ == "__main__":
+    rng = random.Random(1)
+    for m in range(2, 8):
+        arrows = [(0, 1)]*m + [(1, 2), (3, 2)]
+        k = (m, 1, 1, 1)
+        print('m', m, 'k', k, 'End(k)', dim_end(k, arrows, rng))
+        tot = sum(k)
+        for x in product(range(tot), repeat=4):
+            if x[0] >= 1 and x[3] >= 1 and sum(x) < tot and q(x, m) == 1:
+                print('   candidate', x, 'End', dim_end(x, arrows, rng))
