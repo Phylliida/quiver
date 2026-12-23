@@ -47,7 +47,9 @@ A sibling agent PBITS proves bit-size bounds in `PhaseBits*.lean`; do not edit i
 - PhaseCostBound.lean: `Ctx.cost_phaseC_le : (c.phaseC (phaseFuel n Z) W).cost ≤ 2130 * n ^ 4` (1 ≤ n);
   `descendPhC_cost_le : (descendPhC (phaseFuel n Z) U h₀ (outerFuel n Z)).cost ≤ 1200000000 * n ^ 7 * Z ^ 2`.
 - PhaseCostCheckAxioms.lean.
-Next: (c) — first the check list with valid-input lemmas (section "Checks for descendPhK" below).
+(c) step 1 DONE: PhaseCostComp.lean (frontier search `compF_eq : compF G A j = comp G A j`, `compKC`,
+`cost_compKC_le : ≤ 3n²`), builds.
+(c) step 2 IN PROGRESS: PhaseCostKRule.lean (descendPhK defs: counters `KS` = (fc, fs), budgets 4n² / n).
 
 ## Checks for descendPhK (written 2026-12-23, before building (c))
 
