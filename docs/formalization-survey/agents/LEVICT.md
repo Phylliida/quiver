@@ -19,6 +19,12 @@ Outputs: docs/adjacent-descent/simple-poly/LEVICT-PROOF.md, levict_check.py. The
 4. Status message.
 
 ## Log
+- EvictTrace.lean DONE (778 l, builds): snapOf/srvOf/entOf, esqFrom/esq/ewsq/nadm/ewend (Phase.Ctx dot names),
+  pA, evN, admN, SR.toCO; esq_next, nadm_le, evCall_eq, evCall_ok, ewend_eq; prune_trace, pA_card; step_facts,
+  ci_esq, step_at, esq_k, esq_R0, esq_R_nonneg, ewsq_mono/nonneg/supp/big/legal, **res_pay**, **first_entry**,
+  **service** (Lemma 3.4, 2n), prune_count, evN_le_card, evN_step, **evN_window** (Σ_{Icc α₀ α₁} evN + 1 ≤ n + α₁−α₀),
+  **nadm_le_events** (nadm + 1 ≤ n + 9Σ_{α<nadm} evN), EQ, chk_cont, affOp_stop, pdSort_stop, adm_stop, **end_spec**.
+  Section variables: hU hF hc (hG : 6n < F.grow) hcall; pass `(F := F)` when F is not inferable.
 - Read LINEAR-PHASE-BOUND.md and LPB-PROOF.md fully (LPB-PROOF complete: Thm LPB, facts F1-F5, C1-C6, R1-R4,
   Lemmas 2.1-2.5 endpoint, 3.1 deficit, 4.2-4.4 survival/monotone/payment, 5.1-5.7 groups, 6.1-6.8 segments, 7.1).
   Plan: LEVICT-PROOF reuses these by number, adapting C1-C3 to the eviction schedule.
@@ -139,6 +145,59 @@ EvictCheckAxioms.lean, which are yours); PhaseLin* are read-only (import them; i
 make a generalized copy in your own file). Sibling agents work in PhaseCost* and PhaseBits*; don't touch those.
 
 ## Current state
-(not started)
+- 2026-12-23: read COMMON, LEVICT2 sections, LEVICT-PROOF §0-5, §11, LPB journal, PhaseLin{Run,Seg,Call,Count,Groups,Bfs}
+  (parts), Evict{Rule,Call,Outer,Ops,Prune}. Design below. Next: EvictTrace.lean.
+
+## Plan (LEVICT3)
+Strategy: the LPB layer is tied to `stepPh`/`traj`; make **sed-copies** of PhaseLin{Run,Pay,Seg,Groups,Causal,Prop,
+Bfs,Ratio,Total} with `stepEv` and LEVICT's call model, keeping the LPB *shape*: moments of a call = selection times
+`α ≤ nadm` with `ewsq α = (esq α).W` (replacing `wsq φ ≤ nres`), `ewend` (replacing `wend`). Items = events
+`R = (τ, code)`, code = `α * n + e` (`α` = admission/selection time, `e` = index in the prune list); moment `R.2 / n`.
+Names get an `E`/`e` prefix (no clash with Phase names under `open Phase`).
+Files (in order):
+1. EvictTrace.lean — per call: `Ctx.esq` (iterate `sel`), `admCnt`/`nadm`, prune trajectory `pA` (residents before
+   event e), `evN` (#events at α); CI along esq; BI facts (nonneg, supp S, mono, big, legal); residence invariant
+   `w(α)·R_i(α) ≤ Σ_{β∈[γ,α)} w(β+1)ΔW_i(β)` for antitone w ≥ 0 when `i ∉ A_γ`, γ ≤ α; (S1) `(esq α).k = α`;
+   (S2) service: `p_i(α₀) > 0`, `α₀ + 2n ≤ nadm` ⇒ some α ∈ [α₀, α₀+2n) fires `≥ p_i(α₀)` at i;
+   (S3) `Σ_{α∈[α₀,α₁]} evN α ≤ n − 1 + (α₁ − α₀)`; per-call admissions ≤ n + 9·events;
+   end predicate on valid inputs (pre-flip `Wp`, `Flip c Wp W`, `hcheck` stop) for admission stops; exhausted end ⇒
+   `W = ewsq nadm`.
+2. EvictCount.lean — `selCnt` (events, admissions) per selection step, `evCnt`, `stepEvCnt`, `loopEvCnt`,
+   `descendEvCnt`; limited `evLoopL`/`stepEvL`/`loopEvL`/`descendEvLRun` with two budgets, `descendEvL`;
+   `_eq` lemmas (pattern PhaseLinCount).
+3. EvictRun/EvictPay/EvictSeg/EvictGroups/EvictCausal/EvictProp/EvictBfs/EvictRatio/EvictCountTotal — copies.
+   Payment (Lemma 5.2): `payA τ β = ht(W_{β+1})·Σ_K ΔW(β)` over admission steps after the event's moment; event amount
+   `u = ht(W_α)·R_j(α)` ≤ Σ of payA over the residence interval [γ_r, α_r) (γ_r = last time ≤ α_r with j ∉ A);
+   intervals disjoint. Lemma 5.1: `Vt(W_α) ≤ 8778·u` (via CI.res, v ≤ 231, |O| ≤ 9).
+   Propagation with factor 2 (thresholds `2^d M`, spacing `Bk = 4n` in ranks):
+   `Coef_j(Rb,Rp) ≤ 2 Coef_i(Ra,Rq) − 1` for Ra < Rb ≤ Rp < Rq, i,j ∈ K_Rb adjacent, i ∈ K_Ra, rk Rp ≥ rk Rq + 4n;
+   uses Lemma 5.4 (`p_i(Rb) + 2 Coef_i(Ra,Rb) ≥ 1`), Lemma 5.5 (`p_i(Rp) ≤ Coef_i(Rp,Rq)` via S2/S3 or exhausted end),
+   window_ge. Exceptional per segment ≤ 10(n−1) + 36n.
+   Admissions: per call ≤ n + 9 E_c ⇒ total ≤ n·#calls + 9·#events; need events ≤ ~29.8M n³Z (2^28 = 268M).
+4. EvictCheckAxioms.lean: headlines `descendEv_counts_le` (events ≤ 2^25 n³Z, admissions ≤ 2^28 n³Z) and
+   `descendEvL_valid`, `descendEvL_cnt_le`.
+Hypotheses: Valid, unit diag, |h₀| < 2^Z, 1 ≤ Z, grow > 6n, pd > 4n², corr > 96n², prune > n (any adm/outer fuel).
+
+## Log
+
+# LEVICT4a (Lean step 3: coordinate sorts; started 2026-12-23)
+
+## Goal (coordinator)
+Formalize Theorem LEVICT item 4 (`LEVICT-PROOF.md` §6) and the bucket merge Lemma 8.1 (§8.1), as standalone
+results in new files `lean/QuiverMutation/SimpleDesc/EvictCoord*.lean` (this prefix is reserved for you; LEVICT3
+works in the other Evict* files at the same time — do not edit those).
+1. Computable coordinate procedures for a connected block `J` of type `A_m`, `D_m`, `Ã_{m−1}`, `D̃_{m−1}` (models of
+   §6, identified by the `O(m)` walk; bounded types use the PHASE routines), returning the sorted total `R*(p)` and
+   the final functional `p − G_J R*(p)`; theorem: this is exactly the endpoint of every positive sort (PD case:
+   `pd_sort_unique` / `pdEv_eq_pdSort` / `pd_posPlay_length_sq`; affine case with level `−L < 0`: the rounded fold
+   endpoint `pd_word_endpoint` / PHASE `pre_word`). Reuse `AffClass.affB_classify` for the type classification.
+2. Lemma 8.1 (bucket merge): the merge procedure returns the sorted residual list of §6, with an explicit
+   operation count O(m) in the `Costed` model of `DecideCost.lean`; and the `A_m`/`D_m` step-5 procedures with O(m)
+   counts (runs by running differences, at most five runs, Lemma 6.5).
+Add headlines to a new `EvictCoordCheckAxioms.lean`. Journal: this section (Current state / Log).
+
+## Current state
+- 2026-12-23: started. Read COMMON, LEVICT2 sections, LEVICT-PROOF §0-2, §6, §8.1, §11. Next: survey Lean API
+  (EvictSort, DecideCost header, AffClass, Affine) and write a design here.
 
 ## Log

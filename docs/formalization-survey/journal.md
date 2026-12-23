@@ -551,3 +551,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 PBITS2 launched (gsolve internals). Running: PCOST, LEVICT3, PBITS2. Next free slot: LEVICT4 (coordinate sorts §6, then costed descendEv with cutoffs; files EvictCoord*/EvictCost*).
 - 2026-12-23 PCOST (c)(ii) DONE: descendPhKC_cost_le 4.2e8 n⁶Z², descendPhKLC_cost_le 2.7e10 n⁶Z, every input; coordinator build OK; committing snapshot. Still needed for the claim: (c)(i) descendPhK(L) = descendPh on valid inputs.
 - 2026-12-23 PBITS2 DONE: gsolve_bits, phaseBits_solve; coordinator build OK; committing. PHASE bit sizes complete.
+- 2026-12-23 LEVICT4a launched (coordinate sorts, EvictCoord* reserved; LEVICT3 told). Running: PCOST ((c)(i) validity), LEVICT3, LEVICT4a. Remaining after: LEVICT4b = §7 Theorem 7.7 incidences + costed descendEv with §8.3 cutoffs (O(n⁴Z) every input).
