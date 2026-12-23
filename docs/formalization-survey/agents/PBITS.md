@@ -24,28 +24,20 @@ multiplies `max|E|` by at most `1 + 3H₀/2`; a pair division by at most `(2H₀
 A sibling agent PCOST builds a costed version in `PhaseCost*.lean`; do not edit its files.
 
 ## Current state
-2026-12-23: read COMMON, brief, PHASE-PROOF §0.2/§11, SDESC-PROOF §10, PhaseRule, PhaseOuter, TP framework
-(PhaseTGen `ElemT`/`TOk`, PhaseTP `TP`/`QC`/`elemT_tp`, PhaseCount `callLoop_qc`), PhaseCorr `fold_corr_bound`
-(contains the inline `Inj` proof for `G_FF`), Affine/Solve `cramer_bound`. Starting to write files.
-- PhaseBitsOuter.lean BUILDS (310 lines): `colN`, `abs_congr_le`, `stepPh_colN` (≤ 2^(Z+1)), `stepPh_bounds`,
-  `ReachPh` (inductive), `loopPh_reach`, `descendPh_reach`, `ReachPh.bounds`, `ReachPh.tau_le`, `ReachPh.E_le`.
-- Next: PhaseBitsCall.lean with a single context parameter `CtxK c K` (CtxOK, 2 ≤ K, |G| ≤ K, h ≤ K);
-  bounds as K-powers (TP: 1+‖W‖₁ ≤ K, |p| ≤ K²; fire: K³/K⁴; fallback 362n²K⁵); then Λ-bookkeeping at the end.
-- PhaseBitsCall.lean BUILDS (277 lines): `nrm`, `CtxK`, `CtxK.p_le/ht_le/tp/fire_tp/gb_le/fallback`, `Range6`,
-  `grow_step_range`, `update_range`, `GI.range`, `marks_range`, `ReachPh.ctxK`.
-- Next: PhaseBitsFold.lean: `rat_den_num_le`, `solve_bound` (det·w = adj·r), `GJ_le12`, `fold_inj` (copy of the
-  inline Inj proof in fold_corr_bound), defs `Ctx.foldN/foldW`, `AffSit`, `CorrReach` + `corrLoop_reach` +
-  `CorrReach.bound` (13^i growth), fold theorems with Dn = n·n!·12^n, F₀ = Dn·K²+1, M₀ = 445n⁴K³F₀².
-- PhaseBitsFold.lean BUILDS (376 lines): `rat_den_num_le`, `solve_bound`, `Ctx.foldN/foldW`, `fvec_get/out`,
-  `AffSit` (+ `.of`, `.tp`, `.d_range`, `.G_le` (≤12), `.inj`, `.foldN_le`, `.lev_le`), `dn`, `detB`,
-  `AffSit.fold_w` (w, w/L, w/L+1/2: |·|, num, den).
-- PhaseBitsCorr.lean BUILDS (235 lines): `fB`, `mB`, `AffSit.fold_t`, `CorrReach`, `corrLoop_reach`,
-  `CorrReach.bound`, `AffSit.fold_corr`, `AffSit.fold_end`.
-- Next: PhaseBits.lean headline. Budget Λ = 2^(size s + n²Z²): s ≤ Λ, n ≤ Λ, 2^Z ≤ Λ, K ≤ Λ^183, detB ≤ Λ^5,
-  dn ≤ Λ^6, 13^(96n²+1) ≤ Λ^388, fB ≤ Λ^373, mB ≤ Λ^1309, everything ≤ Λ^2000 = bitV s n Z.
-- PhaseBitsBudget.lean BUILDS (~180 lines): `bitE`, `lam`, `bitV`, `ctxKval`, `ctxKval_le` (Λ^183), `detB_le`,
-  `dn_le`, `c13_le`, `fB_le` (Λ^373), `mB_le` (Λ^1308), `le_bitV`. gcongr closes product bounds from hypotheses.
-- Next: PhaseBits.lean headlines `phaseBits_outer/state/grow/fold/fallback/callEnd` (all ≤ bitV s n Z).
+**DONE (2026-12-23), everything builds, axioms clean.** Files (lean/QuiverMutation/SimpleDesc/):
+PhaseBitsOuter.lean 310, PhaseBitsCall.lean 276, PhaseBitsFold.lean 376, PhaseBitsCorr.lean 232,
+PhaseBitsBudget.lean 180, PhaseBits.lean 418, PhaseBitsCheckAxioms.lean 28 (total 1820).
+Build: `lake build QuiverMutation.SimpleDesc.PhaseBitsCheckAxioms`.
+Headlines (PhaseBits.lean), hypotheses `U i i = 1`, `|U i j| ≤ s`, `|h₀ j| < 2^Z`, fuels `phaseFuel n Z`,
+bound `bitV s n Z = 2^(2000·(Nat.size s + n²Z²))`:
+`phaseBits_outer` (ReachPh states: τ ≤ 22n(n+1)Z+n, heights in (0,2^Z), E, E+Eᵀ, M, MᵀE, MᵀEM),
+`phaseBits_pdiv`, `phaseBits_callEnd`, `phaseBits_state` (TP states + every firing),
+`phaseBits_grow`, `phaseBits_fold` (lev, det, w/w/L/w/L+1/2 num+den, f, sums, cc, t⁰, W+t⁰, q⁰, every
+correction state, corrLoop result), `phaseBits_fallback`.
+Parametric (K-form) lemmas: `ReachPh.bounds` (|E| ≤ s·4^((Z+1)τ)), `stepPh_bounds`, `CtxK.tp/fire_tp/fallback/gb_le`,
+`AffSit.fold_w/fold_t/fold_corr/fold_end`, `solve_bound` (refined Cramer), `CorrReach.bound`.
+Not covered: internal rationals of `Affine.gsolve` (only its output w). §11 check: no error; one imprecision
+(intermediate correction states lie between W+t⁰ and W+t, t⁰ can exceed the 3H₀/2 budget, but is polynomial).
 
 ## Plan
 Files (all new):
