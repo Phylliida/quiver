@@ -315,3 +315,30 @@ Namespace `QuiverMutation.SimpleDesc.EvictCoord`. Coordinates `l : Fin r → ℚ
   output by uniqueness of sorted perms.
 
 ## Log
+
+# LEVICT4b (Theorem 7.7: incidences of large sorts; started 2026-12-23)
+
+## Goal (coordinator)
+Formalize `LEVICT-PROOF.md` §7: Lemmas 7.1–7.6 and **Theorem 7.7** — on a valid input (unit diagonal,
+`Valid U h₀ P`, `|h₀ j| < 2^Z`, `1 ≤ Z`, `AdmGood F n` as in LEVICT3's `descendEv_counts_le`), the sum `I` of `|J_σ|`
+over all continuing large folds `σ` of a `descendEv` run (large: `‖λ‖₂² > 256mL²` for the coordinates `λ` of `p_J`
+just after the entrant's firing; only components of the unbounded affine types `Ã_{m−1}`, `D̃_{m−1}`) satisfies
+`I ≤ ¼(869 + 477b + 45b²)n³Z` (`b = ⌈log₂(2n)⌉`); state it as `I ≤ 348·b²·n³·Z` (or the exact form) with an explicit
+definition of the counted quantity on the run (a function of `descendEv`'s trace, like `descendEvCnt`).
+Then the incidence-limited variant: extend LEVICT3's `descendEvL` with the incidence limit `N_inc = 4096·b²·n³·Z`
+(reject when a large continuing fold would push the sum over `N_inc`; §8.3), prove it equals `descendEv` on valid
+inputs and that the counted sum stays `≤ N_inc` on every input (pattern `descendEvL_valid`, `descendEvL_cnt_le`).
+
+Reuse: LEVICT3's e-copies of the LPB layer (EvictTrace, EvictPay, EvictSeg, EvictGroups, EvictCausal, EvictRatio,
+EvictProp, EvictBfs, EvictCountTotal: groups `G`, anchors, `M_G`, `D_G`, `s_G`, segment counts and their sums
+`Σ s_G`, `Σ D_G`, `Σ log₂ M_G`); §6 facts from LEVICT4a's files `EvictCoordBasic/Models/ModelsD/Proc.lean`
+(read-only: `coord_fire` = Lemma 6.1, `tot_aff`/`normId` = Lemma 6.4, models). If you need Theorem 6.3
+(`‖λ'‖∞ ≤ L` for the final coordinates) and LEVICT4a has not proved it yet, prove it in your own file from the
+definitions, and tell the coordinator.
+Files: new `lean/QuiverMutation/SimpleDesc/EvictInc*.lean` only (+ `EvictIncCheckAxioms.lean`). Do not edit any
+existing file: Evict* (LEVICT3, committed) and EvictCoord* (LEVICT4a, still running) are read-only for you.
+
+## Current state
+(not started)
+
+## Log
