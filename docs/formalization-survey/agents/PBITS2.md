@@ -23,8 +23,38 @@ Add the headlines to a new `PhaseBitsSolveCheckAxioms.lean` with `#print axioms`
 Do not edit existing files (PhaseBits* are committed; PhaseCost* and PhaseCostK* belong to PCOST, Evict* to LEVICT3).
 
 ## Current state
-(not started)
+**DONE (2026-12-23)**, everything builds, axioms clean (propext, Classical.choice, Quot.sound).
+Build: `lake build QuiverMutation.SimpleDesc.PhaseBitsSolveCheckAxioms`. Files (lean/QuiverMutation/SimpleDesc/):
+PhaseBitsSolveGen.lean 371, PhaseBitsSolveStep.lean 187, PhaseBitsSolve.lean 95, PhaseBitsSolveCheckAxioms.lean 16.
+- General: `gsolve_bits` (PhaseBitsSolveStep): injective integer system, `|M i j| ≤ a` (1 ≤ a), `|r i| ≤ b`; at
+  every level `GLevel M r (k'+1) M' r'` with pivot `i = find?`, `StepB M' r' i (gB k a b)`, where
+  `gB k a b = (k+1)·(k!·a^k·max(b,1))²` and `StepB` = den and |num| ≤ B (`RatB`) for: entries, rhs, pivot
+  quotients `M'(σj,0)/M'(i,0)`, products with `M' i l.succ` and `r' i`, reduced entries `redM`/`redR`,
+  recursive solution `x'`, products `M' i l.succ * x' l`, partial sums over any `S`, `r' i − Σ_S`, final quotient,
+  level output `gsolve (k'+1) M' r' j`. `GLevel.find_some`: pivot always exists (no `none` branch).
+  Core: `chio` (Chio condensation), `MInv` invariant (+`base` β = k!a^k max(b,1), `step`, `sol` via Cramer).
+- PHASE: `phaseBits_solve` (PhaseBitsSolve): hypotheses of `phaseBits_fold` minus `0 < L` (unused); for every
+  level of the fold's gsolve: pivot exists and `StepB … (bitV s n Z)`; via `solve_gB_le`: gB k 12 K² ≤ lam^743.
 
 ## Plan
+Library search: no reusable Chio/Schur-minor lemma for `gsolve` (Plane/Bit/Elimination is a different, Laurent
+elimination; PhaseBitsFold.solve_bound only for the output). Approach (Chio condensation + invariant):
+1. `PhaseBitsSolveGen.lean` (general, namespace `QuiverMutation.SimpleDesc.Phase`):
+   - `elimA A i j l = A (σj) l.succ − A (σj) 0 / A i 0 * A i l.succ` on rectangular `Fin (m+1) → Fin (q+1) → ℚ`;
+     `augA M r = Fin.snoc (M i) (r i)` (rhs = last column); `augA (redM M i) (redR M r i) = elimA (augA M r) i`.
+   - Chio: `A i 0 * det(elim minor f g) = det(A minor (cons i (σ∘f)) (cons 0 (succ∘g)))` (row ops
+     `det_eq_of_forall_row_eq_smul_add_const` + `det_succ_column_zero`).
+   - `MInv A D β`: `D ≠ 0`, `|D| ≤ β`, every minor (s ≤ m rows `f` arbitrary, cols `g` injective) has
+     `D·det ∈ ℤ`, `|·| ≤ β`. Base: integer aug matrix, `β = k!·a^k·max(b,1)` (Laplace on the rhs column for the
+     ≤ 1 rhs column). Step: `D' = D·pivot`.
+   - `GLevel` inductive (levels of the recursion, pivot by `find?`); `Inj` preserved (copy of gsolve_spec's hinj).
+   - Cramer per level: `x_j = (D·det updateCol)/(D·det M_t)`.
+   - Headline `gsolve_bits`: at each level with pivot `i`, entries, rhs, quotient, products, reduced entries,
+     solution of the sub-level, products `M i l.succ * x' l`, partial sums over any `S`, `r i − sum`, final
+     division: `RatB x ((k+1)·β²)` (den and |num|).
+2. `PhaseBitsSolve.lean`: PHASE instance `phaseBits_solve` (a = 12, b = K², k ≤ n) ≤ lam^743 ≤ bitV.
+3. `PhaseBitsSolveCheckAxioms.lean`.
 
 ## Log
+- 2026-12-23: Gen (chio, MInv, base, levels, Cramer) built; Step (StepB, gsolve_bits) built; PHASE instance built;
+  CheckAxioms clean. No upstream edits needed.
