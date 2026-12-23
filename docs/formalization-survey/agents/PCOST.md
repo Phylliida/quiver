@@ -49,7 +49,22 @@ A sibling agent PBITS proves bit-size bounds in `PhaseBits*.lean`; do not edit i
 - PhaseCostCheckAxioms.lean.
 (c) step 1 DONE: PhaseCostComp.lean (frontier search `compF_eq : compF G A j = comp G A j`, `compKC`,
 `cost_compKC_le : ≤ 3n²`), builds.
-(c) step 2 IN PROGRESS: PhaseCostKRule.lean (descendPhK defs: counters `KS` = (fc, fs), budgets 4n² / n).
+(c) step 2: PhaseCostKRule.lean BUILDS (phaseK with counters `KS` = ⟨fc, fs⟩, `fireK`, `bindK`; generic outer
+machinery `callLoopG/stepPhG/loopPhG/descendPhG` and budgeted `callLoopLG/stepPhLG/loopPhLG/descendPhLRunG` for a
+phase function `ph`; `descendPhK`, `descendPhKL` (= with LPB phase budget N)). Coordinator's final target (item 4):
+descendPhKL = descendPh on valid inputs (via `descendPhL_valid`, PhaseLinTotal, committed af738bba) and every-input
+cost O(n³)·N + writes = C·n⁶·Z with N = 2^25 n³ Z.
+PhaseCostKDefs.lean (costed K functions + costed generic outer `*GC`, `descendPhKC`, `descendPhKLC`) and
+PhaseCostKVal.lean (`descendPhKC_val`, `descendPhKLC_val`, every input) BUILD.
+(c)(ii) DONE (every input, axioms clean): PhaseCostKBound.lean + PhaseCostKBound2.lean:
+`Ctx.cost_phaseKC_le : (c.phaseKC (phaseFuel n Z) W).cost ≤ 800 * n ^ 3` (1 ≤ n);
+`descendPhKC_cost_le : (descendPhKC (phaseFuel n Z) U h₀ (outerFuel n Z)).cost ≤ 420000000 * n ^ 6 * Z ^ 2`;
+`descendPhKLC_cost_le : (descendPhKLC (phaseFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z)).cost ≤
+27000000000 * n ^ 6 * Z` (1 ≤ n, 1 ≤ Z). PhaseCostCheckAxioms.lean updated.
+NEXT (c)(i) validity: `phaseK_eq : c.phaseK F W = c.phase F W` for valid call contexts at phase starts
+(CtxOK c, ElemT c F (TP c) (TR c) (QC c) from `elemT_tp`, FuelOK F n, TP c W ∅ W), then lift through
+callLoopG/stepPhG/loopPhG (FInv via `stepPh_frame`) and the L versions; then descendPhK = descendPh (hU, fuels)
+and descendPhKL = descendPh (via descendPhL_valid).
 
 ## Checks for descendPhK (written 2026-12-23, before building (c))
 

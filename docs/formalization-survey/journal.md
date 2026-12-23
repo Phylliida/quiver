@@ -549,3 +549,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LEVICT3 launched (slot freed by LPB5). Running: PCOST, PBITS, LEVICT3.
 - 2026-12-23 PBITS DONE (gap: gsolve internals). Coordinator build OK (24 standard-axiom lines), no escapes; headline hyps = input bounds + ReachPh/TP position predicates. Committing.
 - 2026-12-23 PBITS2 launched (gsolve internals). Running: PCOST, LEVICT3, PBITS2. Next free slot: LEVICT4 (coordinate sorts §6, then costed descendEv with cutoffs; files EvictCoord*/EvictCost*).
+- 2026-12-23 PCOST (c)(ii) DONE: descendPhKC_cost_le 4.2e8 n⁶Z², descendPhKLC_cost_le 2.7e10 n⁶Z, every input; coordinator build OK; committing snapshot. Still needed for the claim: (c)(i) descendPhK(L) = descendPh on valid inputs.
