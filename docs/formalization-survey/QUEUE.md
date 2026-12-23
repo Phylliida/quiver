@@ -161,3 +161,15 @@ Blueprint: `docs/dyadic-descent/LEAN-PAPER-BLUEPRINT.md`. (DCOST1/DCOST2 above a
 | TLP4 | TLP3 leftovers: two-index procedure in all ranks (M1), polynomial rank-≤4 test (M4) (`agents/TLP4.md`) | `TLPRank4/` | **DONE (M4) 2026-12-20**; M1 (two-index words, all ranks) not started, plan in `agents/TLP4.md` "M1 plan" (≥ 2k lines). M4: `tlpRank4Fast_iff`, `tlpRank4Fast_eq` (= tlpRank4Test), `cost_tlpRank4FastC_le` (≤ n²(n²(4 log₂(entrySize+1)+40)+2n+1) positions, any skew B; affine jumps for weight 2); M1 next |
 | TLP5 | two-index words in arbitrary rank (TLP3/TLP4 M1; `agents/TLP5.md`) | `TLPRank4/` (TwoIndex*) | **DONE 2026-12-20**: `twoIndexOK_iff` (any rank; skew, mutation-acyclic, InLambda, f ≠ s), computable finite word test (N = 20 for r = 1, 6 + Σ[B u f]₊ for r ≥ 2); 3,003 lines, 37 axiom checks clean. Not done: practical evaluator, `Costed` bound, P10 state-graph algorithm |
 | TLPSURF5 | successor of TLPSURF4: necessity of affine A condition (3) → `tlp_affineA_iff` (journal `agents/TLPSURF4.md`, "TLPSURF5 session") | `TLPSurf/` | **DONE 2026-12-20**: `tlp_affineA_iff` (all p, q), `tlp_iff_tlpOnline_affineA`, `ASt.nec_outer/inner`; TLPSurf/ 14,692 lines, 26 axiom checks clean |
+
+## Cost of the simple descents (user, 2026-12-23: "Yes let's do all of this", up to 3 Opus agents)
+Targets: PHASE `descendPh` op count O(n⁶Z²) on every input (O(n⁶Z) once LPB is done; O(n⁵·) stretch), bit sizes of
+every integer in a PHASE run, LEVICT O(n³Z) admissions and O(n⁴Z) ops. Unit-cost RAM model of `DecideCost.lean`
+(`Costed`, tick method). Disjoint files: LPB5/LEVICT3 `PhaseLin*`/`Evict*`, PCOST `PhaseCost*`, PBITS `PhaseBits*`.
+| ID | item | files | status |
+|---|---|---|---|
+| LPB5 | finish LPB4 (HANDOFF in `agents/LPB.md`): `descendPh_phases_le` (≤ 2²⁵n³Z phases on valid inputs), `descendPhL` corollary; then LEVICT3 | `SimpleDesc/PhaseLin*.lean` | **DONE 2026-12-23**: `descendPh_phases_le` (valid, unit diag, |h₀|<2^Z, FuelOK F n, 96n² < F.corr; proof gives 11,125,686 n³Z), `descendPhL_valid`, every-input `descendPhL_cnt_le`; PhaseLin* 4,983 l; 31 axiom checks clean (coordinator build) |
+| PCOST | costed `descendPh` (`.val` equality), per-phase op bound, headline O(n⁶Z²) ops on every input at the standard fuels (`agents/PCOST.md`) | `SimpleDesc/PhaseCost*.lean` | RUNNING |
+| PBITS | bit sizes: every integer/rational in a `descendPh` run bounded explicitly, O(log s + n²Z²) bits (`agents/PBITS.md`) | `SimpleDesc/PhaseBits*.lean` | RUNNING |
+| LEVICT3 | LEVICT step 2: event/admission count < 2²⁸n³Z via the LPB group/segment layer (after LPB5) | `SimpleDesc/Evict*.lean` | queued |
+| LEVICT4 | LEVICT steps 3–4: coordinate sorts, bucket merge, incidences; costed `descendEv` with explicit run-time cutoffs, O(n⁴Z) ops on every input | `SimpleDesc/EvictCost*.lean` | queued |

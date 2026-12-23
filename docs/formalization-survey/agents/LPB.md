@@ -343,3 +343,59 @@ Lemma 6.8 count ((n−1)·10 marked + 9 low-rank per segment; #segments ≤ 1 + 
 λ/D sums (overlap_sum, disjoint next-windows, Apot 0 ≤ nZ); (c) scale count per group (≤ log₂(2^9·64/31) + 1 +
 log₂M_t + D_t), totals, `descendPh_phases_le` via loopCnt_le_Rs + choice of WData (reset_witness + witness_comp,
 label = argmax), descendPhL corollary via descendPhL_eq. Estimated 1200–1800 more lines.
+
+# LPB5 (successor of LPB4, started 2026-12-23)
+
+## Goal
+Finish LPB4: `propagate` (Lemma 6.6), BFS Lemma 6.7, count Lemma 6.8, PhaseLinRatio (M_t), λ/D sums, scale count
+per group, totals, headline `descendPh_phases_le` (Valid, unit diag, |h₀| < 2^Z, 1 ≤ Z, FuelOK F n, 96n² < F.corr ⇒
+descendPhCnt F U h₀ fuel ≤ 2^25 n³ Z) + descendPhL corollary (N = 2^25 n³ Z), in PhaseLinCheckAxioms with #print axioms.
+
+## Current state
+- 2026-12-23: **DONE.** Headlines `descendPh_phases_le` and `descendPhL_valid` proved (PhaseLinTotal.lean), checked in
+  PhaseLinCheckAxioms.lean: only [propext, Classical.choice, Quot.sound]. No sorry/admit/native_decide/axiom in
+  PhaseLin*.lean. Build: `lake build QuiverMutation.SimpleDesc.PhaseLinCheckAxioms` (succeeds).
+  New files: PhaseLinBfs (432 l), PhaseLinRatio (274 l), PhaseLinTotal (496 l); PhaseLinCheckAxioms updated (55 l).
+  All PhaseLin*.lean: 4983 lines.
+  Statement hypotheses: Valid U h₀ P, ∀ i, U i i = 1, ∀ j, |h₀ j| < 2^Z, 1 ≤ Z, FuelOK F n, 96 n² < F.corr; any
+  F.phases, any outer fuel (LPB3 fuel decision). Proved constant: Φ ≤ 11,125,686 n³Z (< 2^25 n³Z), thanks to the
+  factor-2 propagation (thresholds 2^d M instead of 5^d M).
+
+## Plan (LPB5)
+Files: PhaseLinBfs.lean (imports PhaseLinProp): `propagate`, `Qual`, `rk`, marked/regular, BFS, per-segment count.
+PhaseLinRatio.lean (imports Causal+Groups): `nxt` (u_t), `lam`, `Dlog`, `mu`, `anchor_ratio`, sums.
+PhaseLinTotal.lean (imports Bfs+Ratio): scale count per group, totals, `descendPh_phases_le`, `descendPhL_valid`.
+Design decisions:
+- propagate (factor 2): members Ra,Rb,Rp,Rq of one segment, key Ra < key Rb ≤ key Rq, key Rp < key Rq, i ∈ K Ra,
+  j ∈ K Rb, i ≠ j, G_{Rb.1} i j ≠ 0 ⇒ Coef_j(Rb,Rp) ≤ 2·Coef_i(Ra,Rq) − 1.
+- Qual M i d R := i ∈ K R ∧ ∀ R' ∈ seg, key R ≤ key R' → d ≤ rk R' → Coef_i(R,R') < 2^d M  (∀-form avoids
+  "member of rank d"; propagation uses Rq := next member after Rp, rk Rq = rk Rp − 1).
+- marked R := ∃ i, ∃ d < 10, Qual i d R ∧ no earlier member of seg qualifies for (i,d). Regular: rk ≥ 9, unmarked ⇒
+  ∀ k ∈ K R, Tot R k < 2^9 M (BFS sets Q_d = {k ∈ K : ∃ d' ≤ d, Qual k d' R}, Q_d = K ∨ |Q_d| ≥ d+1 via WOK.conn).
+- Scales with real logs: x_t = logb h_ℓ(t) − 2 < k < y_t = 9 + μ_t + logb h_ℓ(s_t); #k ≤ y−x+1.
+  μ_t = D_t + 1 + 2λ_t (non-last), Z (last); D_t = logb h_ℓ(s_t) − logb h_ℓ(t).
+- Arithmetic slack is large (estimate ~1.2e7 n³Z vs 2^25), be crude.
+
+## Log
+- PhaseLinBfs.lean: **`propagate` DONE** (builds): helpers `xi_p` (xi⬝(U+Uᵀ)col_i = p_i), `col_G`, `G_self`, `tot_eq`.
+  Next in same file: `rk`, `Qual`, `Marked`, `rk_lt`, `next_mem`, `qual_prop`, `qual0`, `regular_bound` (BFS),
+  `grp_card` (#Grp t ≤ (Dd t+1)(10(n−1)+9) + #{R ∈ Grp t : ∀ k ∈ K R, Tot R k < 2^9 M}).
+- PhaseLinBfs.lean DONE (431 l, builds): `rk`, `Qual`, `Marked`, `Dd` (#ℓ-drops in [s_t,t)), `rk_lt/inj`, `next_mem`,
+  `low_rank_card`, `qual_prop`, `qual0`, **`regular_bound`** (Lemma 6.7), `marked_card` (≤ 10(n−1)), **`grp_card`**:
+  hM (∀ R ∈ Grp t, h_ℓ(s_t) ≤ M h_{R.1}(anchor R)) ⇒ #Grp t ≤ (Dd t+1)(10(n−1)+9) + #{R ∈ Grp t : ∀ k ∈ K R, Tot R k < 2^9 M}.
+  Next: PhaseLinRatio.lean (nxt, lam, Dl, mu, anchor_ratio, Apot facts, sums).
+- PhaseLinRatio.lean DONE (274 l, builds first try): `later`, `nxt`, `lam`, `Dl`, `mu` (Z for last), `nxt_spec`,
+  `first_le`, `logb_h_nonneg/anti`, `apot_anti/nonneg`, `slot_le_apot`, `lam/Dl/mu_nonneg`, **`anchor_ratio`**
+  (h_ℓ(s_t) ≤ 2^μ_t h_{R.1}(anchor R), needs hZ : ∀ k, h_k(0) < 2^Z), `logb_h0_le`, `apot_le` (≤ nZ), `sum_Dl`
+  (≤ (n−1) logb h_ℓ(0)), `sum_lam` (any T ⊆ Lst ℓ: ≤ Apot 0), `last_card` (≤ 1 per ℓ).
+  Next: PhaseLinTotal.lean: good_card (scales), grp_total, card_Rs_grp, per-ℓ sums, totals, headline.
+  Final arithmetic plan: #Rs ≤ 240250·N·G + 294140 N³Z with G ≤ B ≤ 46N²Z ⇒ Φ ≤ 11,345,686 n³Z < 2^25 n³Z.
+- PhaseLinTotal.lean design: `comp_conn` (closed nonempty subset of comp c.G K₀ a is all of it; via mem_comp_path +
+  iterate induction), `exists_wdata` (reset_witness + witness_sub to comp c.G K₀ a, label argmax Tot), `good_card`
+  (scales k = Nat.log 2 u ∈ Ico ⌈logb a − 2⌉₊ ⌈9+μ+logb b⌉₊, ≤ 18480(n−1)(12+μ+Dl)), `grp_total`, `card_Rs_grp`
+  (fiberwise by ref), per-ℓ sums, headline.
+- PhaseLinTotal.lean part 1 DONE (builds): `logb_two_pow/rpow`, `comp_conn`, **`exists_wdata`**, **`good_card`**.
+  Next (part 2): `grp_total`, `sum_split` (Σ_{t<B} = Σ_ℓ Σ_{t∈Tℓ}), `card_Rs_grp`, `slot_sum`, `rs_bound`, headline.
+- PhaseLinTotal.lean DONE (builds): `grp_total`, `sum_split`, `card_Rs_grp`, `slot_sum`, `rs_bound`,
+  `loopCnt_zero_dim`, **`descendPh_phases_le`**, **`descendPhL_valid`**. Next: PhaseLinCheckAxioms imports +
+  #print axioms, full build, final report.

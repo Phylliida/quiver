@@ -533,3 +533,16 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-14 16:01 User: priority = Lean O(n^5 Z) cost bound for the whole procedure. Interpretation: unit-cost RAM Costed model (library's), Z := limitD B (≈ bits of final heights, ≥ n^6/2), cost ≤ C n^5 Z every input, plus bit-size theorem. Launch DCOST1 (descent) + DCOST2 (wrapper).
 - 2026-12-14 16:05 User: pause agents (low on tokens). Sent stop+HANDOFF to DCOST1, DCOST2. On their stop: build-check + commit their files, no new launches. User question open: n^6 arithmetic ops (asked which reading).
 - 2026-12-14 16:08 DCOST2 paused (no Lean, no COST-PROOF). Findings (A) rational gcd costs → need dyadic representation; (B) log Z factor from recomputing pairsOf/bracket per precision round → cache; (C) adversarial inputs: heights loop may cost Θ(n²Z²) (Liouville for roots of f^(k) missing). Literal ∀-input C·n^5·Z false for code as written. Both agents stopped; decisions for user when back.
+- 2026-12-23 Danielle: could we formalize n^6Z^2 (growth/phase) and n^4Z (LEVICT) op counts? Assessing SimpleDesc state, PHASE-PROOF §11, LPB/LEVICT journals. No work started.
+- 2026-12-23 Danielle: "Yes let's do all of this (u can have up to 3 subagents)". Plan (cost formalization of the simple
+  descents): A = LPB5 (finish LPB4: 2^25 n^3 Z phases) then LEVICT3 (admission count, shared group layer);
+  B = PCOST (costed descendPh, per-phase op bound ⇒ O(n^6 Z^2) on every input; later ⇒ O(n^6 Z) with LPB);
+  C = PBITS (bit sizes of every integer in descendPh, O(log s + n^2 Z^2)). Then LEVICT sorts/costed impl (O(n^4 Z)).
+  Disjoint files: A PhaseLin*/Evict*, B PhaseCost*, C PhaseBits*. Agents don't commit; I review + commit.
+- 2026-12-23 launched 3 Opus agents (background): LPB5 (journal agents/LPB.md "# LPB5"), PCOST (agents/PCOST.md),
+  PBITS (agents/PBITS.md). QUEUE.md section "Cost of the simple descents" added; LEVICT3/LEVICT4 queued.
+  On each completion: grep sorry/admit/axiom/native_decide/implemented_by, wc -l (empty files), run CheckAxioms build
+  myself, read headline hypotheses, commit path-limited, update QUEUE, tell Danielle. Then: LEVICT3 after LPB5;
+  PCOST item 4 (costed descendPhL, O(n^6 Z)) after LPB5; LEVICT4 after PCOST.
+- 2026-12-23 PCOST report: every-input fuel-based bound is O(n⁴)/phase ⇒ C·n⁷Z² (invalid inputs: pdSort/corrLoop run full fuel, no degree bound without PSD; code as written O(n⁵)/phase). Decision sent: (a) do n⁷Z² every-input headline now; then (c) cutoff variant descendPhK with validity-derived local checks (firing budget 4|C|², Lemma 2.6 degree check, forest check + tree solve, 96m² corrections), proved = descendPh on valid inputs, every-input O(n³) or O(n²)/phase ⇒ n⁶Z² / n⁵Z², no hypotheses.
+- 2026-12-23 LPB5 DONE: descendPh_phases_le, descendPhL_valid (+ descendPhL_cnt_le); coordinator build of PhaseLinCheckAxioms + PhaseCostCheckAxioms OK, all standard axioms; no escapes. Committing LPB5 files only (PCOST still editing). PCOST (a) done: descendPhC_val, cost_phaseC_le (2130 n⁴), descendPhC_cost_le (1.2e9 n⁷Z², every input); (c) in progress (per-phase cutoffs K1 4n² firings, K2 Σ fold sizes ≤ n).
