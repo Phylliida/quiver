@@ -1,5 +1,5 @@
 import QuiverMutation.SimpleDesc.PhaseCostBound
-import QuiverMutation.SimpleDesc.PhaseCostKBound2
+import QuiverMutation.SimpleDesc.PhaseCostKMain
 
 /-! Axiom check of the PCOST headlines (only `propext`, `Classical.choice`, `Quot.sound` allowed). -/
 
@@ -16,3 +16,7 @@ open QuiverMutation.SimpleDesc.Phase
 #print axioms Ctx.cost_phaseKC_le
 #print axioms descendPhKC_cost_le
 #print axioms descendPhKLC_cost_le
+#print axioms descendPhK_eq
+#print axioms descendPhKL_valid
+#print axioms descendPhK_phaseFuel_eq
+#print axioms descendPhKL_phaseFuel_valid

@@ -39,7 +39,17 @@ A sibling agent PBITS proves bit-size bounds in `PhaseBits*.lean`; do not edit i
     BEFORE building (c): write the list of checks and, for each, the existing lemma (or new lemma needed) showing it
     never fires on valid inputs, into this journal.
 
-## Current state
+## Current state (2026-12-23, latest)
+ALL OF (a), (c)(i), (c)(ii) AND ITEM 4 (descendPhKL, C·n⁶·Z) DONE; everything builds via
+`lake build QuiverMutation.SimpleDesc.PhaseCostCheckAxioms` (imports PhaseCostKMain + PhaseCostBound);
+axioms of all headlines: [propext, Classical.choice, Quot.sound]. 17 files PhaseCost*.lean, 3817 lines.
+Headlines: descendPhC_val, Ctx.cost_phaseC_le (2130n⁴), descendPhC_cost_le (1.2e9·n⁷Z²) [(a)];
+compF_eq; descendPhKC_val, descendPhKLC_val; Ctx.cost_phaseKC_le (800n³); descendPhKC_cost_le (4.2e8·n⁶Z²);
+descendPhKLC_cost_le (2.7e10·n⁶Z, N = 2^25n³Z); descendPhK_eq / descendPhK_phaseFuel_eq (unit diagonal ⇒
+descendPhK = descendPh); descendPhKL_valid / descendPhKL_phaseFuel_valid (valid ⇒ descendPhKL = descendPh).
+Open: stretch O(n²)/phase (n⁵Z) not attempted.
+
+## Earlier state
 (a) DONE (2026-12-23), all build, axioms [propext, Classical.choice, Quot.sound]:
 - PhaseCostDefs.lean: `descendPhC` etc. (maintained pairing vector in pdSortC/corrLoopC, maintained Gb in
   growLoopC, costed Gaussian elimination `gsolveC`).
@@ -61,7 +71,19 @@ PhaseCostKVal.lean (`descendPhKC_val`, `descendPhKLC_val`, every input) BUILD.
 `descendPhKC_cost_le : (descendPhKC (phaseFuel n Z) U h₀ (outerFuel n Z)).cost ≤ 420000000 * n ^ 6 * Z ^ 2`;
 `descendPhKLC_cost_le : (descendPhKLC (phaseFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z)).cost ≤
 27000000000 * n ^ 6 * Z` (1 ≤ n, 1 ≤ Z). PhaseCostCheckAxioms.lean updated.
-NEXT (c)(i) validity: `phaseK_eq : c.phaseK F W = c.phase F W` for valid call contexts at phase starts
+(c)(i) progress: PhaseCostKOuter.lean BUILDS (`PhaseAgrees ph F` ⇒ `descendPhG_eq`, `descendPhLRunG_eq`; uses
+elemT_tp, phase_tok, TR.reset, tp_start, stepPh_frame, finv_init, stepPhL_eq). PhaseCostKInv.lean BUILDS
+(Closed + lemmas, comp_eq_of_mem, rpW/PosL, `posL_length_le` (N_fire), AffNull, `not_affNull_of_pd`).
+PhaseCostKInv2.lean BUILDS (comp_mono', comp_insert_eq, affNull_comp, affine_adj_not_psd, list lemmas, Q lemmas).
+PhaseCostKInv3.lean BUILDS: structure `Ctx.KI` + `KI_init`, `KI_insertFire`, `KI_pdFire`, `KI_affOp`, `KI_fold`.
+NEXT: PhaseCostKRun.lean: `KRel`, pdSortK_rel, affOpK_rel, sortCompK_rel, sortAllK_rel, sweepK_rel,
+enlargeK_eq (PSD of insert j A via EvictPrune `psd_of_GI` + `affine_adj_not_psd` gives hna), phaseK_eq,
+`PhaseAgrees phaseK F`; then final theorems descendPhK_eq / descendPhKL_eq (via descendPhL_valid).
+OLD: PhaseCostKInv2.lean: structure KI (i1–i5, with (i5) also AffNull (comp A l) for l ∈ FdF) and step lemmas
+S0 init, S1 insert-fire (needs j not adjacent to folded comps), S2 PD firing, S3 affine op (fold/non-fold);
+lemma "affine comp + adjacent j ⇒ not PSD" (Q(2d + e_j) = 4s + 2 < 0); then mirror sweep_tok/sortAll_tok/
+enlarge_tok/phase_tok (PhaseTGen 240–480) to prove `PhaseAgrees phaseK F`.
+OLD NOTE (c)(i) validity: `phaseK_eq : c.phaseK F W = c.phase F W` for valid call contexts at phase starts
 (CtxOK c, ElemT c F (TP c) (TR c) (QC c) from `elemT_tp`, FuelOK F n, TP c W ∅ W), then lift through
 callLoopG/stepPhG/loopPhG (FInv via `stepPh_frame`) and the L versions; then descendPhK = descendPh (hU, fuels)
 and descendPhKL = descendPh (via descendPhL_valid).
@@ -109,6 +131,25 @@ Why the checks never fire on valid inputs (lemmas):
 
 Estimated size: K-definitions + costed version + every-input O(n³) bound ≈ 900 lines (certain);
 validity (K1, K2, simulation) ≈ 1500+ lines (new phase-level invariants; the hard part).
+
+## Validity design (c)(i) (2026-12-23)
+Run alongside the framework invariant TP (ElemT/elemT_tp; note: during the sweep the framework's A = labels fired
+so far, so the sweep firing and the enlarge firing are the same "insert-fire" step). Ghost K-invariant
+`KI W₀ A W s := ∃ hist Fd FdF,` with `Closed A C := C ⊆ A ∧ ∀ l ∈ A, ∀ m ∈ C, G l m ≠ 0 → l ∈ C`,
+`hist|C := hist.filter (· ∈ C)`, replay `rpW W₀ L` (fire the labels of L in order), `PosL W₀ L` (each replayed
+firing is at a positive pairing):
+ (i1) hist ⊆ A, s.fc = hist.length;
+ (i2) ∀ C closed in A, C ∩ Fd = ∅ → PosL W₀ (hist|C) ∧ rpW W₀ (hist|C) = W on C;
+ (i3) ∀ C closed in A, (hist|C).length ≤ 4|C|²;
+ (i4) Fd ⊆ A, ∀ l ∈ Fd, ∃ J, l ∈ J ∧ J ⊆ comp A l ∧ AffNull J (d ≥ 1 on J, (G d) = 0 on J);
+ (i5) s.fs = |FdF|, FdF ⊆ A, ∀ l ∈ FdF, comp A l nonpositive (p_W ≤ 0).
+Steps: insert-fire j ∉ A (p_j > 0; C∋j closed in A∪{j} ⇒ C∖{j} closed in A; K1: fc ≤ 4|A|² ≤ 4(n−1)²);
+PD firing at l ∈ C₀ = comp A j₀ (PD by `pd_of_GI`, C₀ ∩ Fd = ∅ by (i4), play bound (F1) via `qW_fire'` +
+`LinN.play_length_sq`; K1 via the split A = C₀ ⊔ (A∖C₀), both closed); affine op on J (W changes only on J:
+ElemT.aff's SortedP; Fd ∪= J; fold: J ∩ FdF = ∅ since folded comps are nonpositive, FdF ∪= J);
+enlarge insertion must not touch folded comps (connected PSD ⊋ affine impossible; PSD via `psd_of_u` from GI).
+Then mirror sweep_tok / sortAll_tok / enlarge_tok / phase_tok to get `phaseK_eq`; lift via callLoop_trace-style
+induction (TR.reset), `tp_start` (PhaseCount 433), `stepPh_frame`, `finv_init`, `elemT_tp`.
 
 ## Plan
 0. (c) order: (1) PhaseCostComp.lean: frontier component search + equality with `comp` (every input);
