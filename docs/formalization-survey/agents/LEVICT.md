@@ -25,6 +25,52 @@ Outputs: docs/adjacent-descent/simple-poly/LEVICT-PROOF.md, levict_check.py. The
   **service** (Lemma 3.4, 2n), prune_count, evN_le_card, evN_step, **evN_window** (Σ_{Icc α₀ α₁} evN + 1 ≤ n + α₁−α₀),
   **nadm_le_events** (nadm + 1 ≤ n + 9Σ_{α<nadm} evN), EQ, chk_cont, affOp_stop, pdSort_stop, adm_stop, **end_spec**.
   Section variables: hU hF hc (hG : 6n < F.grow) hcall; pass `(F := F)` when F is not inferable.
+- EvictCount.lean DONE (240 l): selCnt=(evN,admN), evCnt, evLoopL (budgets Ne Na, check before step), Fits,
+  evLoopL_fit/le/rej, evCnt_eq (= Σ_{α<min(admCnt+1,k)} selCnt), stepEvCnt/stepEvL(_fit/_le/_rej), loopEvCnt/loopEvL
+  (_fit/_le), descendEvCnt, descendEvLRun, descendEvL, **descendEvLRun_fit**, **descendEvL_cnt_le**.
+- EvictRun.lean DONE (≈375 l): eostep/etraj/EIsNext/EAlive (sed of PhaseLinRun), loopEvCnt_eq_sum, eostep_frame,
+  ealive_frame, ERunOK (hU hV ag:AdmGood fi), finv/hmono/hanti/alive_le, ectxAt, ECallAt, ecallAt_data, IsEvent,
+  card_events, ERs (pairs (τ, α*n+e) in range B × range (F.adm*n)), mem_ERs, stepEvCnt_eq, evN_lt_n, adm_le_events,
+  **loopEvCnt_le_ERs** (events ≤ #ERs, admissions ≤ n·B + 9#ERs, B = Phi+1). NOTE: EvictCoord* prefix reserved for
+  LEVICT4a — do not use.
+- EvictPay.lean DONE (565 l): estep_cases, ESurv, EventW (call, le: α ≤ nadm, inS, ne, card, wit), transfer, ebAt,
+  eh_colAt, eG_colAt, tall, imag, at_call, other_step (sed of PhaseLinPay); etrace_tall, etrace_deficit, eend_deficit
+  (copy of PhaseLinCall for ewsq/EQ); payA, ecallAt_next, call_facts, **EventW.payment** (Σ_{(τ,β)∈𝓑} payA <
+  Vt(ewsq α₀), 𝓑 admission steps lex-≥ (τ₀,α₀) on ℓ with Surv).
+- EvictLabel.lean DONE (≈380 l): est/ex/eA/eK/eTot/eamt (need [NeZero n]); ev_prune, ev_resid, ev_K, ev_KS,
+  ev_wit, **event_deficit** (Lemma 5.1), **old_twice**, gam (Nat.findGreatest), gam_le/out/great, amt_le_pay,
+  gam_sep, **event_payment** (Lemma 5.2: Σ_{R∈𝓡} eamt R j < 9240 eamt R₀ j; 𝓡 ⊆ ERs, j old at R, same slot,
+  lex after R₀, ESurv of eK R₀ up to R.1).
+- EvictSeg (377 l), EvictGroups (≈300 l; EWOK fields rw Keq mem old max conn; ekey n F R = R.1*(F.adm*n+1)+R.2;
+  dyadic_le via event_payment), EvictCausal (179 l), EvictRatio (≈270 l) DONE, all build. Generic sed script for the
+  renames: /tmp/evsed.txt (may be lost; renames = prefix e/E on run/group names, ewsq/nadm/ewend, ERs, ekey n F).
+- EvictProp DONE (166 l): ekap, ESeg, ECoef (moments R.2/n, no +1), eseg_nodrop, emom_mono, ekey_mom, edepth0.
+- EvictBfs design: EQual M i dd R := i ∈ K R ∧ ∀ R' ∈ seg, key R ≤ key R' → dd*(4n) ≤ rk R' → Coef_i(R,R') < 2^dd M.
+  epropagate: Ra<Rb≤Rp<Rq, rk Rq + 4n ≤ rk Rp, i ∈ K Ra ∩ K Rb, j ∈ K Rb, G i j ≠ 0 ⇒ Coef_j(Rb,Rp) ≤ 2Coef_i(Ra,Rq) − 1.
+  Pieces: fired_le (call: p_i(α₀)>0, α₀≤α₁≤nadm, (p_i(α₁) ≤ 0 ∨ α₀+2n ≤ α₁) ⇒ p_i(α₀) ≤ W_{α₁} i − W_{α₀} i);
+  resid_bound (Lemma 5.4: p_i(Rb) + 2Coef_i(Ra,Rb) ≥ 1; cases incoming/old, same call via old_twice, res_pay w≡1);
+  next_cut (Lemma 5.5: p_i(Rp) ≤ Coef_i(Rp,Rq); same call: inject [Rp,Rq] ∩ seg into (Icc α_p α_q).sigma (range evN),
+  evN_window ⇒ α_q ≥ α_p+2n; later call: non-drop end ⇒ EQ last clause + QC case 3 ⇒ p ≤ 0 at W_nadm).
+- EvictBfs part 1 builds: sum_Ico_tele_int, res_le, fired_le, erk, nodrop_exhausted, ecoef_same, ecoef_nonneg,
+  resid_bound (5.4), seg_count, next_cut (5.5). NOTE regular_bound must use etot_le_coef (R_k(R) ≤ Coef_k(R'',R) for
+  an earlier qualifier R''; x has R = 0) instead of LPB's Coef R R = Tot. Next: etot_le_coef refactor, epropagate,
+  rank section (EQual spacing 4n, enext_memk, qual_prop, qual0, regular_bound, marked_card, egrp_card).
+- EvictBfs DONE (≈665 l): etot_le_coef, resid_bound, seg_count, next_cut, exi_p, ecol_G, eG_self, **epropagate**,
+  EQual (spacing 4n), EMarked, EDd, erk_lt/inj, enext_mem, elow_rank_card (≤ 36n), enext_memk, equal_prop, equal0,
+  **eregular_bound** (rank ≥ 36n, unmarked ⇒ ∀ k ∈ K, eTot < 2^9 M), emarked_card, **egrp_card** (#Grp ≤
+  (EDd+1)(10(n−1)+36n) + #{∀ k ∈ K, eTot < 2^9 M}).
+- EvictCountTotal part 1 DONE (346 l, builds): eexists_wdata, egood_card, egrp_total, esum_split, card_ERs_grp,
+  eslot_sum, ers_bound (#ERs ≤ (46n−10)(G+22n(n−1)Z) + 18480(n−1)(13G+n(4n−1)Z)). Renamed Groups' dyadic_le →
+  edyadic_le. NEXT: headline descendEv_counts_le (#ERs ≤ 11.2M n³Z ⇒ events ≤ 2^25, admissions ≤ n·B+9#ERs ≤ 2^28),
+  descendEvL_valid, EvictCheckAxioms.
+- (old) NEXT: EvictCountTotal = copy of PhaseLinTotal: exists_wdata (events: K = eK, v from ev_wit, j = argmax eTot over
+  K.erase x), good_card (scales of eamt), grp_total, card_ERs_grp, slot_sum, rs_bound, headline.
+- (old) NEXT: EvictProp (kap, ESeg, ECoef between moments (no +1), seg_nodrop, emom_mono, depth0), EvictBfs (propagate
+  with Lemmas 5.4/5.5, Qual with spacing 4n, regular_bound, marked_card, grp_card), EvictCountTotal.
+- (old plan line) EvictLabel.lean: est/ex/eA/eK (concrete: witnessSet of pA), eTot (= R at the moment), eamt; event_facts;
+  event_deficit (Lemma 5.1: Vt ≤ 9240·eamt); residence disjointness; event payment_label (via res_pay with
+  w = ht∘ewsq, γ_R = Nat.findGreatest (j ∉ A_γ) α_R, intervals disjoint). Then EvictGroups (copy, Phase.WData
+  reused, EWOK with K_eq/mem (label old member)/max/conn).
 - Read LINEAR-PHASE-BOUND.md and LPB-PROOF.md fully (LPB-PROOF complete: Thm LPB, facts F1-F5, C1-C6, R1-R4,
   Lemmas 2.1-2.5 endpoint, 3.1 deficit, 4.2-4.4 survival/monotone/payment, 5.1-5.7 groups, 6.1-6.8 segments, 7.1).
   Plan: LEVICT-PROOF reuses these by number, adapting C1-C3 to the eviction schedule.
@@ -145,7 +191,23 @@ EvictCheckAxioms.lean, which are yours); PhaseLin* are read-only (import them; i
 make a generalized copy in your own file). Sibling agents work in PhaseCost* and PhaseBits*; don't touch those.
 
 ## Current state
-- 2026-12-23: read COMMON, LEVICT2 sections, LEVICT-PROOF §0-5, §11, LPB journal, PhaseLin{Run,Seg,Call,Count,Groups,Bfs}
+- 2026-12-23 **LEVICT3 DONE.** Headlines (all in EvictCheckAxioms.lean, axioms = [propext, Classical.choice,
+  Quot.sound]; no sorry/admit/axiom/native_decide):
+  `descendEv_counts_le` (EvictCountTotal): Valid U h₀ P, U i i = 1, |h₀ j| < 2^Z, 1 ≤ Z, AdmGood F n ⇒
+    (descendEvCnt F U h₀ fuel).1 ≤ 2^25 n³ Z (events) ∧ .2 ≤ 2^28 n³ Z (admissions); proof gives #events ≤ 11.2M n³Z.
+  `descendEvL_valid`: same hyps ⇒ descendEvLRun F U h₀ fuel (2^25n³Z) (2^28n³Z) = (descendEv …, descendEvCnt …) and
+    descendEvL … = descendEv …; `descendEvL_cnt_le` (every input: counters ≤ budgets); `descendEvLRun_fit`.
+  `descendEv_terminates_poly` / `descendEv_evFuelP` (EvictPoly): valid inputs, AdmGood, F.adm > 2^28 n³Z, outer fuel
+    > 22n(n+1)Z+n ⇒ no outOfFuel (replaces the exponential admission fuel 2^Z).
+  New files (4981 lines): EvictTrace 778, EvictCount 248, EvictRun 371, EvictPay 565, EvictLabel 359, EvictSeg 377,
+  EvictGroups 306, EvictCausal 179, EvictRatio 269, EvictProp 166, EvictBfs 665, EvictCountTotal 486, EvictPoly 165;
+  EvictCheckAxioms 47. Build: `lake build QuiverMutation.SimpleDesc.EvictCheckAxioms`.
+- 2026-12-23 MILESTONE: **descendEv_counts_le** (events ≤ 2^25 n³Z, admissions ≤ 2^28 n³Z; Valid, unit diag,
+  |h₀|<2^Z, 1≤Z, AdmGood F n; any adm/outer fuel) and **descendEvL_valid**, **descendEvL_cnt_le**, descendEvLRun_fit
+  proved; EvictCheckAxioms builds, all [propext, Classical.choice, Quot.sound]. Next (optional, doing it):
+  EvictPoly.lean — descendEv_terminates_poly (valid, AdmGood, F.adm > 2^28 n³Z, outer fuel > 22n(n+1)Z+n ⇒ no oof),
+  replacing the exponential admission fuel. Then final report.
+- (earlier) 2026-12-23: read COMMON, LEVICT2 sections, LEVICT-PROOF §0-5, §11, LPB journal, PhaseLin{Run,Seg,Call,Count,Groups,Bfs}
   (parts), Evict{Rule,Call,Outer,Ops,Prune}. Design below. Next: EvictTrace.lean.
 
 ## Plan (LEVICT3)
@@ -197,7 +259,59 @@ works in the other Evict* files at the same time — do not edit those).
 Add headlines to a new `EvictCoordCheckAxioms.lean`. Journal: this section (Current state / Log).
 
 ## Current state
-- 2026-12-23: started. Read COMMON, LEVICT2 sections, LEVICT-PROOF §0-2, §6, §8.1, §11. Next: survey Lean API
-  (EvictSort, DecideCost header, AffClass, Affine) and write a design here.
+- 2026-12-23: started. Read COMMON, LEVICT2 sections, LEVICT-PROOF §0-2, §6, §8.1, §11, EvictSort, PhaseEnd.
+  Design below. EvictCoordBasic.lean DONE (395 l, builds): dot, castF, Model/coord/refl/reflW/Reach/IsGram,
+  coord_fire (L6.1), playG_coord, regG_coord, normId, Reach.trans/symm, refl_eq_swap/negswap, reach_perm,
+  endpoint_pd, endpoint_aff, tot_pd, tot_aff (L6.4). Next: EvictCoordModels.lean (integer roots αZ, gramZ,
+  GCM/PosDefZ/AffData from coweights, cutConn_of_walk; models A, D, Ã, D̃).
+- EvictCoordModels.lean (405 l, builds, no sorry): gramZ/ofZ/isGram_ofZ, Q_gramZ, IsCoweight, posDefZ_of_coweight,
+  affData_of_coweight (j₀ affine node, d j₀ = 1), cutConn_of_walk, castZ_ss/sa, sumZ_ss/sa, dot_ss/sa, sum_chain;
+  A: aZ, ωA, coweight_A, gram_A, gcm_A, cutConn_A, mA, reach_A (all perms); Model.IsMove (+add/neg/zsmul/sum/
+  map/perm); cAff L; Ã: atZ, ωAt, dAt, affData_At (n ≥ 1), mAt n L, two_At, reach_At_perm, move_At_basic,
+  move_At (translations L·k, Σk = 0). Next: D (dZ k), D̃ (dtZ k) in a new file EvictCoordModelsD.lean.
+  Lean tip: after split_ifs with Fin.ext_iff, use `first | contradiction | omega` (omega ignores `False` hyps).
+- EvictCoordModelsD.lean (builds): dZ k (D_{k+2}), dZ_apply, castD, gram_D, gram_D', gcm_D, ωD, coweight_D,
+  walkD, cutConn_D (k ≥ 1), mD, flip S l, exists_perm2, DStruct M ν, reach_DS_perm, reach_DS_flipLast,
+  reach_DS_flipPair, reach_DS_flipEven, dStruct_mD; D̃: dtZ, dDt, ωDt, theta_D, castNeg_sa, gram_Dt_none_some,
+  affData_Dt (k ≥ 1), mDt k L, dStruct_mDt, two_Dt, flip_add/flip_flip/dot_neg_right, move_Dt_basic,
+  move_Dt (translations L·v, Σv even). ALL MODELS DONE, no sorry (Basic 396 l, Models 405 l, ModelsD ~440 l).
+
+- EvictCoordProc.lean (builds): lamOf, coord_lamOf, spec_of_endpoint, coordA + **coordA_spec**, dsort,
+  reach_dsort, dsort_nonpos, coordD + **coordD_spec** (k ≥ 1). EvictCoordCheckAxioms.lean builds; all clean
+  [propext, Classical.choice, Quot.sound]. Next: affine procedures (EvictCoordAff.lean): Ã then D̃.
+
+## HANDOFF / plan for the rest (LEVICT4a)
+Step P (EvictCoordProc.lean, import EvictCoordModelsD):
+- `lamOf ω p = Σ_j p_j • ω_j`; coord (ofZ αZ 0) (lamOf ω p) = castF p from IsCoweight.
+- generic `spec_of_endpoint`: floor-defined outputs ⌊T j⌋, ⌊Q j⌋ equal t, q (Int.floor_intCast).
+- A_m: μ = l ∘ Tuple.sort l (Tuple.monotone_sort), coord μ i = μ i − μ(i+1) ≤ 0; `coordA m p` returns
+  (⌊ω_j·(l−μ)⌋, ⌊coord μ⌋); thm via endpoint_pd (gcm_A, posDefZ_of_coweight coweight_A, cutConn_A, isGram_ofZ,
+  reach_A) + tot_pd.
+- D_{k+2} (k ≥ 1): `dsort l` = s := v ∘ Tuple.sort v, v = −|l|; if #pos(l) odd negate s(last). Reach: flip P l = v
+  (P = positives) via reach_DS_flipEven; odd case S = P Δ {σ last} gives update v j (−v j). Nonpos: s monotone ≤ 0.
+- Ã_n (n ≥ 1, L = −Σ p > 0): center l (Σ l = 0, α ⊥ 1); X = l/L, fl = ⌊X⌋, f = X − fl, s = −Σ fl,
+  τ = Tuple.sort f, k_t = fl_t + [n+1−s ≤ τ⁻¹ t], ρ = X − k, μ = L • (ρ ∘ Tuple.sort ρ); translation by −Lk via
+  move_At (Σk = 0 needs #{p ≥ n+1−s} = s, 0 ≤ s ≤ n+1), q_none = L(X'_n − X'_0 − 1) ≤ 0 since |ρ_i − ρ_j| ≤ 1.
+  Totals by tot_aff (j₀ = none, ω none = 0, hωa from affData proof data).
+- D̃_{k+2} (k ≥ 1): round, correction at argmax |ρ0|, μ = L • dsort ρ; move_Dt; q_none ≤ 0 since
+  |ρ_i| + |ρ_j| ≤ 1 for i ≠ j.
+Step C (EvictCoordCost.lean): Costed merges (cost = |l1|+|l2|), runs, Lemma 8.1 bucket merge, A/D step-5 O(m).
+Step X: EvictCoordCheckAxioms.lean.
+
+## Design (LEVICT4a)
+Namespace `QuiverMutation.SimpleDesc.EvictCoord`. Coordinates `l : Fin r → ℚ`, `dot`.
+- Basic: `Model J r` (roots `α : J → Fin r → ℚ`, offsets `c`), `coord l j = dot l (α j) + c j`,
+  `refl l i = l − coord l i • α i`, `reflW`, `Reach` (∃ word). `IsGram G` (`G i j = α i · α j`). Lemma 6.1 =
+  `fireG G (coord l) i = coord (refl l i)` (works for ANY offsets); `playG_coord`, `regG_coord`
+  (`l − reflW l E = Σ R_i α_i`); casts ℤ→ℚ; Reach symm (α·α = 2), perms from adjacent swaps
+  (`Equiv.Perm.mclosure_swap_castSucc_succ`), conjugation; norm identity `RᵀGR = 2pᵀR`; generic endpoint thms
+  (PD: `pd_pre_word`/`pd_word_endpoint`; affine: `Phase.pre_word`/`endTot_unique`), totals via coweights `ω`
+  (`ω_j·α_i = δ_ij`; affine: `t = w + t₀ d`, `t₀ = (pᵀw − ½|l−μ|²)/L`).
+- Models: A_m (J = Fin m, r = m+1), D_n (J = Fin n), Ã_n (J = Option (Fin n), r = n+1, θ = u₀ − u_n),
+  D̃_n (J = Option (Fin n), r = n, θ = u₀ + u₁); `none` = affine node 0 with offset −L.
+- Procedures computable via `Tuple.sort` (perm ⇒ Reach). D signed sort: ν = −|l| sorted, last negated iff
+  #pos(l) odd (Reach via flipping an even set P or P Δ {argmax ν}).
+- Costs (Lemma 8.1, A/D step 5): Costed list merges; costed outputs proved equal to `List.ofFn` of the procedure
+  output by uniqueness of sorted perms.
 
 ## Log
