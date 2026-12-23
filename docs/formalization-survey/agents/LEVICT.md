@@ -121,3 +121,24 @@ Lemma 3.1 (I1)-(I3) as fields of `CI`; Lemma 3.6 via `evLoop_spec` (admissions �
 Not done (Step 2/3 by design): polynomial event/admission bound (item 3), coordinate sorts (item 4), op count (item 5).
 For Step 2: a traced version of `sel`/`prune` will be needed (events with witness, residence totals at eviction);
 `PR.ok` already returns the evicted sets in order; `CI.res` gives (I3).
+
+# LEVICT3 (Lean step 2: counts; started 2026-12-23)
+
+## Goal (coordinator)
+Formalize Theorem LEVICT item 3 (`docs/adjacent-descent/simple-poly/LEVICT-PROOF.md` §5): on valid inputs (unit
+diagonal, `Valid U h₀ P`, `|h₀ j| < 2^Z`, `1 ≤ Z`, the fuel conditions of `EvFuelOK` except the admission fuel),
+the number of events of `descendEv` is `< 2^25 n³ Z` and the number of admissions is `< 2^28 n³ Z`. Then the
+cut-off variant: a computable `descendEvL` with explicit event/admission counters (`N_ev = 2^25 n³ Z`,
+`N_adm = 2^28 n³ Z`) that rejects when a counter is exceeded, with `descendEvL … = descendEv …` on valid inputs and
+the every-input counter bounds by construction (pattern: `descendPhL`, `descendPhL_valid`, `descendPhL_cnt_le` in
+`SimpleDesc/PhaseLinTotal.lean`). This replaces the exponential admission fuel `2^Z` of `evFuel`.
+Reuse the LPB layer (`SimpleDesc/PhaseLin*.lean`, now complete: deficit/payment, groups, overlap, causal anchors,
+segments, propagation, BFS, scale counts). The LEVICT2 notes above say a traced version of `sel`/`prune` is needed.
+Files: new `lean/QuiverMutation/SimpleDesc/Evict*.lean` files (you may also edit the existing Evict*.lean files and
+EvictCheckAxioms.lean, which are yours); PhaseLin* are read-only (import them; if a lemma there is too specific,
+make a generalized copy in your own file). Sibling agents work in PhaseCost* and PhaseBits*; don't touch those.
+
+## Current state
+(not started)
+
+## Log

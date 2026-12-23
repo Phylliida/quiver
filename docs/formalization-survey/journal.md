@@ -548,3 +548,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LPB5 DONE: descendPh_phases_le, descendPhL_valid (+ descendPhL_cnt_le); coordinator build of PhaseLinCheckAxioms + PhaseCostCheckAxioms OK, all standard axioms; no escapes. Committing LPB5 files only (PCOST still editing). PCOST (a) done: descendPhC_val, cost_phaseC_le (2130 n⁴), descendPhC_cost_le (1.2e9 n⁷Z², every input); (c) in progress (per-phase cutoffs K1 4n² firings, K2 Σ fold sizes ≤ n).
 - 2026-12-23 LEVICT3 launched (slot freed by LPB5). Running: PCOST, PBITS, LEVICT3.
 - 2026-12-23 PBITS DONE (gap: gsolve internals). Coordinator build OK (24 standard-axiom lines), no escapes; headline hyps = input bounds + ReachPh/TP position predicates. Committing.
+- 2026-12-23 PBITS2 launched (gsolve internals). Running: PCOST, LEVICT3, PBITS2. Next free slot: LEVICT4 (coordinate sorts §6, then costed descendEv with cutoffs; files EvictCoord*/EvictCost*).
