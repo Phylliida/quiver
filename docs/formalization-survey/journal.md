@@ -572,3 +572,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LEVB1 DONE: EvFuel.rep field (Rep = replay + ReplayOK proof; default Rep.least = old rule by rfl), pdRepW worklist, descendEvW F := descendEv F.work; all LEVICT2/3/4b headlines for W (descendEvW_sound/valid/counts_le/inc_le, descendEvWL3_valid ...) + generic descendEvR_*; pdEvR_eq (Lemma 2.3 any order). LEVICT4d lemmas gained hrep : F.rep = Rep.least (std headlines unchanged). Rebuilding 5 targets myself, then commit LEVB1 files only (EvictSmall* = LEVB2, EvictCostW* = LEVB3 in progress).
 - 2026-12-23 LEVB2 DONE; coordinator build 20 clean (2 wrapped lines checked). Committing EvictSmall*. Only LEVB3 running.
 - 2026-12-23 LEVB3 DONE: descendEvWKC_cost_le 2^52 n⁴Z every input, descendEvWK_valid, descendEvWKC_val; coordinator build 28 clean. OPTION B COMPLETE. No agents running.
+- 2026-12-24 Danielle: 'Sure we can try those' (LEVICT bit sizes, bit-cost assembly, Z ↔ input link) + art break offered. Scoping before launch.
+- 2026-12-24 launched LBITS, BCOST, ZLINK (3 running). Then art break.
