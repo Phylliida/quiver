@@ -1,4 +1,5 @@
 import QuiverMutation.SimpleDesc.EvictIncTotal
+import QuiverMutation.SimpleDesc.EvictRepInc
 
 /-!
 # LEVICT §7 (LEVICT4b): axiom check of the headlines
@@ -45,3 +46,11 @@ open QuiverMutation.SimpleDesc
 #print axioms Evict.descendEv_inc_le
 -- Corollary 8.2 on valid inputs: the three-budget limited rule
 #print axioms Evict.descendEvL3_valid
+-- LEVB1: free PD replay order; worklist replay instance
+#print axioms Evict.rp_play
+#print axioms Evict.pdEvR_play
+#print axioms Evict.descendEvR_inc_le
+#print axioms Evict.descendEvW_inc_le
+#print axioms Evict.descendEvW_inc_le_exact
+#print axioms Evict.descendEvWL3_valid
+#print axioms Evict.descendEvWL3_cnt_le

@@ -248,7 +248,8 @@ structure EvFuelOK (F : EvFuel) (n Z : ℕ) : Prop where
 
 /-- The explicit inner fuels of LEVICT (admissions per call `2^Z`: every admission lowers the signed target
 height by at least one, Lemma 3.6; the polynomial event count is item 3, not used here). -/
-def evFuel (n Z : ℕ) : EvFuel := ⟨6 * n + 1, 4 * n ^ 2 + 1, 96 * n ^ 2 + 1, 2 ^ Z, n + 1⟩
+def evFuel (n Z : ℕ) : EvFuel :=
+  { grow := 6 * n + 1, pd := 4 * n ^ 2 + 1, corr := 96 * n ^ 2 + 1, adm := 2 ^ Z, prune := n + 1 }
 
 lemma evFuel_ok (n Z : ℕ) : EvFuelOK (evFuel n Z) n Z :=
   ⟨by simp [evFuel], by simp [evFuel], by simp [evFuel], by simp [evFuel], by simp [evFuel]⟩

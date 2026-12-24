@@ -685,6 +685,38 @@ lemma pdSort_stop {A C : Finset (Fin n)} (hCA : C ⊆ A) : ∀ (k : ℕ) (W : Ve
         exact fire_flip hU hV hF hc (vp_virt hU hF hc hB hL) hlS hl'.2 hneg
       all_goals simp at h
 
+/-- A checked positive play in any order (`RP`): a stop comes from a simple firing (generalizes `pdSort_stop`). -/
+lemma rp_stop {A C : Finset (Fin n)} (hCA : C ⊆ A) {W : Vec n} {o : PO n} (hrp : RP c C W o) :
+    BI c A W → Legal U Mt c.y W → ∀ W' ε, o = .stop W' ε →
+      ∃ Wp, (∀ l, W l ≤ Wp l) ∧ BI c A Wp ∧ Legal U Mt c.y Wp ∧ (∀ l, Wp l ≤ W' l) ∧
+        hcheck c.H (c.ht W') = .stop ε ∧ (ε = -1 → Flip c Wp W') := by
+  induction hrp with
+  | done _ => intro _ _ W' ε h; simp at h
+  | @step W l o hl hp hck _ ih =>
+    intro hB hL W' ε h
+    have hlS : c.inS l := hB.inS l (hCA hl)
+    have hX0 : ∀ m, 0 ≤ c.fire W l m := fun m => le_trans (hB.nonneg m) (fire_ge W hp m)
+    obtain ⟨-, hbig⟩ := chk_cont hck
+    have hB₁ : BI c A (c.fire W l) := ⟨hbig, hX0, fun m hm => by
+        by_cases hml : m = l
+        · rw [hml]; exact hlS
+        · rw [fire_off W l m hml] at hm; exact hB.supp m hm, hB.inS,
+      fun m hm => le_trans (hB.fired m hm) (fire_ge W hp m)⟩
+    obtain ⟨Wp, h1, h2, h3, h4, h5, h6⟩ := ih hB₁ (legal_fire hU hF hL hlS) W' ε h
+    exact ⟨Wp, fun m => le_trans (fire_ge W hp m) (h1 m), h2, h3, h4, h5, h6⟩
+  | @halt W l hl hp _ =>
+    intro hB hL W' ε h
+    have hlS : c.inS l := hB.inS l (hCA hl)
+    obtain ⟨rfl, hst⟩ := chk_stop h
+    refine ⟨W, fun _ => le_rfl, hB, hL, fire_ge W hp, hst, fun he => ?_⟩
+    subst he
+    have hneg : c.ht (c.fire W l) < 0 := by
+      rcases hcheck_stop hst with h | h
+      · exact h.2.1
+      · omega
+    exact fire_flip hU hV hF hc (vp_virt hU hF hc hB hL) hlS hp hneg
+  | oof => intro _ _ W' ε h; simp at h
+
 /-- **An admission that ends the call**: the end data (pre-flip state, flip, failed height check). -/
 lemma adm_stop (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB : BI c A W)
     (hL : Legal U Mt c.y W) (hx : c.inS x) (hpx : 0 < c.p W x) (hgi : GI c (insert x A) b) {W' : Vec n} {ε : ℤ}
@@ -715,7 +747,7 @@ lemma adm_stop (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB :
     split_ifs at h with haff
     · obtain ⟨h1, h2⟩ := aff_flip hU hV hF hc (vp_virt hU hF hc hB₁ hL₁) hgi hxA' haff h
       exact ⟨c.fire W x, fire_ge W hpx, hXS, hbig₁, hL₁, h1, affOp_stop h, h2⟩
-    · unfold pdEv at h
+    · unfold pdEvR at h
       rcases hcl : c.corrLoop (Phase.comp c.G (insert x A) x) F.pd (c.fire W x) with _ | W''
       · rw [hcl] at h; simp at h
       · rw [hcl] at h
@@ -723,8 +755,8 @@ lemma adm_stop (F : EvFuel) {A : Finset (Fin n)} {W b : Vec n} {x : Fin n} (hB :
         split at h
         · simp at h
         all_goals
-          obtain ⟨Wp, h1, h2, h3, h4, h5, h6⟩ := pdSort_stop hU hV hF hc
-            (Phase.comp_subset c.G (insert x A) hxA') F.pd _ hB₁ hL₁ W' ε h
+          obtain ⟨Wp, h1, h2, h3, h4, h5, h6⟩ := rp_stop hU hV hF hc
+            (Phase.comp_subset c.G (insert x A) hxA') (F.rep.ok.play c _ F.pd _) hB₁ hL₁ W' ε h
           exact ⟨Wp, fun l => le_trans (fire_ge W hpx l) (h1 l), h2.supp, h2.big, h3, h4, h5, h6⟩
   · simp only [PO.stop.injEq] at h
     obtain ⟨rfl, rfl⟩ := h

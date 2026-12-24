@@ -175,6 +175,77 @@ lemma pdEv_e {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) (hgcm : GCM (GJ c
       exact ⟨(hcheck_cont h).2, h1, h2, corrLoop_sorted c C k W W' hcl⟩
     · exact pdSort_e hCS hgcm hpd k W hbig h0 hS
 
+/-- Positive plays on a PD component are bounded by the root count `N(p_C)`. -/
+lemma pplay_len_le {C : Finset (Fin n)} (hgcm : GCM (GJ c C)) (hpd : PosDefZ (GJ c C)) :
+    ∀ (ks : List (Fin n)) (W W' : Vec n), PPlay c C W ks W' → ks.length ≤ UGFinite.N hgcm hpd (qW c C W)
+  | [], _, _, _ => by simp
+  | l :: ks, W, W', ⟨hl, hp, h⟩ => by
+    have ih := pplay_len_le hgcm hpd ks _ W' h
+    have hN := UGFinite.N_fire hgcm hpd (qW c C W) (i := ⟨l, hl⟩) hp
+    rw [← qW_fire' c C W hl] at hN
+    simp only [List.length_cons]; omega
+
+lemma playLt_of_N {C : Finset (Fin n)} (hgcm : GCM (GJ c C)) (hpd : PosDefZ (GJ c C)) {k : ℕ} {W : Vec n}
+    (hk : UGFinite.N hgcm hpd (qW c C W) < k) : PlayLt c C W k :=
+  fun ks W' h => lt_of_le_of_lt (pplay_len_le hgcm hpd ks W W' h) hk
+
+/-- **A checked positive play in any order** (`RP`): it continues with a completed sort or ends the call. -/
+lemma rp_e {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) (hd : ∀ l ∈ C, c.G l l = 2) (g : Prop) {W : Vec n}
+    {o : PO n} (h : RP c C W o) : 31 * c.H < 32 * c.ht W → (∀ l, 0 ≤ W l) → (∀ l, W l ≠ 0 → c.inS l) →
+      o ≠ .oof → EOk (SrtP c C W) (QC c) g True o := by
+  induction h with
+  | done hs => intro hbig _ _ _; exact ⟨hbig, fun _ => le_rfl, fun _ _ => rfl, hs hd⟩
+  | @step W l o hl hp hck _ ih =>
+    intro hbig h0 hS ho
+    have hX0 : ∀ m, 0 ≤ c.fire W l m := fun m => le_trans (h0 m) (fire_ge W hp m)
+    have hXS : ∀ m, c.fire W l m ≠ 0 → c.inS m := fun m hm => by
+      by_cases hml : m = l
+      · rw [hml]; exact hCS l hl
+      · rw [fire_off W l m hml] at hm; exact hS m hm
+    have hbig₁ : 31 * c.H < 32 * c.ht (c.fire W l) := by
+      have := chk_e (c := c) hX0 hXS g; rw [hck] at this; exact this.2
+    exact (ih hbig₁ hX0 hXS ho).mono (fun W' ⟨b1, b2, b3, b4⟩ => ⟨b1, fun m => le_trans (fire_ge W hp m) (b2 m),
+      fun m hm => by rw [b3 m hm, fire_off W l m (fun e => hm (e ▸ hl))], b4⟩) (fun _ _ h => h) id id
+  | @halt W l hl hp hnc =>
+    intro _ h0 hS _
+    have hX0 : ∀ m, 0 ≤ c.fire W l m := fun m => le_trans (h0 m) (fire_ge W hp m)
+    have hXS : ∀ m, c.fire W l m ≠ 0 → c.inS m := fun m hm => by
+      by_cases hml : m = l
+      · rw [hml]; exact hCS l hl
+      · rw [fire_off W l m hml] at hm; exact hS m hm
+    have h := chk_e (c := c) hX0 hXS g
+    rcases hck : c.chk (c.fire W l) with W' | ⟨W', ε⟩ | ⟨W', A'⟩ | _ | _ <;> rw [hck] at h
+    · exact absurd hck (hnc W')
+    · exact h
+    · exact h.elim
+    · trivial
+    · exact absurd hck (chk_ne_oof c _)
+  | oof => intro _ _ _ ho; exact absurd rfl ho
+
+/-- **The replayed PD sort, any replay** (generalizes `pdSort_e`). -/
+lemma rep_e (r : Rep) {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) (hgcm : GCM (GJ c C))
+    (hpd : PosDefZ (GJ c C)) (k : ℕ) (W : Vec n) (hbig : 31 * c.H < 32 * c.ht W) (h0 : ∀ l, 0 ≤ W l)
+    (hS : ∀ l, W l ≠ 0 → c.inS l) :
+    EOk (SrtP c C W) (QC c) (UGFinite.N hgcm hpd (qW c C W) < k) True (r.f n c C k W) := by
+  by_cases ho : r.f n c C k W = .oof
+  · rw [ho]; exact fun hk => r.ok.fuel c C k W (playLt_of_N hgcm hpd hk) ho
+  · exact rp_e hCS (fun l hl => hgcm.diag ⟨l, hl⟩) _ (r.ok.play c C k W) hbig h0 hS ho
+
+/-- **PD sort with bulk evaluation and one replay, any replay** (generalizes `pdEv_e`). -/
+lemma pdEvR_e (r : Rep) {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) (hgcm : GCM (GJ c C))
+    (hpd : PosDefZ (GJ c C)) {k : ℕ} {W : Vec n} (hbig : 31 * c.H < 32 * c.ht W) (h0 : ∀ l, 0 ≤ W l)
+    (hS : ∀ l, W l ≠ 0 → c.inS l) :
+    EOk (SrtP c C W) (QC c) (UGFinite.N hgcm hpd (qW c C W) < k) True (pdEvR r c C k W) := by
+  unfold pdEvR
+  rcases hcl : c.corrLoop C k W with _ | W'
+  · exact fun hk => corrLoop_pd hgcm hpd k W hk hcl
+  · simp only
+    split
+    · rename_i h
+      obtain ⟨h1, h2⟩ := corrLoop_mono C k W W' hcl
+      exact ⟨(hcheck_cont h).2, h1, h2, corrLoop_sorted c C k W W' hcl⟩
+    · exact rep_e r hCS hgcm hpd k W hbig h0 hS
+
 lemma hcheck_cont_mono {H v v' : ℤ} (h : hcheck H v' = .cont) (hv : v' ≤ v) : hcheck H v = .cont := by
   obtain ⟨h1, h2⟩ := hcheck_cont h
   unfold hcheck
@@ -377,7 +448,7 @@ lemma sortJ_e (F : EvFuel) {A : Finset (Fin n)} {b W : Vec n} {j : Fin n} (hP : 
     have hCS : ∀ l ∈ Phase.comp c.G A j, c.inS l := fun l hl => hgi.ok.inS l (hCA hl)
     have hgcm := hcO.gcmJ hCS
     have hpd := pd_of_GI hcO hgi hj haff
-    refine (pdEv_e hCS hgcm hpd hP.big hP.nonneg hP.supp).mono (fun _ h => h) (fun _ _ h => h) (fun h => ?_) id
+    refine (pdEvR_e F.rep hCS hgcm hpd hP.big hP.nonneg hP.supp).mono (fun _ h => h) (fun _ _ h => h) (fun h => ?_) id
     have h1 := LinN.N_le_sq hgcm hpd (qW c (Phase.comp c.G A j) W)
     have h2 : Fintype.card (Phase.comp c.G A j) ≤ n := by
       rw [Fintype.card_coe]; exact (card_le_univ _).trans (by simp)

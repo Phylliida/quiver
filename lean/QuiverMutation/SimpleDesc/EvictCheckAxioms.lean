@@ -3,6 +3,8 @@ import QuiverMutation.SimpleDesc.EvictSort
 import QuiverMutation.SimpleDesc.EvictTotal
 import QuiverMutation.SimpleDesc.EvictCountTotal
 import QuiverMutation.SimpleDesc.EvictPoly
+import QuiverMutation.SimpleDesc.EvictRepMain
+import QuiverMutation.SimpleDesc.EvictRepEq
 
 /-! Axiom check of the LEVICT development (Step 1: items 1–2 of Theorem LEVICT, Lemmas 2.1–2.3, 3.2;
 Step 2: item 3 — event/admission counts, the counter-limited rule `descendEvL`, Lemmas 3.4, 3.5, 5.1, 5.2, 5.4–5.6). -/
@@ -45,3 +47,28 @@ open QuiverMutation.SimpleDesc.Evict
 #print axioms eregular_bound
 #print axioms egrp_card
 #print axioms ers_bound
+
+-- LEVB1: free PD replay order (`EvFuel.rep`, spec `ReplayOK`) and the worklist replay `pdRepW`
+#print axioms pdSort_replayOK
+#print axioms pdRepW_ok
+#print axioms rep_e
+#print axioms pdEvR_e
+#print axioms rp_ok
+#print axioms rp_stop
+#print axioms pdEvR_sortedTotal
+#print axioms rp_of_corrLoop
+#print axioms pdEvR_eq
+#print axioms descendEv_eq_R
+#print axioms descendEvR_sound
+#print axioms descendEvR_valid
+#print axioms descendEvR_terminates
+#print axioms descendEvR_counts_le
+#print axioms descendEvW_sound
+#print axioms descendEvW_valid
+#print axioms descendEvW_terminates
+#print axioms descendEvW_evFuel
+#print axioms descendEvW_counts_le
+#print axioms descendEvWL_valid
+#print axioms descendEvWL_cnt_le
+#print axioms descendEvW_terminates_poly
+#print axioms descendEvW_evFuelP

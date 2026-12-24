@@ -34,7 +34,7 @@ def bulkJ (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W : Vec n) : Option (
   else c.corrLoop C F.pd W
 
 /-- `sortJ` through its bulk value: affine — the height check of the bulk value (no check if `p_C ≤ 0`); PD — the
-bulk endpoint if it passes the check, else the replay `pdSort`. -/
+bulk endpoint if it passes the check, else the replay `F.rep` (`Ctx.pdSort` for the default `Rep.least`). -/
 theorem sortJ_eq_bulk (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W : Vec n) :
     sortJ c F C b W =
       if ∀ l ∈ C, gb c.G b l = 0 then
@@ -46,7 +46,7 @@ theorem sortJ_eq_bulk (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W : Vec n
         | none => .oof
         | some W' => match hcheck c.H (c.ht W') with
           | .cont => .cont W'
-          | _ => c.pdSort C F.pd W := by
+          | _ => F.rep.f n c C F.pd W := by
   unfold sortJ bulkJ
   by_cases haff : ∀ l ∈ C, gb c.G b l = 0
   · simp only [if_pos haff]
@@ -59,7 +59,7 @@ theorem sortJ_eq_bulk (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W : Vec n
         cases c.corrLoop C F.corr (W + c.foldT C (Ctx.marks C b) W) <;> rfl
       · simp only [if_neg hL]; rfl
   · simp only [if_neg haff]
-    unfold pdEv
+    unfold pdEvR
     rcases c.corrLoop C F.pd W with _ | W'
     · rfl
     · simp only

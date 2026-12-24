@@ -1,4 +1,4 @@
-import QuiverMutation.SimpleDesc.PhaseRule
+import QuiverMutation.SimpleDesc.EvictRepW
 
 /-!
 # LEVICT: PHASE with persistent sorting by local eviction (definitions)
@@ -22,7 +22,10 @@ One **selection step** (`sel`):
 5. *Sort of the new component* `J` of `x` in `A` (`sortJ`): affine (the growth vector vanishes on `J`) — PHASE's
    affine operation `affOp` (rounded fold, or fallback; one height check); positive definite — `pdEv`: the
    positive play is evaluated in bulk without checks (`corrLoop`), and committed if its endpoint passes the
-   height check, otherwise *replayed* with a check after every firing (`pdSort`, Lemma 2.3).
+   height check, otherwise *replayed* with a check after every firing (Lemma 2.3). The replay order is free
+   (`LEVICT-PROOF.md` §0.2, "any `i`"): it is the field `EvFuel.rep` (any `Rep`, i.e. any replay satisfying
+   `ReplayOK`, `EvictRep.lean`); the default `Rep.least` is PHASE's least-first `Ctx.pdSort` (the original rule),
+   `Rep.work` the worklist replay `pdRepW` (`EvictRepW.lean`; `descendEvW`).
 
 All loops have explicit fuel (`EvFuel`); all functions are computable.
 -/
@@ -34,19 +37,18 @@ open Matrix Phase
 variable {n : ℕ}
 
 /-- Fuels of the eviction rule: growth increments per PSD test, firings per PD sort, corrections per fold,
-admissions per call, events per admission. -/
+admissions per call, events per admission; and the **PD replay** (`LEVICT-PROOF.md` §0.2 step 5, "any `i`"): any
+replay satisfying `ReplayOK` (`EvictRep.lean`), by default PHASE's least-first `Ctx.pdSort` (the original rule). -/
 structure EvFuel where
   grow : ℕ
   pd : ℕ
   corr : ℕ
   adm : ℕ
   prune : ℕ
+  rep : Rep := Rep.least
 
 /-- The PHASE fuel record with the same growth/PD/correction fuels. -/
 def EvFuel.ph (F : EvFuel) : Fuel := ⟨0, F.grow, F.pd, F.corr, 0⟩
-
-/-- The members of a set as an increasing list. -/
-def toL (P : Finset (Fin n)) : List (Fin n) := (List.finRange n).filter (fun l => decide (l ∈ P))
 
 /-- Indefiniteness flag of a growth outcome. -/
 def isIndef : GO n → Bool
@@ -95,8 +97,17 @@ def entrant (c : Ctx n) (A snap srv : Finset (Fin n)) (W : Vec n) : Fin n :=
   | some j => j
   | none => ((toL (posSet c W)).argmin (c.nbr A)).getD c.y
 
-/-- **PD sort with bulk evaluation and one replay** (Lemma 2.3): the positive play without checks; commit its
-endpoint if it passes the height check, otherwise replay with a check after every firing. -/
+/-- **PD sort with bulk evaluation and one replay** (Lemma 2.3) with the replay `r`: the positive play without
+checks; commit its endpoint if it passes the height check, otherwise replay with a check after every firing. -/
+def pdEvR (r : Rep) (c : Ctx n) (C : Finset (Fin n)) (fuel : ℕ) (W : Vec n) : PO n :=
+  match c.corrLoop C fuel W with
+  | none => .oof
+  | some W' =>
+    match hcheck c.H (c.ht W') with
+    | .cont => .cont W'
+    | _ => r.f n c C fuel W
+
+/-- The PD step of the original rule (least-first replay `Ctx.pdSort`); `pdEvR Rep.least = pdEv` (`rfl`). -/
 def pdEv (c : Ctx n) (C : Finset (Fin n)) (fuel : ℕ) (W : Vec n) : PO n :=
   match c.corrLoop C fuel W with
   | none => .oof
@@ -105,9 +116,12 @@ def pdEv (c : Ctx n) (C : Finset (Fin n)) (fuel : ℕ) (W : Vec n) : PO n :=
     | .cont => .cont W'
     | _ => c.pdSort C fuel W
 
-/-- **Sort of the new component** `C` with growth vector `b` (step 5). -/
+lemma pdEvR_least (c : Ctx n) (C : Finset (Fin n)) (fuel : ℕ) (W : Vec n) :
+    pdEvR Rep.least c C fuel W = pdEv c C fuel W := rfl
+
+/-- **Sort of the new component** `C` with growth vector `b` (step 5; PD replay `F.rep`). -/
 def sortJ (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W : Vec n) : PO n :=
-  if ∀ l ∈ C, gb c.G b l = 0 then c.affOp C (Ctx.marks C b) F.corr W else pdEv c C F.pd W
+  if ∀ l ∈ C, gb c.G b l = 0 then c.affOp C (Ctx.marks C b) F.corr W else pdEvR F.rep c C F.pd W
 
 /-- The state of a call at a selection time. -/
 structure St (n : ℕ) where
@@ -208,5 +222,28 @@ def loopEv (F : EvFuel) : ℕ → Mat n → Vec n → Res n
 def descendEv (F : EvFuel) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) : Res n :=
   if (List.finRange n).any fun j => decide (h₀ j = 0) then .rejected
   else loopEv F fuel ((signMat h₀)ᵀ * U * signMat h₀) (h₀ ᵥ* signMat h₀)
+
+/-! ### The replay choice -/
+
+/-- The same fuels with the replay `r`. -/
+def EvFuel.withRep (F : EvFuel) (r : Rep) : EvFuel := { F with rep := r }
+
+/-- The same fuels with the worklist replay `pdRepW` (`EvictRepW.lean`). -/
+def EvFuel.work (F : EvFuel) : EvFuel := F.withRep Rep.work
+
+/-- **LEVICT with the PD replay `r`** (any replay satisfying `ReplayOK`). -/
+def descendEvR (r : Rep) (F : EvFuel) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) : Res n :=
+  descendEv (F.withRep r) U h₀ fuel
+
+/-- **LEVICT with the worklist PD replay** `pdRepW`. -/
+def descendEvW (F : EvFuel) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) : Res n := descendEvR Rep.work F U h₀ fuel
+
+lemma descendEvW_eq (F : EvFuel) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) :
+    descendEvW F U h₀ fuel = descendEv F.work U h₀ fuel := rfl
+
+/-- The original rule is the case of the least-first replay. -/
+lemma descendEv_eq_R (F : EvFuel) (U : Mat n) (h₀ : Vec n) (fuel : ℕ) :
+    descendEv F U h₀ fuel = descendEvR F.rep F U h₀ fuel := by
+  cases F; rfl
 
 end QuiverMutation.SimpleDesc.Evict

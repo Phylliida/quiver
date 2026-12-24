@@ -56,7 +56,7 @@ variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Mt : Mat n} {c : Ct
 include hU hFr hcp
 
 /-- **One budgeted selection step, value.** -/
-theorem selC_val {F : EvFuel} (hF : AdmGood F n) (Ne Na : ℕ) {s : St n} (hI : CI U Mt c s) {D : Dat n}
+theorem selC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) (Ne Na : ℕ) {s : St n} (hI : CI U Mt c s) {D : Dat n}
     (hD : DI c s.W s.A D) (hR : D.R = s.R) {hY : ℤ} (hhY : hY = c.ht s.W) :
     ((selC c F Ne Na s D hY).val.1 = none ↔ (Ne < evN c F s ∨ Na < admN c F s)) ∧
       (∀ r, (selC c F Ne Na s D hY).val.1 = some r → r = sel c F s ∧ (selC c F Ne Na s D hY).val.2.1 = selCnt c F s) ∧
@@ -110,7 +110,7 @@ theorem selC_val {F : EvFuel} (hF : AdmGood F n) (Ne Na : ℕ) {s : St n} (hI : 
         simp only [val_bind, val_pure, hev', had', hlim, iff_false, reduceCtorEq, not_false_eq_true, true_and]
         have hxA' : x ∉ A := fun h => hxA (j4 h)
         have hR' : ∀ l, D'.R l = if l ∈ A then s.R l else 0 := fun l => by rw [j6 l, hR]
-        obtain ⟨a1, a2⟩ := admC_val hU hFr hcp ⟨hFpd, hFc⟩ (snap := snapOf c s) (srv := srvOf s) hxA' j1 j2 j3 hR'
+        obtain ⟨a1, a2⟩ := admC_val hU hFr hcp ⟨hFpd, hFc⟩ hrep (snap := snapOf c s) (srv := srvOf s) hxA' j1 j2 j3 hR'
           hhY
         refine ⟨fun r hr => ?_, fun s' hs' => a2 s' (Option.some.inj hs')⟩
         simp only [Option.some.injEq] at hr

@@ -127,6 +127,24 @@ lemma entrant_spec (c : Ctx n) (A snap srv : Finset (Fin n)) (W : Vec n) (h : ¬
       simp only [posSet, mem_filter, mem_univ, true_and] at hm
       simpa using hm
 
+/-- PHASE's elementary soundness along a checked positive play in any order (generalizes `Phase.pdSort_ok`). -/
+lemma rp_ok {c : Ctx n} {F : Fuel} {P R : Vec n → Finset (Fin n) → Vec n → Prop} {Q : Vec n → ℤ → Prop}
+    {Rj : Prop} (hE : ElemOK c F P R Q Rj) (W₀ : Vec n) {A C : Finset (Fin n)} (hCA : C ⊆ A)
+    (hCS : ∀ l ∈ C, c.inS l) {W : Vec n} {o : PO n} (h : RP c C W o) :
+    P W₀ A W → POk (P W₀) (R W₀) Q Rj A o := by
+  induction h with
+  | done _ => exact fun hP => hP
+  | @step W l o hl hp hck _ ih =>
+    intro hP
+    have h := hE.fire W₀ A W l hP (hCS l hl) hp
+    rw [insert_eq_of_mem (hCA hl), hck] at h
+    exact ih h
+  | @halt W l hl hp _ =>
+    intro hP
+    have h := hE.fire W₀ A W l hP (hCS l hl) hp
+    rwa [insert_eq_of_mem (hCA hl)] at h
+  | oof => exact fun _ => trivial
+
 section Frame
 
 variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Mt : Mat n} {c : Ctx n}
@@ -162,14 +180,14 @@ lemma sortJ_sound (F : EvFuel) {A : Finset (Fin n)} {b W : Vec n} {j : Fin n} (h
   · exact hE.aff W A b W j hSP hG hj haff
   · have hCA := Phase.comp_subset c.G A hj
     have hCS : ∀ l ∈ Phase.comp c.G A j, c.inS l := fun l hl => hG.inS l (hCA hl)
-    unfold pdEv
+    unfold pdEvR
     rcases hcl : c.corrLoop (Phase.comp c.G A j) F.pd W with _ | W'
     · trivial
     · simp only
       split
       · rename_i h
         exact ⟨corrLoop_legal hU hF hc hCS F.pd W W' hSP.1 hcl, (hcheck_cont h).1⟩
-      · exact pdSort_ok hE W hCA hCS F.pd W hSP
+      · exact rp_ok hE W hCA hCS (F.rep.ok.play c _ F.pd W) hSP
 
 /-- The sort of the new component never rejects on a valid input. -/
 lemma sortJ_valid {P : Mat n} (hV : Valid U h₀ P) (F : EvFuel) {A : Finset (Fin n)} {b W W₀ : Vec n}
@@ -182,14 +200,14 @@ lemma sortJ_valid {P : Mat n} (hV : Valid U h₀ P) (F : EvFuel) {A : Finset (Fi
     rw [hr] at this; exact this
   · have hCA := Phase.comp_subset c.G A hj
     have hCS : ∀ l ∈ Phase.comp c.G A j, c.inS l := fun l hl => hG.inS l (hCA hl)
-    unfold pdEv
+    unfold pdEvR
     rcases hcl : c.corrLoop (Phase.comp c.G A j) F.pd W with _ | W'
     · simp
     · simp only
       split
       · simp
       · intro hr
-        have := pdSort_ok (elemOK_valid hU hV hF hc F.ph) W₀ hCA hCS F.pd W hVP
+        have := rp_ok (elemOK_valid hU hV hF hc F.ph) W₀ hCA hCS (F.rep.ok.play c _ F.pd W) hVP
         rw [hr] at this; exact this
 
 /-- **An admission** (steps 4–5): firing of the entrant `x`, then the sort of its new component. -/

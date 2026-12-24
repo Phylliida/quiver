@@ -67,6 +67,55 @@ lemma pdSort_sort (c : Ctx n) (C : Finset (Fin n)) (hsym : ∀ a b, c.G a b = c.
         have : m ≠ l := fun e => hm (e ▸ hlC)
         simp [Ctx.fire, ev, this]
 
+/-- A checked positive play in any order (`RP`) that continues is a sort (generalizes `pdSort_sort`). -/
+lemma rp_sort (c : Ctx n) (C : Finset (Fin n)) (hsym : ∀ a b, c.G a b = c.G b a) (hd : ∀ l ∈ C, c.G l l = 2)
+    {W W' : Vec n} {o : PO n} (h : RP c C W o) (ho : o = .cont W') :
+    EndTot (GJ c C) (qW c C W) (fun a => W' a - W a) ∧ ∀ l, l ∉ C → W' l = W l := by
+  induction h with
+  | done hs =>
+    obtain rfl := PO.cont.inj ho
+    refine ⟨⟨[], ⟨trivial, fun a => ?_⟩, by funext a; simp [regG]⟩, fun _ _ => rfl⟩
+    exact hs hd a a.2
+  | @step W l o hlC hpos _ _ ih =>
+    obtain ⟨⟨w, hw, hR⟩, hoff⟩ := ih ho
+    rw [qW_fire c C W hlC hsym] at hw hR
+    refine ⟨⟨⟨l, hlC⟩ :: w, ⟨⟨hpos, hw.1⟩, hw.2⟩, ?_⟩, fun m hm => ?_⟩
+    · funext a
+      simp only [regG, Pi.add_apply, hR, Ctx.fire, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      by_cases ha : a = ⟨l, hlC⟩
+      · subst ha; simp [qW, ev]; ring
+      · have : (a : Fin n) ≠ l := fun e => ha (Subtype.ext e)
+        simp [ha, ev, this]
+    · rw [hoff m hm]
+      have : m ≠ l := fun e => hm (e ▸ hlC)
+      simp [Ctx.fire, ev, this]
+  | @halt W l _ _ hnc => exact absurd ho (hnc W')
+  | oof => simp at ho
+
+/-- **The PD step fires a sorted total, any replay**: when `pdEvR r` continues, `W' − W` is supported on `C` and
+is the fired total of a sort of `p_C`. -/
+lemma pdEvR_sort (r : Rep) (c : Ctx n) (C : Finset (Fin n)) (hsym : ∀ a b, c.G a b = c.G b a)
+    (hd : ∀ l ∈ C, c.G l l = 2) {k : ℕ} {W W' : Vec n} (h : pdEvR r c C k W = .cont W') :
+    EndTot (GJ c C) (qW c C W) (fun a => W' a - W a) ∧ ∀ l, l ∉ C → W' l = W l := by
+  unfold pdEvR at h
+  rcases hcl : c.corrLoop C k W with _ | W₁ <;> rw [hcl] at h
+  · simp at h
+  · simp only at h
+    split at h
+    · simp only [PO.cont.injEq] at h; subst h; exact corr_sort c C hsym k W W₁ hcl
+    · exact rp_sort c C hsym hd (r.ok.play c C k W) h
+
+/-- **The PD step fires the sorted total `R*(p_J)`, any replay** (`LEVICT-PROOF.md` §2, Lemmas 2.1, 2.3): on a
+connected positive definite component, the change of a continuing PD step is the fired total of *every* sort. -/
+theorem pdEvR_sortedTotal (r : Rep) (c : Ctx n) {C : Finset (Fin n)} (hsym : ∀ a b, c.G a b = c.G b a)
+    (hgcm : GCM (GJ c C)) (hpd : PosDefZ (GJ c C)) (hconn : CutConn c.G C) {k : ℕ} {W W' : Vec n}
+    (h : pdEvR r c C k W = .cont W') {w : List C} (hw : Sorted (GJ c C) (qW c C W) w) :
+    regG (GJ c C) (qW c C W) w = (fun a : C => W' a - W a) ∧ ∀ l, l ∉ C → W' l = W l := by
+  obtain ⟨⟨v, hv, hvR⟩, hoff⟩ := pdEvR_sort r c C hsym (fun l hl => hgcm.diag ⟨l, hl⟩) h
+  refine ⟨?_, hoff⟩
+  rw [← hvR]
+  exact (pd_sort_unique hgcm hpd (cutConn_GJ c hconn) hw hv).1
+
 /-- **The PD step fires a sorted total**: when `pdEv` continues, `W' − W` is supported on `C` and is the fired
 total of a sort of `p_C`. -/
 lemma pdEv_sort (c : Ctx n) (C : Finset (Fin n)) (hsym : ∀ a b, c.G a b = c.G b a) {k : ℕ} {W W' : Vec n}

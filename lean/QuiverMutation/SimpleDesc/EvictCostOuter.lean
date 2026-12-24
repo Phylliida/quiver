@@ -172,7 +172,7 @@ variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n}
 include hU
 
 /-- **One outer iteration, value** (frame invariant at the iteration). -/
-theorem stepEvLC_val {F : EvFuel} (hF : AdmGood F n) {E : Mat n} {h : Vec n} {Mt : Mat n}
+theorem stepEvLC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) {E : Mat n} {h : Vec n} {Mt : Mat n}
     (hFr : FInv U h₀ E h Mt) (Ne Na : ℕ) :
     ((stepEvLC F E h Ne Na).val.1, (stepEvLC F E h Ne Na).val.2.1) = stepEvL F E h Ne Na ∧
       ∀ M, (stepEvLC F E h Ne Na).val.1 = .next M → UnitOff M (stepEvLC F E h Ne Na).val.2.2 := by
@@ -193,18 +193,18 @@ theorem stepEvLC_val {F : EvFuel} (hF : AdmGood F n) {E : Mat n} {h : Vec n} {Mt
     · simp
     · simp only [val_bind, val_tick, val_pure]
       have hcall := call_pos h2
-      rw [callC_val hU hFr hc hF hcall Ne Na]
+      rw [callC_val hU hFr hc hF hrep hcall Ne Na]
       refine ⟨by first | trivial | rfl, fun M hM => ?_⟩
       unfold callSO at hM
       split at hM <;> simp only [SO.next.injEq, reduceCtorEq] at hM
       subst hM; exact unitOff_colOp y _ (by simp)
 
 /-- **The outer loop, value** (frame invariant at the start). -/
-theorem loopEvLC_val {F : EvFuel} (hF : AdmGood F n) : ∀ (f : ℕ) (E : Mat n) (h : Vec n) (Mt : Mat n),
+theorem loopEvLC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) : ∀ (f : ℕ) (E : Mat n) (h : Vec n) (Mt : Mat n),
     FInv U h₀ E h Mt → ∀ Ne Na, (loopEvLC F f E h Ne Na).val = loopEvL F f E h Ne Na
   | 0, _, _, _, _, _, _ => rfl
   | f + 1, E, h, Mt, hFr, Ne, Na => by
-    obtain ⟨v1, v2⟩ := stepEvLC_val hU hF hFr Ne Na
+    obtain ⟨v1, v2⟩ := stepEvLC_val hU hF hrep hFr Ne Na
     simp only [loopEvLC, loopEvL, val_bind]
     rcases hr : (stepEvLC F E h Ne Na).val with ⟨o, m, T⟩
     rw [hr] at v1 v2
@@ -217,30 +217,30 @@ theorem loopEvLC_val {F : EvFuel} (hF : AdmGood F n) : ∀ (f : ℕ) (E : Mat n)
       have hT := v2 M rfl
       have hst : stepEv F E h = .next M := stepEvL_next (by rw [← v1])
       have hFr' := stepEv_frame hU hFr hst
-      rw [conjM_eq E M T hT, vecM_eq h M T hT, loopEvLC_val hF f _ _ _ hFr' _ _]
+      rw [conjM_eq E M T hT, vecM_eq h M T hT, loopEvLC_val hF hrep f _ _ _ hFr' _ _]
     · rfl
 
 /-- **LEVICT with cut-offs, costed: value on every input.** -/
-theorem descendEvKRunC_val' {F : EvFuel} (hF : AdmGood F n) (fuel Ne Na : ℕ) :
+theorem descendEvKRunC_val' {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) (fuel Ne Na : ℕ) :
     (descendEvKRunC F U h₀ fuel Ne Na).val = descendEvKRun F U h₀ fuel Ne Na := by
   simp only [descendEvKRunC, descendEvKRun, descendEvLRun, val_bind, val_tick, (unitDiag_iff U).2 hU, if_true]
   split_ifs with h0
   · rfl
   · simp only [val_bind, val_tick]
     have h0' : ∀ j, h₀ j ≠ 0 := fun j hj => h0 (by simp only [List.any_eq_true]; exact ⟨j, by simp, by simp [hj]⟩)
-    exact loopEvLC_val hU hF fuel _ _ _ (finv_init hU h0') Ne Na
+    exact loopEvLC_val hU hF hrep fuel _ _ _ (finv_init hU h0') Ne Na
 
 end Val
 
-theorem descendEvKRunC_val {F : EvFuel} (hF : AdmGood F n) (U : Mat n) (h₀ : Vec n) (fuel Ne Na : ℕ) :
+theorem descendEvKRunC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) (U : Mat n) (h₀ : Vec n) (fuel Ne Na : ℕ) :
     (descendEvKRunC F U h₀ fuel Ne Na).val = descendEvKRun F U h₀ fuel Ne Na := by
   by_cases hU : unitDiag U = true
-  · exact descendEvKRunC_val' ((unitDiag_iff U).1 hU) hF fuel Ne Na
+  · exact descendEvKRunC_val' ((unitDiag_iff U).1 hU) hF hrep fuel Ne Na
   · simp [descendEvKRunC, descendEvKRun, hU]
 
 /-- **Value equality on every input**: the costed run computes `descendEvK`. -/
-theorem descendEvKC_val {F : EvFuel} (hF : AdmGood F n) (U : Mat n) (h₀ : Vec n) (fuel Ne Na : ℕ) :
+theorem descendEvKC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) (U : Mat n) (h₀ : Vec n) (fuel Ne Na : ℕ) :
     (descendEvKC F U h₀ fuel Ne Na).val = descendEvK F U h₀ fuel Ne Na := by
-  simp only [descendEvKC, val_bind, val_pure, descendEvK, descendEvKRunC_val hF]
+  simp only [descendEvKC, val_bind, val_pure, descendEvK, descendEvKRunC_val hF hrep]
 
 end QuiverMutation.SimpleDesc.Evict

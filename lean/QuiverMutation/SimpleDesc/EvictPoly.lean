@@ -111,7 +111,8 @@ lemma loopEv_oof_cnt {F : EvFuel} (hG : AdmGood F n) :
 end Loop
 
 /-- Polynomial fuels of LEVICT: those of `evFuel` with `2^28 n³ Z + 1` admissions per call (instead of `2^Z`). -/
-def evFuelP (n Z : ℕ) : EvFuel := ⟨6 * n + 1, 4 * n ^ 2 + 1, 96 * n ^ 2 + 1, 2 ^ 28 * n ^ 3 * Z + 1, n + 1⟩
+def evFuelP (n Z : ℕ) : EvFuel :=
+  { grow := 6 * n + 1, pd := 4 * n ^ 2 + 1, corr := 96 * n ^ 2 + 1, adm := 2 ^ 28 * n ^ 3 * Z + 1, prune := n + 1 }
 
 lemma evFuelP_good (n Z : ℕ) : AdmGood (evFuelP n Z) n :=
   ⟨by simp [evFuelP], by simp [evFuelP], by simp [evFuelP], by simp [evFuelP]⟩

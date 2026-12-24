@@ -26,13 +26,13 @@ lemma admGood_evFuel (n Z : ℕ) : AdmGood (evFuel n Z) n := by
 theorem descendEvKC_val_std (U : Mat n) (h₀ : Vec n) (Z : ℕ) :
     (descendEvKC (evFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z) (2 ^ 28 * n ^ 3 * Z)).val =
       descendEvK (evFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z) (2 ^ 28 * n ^ 3 * Z) :=
-  descendEvKC_val (admGood_evFuel n Z) U h₀ _ _ _
+  descendEvKC_val (admGood_evFuel n Z) rfl U h₀ _ _ _
 
 /-- **Every-input cost bound** at the standard fuels: `≤ 2⁴⁹ (⌊log₂ n⌋ + 1) n⁴ Z`. -/
 theorem descendEvKC_cost_le (hn : 1 ≤ n) {Z : ℕ} (hZ : 1 ≤ Z) (U : Mat n) (h₀ : Vec n) :
     (descendEvKC (evFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z) (2 ^ 28 * n ^ 3 * Z)).cost ≤
       2 ^ 49 * (Nat.log 2 n + 1) * n ^ 4 * Z := by
-  have hc := descendEvKC_cost hn (admGood_evFuel n Z) U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z)
+  have hc := descendEvKC_cost hn (admGood_evFuel n Z) rfl U h₀ (outerFuel n Z) (2 ^ 25 * n ^ 3 * Z)
     (2 ^ 28 * n ^ 3 * Z)
   set b := Nat.log 2 n + 1 with hb
   have hb1 : 1 ≤ b := by omega

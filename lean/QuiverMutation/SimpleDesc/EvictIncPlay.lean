@@ -82,6 +82,30 @@ lemma pdEv_play {c : Ctx n} {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) {k
     · simp only [PO.cont.injEq] at h; subst h; exact corrLoop_play hCS k W W1 hcl
     · exact pdSort_play hCS k W W' h
 
+/-- A checked positive play in any order (`RP`) that continues is a positive play (generalizes `pdSort_play`). -/
+lemma rp_play {c : Ctx n} {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) {W W' : Vec n} {o : PO n}
+    (h : RP c C W o) (ho : o = .cont W') : ∃ ks, PlayC c W ks W' ∧ ∀ x ∈ ks, x ∈ C := by
+  induction h with
+  | done _ => exact ⟨[], (PO.cont.inj ho).symm, by simp⟩
+  | @step W l o hl hp _ _ ih =>
+    obtain ⟨ks, hks, hksC⟩ := ih ho
+    exact ⟨l :: ks, ⟨hCS l hl, hp, hks⟩, fun x hx => by
+      rcases List.mem_cons.1 hx with rfl | hx
+      · exact hl
+      · exact hksC x hx⟩
+  | @halt W l hl hp hnc => exact absurd ho (hnc W')
+  | oof => simp at ho
+
+lemma pdEvR_play (r : Rep) {c : Ctx n} {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) {k : ℕ} {W W' : Vec n}
+    (h : pdEvR r c C k W = .cont W') : ∃ ks, PlayC c W ks W' ∧ ∀ x ∈ ks, x ∈ C := by
+  unfold pdEvR at h
+  rcases hcl : c.corrLoop C k W with _ | W1 <;> rw [hcl] at h
+  · simp at h
+  · simp only at h
+    split at h
+    · simp only [PO.cont.injEq] at h; subst h; exact corrLoop_play hCS k W W1 hcl
+    · exact rp_play hCS (r.ok.play c C k W) h
+
 /-- A positive play on the subtype `C` is a positive play of the call. -/
 lemma subPlay {c : Ctx n} {C : Finset (Fin n)} (hCS : ∀ l ∈ C, c.inS l) :
     ∀ (w : List C) (W : Vec n), PosPlay (GJ c C) (qW c C W) w →
@@ -260,7 +284,7 @@ theorem adm_play {F : EvFuel} {s s' : St n} (hI : CI U Mt c s) (h : sel c F s = 
         split_ifs at hsrt with haff
         · obtain ⟨ks, hks, -⟩ := affOp_play hU hF hc hB₁ hgi hxA' haff hsrt
           exact ⟨ks, hks⟩
-        · obtain ⟨ks, hks, -⟩ := pdEv_play hCS hsrt
+        · obtain ⟨ks, hks, -⟩ := pdEvR_play F.rep hCS hsrt
           exact ⟨ks, hks⟩
       obtain ⟨ks, hks⟩ := hsort
       exact ⟨x :: ks, hxS, hpx, hks⟩

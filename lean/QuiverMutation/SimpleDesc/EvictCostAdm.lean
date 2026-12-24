@@ -96,8 +96,8 @@ lemma sortJ_supp (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b W W' : Vec n) 
     · simp only at h
       rcases hh : hcheck c.H (c.ht W2) with _ | ε | _ <;> rw [hh] at h <;> simp only at h
       · simp only [PO.cont.injEq] at h; rw [← h]; exact bulkJ_supp c F C b W W2 hb l hl
-      · exact pdSort_supp c C _ _ _ h l hl
-      · exact pdSort_supp c C _ _ _ h l hl
+      · exact rp_supp (F.rep.ok.play c C _ W) h l hl
+      · exact rp_supp (F.rep.ok.play c C _ W) h l hl
 
 /-! ### Step 5 -/
 
@@ -138,7 +138,8 @@ variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Mt : Mat n} {c : Ct
 include hU hFr hcp
 
 /-- **Step 5, value**: `sortC` computes LEVICT's `sortJ` on the component of `x`. -/
-theorem sortC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) {A' : Finset (Fin n)} {x : Fin n}
+theorem sortC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) (hrep : F.rep = Rep.least)
+    {A' : Finset (Fin n)} {x : Fin n}
     (hx : x ∈ A') {b g W1 : Vec n} (hgi : GI c A' b) (hg : ∀ l ∈ A', g l = gb c.G b l) {hY1 : ℤ}
     (hhY : hY1 = c.ht W1) {D3 : Dat n} (hD : DI c W1 A' D3) :
     (sortC c F A' x b g W1 hY1 D3).val = sortJ c F (Phase.comp c.G A' x) b W1 := by
@@ -190,6 +191,7 @@ theorem sortC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) {
           simp only [if_pos hj]; exact ⟨rl_nodup hD.pk j, hnbr j hj⟩
         obtain ⟨bl, bw, -⟩ := build_spec (fun u => decide (0 < (fun j => if j ∈ C then pval c A' D3 j else 0) u))
           (toL C).length (toL C) le_rfl
+        rw [hrep]
         exact replayC_val hnb F.pd W1 _ hY1 _ ⟨bw, bl, fun u _ => rfl, hpv, hhY⟩
 
 end Val
@@ -235,7 +237,7 @@ include hU hFr hcp
 
 /-- **Steps 4–5, value**: the continuation of LEVICT's `admitStep` after pruning, with the data invariant, the
 residence totals and `h(Y)` of the next selection state. -/
-theorem admC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) {s : St n}
+theorem admC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) (hrep : F.rep = Rep.least) {s : St n}
     {snap srv : Finset (Fin n)} {x : Fin n} {A : Finset (Fin n)} (hxA : x ∉ A) {b g : Vec n}
     (hgi : GI c (insert x A) b) (hg : ∀ l ∈ insert x A, g l = gb c.G b l) {D1 : Dat n} (hD : DI c s.W A D1)
     (hR : ∀ l, D1.R l = if l ∈ A then s.R l else 0) {hY : ℤ} (hhY : hY = c.ht s.W) :
@@ -262,7 +264,7 @@ theorem admC_val {F : EvFuel} (hF : 4 * n ^ 2 < F.pd ∧ 96 * n ^ 2 < F.corr) {s
     have hD3 : DI c W1 (insert x A) ((D1.ins c x).addW s.W W1) := hD2.addW fun l hl => by
       have hlx : l ≠ x := fun e => hl (e ▸ mem_insert_self _ _)
       simp [hW1, ev, Pi.single_apply, hlx]
-    rw [sortC_val hU hFr hcp hF (mem_insert_self x A) hgi hg hht.symm hD3]
+    rw [sortC_val hU hFr hcp hF hrep (mem_insert_self x A) hgi hg hht.symm hD3]
     rcases hsj : sortJ c F (Phase.comp c.G (insert x A) x) b W1 with W' | ⟨W', ε⟩ | _ | _ | _
     · simp only [val_bind, val_tick, val_pure]
       refine ⟨by first | trivial | rfl, fun s' hs' => ?_⟩

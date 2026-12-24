@@ -66,12 +66,12 @@ variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Mt : Mat n} {c : Ct
 include hU hFr hcp
 
 /-- **The budgeted selection loop, value.** -/
-theorem evLoopC_val {F : EvFuel} (hF : AdmGood F n) : ∀ (k Ne Na : ℕ) (s : St n) (D : Dat n) (hY : ℤ),
+theorem evLoopC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) : ∀ (k Ne Na : ℕ) (s : St n) (D : Dat n) (hY : ℤ),
     CI U Mt c s → DI c s.W s.A D → D.R = s.R → hY = c.ht s.W →
     (evLoopC c F k Ne Na s D hY).val = evLoopL c F k Ne Na s
   | 0, _, _, _, _, _, _, _, _, _ => rfl
   | k + 1, Ne, Na, s, D, hY, hI, hD, hR, hhY => by
-    obtain ⟨v1, v2, v3⟩ := selC_val hU hFr hcp hF Ne Na hI hD hR hhY
+    obtain ⟨v1, v2, v3⟩ := selC_val hU hFr hcp hF hrep Ne Na hI hD hR hhY
     simp only [evLoopC, val_bind, evLoopL]
     rcases hr : (selC c F Ne Na s D hY).val with ⟨o, cnt, D', hY'⟩
     rw [hr] at v1 v2 v3
@@ -87,14 +87,14 @@ theorem evLoopC_val {F : EvFuel} (hF : AdmGood F n) : ∀ (k Ne Na : ℕ) (s : S
         have hI' := sel_spec hU hFr hcp F hI
         rw [hs] at hI'
         simp only [val_bind, val_pure]
-        rw [evLoopC_val hF k _ _ s' D' hY' hI'.1 d1 d2 d3]
+        rw [evLoopC_val hF hrep k _ _ s' D' hY' hI'.1 d1 d2 d3]
         rfl
 
 /-- **A call, value.** -/
-theorem callC_val {F : EvFuel} (hF : AdmGood F n) (hcall : ∃ j, c.inS j ∧ 0 < c.p 0 j) (Ne Na : ℕ) :
+theorem callC_val {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) (hcall : ∃ j, c.inS j ∧ 0 < c.p 0 j) (Ne Na : ℕ) :
     (callC c F Ne Na).val = evLoopL c F F.adm Ne Na St.init := by
   simp only [callC, val_bind, val_tick]
-  exact evLoopC_val hU hFr hcp hF F.adm Ne Na St.init (Dat.init c) (c.ht 0) (ci_init hU hFr hcp hcall)
+  exact evLoopC_val hU hFr hcp hF hrep F.adm Ne Na St.init (Dat.init c) (c.ht 0) (ci_init hU hFr hcp hcall)
     (di_init c) rfl rfl
 
 end Val
@@ -177,14 +177,14 @@ variable {U : Mat n} (hU : ∀ i, U i i = 1) {h₀ : Vec n} {Mt : Mat n} {c : Ct
 include hU hFr hcp
 
 /-- **The budgeted selection loop, cost.** -/
-theorem evLoopC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F n) :
+theorem evLoopC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least) :
     ∀ (k Ne Na : ℕ) (s : St n) (D : Dat n) (hY : ℤ),
     CI U Mt c s → DI c s.W s.A D → D.R = s.R → hY = c.ht s.W →
     (evLoopC c F k Ne Na s D hY).cost ≤ callBound n F (EvictSort5.sort5K * (n * (Nat.log 2 n + 1) + 1))
       (Pot n s.k) (evLoopC c F k Ne Na s D hY).val.2.1 (evLoopC c F k Ne Na s D hY).val.2.2
   | 0, _, _, _, _, _, _, _, _, _ => by simp [evLoopC]
   | k + 1, Ne, Na, s, D, hY, hI, hD, hR, hhY => by
-    obtain ⟨v1, v2, v3⟩ := selC_val hU hFr hcp hF Ne Na hI hD hR hhY
+    obtain ⟨v1, v2, v3⟩ := selC_val hU hFr hcp hF hrep Ne Na hI hD hR hhY
     have hc := selC_cost hU hFr hcp hid hF Ne Na hI hD hR hhY
     have hnone := selC_none_cnt c F Ne Na s D hY
     have hpot := pot_step hn s.k
@@ -217,7 +217,7 @@ theorem evLoopC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F
         rw [← hr1] at hI'
         have hk' := sel_next_k c F s s' hr1.symm
         have ha := sel_next_adm c F s s' hr1.symm
-        have ih := evLoopC_cost hn hid hF k (Ne - cnt.1) (Na - cnt.2) s' D' hY' hI'.1 d1 d2 d3
+        have ih := evLoopC_cost hn hid hF hrep k (Ne - cnt.1) (Na - cnt.2) s' D' hY' hI'.1 d1 d2 d3
         rw [hK, hk'] at ih
         simp only [cost_bind, cost_pure, val_bind, val_pure, add_zero, Prod.fst_add, Prod.snd_add]
         have hcnt2 : cnt.2 = 1 := by rw [hcnt]; exact ha
@@ -228,11 +228,11 @@ theorem evLoopC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F
         exact callBound_last n F hblk0 hc
 
 /-- **A call, cost.** -/
-theorem callC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F n)
+theorem callC_cost (hn : 1 ≤ n) (hid : IdAll c) {F : EvFuel} (hF : AdmGood F n) (hrep : F.rep = Rep.least)
     (hcall : ∃ j, c.inS j ∧ 0 < c.p 0 j) (Ne Na : ℕ) :
     (callC c F Ne Na).cost ≤ callBound n F (EvictSort5.sort5K * (n * (Nat.log 2 n + 1) + 1)) n
       (callC c F Ne Na).val.2.1 (callC c F Ne Na).val.2.2 + (3 * n + 2) := by
-  have h := evLoopC_cost hU hFr hcp hn hid hF F.adm Ne Na St.init (Dat.init c) (c.ht 0)
+  have h := evLoopC_cost hU hFr hcp hn hid hF hrep F.adm Ne Na St.init (Dat.init c) (c.ht 0)
     (ci_init hU hFr hcp hcall) (di_init c) rfl rfl
   have hp : Pot n (St.init : St n).k ≤ n := (pot_lt hn _).le
   simp only [callC, cost_bind, cost_tick, val_bind, val_tick]

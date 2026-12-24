@@ -20,11 +20,7 @@ open Matrix Finset Phase UGFinite
 
 variable {n : ℕ}
 
-lemma mem_toL {P : Finset (Fin n)} {l : Fin n} : l ∈ toL P ↔ l ∈ P := by simp [toL]
-
-lemma toL_nodup (P : Finset (Fin n)) : (toL P).Nodup := (List.nodup_finRange n).filter _
-
-lemma toL_toFinset (P : Finset (Fin n)) : (toL P).toFinset = P := by ext; simp [toL]
+-- `mem_toL`, `toL_nodup`, `toL_toFinset`: moved to `EvictRep.lean` (with `toL`).
 
 /-- PSD from the growth invariant (`UGPattern.psd_of_u` with `u = b`). -/
 lemma psd_of_GI {c : Ctx n} (hc : CtxOK c) {P : Finset (Fin n)} {b : Vec n} (hgi : GI c P b) :
