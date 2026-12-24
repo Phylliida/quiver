@@ -21,6 +21,7 @@ Files: new `lean/QuiverMutation/SimpleDesc/EvictInc*.lean` only (+ `EvictIncChec
 existing file: Evict* (LEVICT3, committed) and EvictCoord* (LEVICT4a, still running) are read-only for you.
 
 ## Current state
+- 2026-12-23: **HANDOFF completed by LEVICT4b2** (R6, R7 done; see "# LEVICT4b2" below).
 - 2026-12-23 **STOPPED with HANDOFF (context budget).** 13 new files EvictInc*.lean (3681 lines), all build, no
   sorry/admit/axiom/native_decide; EvictIncCheckAxioms.lean builds, every headline [propext, Classical.choice,
   Quot.sound]. Build: `lake build QuiverMutation.SimpleDesc.EvictIncCheckAxioms`.
@@ -113,4 +114,53 @@ R7 **assembly**: L7.4: anchor a of R (a ∈ fK R by eanchor_mem; x_a constant on
 - 2026-12-23: journal moved to this file (LEVICT4b.md) per coordinator; LEVICT.md no longer edited. Note: my
   earlier journal updates to LEVICT.md were python read-modify-write of the whole file, which can clobber concurrent
   edits by other agents — possibly the cause of the lost LEVICT4c/4d sections. From now on only in-place Edit here.
+
+# LEVICT4b2 (successor; started 2026-12-23)
+
+## Goal
+Finish LEVICT4b per HANDOFF: R6 (groups/segments for fold items), R7 (L7.4, `descendEv_inc_le`,
+`descendEvL3_valid`), headlines in EvictIncCheckAxioms.lean.
+
+## Current state
+- 2026-12-23 **LEVICT4b DONE (LEVICT4b2).** All 16 EvictInc*.lean files build (4932 lines; new: EvictIncGroups 533,
+  EvictIncChain 378, EvictIncTotal 323; edited: EvictIncCount 165 (hhm only at piece steps), EvictIncCheckAxioms 47).
+  No sorry/admit/axiom/native_decide. Build: `lake build QuiverMutation.SimpleDesc.EvictIncCheckAxioms`; every
+  headline prints [propext, Classical.choice, Quot.sound]. Headlines (EvictIncTotal):
+  `descendEv_inc_le` (hyps of descendEv_counts_le ⇒ descendEvInc F U h₀ fuel ≤ 348 * incB n ^ 2 * n ^ 3 * Z),
+  `descendEv_inc_le_exact` (4·I ≤ (826 + 440b + 46b²)n³Z; note's form is 869 + 477b + 45b²; ours is smaller for
+  b ≤ 38, the b² coefficient is 46 because #groups ≤ B ≤ 46n²Z), `descendEvL3_valid` (budgets 2^25n³Z, 2^28n³Z,
+  4096 b²n³Z: descendEvL3Run = (descendEv, descendEvCnt3) and descendEvL3 = descendEv), `incB n = Nat.clog 2 (2n)`.
+- 2026-12-23: read COMMON, LEVICT4b journal, LEVICT-PROOF §5, §7, §8.3, LEVICT.md#LEVICT3, EvictGroups/Ratio/
+  CountTotal (full), Prop/Bfs/Causal (parts). Plan below. Next: EvictIncGroups.lean.
+
+## Plan (LEVICT4b2)
+1. **EvictIncGroups.lean** — *generic* copy of EvictGroups/Ratio/Prop/Bfs-EDd with items `I : Finset (ℕ×ℕ)` and
+   tracked sets `K : ℕ×ℕ → Finset (Fin n)` as parameters (prefix `g`: gLst, gref, gGrp, gfirst, ganchor, glater,
+   gnxt, glam, gDl, gmu, gkap, gDd), hypothesis `GOK F s B I K` (R.1 < B, call, R.2 < F.adm*n, K R nonempty,
+   K R ⊆ S). Theorems: goverlap_le/sum, ganchor_ratio, gsum_Dl, gsum_lam, glast_card, gseg_nodrop, gkap_mono,
+   gkap_le, gsum_Dd (≤ (n−1)22Z per slot). Reuses generic EApot/eanchor_causal/edrops_le/bin22_lt_Z.
+2. **EvictIncCount.lean** edit: `chain_count` hhm only for piece steps (only use).
+3. **EvictIncTotal.lean** — instantiate I = FIs F s B, K = fK F s (GOK from mem_FIs/fis_local); heights
+   antitone under ENoDrop (ht in call via ewsq_mono; across calls via nodrop_col + hanti); L7.4
+   (64|K|L·h_a < ΔW_a h_a ≤ H ≤ h_ℓ(s) ≤ 2^μ h_a); per (t,i) chain via `orderEmbOfFin` on ekey-image,
+   kinds supp/bdry/piece; ν ≤ h_ℓ(s)(8n+2^μ/64), ν > (279/32)h_ℓ(t) ⇒ Λ ≤ D+μ+b; sums ⇒
+   I ≤ ¼(812+438b+46b²)n³Z ≤ 324b²n³Z ≤ 348b²n³Z (b = Nat.clog 2 (2n), #groups ≤ B ≤ 46n²Z).
+   Then descendEv_inc_le, descendEvL3_valid, CheckAxioms.
+
+## Log (LEVICT4b2)
+- 2026-12-23: **EvictIncGroups.lean** (533 l) builds: GOK, gSurv, gLst, gref, gGrp, gtransfer, ganchor(_mem,_fail),
+  gfirst(_spec,_le), goverlap_le/sum, glater/gnxt/glam/gDl/gmu (+nonneg), ganchor_ratio, gsum_Dl, gsum_lam,
+  glast_card, gkap, gDd, gseg_nodrop, gkap_mono, gkap_le, gsum_Dd. Note gnxt default is 0 (unused).
+- chain_count (EvictIncCount) now needs `hhm` only at piece steps (builds).
+- **EvictIncChain.lean** (~195 l) builds: `fht`, `fis_gok`, `ht_anti_W`, `ht_le_H`, `fht_anti` (heights under
+  ENoDrop), **`fnu_upper`** (L7.4: 64|J|L < 2^μ_t and ν ≤ h_ℓ(s_t)(8n + 2^μ/64)), `fnu_lower` (279 h_ℓ(t) < 32ν).
+  Next: per-(t,i) chain count (orderEmbOfFin on ekey image) in EvictIncChain, then EvictIncTotal (sums, headline).
+- EvictIncChain.lean (~375 l) builds with `exists_sorted` and **`grp_label_count`** (members of group t containing
+  i ≤ (gDd t + 1 + gDl t + gmu t + b)(1 + (b+3)/4), any b with 2n ≤ 2^b). Lesson: `positivity` on `set` vars
+  whose bodies mention `etraj` timed out (whnf) — use explicit mul_pos. Next: EvictIncTotal.lean.
+- **EvictIncTotal.lean** (~323 l) builds: gsum_split, gslot_bound (generic per-slot sum ≤ (2+b)#T + 26nZ),
+  fis_inc_le, incB (= Nat.clog 2 (2n)), incB_spec, incB_pos, loopEvCnt3_zero_dim, **descendEv_inc_le_exact**
+  (4I ≤ (826+440b+46b²)n³Z), **descendEv_inc_le** (I ≤ 348 b² n³ Z), **descendEvL3_valid**. Next: CheckAxioms.
+- EvictIncCheckAxioms.lean now imports EvictIncTotal; 29 #print axioms, all [propext, Classical.choice, Quot.sound].
+  Lint warnings in new files fixed. DONE.
 

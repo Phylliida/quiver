@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # LEVICT §7, Theorem 7.7: the count along one chain (abstract)
 
 `LEVICT-PROOF.md` Theorem 7.7, the count for a fixed group `G` and label `i`: the members `σ_0, …, σ_{N−1}` of `G`
-containing `i`, with recorded values `ν_k = h_k(8m_k + L_k)` (`h` nonincreasing, `L_k ≥ 1`, `1 ≤ m_k ≤ n`). Each
+containing `i`, with recorded values `ν_k = h_k(8m_k + L_k)` (`h` nonincreasing at piece steps, `L_k ≥ 1`, `1 ≤ m_k ≤ n`). Each
 transition `k → k+1` is a **piece step** (same support, same segment: `16 L_{k+1} < L_k`, Lemma 7.6(c)), a **support
 change** (`64 ν_{k+1} < 9 ν_k`, Lemma 7.6(b)) or a **segment boundary** (at most `s − 1` of them); `ν` is
 nonincreasing (Lemma 7.6(a)). Then (`chain_count`)
@@ -31,7 +31,7 @@ deriving DecidableEq
 /-- **The count along one chain.** -/
 theorem chain_count {N : ℕ} (hN : 1 ≤ N) (ν h L m : ℕ → ℝ) (n c s : ℝ) (kind : ℕ → Step)
     (hν : ∀ k < N, ν k = h k * (8 * m k + L k)) (hh : ∀ k < N, 0 < h k)
-    (hhm : ∀ k, k + 1 < N → h (k + 1) ≤ h k) (hL : ∀ k < N, 1 ≤ L k) (hm1 : ∀ k < N, 1 ≤ m k)
+    (hhm : ∀ k, k + 1 < N → kind k = .piece → h (k + 1) ≤ h k) (hL : ∀ k < N, 1 ≤ L k) (hm1 : ∀ k < N, 1 ≤ m k)
     (hmn : ∀ k < N, m k ≤ n) (hc : Real.logb 2 (1 + 8 * n) ≤ c)
     (hmono : ∀ k, k + 1 < N → ν (k + 1) ≤ ν k)
     (hP : ∀ k, k + 1 < N → kind k = .piece → 16 * L (k + 1) < L k)
@@ -74,7 +74,7 @@ theorem chain_count {N : ℕ} (hN : 1 ≤ N) (ν h L m : ℕ → ℝ) (n c s : �
     split_ifs with hk'
     · have hP' := hP k (by omega) hk'
       have hL1 := hL (k + 1) (by omega)
-      have hh1 := hhm k (by omega)
+      have hh1 := hhm k (by omega) hk'
       have hhk1 := hh (k + 1) (by omega)
       have a1 : lg (h (k + 1)) ≤ lg (h k) := hlg_le _ _ hhk1 hh1
       have a2 : lg (16 * L (k + 1)) ≤ lg (L k) := hlg_le _ _ (by positivity) hP'.le

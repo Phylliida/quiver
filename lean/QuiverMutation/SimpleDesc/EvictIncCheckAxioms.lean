@@ -1,8 +1,7 @@
-import QuiverMutation.SimpleDesc.EvictIncWin
-import QuiverMutation.SimpleDesc.EvictIncCount
+import QuiverMutation.SimpleDesc.EvictIncTotal
 
 /-!
-# LEVICT §7 (LEVICT4b): axiom check of the headlines so far
+# LEVICT §7 (LEVICT4b): axiom check of the headlines
 
 Allowed: `propext`, `Classical.choice`, `Quot.sound`.
 -/
@@ -28,3 +27,21 @@ open QuiverMutation.SimpleDesc
 #print axioms Evict.consec_c
 -- Theorem 7.7, the count along one chain
 #print axioms EvictInc.chain_count
+-- groups for generic tracked items (§7 "Grouping")
+#print axioms Evict.goverlap_le
+#print axioms Evict.ganchor_ratio
+#print axioms Evict.gsum_Dl
+#print axioms Evict.gsum_lam
+#print axioms Evict.gsum_Dd
+#print axioms Evict.gslot_bound
+-- Lemma 7.4 and the recorded values
+#print axioms Evict.fnu_upper
+#print axioms Evict.fnu_lower
+#print axioms Evict.fht_anti
+-- Theorem 7.7
+#print axioms Evict.grp_label_count
+#print axioms Evict.fis_inc_le
+#print axioms Evict.descendEv_inc_le_exact
+#print axioms Evict.descendEv_inc_le
+-- Corollary 8.2 on valid inputs: the three-budget limited rule
+#print axioms Evict.descendEvL3_valid
