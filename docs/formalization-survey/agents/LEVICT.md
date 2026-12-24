@@ -280,6 +280,48 @@ Add headlines to a new `EvictCoordCheckAxioms.lean`. Journal: this section (Curr
   reach_dsort, dsort_nonpos, coordD + **coordD_spec** (k ≥ 1). EvictCoordCheckAxioms.lean builds; all clean
   [propext, Classical.choice, Quot.sound]. Next: affine procedures (EvictCoordAff.lean): Ã then D̃.
 
+- EvictCoordAff.lean (builds): card_top, ωAt₀, lamAt (centred), levAt, atSort, totAff (Lemma 6.4(b) formula),
+  coordAt, coord_lamAt, atSort_spec, **coordAt_spec** (n ≥ 1, evG p (dAt n) < 0). Next: D̃ procedure
+  (coordDt, dtSort with round + correction at argmax|ρ0|, μ = L • dsort ρ) in the same file.
+
+- 2026-12-23 MILESTONE: item 4 DONE for all four types. EvictCoordAff.lean adds levDt, dtShift, dtSort,
+  coordDt, ωD_theta, dtShift_spec, dsort_ne_last, dtSort_spec, **coordDt_spec** (k ≥ 1, evG p (dDt k) < 0).
+  CheckAxioms: coordA_spec, coordD_spec, coordAt_spec, coordDt_spec all [propext, Classical.choice, Quot.sound].
+  Next: Step C (EvictCoordCost.lean): Costed merge of sorted lists, run counting (Lemma 6.5), bucket merge L8.1.
+
+- EvictCoordCost.lean (builds, 230 l): mergeC (tick |l1|+|l2|, List.merge), mergeAllC (+perm/sorted/cost ≤
+  #pieces·len), runsOf/desc/runsOf_spec, runsC, sortRunsC (+perm/sorted/cost ≤ (2+desc)·len, sortRunsC_ofFn =
+  ofFn (f ∘ Tuple.sort f)), desc_ofFn, suffix/suffix_ofFn (running sums), stepA, **stepA_val**, desc_lamA,
+  **stepA_cost** (≤ (m+1)(3+#pos p)), **pos_count_le** (Lemma 6.5), **stepA_cost_entrant** (≤ 7(m+1)).
+  Next: EvictCoordBucket.lean — Lemma 8.1 for Ã (stretches by floor, order by increasing |β| (mergeSort),
+  mergeAllC; potential Φ(rs) = Σ_s |s|·#{t : key t ≤ key s} bounds the cost; per run keys strictly increasing ⇒
+  #{|β| ≤ b} ≤ R(2b+1); rotation of sorted f-list = ofFn (ρ ∘ sort ρ)). Then D step 5 (split runs at 0).
+
+- Bucket-merge design (EvictCoordBucket.lean): frac x = x − ⌊x⌋, lv x = natAbs ⌊x⌋; piecesAt b r = [filter ⌊·⌋=b,
+  filter ⌊·⌋=−b (b≠0)] mapped frac; group G_b = mergeAllC (runs.flatMap (piecesAt b)) (cost ≤ 2R|G_b|);
+  groups b = c..B, result mergeAllC groups (cost = |G_c| + |flat rest| + cost rest ⇒ ≤ Σ_x (lv x + 1 − c) by the
+  pointwise identity φ_c = [lv=c] + [c<lv≤B] + φ_{c+1}); value sorted perm of X.map frac (counts).
+
+- EvictCoordBucket.lean (builds, ~255 l): frac, lv, piecesAt, bucketAux, bucketC; length_filter_eq_sum,
+  piecesAt_perm/sorted, pieces_flatten_perm, length_flatMap_piecesAt, bucketAux_spec (perm/sorted/cost potential),
+  **bucketC_val** (= ofFn of fractional parts sorted), **bucketC_cost** ((2+2R)|X| + R(B+1) + Σ(lv+1)),
+  **bucketC_cost_small** (≤ 115 r + 5 with ≤ 5 runs, Σ|X| ≤ 16r, B = Σ lv).
+  rot, rot_eq, **atSort_bucket** (ofFn (atSort/L) = rot (bucketC X B).val (n+1) s: the bucket merge + rotation
+  computes exactly the Ã procedure's sorted residual list).
+  Remaining (optional): D̃ variant of L8.1 (round, |ρ|); D step-5 cost (split runs at 0); classification link
+  (affB_classify ⇒ unbounded affine block ≅ Ã/D̃ model) and the O(m) walk.
+
+- EvictCoordCostD.lean (builds): negAbs, absPieces (+sorted/perm), stepDC, **stepDC_val** (= ofFn (v ∘ sort v),
+  v = −|λ|, the list s of dsort), **stepDC_cost** (≤ (4 + 2 desc)·r), **desc_lamD**, **stepDC_cost_entrant**
+  (≤ 12 m after the entrant's firing).
+- 2026-12-23 FINAL (LEVICT4a): 10 files EvictCoord*.lean, all build via
+  `lake build QuiverMutation.SimpleDesc.EvictCoordCheckAxioms`; 27 checked theorems, all
+  [propext, Classical.choice, Quot.sound]; no sorry.
+  NOT done: (1) D̃ variant of Lemma 8.1 (bucket merge by nearest integers, |ρ| lists, parity re-insertion);
+  (2) O(m) cost of the D running differences (coordinates λ for D; A has `suffix`); (3) link from
+  `AffClass.affB_classify` / Dynkin classification to the models (a connected block of unbounded size is ≅ one of
+  aZ/dZ/atZ/dtZ, plus the O(m) identifying walk) — item 4 is stated for the model matrices `gramZ (…)`.
+
 ## HANDOFF / plan for the rest (LEVICT4a)
 Step P (EvictCoordProc.lean, import EvictCoordModelsD):
 - `lamOf ω p = Σ_j p_j • ω_j`; coord (ofZ αZ 0) (lamOf ω p) = castF p from IsCoweight.
@@ -339,6 +381,39 @@ Files: new `lean/QuiverMutation/SimpleDesc/EvictInc*.lean` only (+ `EvictIncChec
 existing file: Evict* (LEVICT3, committed) and EvictCoord* (LEVICT4a, still running) are read-only for you.
 
 ## Current state
-(not started)
+- 2026-12-23: read COMMON, LEVICT3/4a sections, LEVICT-PROOF §5-§8, EvictRule/Count/Pay/Groups (parts),
+  Lin28 LocalPE (`pe_core` needs only v ≥ 0, v ≠ 0, Gv ≤ 0 — so Lemma 7.3 is available for δ), Affine/Roots
+  (`sign_coherent_aff`, `refl_mem_aff`, `Nset`), PhaseFold `fold_endTot`. Design below.
+- DONE (build, no sorry): **EvictIncDefs.lean** (321 l): `cnorm`, `IsLarge`, `foldInc`, `incN`, `selCnt3`,
+  `evCnt3`(+`_eq`, `_fst`), `evLoopL3`, `Fits3`, `stepEvCnt3/L3`, `loopEvCnt3/L3`, `descendEvCnt3`(+`_fst` = LEVICT3
+  counts), **`descendEvInc`** (the incidence sum I), `descendEvL3Run`, `descendEvL3`, **`descendEvL3Run_fit`**,
+  **`descendEvL3_cnt_le`**. **EvictIncQuad.lean** (~395 l): `qf/bf/ax/eterm`, `qf_sos`, `qf_add_delta`,
+  `adjG`, `reach_aff` (AffData ⇒ connected), `walk_cs`, `path_eterm_le`, **`path_bound`**, `bf_le` (C–S),
+  `qf_sub_ge` (Minkowski), **`core_bound`**. **EvictIncLarge.lean** (~386 l): `playG_eq`, `Q_regG` (norm id),
+  `qf_cast`, **`large_tot`** (Lemma 7.2 abstract: t_i > 64 m L), `InBox/BoxLe`, `boxLe_fire`, `boxLe_add`,
+  `boxLe_nonpos`, `posDef_F`, `posPlay_F_le`, `exists_F_sort`, `play_carry`, **`box_norm`** (Lemma 7.6(c) bound:
+  BoxLe p M ⇒ yᵀAy ≤ (m−1)(M − δᵀp)²).
+- NEXT: EvictIncRoot.lean (Lemma 7.3: `pe_core`-based PE bound for antidominant v, `imaginary_direction`,
+  transport to valid frames as PhaseLinRoot), then the run layer.
+
+## Plan (LEVICT4b)
+**Model-free design** (no type identification needed; counts MORE folds than the paper — all affine types — which
+only strengthens Theorem 7.7 and the cutoff; reported to coordinator). For an affine component `C` with marks `d`,
+`o = c.node1 C d` (least mark-1 label, PHASE's), `F = C ∖ {o}`, `w = G_FF⁻¹ p_F` (`gsolve`, as in `fvec`):
+`N(p) = Σ_F p_l w_l` (= `‖λ‖²` for the standard model with affine node `o`). **Large**: `N > 256·|C|·L²`.
+Math (model-free proofs):
+- SOS: `xᵀG_Cx = Σ_{a<b} (−G_ab) d_a d_b (x_a/d_a − x_b/d_b)²`; path (≤ m−1 edges, `−G d d ≥ 1`) + Cauchy–Schwarz:
+  `(x_i/d_i − x_j/d_j)² ≤ (m−1)·Q(x)`.
+- CORE: `x_F ≤ 0`, `Σ_F d_i(−x_i) ≤ L` ⇒ `N(x) ≤ (m−1)L²` (y with y_o = 0, (Gy)_F = x_F; N = Σ y_i x_i ≤
+  L·max|y_i|/d_i ≤ L√((m−1)N)).
+- L7.2: `y(p) − y(q) = t − t_o d` ⇒ `Q(t) = Q(y(p) − y(q))`, Minkowski ⇒ `√Q(t) > 16√m L − √(m−1) L`; norm identity
+  `−qᵀt = Q/2 ≤ L·max t/d`; path bound ⇒ `t_i > 97mL`.
+- L7.6(c): Φ(p) = max(0, max_{v∈𝓑} pᵀv), 𝓑 = {0 ≤ v ≤ d, vᵀGv = 2}; Φ + L nonincreasing under positive firings at
+  k ∈ C (s_k permutes 𝓑∖{e_k, d−e_k}; sign coherence) and nonneg additions; PD-sort trick on F (N invariant under
+  F-firings) ⇒ q*_F ≤ 0, q*_o ≤ Φ ≤ L − L' ⇒ CORE ⇒ N(p') ≤ (m−1)L² ⇒ large ⇒ L' < L/16.
+- L7.3: `pe_core` (antidominant v) + `imaginary_direction`, transported to valid frames (copy of PhaseLinRoot).
+Files (planned): EvictIncDefs (counted quantity `incN`, triple counters, limited run, fit/le), EvictIncCore
+(SOS/path/CORE/L7.2/Φ/L7.6c abstract), EvictIncRoot (L7.3), EvictIncDeficit (L7.5), EvictIncGroups (groups/segments
+for fold items, G1–G4), EvictIncTotal (L7.4, L7.6, Thm 7.7, `descendEvL3_valid`), EvictIncCheckAxioms.
 
 ## Log
