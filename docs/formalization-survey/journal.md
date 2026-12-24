@@ -574,3 +574,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LEVB3 DONE: descendEvWKC_cost_le 2^52 n⁴Z every input, descendEvWK_valid, descendEvWKC_val; coordinator build 28 clean. OPTION B COMPLETE. No agents running.
 - 2026-12-24 Danielle: 'Sure we can try those' (LEVICT bit sizes, bit-cost assembly, Z ↔ input link) + art break offered. Scoping before launch.
 - 2026-12-24 launched LBITS, BCOST, ZLINK (3 running). Then art break.
+- 2026-12-24 ZLINK DONE (note ZLINK.md). Key: wiring LEVICT into Alg 8.1 gives O(n⁹λ) ops with proved heights, O(n⁷λ) with sharpened heights (unproved) — matches, doesn't beat, rational_seven n⁷(s+1). Bit-cost estimate O(n¹⁷λ³) vs paper n²⁶λ⁴. Asking Danielle whether to do Phase 1/2. Slot left free.
