@@ -566,3 +566,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LEVICT4b2 DONE: descendEv_inc_le, descendEvL3_valid; coordinator build 29 clean. Committing. Running: LEVICT4c2, LEVICT4d.
 - 2026-12-23 LEVICT4c2 DONE: idOK_of_block, sortBlockC_cost', sortBlockC_cost_pd'; coordinator build 32 axiom lines clean. Committing EvictSort5* only (EvictCost* = LEVICT4d in progress). Relay to LEVICT4d.
 - 2026-12-23 LEVICT4d DONE: descendEvK_valid, descendEvKC_val, descendEvKC_cost_le (2^49 (log n +1) n^4 Z every input); coordinator build 22 clean. ALL APPROVED ITEMS DONE. No agents running. Open (needs user): exact n⁴Z via B/C; PHASE O(n²)/phase stretch; bit-cost assembly (PCOST × PBITS); LEVICT bit sizes.
+- 2026-12-23 Danielle: 'Im okay with B or C, probably B is better' → option B (change descendEv's replay order to the paper's free/worklist order, re-prove). Scoping: grep replay/pdSort/sortJ uses.
+- 2026-12-23 option B launched: LEVB1 (rule refactor, owns existing Evict* except Coord), LEVB2 (EvictSmall* oracle). LEVB3 queued; launch when pdRepW + sortBlockC2 signatures arrive. Third slot free until then.
