@@ -576,3 +576,5 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-24 launched LBITS, BCOST, ZLINK (3 running). Then art break.
 - 2026-12-24 ZLINK DONE (note ZLINK.md). Key: wiring LEVICT into Alg 8.1 gives O(n⁹λ) ops with proved heights, O(n⁷λ) with sharpened heights (unproved) — matches, doesn't beat, rational_seven n⁷(s+1). Bit-cost estimate O(n¹⁷λ³) vs paper n²⁶λ⁴. Asking Danielle whether to do Phase 1/2. Slot left free.
 - 2026-12-24 BCOST PHASE part DONE: descendPhKLB_bitCost_le 2^66 n⁶Z(size s+n²Z²)², descendPhKB 2^60 n⁶Z²(…)²; coordinator build 11 clean. Committing. lam name clash noted (rename after LBITS). Next: BCOST2 (eviction bit cost) — launch now against LBITS shapes.
+- 2026-12-24 BCOST2 launched (eviction bit cost). Running: LBITS, BCOST2. Third slot free (ZLINK phases await user).
+- 2026-12-24 LBITS DONE (oracle partial); coordinator build 44 clean. Committing; launching LBITS2 (oracle remainder) + relaying names to BCOST2.
