@@ -88,3 +88,88 @@ PhaseBitCostCheckAxioms.
 ## Log
 - 2026-12-24: design; Defs, Val, Base, Fold, Phase, Agree, Outer, CheckAxioms built; PHASE headlines proved.
   Found the `Phase.lam` clash (PhaseBitsBudget vs PhaseLinRatio), worked around with PhaseBitCostAgree.lean.
+
+# BCOST2 (successor; eviction part)
+
+## Goal
+HANDOFF above: instrument `descendEvWKC` (`…B`, toC = descendEvWKC, val = descendEvWK), bound every recorded operand
+via LBITS, headline `bitCost ≤ C·n⁴·Z·(size s + n²Z²)²` (hU, hs, hZ, 1 ≤ n, 1 ≤ Z, std fuels/budgets).
+
+## Design (2026-12-24)
+* Operand bound `VbE s n Z := 2^(65536·bitE s n Z)` (= lamE^65536; oracle values ≤ bitVO = lamE^6000, opX of sums
+  of those ≤ lamE^24100, margin).
+* Oracle-generic: `structure OrcB (O : Orc)` with `sortB`/`largeB : … → BC _`, fields `sortB_toC`/`largeB_toC`
+  (toC = O.sort/O.large on every input) and mx bounds ≤ VbE at the step-5 situation (CtxOK, GI, j∈A, BlkOK, StP W,
+  hY = ht W, ReachEv, choosePair, std F). All instrumented non-oracle code takes `OB : OrcB O`; instantiated with
+  orcW + instrumented sortBlockC2B/largeCB at the end (asked LBITS2 via main whether they write those).
+* X per tick: opX(ℓ¹ magnitudes of the integer data in scope of the tick: cmag c, nrmZ W, nrmZ D.β, nrmZ D.R,
+  |hY|, nrmZ b/g, counters). Honest upper bound of every operand (products of ≤ 4 entries, sums of such).
+* Bound proofs: data that do not change in a function (entC scans, bfs) ⇒ mx ≤ X₀ trivially; growth (b, g)
+  via local additive growth or GW; changing states (outer, selection loop, replay) via LBITS invariants
+  (ReachEv/descendEvWK_reach, CI.stp/evBits_state/esq, RepR/evBits_replay).
+
+## Current state (BCOST2, 2026-12-24)
+Non-oracle part DONE and building; axioms clean. Build: `lake build QuiverMutation.SimpleDesc.EvictBitCostCheckAxioms`.
+Files: EvictBitCost{Base,Defs,Val,Grow,Prune,Rep,Data,Adm,Call,Outer,CheckAxioms}.lean.
+Headline so far: `descendEvWKBO_bitCost_le (OB : OrcB orcW)` (any instrumented oracle; no hU).
+WAITING for LBITS2 (EvictBitsOrcB*.lean): sortBlockC2B/largeCB + toC + mx lemmas (exact form sent to main).
+HANDOFF (final step, ~40 lines, new file EvictBitCostMain.lean importing EvictBitCostOuter + LBITS2's file):
+```
+def orcWB : OrcB orcW where
+  sortB := fun c F C b W Cl nb pv hY => <sortBlockC2B> c F C b W Cl nb pv hY
+  largeB := fun c C b W Cl nb pv => <largeCB> c C b W Cl nb pv
+  sort_toC := by intro n c F C b W Cl nb pv hY; exact <toC lemma>
+  large_toC := …
+  sort_mx := by intro n s Z U h₀ F τ c x A b j W pv Cl nb hY hU hs hZ hn hZ1 hR hcp hc hgi hj hB hP hhY hFc hFc' hFpd
+                exact le_trans (<their bound>) (2^(c0·bitE) ≤ VbE: Nat.pow_le_pow_right, c0 ≤ 65536)
+  large_mx := …
+def descendEvWKB F U h₀ fuel Ne Na Ni := descendEvWKBO orcWB F U h₀ fuel Ne Na Ni
+theorem descendEvWKB_toC : (descendEvWKB …).toC = descendEvWKC … := toC_descendEvWKBO orcWB …  (descendEvWKC = descendEvWKCO orcW, rfl)
+theorem descendEvWKB_val := descendEvWKBO_val orcWB …
+theorem descendEvWKB_bitCost_le := descendEvWKBO_bitCost_le orcWB …
+```
+then add these to EvictBitCostCheckAxioms.
+
+## Plan (files lean/QuiverMutation/SimpleDesc/EvictBitCost*.lean)
+1. Base: VbE, mx-bind lemmas, opX_le_VbE, nrm lemmas (copied from PhaseBitCostBase with lamE/bitV).
+2. Outer: stepEvL3B/loopEvL3B/descendEvWKRunBO/descendEvWKBO generic in the call function; toC; mx bound.
+3. Call level: callCWB, evLoopCWB, selCWB, admCWB, sortCWB, repCB; LEVICT4d pieces entCB, pruneCB, bfsB, growth
+   (wloopB, insGB, insLB, tdInsB, witRB).
+4. Bounds per level; headline assembly.
+
+## Log
+- 2026-12-24: read COMMON, BCOST, LBITS, LEVB3, code of EvictCostW*/EvictCost{Ent,Prune,Comp,Grow,Wit,Data}.
+  Replied to main on the oracle lemma form (per-function RB bounds, or LBITS2 writes sortBlockC2B/largeCB).
+- Main: option 3 adopted — LBITS2 writes `sortBlockC2B`/`largeCB : Phase.BC _` (EvictBitsOrcB*.lean) with toC
+  lemmas and `mx ≤ 2^(c0·bitE)`, c0 ≤ 16000, under my point-2 hyps (+haff for large). I code against `OrcB`.
+- EvictBitCostBase.lean (175 l) BUILDS: VbE, mx_bind_le…, add_le_L, opX_le_VbE (b ≤ lamE^16000), nrm*_le_V,
+  uBill_VbE_le (≤ 2^38 bitE²), bitCost_le_of (cost ≤ 2^52n⁴Z ∧ mx ≤ VbE ⇒ bitCost ≤ 2^90 n⁴Z bitE²).
+- EvictBitCostDefs.lean (419 l) BUILDS: lenMag/dMag/xD/xS/xG/xR/xO/coMag, `structure OrcB (O : Orc)` (sortB, largeB,
+  sort_toC, large_toC, sort_mx, large_mx), wloopB insGB insLB growTB tdInsB witRB bfsB pruneCB posCB servCB scanDB
+  fillCB snapCB entCB repCB sortCWB admTailWB admCWB selCWB evLoopCWB callCWB stepEvL3B loopEvL3B
+  descendEvWKRunBO descendEvWKBO. Next: EvictBitCostVal.lean (toC lemmas).
+- EvictBitCostVal.lean (314 l) BUILDS: toC_* for every instrumented function, **toC_descendEvWKBO**
+  ((descendEvWKBO OB …).toC = descendEvWKCO O …, every input).
+- EvictBitCostGrow.lean (331 l) BUILDS (local growth, every input, adj lengths ≤ La): wloopB/insGB/insLB/tdInsB
+  budgets (dB, dG, kW), tdInsB_stop_len, **witRB_bnd**, **growTB_bnd** (mx ≤ xGr G La; g out ≤ gBg G La).
+- EvictBitCostPrune.lean (159 l) BUILDS: phiD (potential ‖β‖₁+(M+1)‖R‖₁+Σlen, non-increasing under evict),
+  **pruneCB_bnd** (phiD ≤ Φ₀, len ≤ L ⇒ mx ≤ max (xGr G (L+1)) (opX (cmag+Φ₀)), outputs bounded),
+  **entCB_bnd** (≤ opX (cmag + dMag D + n+1)), **bfsB_bnd** (≤ opX (n + lenMag D)).
+  NOTE: sortCWB's first tick X now includes nrmZ g (the type test reads g).
+  Next: EvictBitCostRep (repCB via RepR/evBits_replay), then Adm (sortCWB/admTailWB/admCWB), Call, Outer.
+- EvictBitCostRep.lean (130 l) BUILDS: CBE (ctx bounds), cbe_of_reach, CBE.cmag/nG/vec/nat, opX_le_VbE8,
+  **repCB_bnd** (RepR totals TotB-bounded, pv = p_W on C / 0 off, hY = ht W ⇒ mx ≤ VbE).
+- EvictBitCostData.lean (189 l) BUILDS: val_eq_of_toC, opX_le_VbE5 (b ≤ 8 lamE^5000), p_abs_le, lenMag_le,
+  dMag_of_DI (DI, |W| ≤ bitV, |R| ≤ 3bitV ⇒ dMag ≤ lamE^5000), **bulkJ_tot**, **sortJ_tot** (F.rep = Rep.work).
+  Next: EvictBitCostAdm.lean (sortCWB_bnd, admTailWB_bnd, admCWB_bnd).
+- EvictBitCostAdm.lean (~230 l) BUILDS: **sortCWB_bnd** (step-5 situation ⇒ mx ≤ VbE; uses OB.sort_mx/large_mx,
+  bulkJ_tot, repCB_bnd), **admCWB_bnd** (bounded selection state + pruning outputs ⇒ mx ≤ VbE; F.rep = Rep.work).
+- EvictBitCostCall.lean (~255 l) BUILDS: gBb_le, gr_arg_le, xGr_le_VbE, gBg_le_L5, phiD_le, admCnt_succ,
+  esq_succ_of_next, **selCWB_bnd** (CI, DI, D.R = st.R, hY = ht, |R| ≤ bitV, counters ≤ lamE^5000 ⇒ mx ≤ VbE).
+  Next: evLoopCWB_bnd (esq induction), callCWB_bnd, then Outer file.
+- EvictBitCostCall: + **evLoopCWB_bnd** (visits only c.esq F α, α ≤ nadm; arrays via selCW_val), **callCWB_bnd**.
+- EvictBitCostOuter.lean (195 l) BUILDS: outer_nrm, stepEvL3B_bnd, loopEvL3B_bnd, **descendEvWKBO_mx** (no hU!),
+  **descendEvWKBO_val**, **descendEvWKBO_bitCost_le (OB : OrcB orcW)** (std fuels/budgets ⇒ bitCost ≤
+  2^90 n⁴ Z (size s + n²Z²)²).
+- EvictBitCostCheckAxioms.lean (24 l) BUILDS: 20 #print axioms, all [propext, Classical.choice, Quot.sound].
+  ALL NON-ORACLE PARTS DONE. Remaining: instantiate `OrcB orcW` with LBITS2's sortBlockC2B/largeCB (see HANDOFF).

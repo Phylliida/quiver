@@ -579,3 +579,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-24 BCOST2 launched (eviction bit cost). Running: LBITS, BCOST2. Third slot free (ZLINK phases await user).
 - 2026-12-24 LBITS DONE (oracle partial); coordinator build 44 clean. Committing; launching LBITS2 (oracle remainder) + relaying names to BCOST2.
 - 2026-12-24 LBITS2 launched; names relayed to BCOST2. Running: BCOST2, LBITS2. Third slot free (ZLINK phases await user).
+- 2026-12-24 BCOST2 stopped (waiting): all non-oracle parts built, headline relative to OrcB; coordinator build 22 clean. Committing snapshot. Resume BCOST2 when LBITS2 delivers mx bounds.
