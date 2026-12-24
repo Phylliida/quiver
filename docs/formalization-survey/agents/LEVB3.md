@@ -39,6 +39,17 @@ Note for the costed replay: pushes must be in increasing label order (sort the �
 `deg_le_four` under CtxOK + GI); LEVICT4d's swap-remove arrays do not keep order.
 
 ## Current state
+- 2026-12-23 **LEVB3 DONE.** 10 new files (1985 lines; note EvictCostWit.lean is LEVICT4d's, not mine):
+  EvictCostWRep 184, WOrc 133, WAdm 307, WAdmCost 274, WSel 306, WCall 209, WOuter 225, WBound 133, WMain 178,
+  WCheckAxioms 36. Build: `lake build QuiverMutation.SimpleDesc.EvictCostWCheckAxioms`; all 28 checks
+  [propext, Classical.choice, Quot.sound]; no sorry/admit/axiom/native_decide/implemented_by.
+  Headlines (EvictCostWMain / EvictCostWOuter):
+  * `descendEvWKC_val` (AdmGood F n, every input): (descendEvWKC F U h₀ fuel Ne Na Ni).val = descendEvWK F U h₀ fuel
+    Ne Na Ni; `descendEvWKC_val_std` at evFuel n Z, outerFuel n Z, 2^25n³Z, 2^28n³Z, 4096·incB n²·n³Z.
+  * `descendEvWKC_cost_le` (1 ≤ n, 1 ≤ Z, every U h₀): cost at the standard fuels ≤ 2^52 · n^4 · Z.
+  * `descendEvWK_valid` (hU, Valid, |h₀ j| < 2^Z, 1 ≤ Z, AdmGood F n): descendEvWK F … (std budgets) =
+    descendEvW F U h₀ fuel; `descendEvWK_valid_std` at evFuel/outerFuel.
+  descendEvWK F := if unitDiag U then descendEvL3Run F.work … else rejected (= descendEvWL3 on unit diagonal).
 - 2026-12-23: started. Read COMMON, brief, LEVICT4d/LEVB1/LEVB2 journals, EvictRepW/EvictRep, EvictCostReplay,
   EvictCostAdm(Cost), paper §8. Plan below.
 
@@ -78,6 +89,29 @@ Note for the costed replay: pushes must be in increasing label order (sort the �
 - EvictCostWSel.lean: selCW (3 budgets: Ne/Na after prune, Ni after admCW), foldInc_le, **selCW_val** (none ⇔
   ¬Fits3 (selCnt3 c F s) Ne Na Ni; some r ⇒ r = sel ∧ counts = selCnt3; next ⇒ DI/R/hY) BUILDS. Next selCW_cost.
 - LEVB2: sortBlockC2 (+ _val/_cost_large/_small/_pd/_lev) proved, import EvictSmallFinal; largeC next (EvictSmallLarge).
+- **selCW_cost** BUILDS (≤ Bk + 8300(n+1)(e+1) + 3K(n+1) + K(log n+1)·i + tail(selNext)(XendW O n F); needs hrep),
+  XendW O n F = 8300(n+1)(prune+1) + n(5n+8) + 100(n+1) + XS + K(log n+1)n + 3K(n+1).
+- LEVB1 DONE (bb2b95ff): descendEvWL3 F U h₀ fuel Ne Na Ni; EvictRepInc: `descendEvWL3_valid hU hV hZ hZ1 hF fuel`
+  (descendEvL3Run F.work … (2^25n³Z) (2^28n³Z) (4096·incB n²·n³Z) = (descendEvW, descendEvCnt3 F.work …) ∧
+  descendEvWL3 … = descendEvW), descendEvWL3_cnt_le, descendEvW_inc_le. Next: EvictCostWCall.
+- LEVB2: largeC_val/largeC_cost proved (EvictSmallLarge, imported by EvictSmallFinal). All interfaces exist.
+- EvictCostWCall.lean (~200 l) BUILDS: evLoopCW, callCW, **evLoopCW_val** (= evLoopL3), **callCW_val**, callBoundW
+  (pot e a i), callBoundW_step/last (aux5: omega on abstract atoms — omega/generalize hit maxRecDepth with 8300
+  literals + XendW), selCW_none_cnt, **evLoopCW_cost**, **callCW_cost** (≤ callBoundW O n F n e a i + 3n+2).
+  Next: EvictCostWOuter (stepEvL3C, loopEvL3C, descendEvWKC + val).
+- EvictCostWOuter.lean (225 l) BUILDS: descendEvWKRun/descendEvWK (unitDiag + descendEvL3Run F.work), descendEvWK_eq,
+  **descendEvWK_valid** (= descendEvW at 2^25n³Z, 2^28n³Z, 4096·incB n²·n³Z), stepEvL3C, loopEvL3C,
+  descendEvWKRunC (uses F.work), descendEvWKC, evLoopL3_ok, stepEvL3_next, stepEvL3C_val, loopEvL3C_val,
+  **descendEvWKC_valO** (every input, AdmGood F n, any O).
+- EvictCostWBound.lean (133 l) BUILDS: QitW, AaW, AeW, AiW (= K(log n+1)), stepEvL3C_cost, loopEvL3C_cost,
+  **descendEvWKRunC_cost / descendEvWKC_costO** (≤ 2n+2+4n³+2n² + fuel·QitW O n F.work + AaW·Na + AeW·Ne + AiW·Ni).
+  Next: EvictCostWMain: orc2 instantiation (sortBlockC2, largeC, sort5K2), std fuels, C·n⁴·Z, b³ ≤ 16n.
+- Renamed generic costed run to descendEvWKRunCO / descendEvWKCO (oracle argument).
+- EvictCostWMain.lean BUILDS: orcW (LEVB2's sortBlockC2/largeC/sort5K2; fields by `intro … ; exact`), descendEvWKC :=
+  descendEvWKCO orcW, descendEvWKC_val(_std), descendEvWK_valid_std, cube_le_four_pow (b³ ≤ 4·2^b), incB_cube_le
+  (incB n³ ≤ 16n), log_succ_le_incB, **descendEvWKC_cost_le** (≤ 2^52 n⁴ Z: AaW·Na ≤ 2^51, AeW·Ne ≤ 2^40,
+  AiW·Ni ≤ 2^36 via (log n+1)b² ≤ b³ ≤ 16n, fuel·QitW ≤ 2^31, setup ≤ 16).
+- EvictCostWCheckAxioms.lean: 28 #print axioms, all clean.
 
 ## Interface from LEVB2 (2026-12-23; statements fixed, proofs in progress)
 Namespace `QuiverMutation.SimpleDesc.EvictSort5`, files `SimpleDesc/EvictSmall*.lean`; import
