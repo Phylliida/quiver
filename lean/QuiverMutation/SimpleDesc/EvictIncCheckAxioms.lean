@@ -1,0 +1,30 @@
+import QuiverMutation.SimpleDesc.EvictIncWin
+import QuiverMutation.SimpleDesc.EvictIncCount
+
+/-!
+# LEVICT §7 (LEVICT4b): axiom check of the headlines so far
+
+Allowed: `propext`, `Classical.choice`, `Quot.sound`.
+-/
+
+open QuiverMutation.SimpleDesc
+
+-- the counted quantity and the incidence-limited rule (§8.3)
+#print axioms Evict.descendEvL3Run_fit
+#print axioms Evict.descendEvL3_cnt_le
+#print axioms Evict.descendEvCnt3_fst
+#print axioms Evict.loopEvCnt3_le_FIs
+-- Lemma 7.2 (abstract and on the run)
+#print axioms EvictInc.large_tot
+#print axioms Evict.fold_large
+-- Lemma 7.3
+#print axioms Phase.valid_pe_anti
+#print axioms Phase.valid_imag_anti
+-- Lemma 7.5 along the run
+#print axioms Evict.FoldW.deficit
+-- Lemma 7.6
+#print axioms EvictInc.box_norm
+#print axioms Evict.consec_ab
+#print axioms Evict.consec_c
+-- Theorem 7.7, the count along one chain
+#print axioms EvictInc.chain_count
