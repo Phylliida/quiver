@@ -564,3 +564,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-23 LEVICT4c done except IdOK; coordinator build 20 clean checks. Committing; launching LEVICT4c2 (IdOK at every call).
 - 2026-12-23 LEVICT4c2 launched. Running: LEVICT4b2, LEVICT4c2, LEVICT4d.
 - 2026-12-23 LEVICT4b2 DONE: descendEv_inc_le, descendEvL3_valid; coordinator build 29 clean. Committing. Running: LEVICT4c2, LEVICT4d.
+- 2026-12-23 LEVICT4c2 DONE: idOK_of_block, sortBlockC_cost', sortBlockC_cost_pd'; coordinator build 32 axiom lines clean. Committing EvictSort5* only (EvictCost* = LEVICT4d in progress). Relay to LEVICT4d.

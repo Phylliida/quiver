@@ -1,4 +1,5 @@
 import QuiverMutation.SimpleDesc.EvictSort5Final
+import QuiverMutation.SimpleDesc.EvictSort5IdFinal
 
 /-! Axiom check for the LEVICT step-5 oracle (`EvictSort5*.lean`). -/
 
@@ -23,3 +24,14 @@ open QuiverMutation.SimpleDesc.EvictSort5
 #print axioms sortBlockC_cost_pd_of
 #print axioms sortBlockC_cost
 #print axioms sortBlockC_cost_pd
+#print axioms vchk_model
+#print axioms pathW_eq
+#print axioms walkA_eq
+#print axioms walkD_eq
+#print axioms walkAt_eq
+#print axioms walkDt_eq
+#print axioms pd_iso
+#print axioms aff_iso
+#print axioms idOK_of_block
+#print axioms sortBlockC_cost'
+#print axioms sortBlockC_cost_pd'

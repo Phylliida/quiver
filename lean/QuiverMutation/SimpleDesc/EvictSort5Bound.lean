@@ -260,7 +260,7 @@ theorem sortBlockC_cost_branch (c : Ctx n) (F : EvFuel) (C : Finset (Fin n)) (b 
 
 /-- **The identification hypothesis**: a block with more than nine nodes is identified with a model by the walks
 (PD: `A_m` or `D_m`; affine fold: `Ã_{m−1}` or `D̃_{m−1}`). By the classification of connected PD / affine
-diagrams (AffClass) this holds for every block of a run; that proof is not formalized here (open). -/
+diagrams (AffClass) this holds for every block of a run (`idOK_of_block`, `EvictSort5IdFinal.lean`). -/
 def IdOK (c : Ctx n) (C : Finset (Fin n)) (b : Vec n) (Cl : List (Fin n)) (nb : Fin n → List (Fin n))
     (pv : Vec n) : Prop :=
   Cl.length ≤ 9 ∨ ∀ d₀ rest, Cl = d₀ :: rest →

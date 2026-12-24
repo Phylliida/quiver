@@ -7,7 +7,8 @@ import QuiverMutation.SimpleDesc.EvictSort5Bound
 data) the oracle takes `≤ sort5K · (m (⌊log₂ m⌋ + 1) + 1)` steps, and `≤ sort5K · (m + 1)` steps on a PD component
 with at most four positive pairings (Lemma 6.5), `m = |C|` — **under the identification hypothesis `IdOK`**
 (blocks with more than nine nodes are identified by the walks). `IdOK` follows from the classification of connected
-PD/affine diagrams; that derivation is not formalized yet (see the journal `LEVICT4c.md`).
+PD/affine diagrams (`idOK_of_block`); the unconditional bounds are `sortBlockC_cost'`, `sortBlockC_cost_pd'`
+(`EvictSort5IdFinal.lean`).
 -/
 
 namespace QuiverMutation.SimpleDesc.EvictSort5

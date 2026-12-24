@@ -82,3 +82,62 @@ Estimated 600–900 lines. Everything else (value theorem, costs given IdOK) is 
   Play → Win → CheckAxioms. Note for successor: in proofs about fold items, avoid `set c := ectxAt …` before
   unfolding fK/fd (atoms then differ for omega/rw); use `change` to align `fC …`/`fK` forms.
 
+
+# LEVICT4c2 (successor: prove IdOK; started 2026-12-23)
+
+## Goal (coordinator)
+Discharge the hypothesis `IdOK` (EvictSort5Bound.lean) of `sortBlockC_cost` / `sortBlockC_cost_pd` at every call
+LEVICT4d makes. Headline: `idOK_of_block` — from `CtxOK c`, `GI c A b`, `j ∈ A`, `BlkOK c (Phase.comp c.G A j) W Cl nb pv`
+(plus the conditions under which `sortJ` is called in a run, if needed, e.g. the frame hypotheses of `sortJ_e`)
+conclude `IdOK c (Phase.comp c.G A j) b Cl nb pv`; then corollaries `sortBlockC_cost'`, `sortBlockC_cost_pd'`
+without `hid`. Ingredients (see the HANDOFF above): classification of connected PD / affine blocks with m ≥ 10 as
+A/D/Ã/D̃ via AffClass (`isDynOrient_of_posDef`, `affB_classify`), the walks list the model order, `VChk` passes.
+Note `IdOK` quantifies over the first list element `d₀` as the walk start: if the walk can fail from some starts
+(e.g. an interior node of a D_m), change the procedure inside your files (e.g. locate a leaf/end first in O(m)),
+keeping the statements of `sortBlockC`, `sortBlockC_val`, `sortBlockC_cost`, `sortBlockC_cost_pd` unchanged (LEVICT4d
+imports them; if a signature must change, tell the coordinator first). The cost bound may change constant only.
+Files: EvictSort5*.lean (yours; new files preferred). Journal: this section, in-place edits only.
+
+## Current state
+**DONE (2026-12-23).** `idOK_of_block` proved; unconditional corollaries `sortBlockC_cost'`, `sortBlockC_cost_pd'`
+(EvictSort5IdFinal.lean). No procedure change was needed: the walks work for m ≥ 10 from every start d₀ (walkA from a
+leaf, walkD from the unique far leaf, walkAt from d₀ around the cycle, walkDt from any leaf). Statements of
+sortBlockC / sortBlockC_val / sortBlockC_cost / sortBlockC_cost_pd unchanged (only the docstrings of IdOK in Bound.lean
+and of Final.lean were updated). New files: IdBase 229, IdWalk 295, IdWalk2 209, IdClass 181, IdFinal 151 lines.
+CheckAxioms (30 headlines, incl. the 11 new ones): all [propext, Classical.choice, Quot.sound] or [propext, Quot.sound].
+Build: `lake build QuiverMutation.SimpleDesc.EvictSort5CheckAxioms`.
+
+## Plan (2026-12-23)
+ℕ-indexed isomorphisms: `stdG adj a b = if a = b then 2 else if adj a b then -1 else 0`; `IsoN c C m adj g :=
+(∀ a < m, g a ∈ C) ∧ ∀ a b < m, c.G (g a) (g b) = stdG adj a b` (injectivity follows from the diagonal).
+Standard adjacencies (ℕ): A: a+1=b ∨ b+1=a; D: FPSTData.adjD m (both directions); At: cycle mod m; Dt:
+FiniteType.adjDt (m-1) both directions. Model grams = stdG adj ∘ idx (idx = val for A/D, idxO for Ã/D̃).
+Files:
+1. EvictSort5IdBase: stdG, IsoN, Nset, mem_nb / nb_length (via NbOK + card C = m), find?_eq lemma, pathW_eq
+   (pathW nb K p (f 0) = (range K).map f under find? step conditions), iso_comp (automorphisms ρ), vchk_of_iso
+   (generic: π injective onto C with G∘π = Gm and pos∘π = some ⇒ VChk).
+2. EvictSort5IdWalk: gram lemmas (gramZ (aZ m) = stdG adjA etc.), idx facts, walk lemmas: walkX gives
+   L.getD t d₀ = g' t for an automorphic image g' (A: rev; D: swapEnd; Ã: rotation/reflection; D̃: swap01, swapEnd,
+   rev), hence VChk.
+3. EvictSort5IdClass: PD block (pd_of_GI → PosDef cartan (blockQ (gcmOn c.G A) C) → isDynOrient_of_posDef) and
+   affine block (affine_marks → affB_classify) give IsoN for A/D resp. Ã/D̃ (+ marks = δ) when m ≥ 10.
+4. EvictSort5IdFinal: idOK_of_block, sortBlockC_cost', sortBlockC_cost_pd'.
+
+## Log
+- 2026-12-23: EvictSort5IdBase.lean builds (stdG, IsoN(.inj/.ne/.surj/.comp), Nset, mem_nb, nb_length,
+  find?_eq_of, pathW_eq, vchk_of_bij, getD_map_range, idxOf?_map_range, vchk_model, tryModelC_ne_none).
+  Next: EvictSort5IdWalk.lean (adjacencies adjA/adjDm/adjC/adjDtm, gram lemmas, walkA/walkD), then IdWalk2 (Ã, D̃).
+- 2026-12-23: EvictSort5IdWalk.lean builds (adjA/adjDm/adjC/adjDtm, gram{A,D,At,Dt}_std (Ã/D̃ need k ≥ 2),
+  unFin_val, unO_idxO, idxO_lt, automorphisms revN/swapEnd/swap01/rotN/reflC, find?_nb, find?_nb_some, step_nb,
+  headD_nb, map_range_succ, **walkA_eq** (m ≥ 2), **walkD_eq** (m ≥ 5)). Tip: omega fails on hyps containing
+  `False`; macro `gram_fin` normalizes first. Use `have := List.find?_some hf` (HO-unification issue).
+  Next: EvictSort5IdWalk2.lean: walkAt_eq (m ≥ 3, from d₀ ∈ C), walkDt_eq (m ≥ 8, with marks δ preserved).
+- 2026-12-23: EvictSort5IdWalk2.lean builds: **walkAt_eq** (m ≥ 3, start Cl.headD d₀ ∈ C), dltD, IsoDt (IsoN +
+  marks b∘g = dltD), IsoDt.comp/_swap01/_rev/_swapEnd, map_range_add3, **walkDt_eq** (m ≥ 8).
+  Next: EvictSort5IdClass.lean: classification ⇒ IsoN (PD: A/D via isDynOrient_of_posDef on blockQ (gcmOn c.G A) C;
+  affine: Ã/D̃ via affB_classify, marks).
+- 2026-12-23: EvictSort5IdClass.lean builds: isoN_of_abs, abs_ite3, rot_iff, isDynOrient_of_posDef', gcm_run,
+  cutConn_run, **pd_iso** (PD, |C| ≥ 10 ⇒ IsoN adjA ∨ IsoN adjDm), **aff_iso** (affine, |C| ≥ 10 ⇒ (IsoN adjC ∧
+  b = 1 on C) ∨ IsoDt). Next: EvictSort5IdFinal.lean (pd/affModelsC_ne_none, idOK_of_block, corollaries).
+- 2026-12-23: EvictSort5IdFinal.lean builds: pdModelsC_ne_none, affModelsC_ne_none, dltD_idxO, **idOK_of_block**,
+  **sortBlockC_cost'**, **sortBlockC_cost_pd'**. CheckAxioms extended (11 new lines), all clean. Task complete.
