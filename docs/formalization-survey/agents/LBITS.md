@@ -96,3 +96,20 @@ Files (all new, lean/QuiverMutation/SimpleDesc/):
 - (old) Next: oracle headline file EvictBitsOrcMain.lean: instance P = K² (pairings of a state), B ≤ lamE^c, values
   ≤ bitVO := lamE^10000; then CheckAxioms; A/D (PD models totAC/totDC) chains remain (lower priority: their
   operands are suffix sums of p (integers) and lamOf (ωD) (den 2), sorted lists, floors of dot products).
+
+# LBITS2 (successor: the remaining oracle internals; started 2026-12-24)
+
+## Goal (coordinator)
+Finish LBITS's "Not done" list (see the HANDOFF above): bit sizes for the internals of the step-5 oracle
+`sortBlockC2` / `largeC` used by the costed rule: the PD model totals `totAC`/`totDC` (same method as `totAt_bits`),
+the internal rationals of `gsolveC` (value = `gsolve`, levels covered by PBITS2's `gsolve_bits`), the keys inside
+`bucketC`, `dtBucketC`, `sortRunsC`, `stepDC` (`X`, `frac X`, `|ρ|`, `½ ± X`), and `largeC`'s `Σλ²` and `256mL²`;
+then one packaged lemma `evBits_oracle_all` stating that every value computed inside `sortBlockC2`/`largeC` at a
+step-5 call of a reachable state is ≤ `bitVO s n Z`, in the form BCOST2 needs (ask the coordinator to relay BCOST2's
+exact need if unsure). Files: new `EvictBits*.lean` (your existing files are yours to edit; keep
+`EvictBitsCheckAxioms` building — BCOST2 imports these). Journal: this section, in-place edits only.
+
+## Current state
+(not started)
+
+## Log
