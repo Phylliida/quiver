@@ -43,6 +43,37 @@ Files (all build, no sorry; `lake build QuiverMutation.SimpleDesc.EvictSort5Chec
 Lean tips: inside namespace EvictSort5 write `Phase.comp`; simp with ∀-hyps rewrites conclusions — use
 `rw [if_pos h]`, `if_pos (decide_eq_true h)`; omega: state fuel facts with the `set` variable `C`.
 
+- EvictSort5Cost.lean (builds): pathW/walk lengths (≤ m+4), finishFork_length, tryModelC_cost, sortSelC_cost(_small),
+  suffix_length, totAC_cost(_small), lamD_list_length, totDC_cost(_small), totAtC_cost, totDtC_cost, corrL_cost
+  (≤ k(|Cl|+13) with degrees ≤ 4), delL_length, foldTLC_cost (≤ 3m³+4m²+13m+13).
+- NEXT: EvictSort5Bound.lean: master case analysis of sortBlockC cost (Cl = d₀ :: rest), pdModelsC/affModelsC cost
+  (tryModelC_cost' restricted to passing candidates for the #pos ≤ 4 case), crude bound K0·(m+1)³ (K0 = 2000),
+  IdOK predicate (m ≤ 9 ∨ model branch returns some) and refined bounds; then completeness.
+
+- 2026-12-23 COSTS DONE modulo identification: EvictSort5Bound.lean (nlg, TB, tot*_le, tryModelC_cost',
+  pd/affModelsC_cost, pos_comp_le, pdModelsC_cost_small, GP, GA, sum_nb_le, sortBlockC_cost_master,
+  **sortBlockC_cost_branch** (only the taken branch charged), IdOK, sort5K = 400000, TB/GP/GA_le_nine, nlg_two_le,
+  **sortBlockC_cost_of**, **sortBlockC_cost_pd_of**); EvictSort5Final.lean (blk_length, gbtest_eq,
+  **sortBlockC_cost** (CtxOK, GI, j ∈ A, BlkOK, IdOK ⇒ ≤ sort5K·(m(log₂m+1)+1)), **sortBlockC_cost_pd** (+ PD,
+  #pos ≤ 4 ⇒ ≤ sort5K·(m+1))). CheckAxioms: all 19 headlines [propext, Classical.choice, Quot.sound] (one only
+  [propext, Quot.sound]). Total 14 files.
+
+## HANDOFF (2026-12-23, final for LEVICT4c) — the only open item: prove `IdOK` under the run hypotheses
+Goal: `theorem idOK_of_run (hc : CtxOK c) (hgi : GI c A b) (hj : j ∈ A) (hB : BlkOK c (Phase.comp c.G A j) W Cl nb pv)
+  : IdOK c (Phase.comp c.G A j) b Cl nb pv` (then the cost headlines become unconditional; for the affine part the
+level hypothesis inside IdOK is available). Plan:
+1. Classification input: PD component (¬ all gb = 0, `pd_of_GI`) ⇒ via AffClass `isDynOrient_of_posDef` on a skew
+   quiver B with cartan B = G_C (AffClass `blockQ G J` used in `affB_classify`, Bound.lean) ⇒ for m ≥ 10 the graph
+   is the path A_m or the fork D_m (DynkinFamily quivers FPSTData.dynA/dynD; E has ≤ 8 nodes). Affine component ⇒
+   `AffClass.affB_classify` ⇒ for m ≥ 10 cycle (Ã, `CKFin.cycQ`) or D̃ (`AffFamily.dt`), marks = δ∘σ.
+2. Walk lemmas: on a graph isomorphic to a path, `pathW nb m s s` from a leaf `s` lists the path in order (induction:
+   the next node is the unique neighbour ≠ prev; nb lists are exact by BlkOK.nbr); cycle from any node; D: from the
+   far leaf (the unique leaf whose neighbour has degree 2, m ≥ 5) then `finishFork`; D̃ via walkDt.
+3. Show VChk passes for π i = L[idx i], pos = idxOf?: card, pos∘π = some, diagonal 2, degrees = model degrees, listed
+   neighbours are model neighbours with G entries −1 (model grams: gram_A, gram_D', gram_At_*, gram_Dt_none_some);
+   affine marks check: b(π i) = dX i (radical = ℤδ (affine_of_psd) and d has entry 1 ⇒ d = δ).
+Estimated 600–900 lines. Everything else (value theorem, costs given IdOK) is done.
+
 ## Log
 
 ## Log (LEVICT4b)
