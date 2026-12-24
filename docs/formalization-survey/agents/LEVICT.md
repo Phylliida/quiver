@@ -417,3 +417,61 @@ Files (planned): EvictIncDefs (counted quantity `incN`, triple counters, limited
 for fold items, G1–G4), EvictIncTotal (L7.4, L7.6, Thm 7.7, `descendEvL3_valid`), EvictIncCheckAxioms.
 
 ## Log
+
+# LEVICT4c (step-5 oracle: sorts of actual blocks with costs; started 2026-12-23)
+
+## Goal (coordinator)
+Close LEVICT4a's gaps and package step 5 of LEVICT (`LEVICT-PROOF.md` §6, §8.1 "step 5", Lemma 8.1) as one costed
+function on the *actual* blocks of a run, so that LEVICT4d (costed `descendEv`, running in parallel) can call it.
+1. **Identification + transport** (gap 3): a connected block `J` (a `Finset (Fin n)` with Gram `G = symA E`
+   restricted to `J`) that is PD, or affine with marks `d` and level `−L < 0`, of unbounded type, is isomorphic to one
+   of the models `gramZ (aZ m)`, `gramZ (dZ k)`, `gramZ (atZ n)`, `gramZ (dtZ k)` (via `AffClass.affB_classify` and,
+   for PD blocks, LEVICT-PROOF §6 "Types": `J` = extension `Ĵ` (Lemma 2.1) minus a mark-1 node); a computable O(m)
+   walk finds the relabelling; transport item 4 (`coord*_spec`) along it.
+2. **Gaps 1–2**: Lemma 8.1 for D̃ (nearest integers, residuals in [−½, ½], parity entry re-inserted), and the O(m)
+   running-difference computation of the D coordinates.
+3. **Large affine folds**: a costed comparison sort (merge sort) with an O(m·log(2m)) count, giving the sorted
+   residual list; the Ã/D̃ procedure via it.
+4. **The oracle** `sortBlockC c F C b W : Costed (PO n)` (or the exact signature LEVICT4d needs; agree via the
+   coordinator): its value equals the step-5 function used by `descendEv` — `sortJ` in `SimpleDesc/EvictRule.lean`
+   (PD sort `pdEv`, rounded fold) — whenever `C` is a connected PSD component as in a run (state the precise
+   hypotheses under which `descendEv` calls `sortJ`; bounded types m ≤ 9 / E / Ẽ / Ã₁ keep the PHASE routines at
+   constant cost); cost ≤ c·m for PD and small affine folds (`‖λ‖₂² ≤ 256mL²`), ≤ c·m·log(2m) for large ones, plus
+   O(m) for identification. If equality with `sortJ` cannot hold on every input (e.g. `sortJ` runs out of fuel on
+   inputs where the oracle does not), state equality under the conditions descendEv guarantees and report.
+Files: new `lean/QuiverMutation/SimpleDesc/EvictSort5*.lean` only. EvictCoord* (committed) and the other Evict*
+files are read-only; LEVICT4b works in EvictInc*, LEVICT4d in EvictCost*.
+
+## Current state
+(not started)
+
+## Log
+
+# LEVICT4d (costed descendEv, O(n⁴Z) on every input; started 2026-12-23)
+
+## Goal (coordinator)
+Formalize `LEVICT-PROOF.md` §8 (item 5, Corollary 8.2): a computable costed version of local eviction with an
+explicit operation count in the `Costed` tick model of `lean/QuiverMutation/DecideCost.lean`.
+- Implementation per §8.1 (data: resident flags, resident-neighbour lists, outsider buckets by degree, base vector
+  `β` for lazy pairings, `U_call`, `h(Y)`; per-step costs: insertion/eviction O(n), firing O(1), pruning test O(n)
+  incl. the radius-9 ball, selection, snapshots, close-pair moves and frame writes O(n²)), and step 5 through the
+  oracle `sortBlockC` that LEVICT4c is building in parallel (`EvictSort5*.lean`). Until it exists, write your rule
+  against an explicit interface (a structure with the oracle's value equation and cost bound as fields) and
+  instantiate at the end; the final headlines must be unconditional.
+- Variant `descendEvK`: the counter-limited rule of LEVICT3/LEVICT4b (`descendEvL` + event limit
+  `N_ev = 2^25 n³ Z`, admission limit, incidence limit `N_inc = 4096 b² n³ Z` from LEVICT4b's EvictInc* files when
+  ready) plus any further cheap local budgets needed for every-input costs. **Lesson from PCOST (PHASE):** on invalid
+  inputs fuel-bounded loops can run their whole fuel and degree bounds fail, so every-input O(·) bounds need explicit
+  budgets/cutoffs (e.g. per-call or per-phase firing budgets, a degree check where §8.1 uses Lemma 2.6); see
+  `docs/formalization-survey/agents/PCOST.md` and `SimpleDesc/PhaseCostK*.lean` for the pattern (`descendPhK_eq`:
+  budgets never fire when U has unit diagonal; `descendPhKL_valid`).
+- Headlines: value equality of the costed run with `descendEvK` on every input; **every-input cost
+  `≤ C·n⁴·Z`** (1 ≤ n, 1 ≤ Z, explicit C) at the standard fuels; and **`descendEvK … = descendEv …` on valid
+  inputs** (via `descendEvL_valid`, LEVICT4b's incidence result, and "your extra budgets never fire").
+Files: new `lean/QuiverMutation/SimpleDesc/EvictCost*.lean` only. Everything else is read-only (LEVICT4b: EvictInc*,
+LEVICT4c: EvictSort5*).
+
+## Current state
+(not started)
+
+## Log
