@@ -18,12 +18,14 @@ Choices of `X`:
   `RB _ (B^16)`, resp. `RB _ (B^12)`, by `totAt_bits`, `totDt_bits`; their sorts tick with `lq` of the actual keys),
   `A`: `2·(4(m+1)²(P+1))^4`, `D`: `2·(8(k+3)²(P+1))^4` (the coordinates are bounded by `lamOf_denB`: integers
   `≤ mP`, resp. halves `≤ (k+2)P`; the sorted lists are permutations of them, and the differences, prefix sums
-  `ω_j·(λ − λ')` and floors are bounded by the same `DenB` closure argument; no per-value lemma is stated for `A`/`D`).
+  `ω_j·(λ − λ')` and floors are bounded by the same `DenB` closure argument: `totA_bits`, `totD_bits` in
+  `EvictBitsOrcBX.lean` state `hq v ≤ totAX m p`, resp. `≤ totDX k p`, for every value `v` of these ticks).
 * Integer ticks: `opX b` (`b` a sum of ℓ¹ magnitudes of the data read), as in `PhaseBitCostDefs.lean`.
 * The solver: `gsolveB`. The fold's second tick: the rationals `w_a`, `w_a/L`, `w_a/L + 1/2` and `opX` of the
   integers (as `Ctx.foldX`). `largeC`'s comparison: an a-priori bound `largeQX` from the model pairings for the
-  coordinates, their squares and the prefix sums of `Σ λ²` (by the `DenB` closure argument of `totAt_bits`; no
-  per-value lemma is stated), `largeLX` for `256 m L²` (actual values), resp. the actual rationals of `Σ p_a w_a`.
+  coordinates, their squares and the prefix sums of `Σ λ²` (by the `DenB` closure argument of `totAt_bits`:
+  `largeQ_bitsAt`, `largeQ_bitsDt` in `EvictBitsOrcBX.lean`), `largeLX` for `256 m L²` (actual values), resp. the
+  actual rationals of `Σ p_a w_a`.
 -/
 
 namespace QuiverMutation.SimpleDesc.EvictSort5

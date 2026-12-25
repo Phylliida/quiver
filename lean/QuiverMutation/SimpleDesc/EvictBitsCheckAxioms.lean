@@ -1,5 +1,6 @@
 import QuiverMutation.SimpleDesc.EvictBitsOrcMain
 import QuiverMutation.SimpleDesc.EvictBitsOrcBLarge
+import QuiverMutation.SimpleDesc.EvictBitsOrcBX
 
 /-! Axiom check for the LEVICT bit-size headlines (LBITS). Only `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -71,3 +72,15 @@ open QuiverMutation.SimpleDesc.EvictSort5 in
 #print axioms mx_largeCXB
 open QuiverMutation.SimpleDesc.EvictSort5 in
 #print axioms mx_largeCB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms totA_bits
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms totD_bits
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms largeQ_at_gen
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms largeQ_dt_gen
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms largeQ_bitsAt
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms largeQ_bitsDt

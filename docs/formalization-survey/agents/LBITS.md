@@ -226,6 +226,28 @@ and confirm `EvictBitCostCheckAxioms` still builds.
 Files: `EvictBits*.lean` are yours. `EvictBitCost*` read-only (must keep building). Journal: this section.
 
 ## Current state
-(not started)
+**2026-12-24: DONE.** New file SimpleDesc/EvictBitsOrcBX.lean (478 l); EvictBitsCheckAxioms imports it (61 #print
+axioms, all [propext, Classical.choice, Quot.sound]); EvictBitsOrcB.lean changed in its docstring only (stale "no
+per-value lemma" remark now points to the new headlines). No X changed, c0 stays 10000; mx_sortBlockC2B /
+mx_largeCB and all BCOST2-used statements untouched; EvictBitCostCheckAxioms builds. Headlines (namespace
+EvictSort5): totA_bits, totD_bits, largeQ_bitsAt, largeQ_bitsDt (+ general largeQ_at_gen (n ≤ m),
+largeQ_dt_gen (k ≤ m+1)); each states `hq v ≤ X` for every value v read/produced in the covered ticks, partial
+sums over every Finset S (totD also signed sums Σ_S − Σ_S' and halves, for the spin-node totals). Nothing open.
+(Initial analysis follows.) Analysis: all three X are large enough (no change to X, c0 stays 10000). Values (P = nrmO p):
+A: λ (suffix sums, integers ≤ mP), sorted μ, d = λ−μ (≤ 2mP), subset sums of ω·d (≤ (m+1)2mP), floors: all hq ≤
+B = 4(m+1)²(P+1) ≤ totAX = 2B⁴. D: λ halves (DenB 2 (2(k+2)P)), p_k ± p_{k+1} and halves, −|λ|, s, μ, d, ωD·d subset
+sums (DenB 4 (8(k+2)²P)), floors, parity count: hq ≤ B = 8(k+3)²(P+1). largeQ: Ã (l0 = lamOf ωA, Σ l0, /(n+1),
+lamAt DenB (n+1) (2(n+1)nP)), D̃ (lamD_list intermediates), squares DenB D² M², subset sums D² (|S|M²): hq ≤ 2B³.
+Plan: new file EvictBitsOrcBX.lean: headlines totA_bits, totD_bits, largeQ_bitsAt, largeQ_bitsDt stated as
+`hq v ≤ X` (ℕ) for every covered value (subset sums over every Finset S, to be implementation-independent).
 
 ## Log
+- EvictBitsOrcBX.lean (≈300 l) BUILDS: helpers hq_le_X, denB_sq, card_le_fin, arith_le_pow4/sq4/totA/totD/lq;
+  **totA_bits**, lamD_denB, dSortB_denB, **totD_bits**. Next: largeQ_at_gen/largeQ_dt_gen + headlines
+  largeQ_bitsAt/largeQ_bitsDt (n ≤ m, resp. k ≤ m+1 general forms), then CheckAxioms.
+- EvictBitsOrcBX.lean (470 l) BUILDS with largeQ_at_gen, largeQ_dt_gen, **largeQ_bitsAt**, **largeQ_bitsDt**.
+  EvictBitsCheckAxioms: imports EvictBitsOrcBX, 61 checks all [propext, Classical.choice, Quot.sound].
+- EvictBitsOrcB.lean: docstring only (stale "no per-value lemma" → points to EvictBitsOrcBX). Rebuilding
+  EvictBitsCheckAxioms + EvictBitCostCheckAxioms (log /tmp/lbits3_bc.log).
+- Both targets BUILD (86 clean axiom lines). Added signed partial sums (Σ_S d − Σ_S' d and halves) to totD_bits
+  (spin-node totals ωD k k = ±1/2). Rebuilt EvictBitsCheckAxioms: 61 checks clean. DONE.
