@@ -207,3 +207,25 @@ gsolveB reused (PhaseBitCostDefs); fold second tick mirrors foldX. Target c0 = 1
   sortBlockC2B (reorderL_blk), largeCXB/largeCB, final `≤ 2^(10000 * bitE s n Z)` in the EXACT FORM above.
 
 ## Log
+
+# LBITS3 (close the faithfulness gap of three a-priori operand bounds; started 2026-12-24)
+
+## Goal (coordinator)
+In the bit-cost model, `btick k X` declares that every operand and result of those `k` operations is ≤ `X`
+(`|num| + den` for rationals). `descendEvWKB_bitCost_le` (BCOST2) is unconditional, but it is a faithful bit cost only
+if every declared `X` really bounds what it covers. LBITS2 left three a-priori values without that proof
+(`EvictBitsOrcB.lean` docstring, LBITS2 HANDOFF): `totAX m p`, `totDX k p` (PD model totals, A_m and D_m) and
+`largeQX` (the `Σλ² ` vs `256·m·L²` comparison in `largeC`). Prove, for each `btick … (totAX m p)` / `(totDX k p)` /
+`(largeQX …)` site in `EvictBitsOrcB.lean`, that every value read or produced by the operations it covers (the
+sorted lists, differences, prefix sums, floors, totals; the squares and partial sums of `Σλ²`, and `256mL²`) has
+magnitude ≤ that X, in the same style as `totAt_bits` / `totDt_bits` (Ã, D̃), using `lamOf_denB` and the generic
+closure lemmas. Headlines `totA_bits`, `totD_bits`, `largeQ_bits` (names may vary) in EvictBitsCheckAxioms. If an X is
+too small, enlarge it in `EvictBitsOrcB.lean` and re-establish `mx_sortBlockC2B`/`mx_largeCB` (c0 may grow but must
+stay ≤ 16000, BCOST2's `oracle_le_VbE` needs `c0·bitE ≤ 65536·bitE`), keeping every statement BCOST2 uses unchanged,
+and confirm `EvictBitCostCheckAxioms` still builds.
+Files: `EvictBits*.lean` are yours. `EvictBitCost*` read-only (must keep building). Journal: this section.
+
+## Current state
+(not started)
+
+## Log

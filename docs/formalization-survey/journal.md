@@ -581,3 +581,4 @@ coordinator reviews + commits (agents do NOT commit). Update memory max-two-suba
 - 2026-12-24 LBITS2 launched; names relayed to BCOST2. Running: BCOST2, LBITS2. Third slot free (ZLINK phases await user).
 - 2026-12-24 BCOST2 stopped (waiting): all non-oracle parts built, headline relative to OrcB; coordinator build 22 clean. Committing snapshot. Resume BCOST2 when LBITS2 delivers mx bounds.
 - 2026-12-24 LBITS2 + BCOST2 DONE: descendEvWKB_bitCost_le 2^90 n⁴Z(size s+n²Z²)²; builds 55 + 27 clean. Gap: totAX/totDX/largeQX a-priori X not proved to bound covered values (faithfulness of the bit charge) → LBITS3. Committing.
+- 2026-12-24 LBITS3 launched (faithfulness of totAX/totDX/largeQX). Only agent running.
