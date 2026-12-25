@@ -1,7 +1,12 @@
-import QuiverMutation.SimpleDesc.EvictBitCostOuter
+import QuiverMutation.SimpleDesc.EvictBitCostMain
 
 open QuiverMutation.SimpleDesc.Evict
 
+#print axioms descendEvWKB_bitCost_le
+#print axioms descendEvWKB_toC
+#print axioms descendEvWKB_val
+#print axioms descendEvWKB_mx
+#print axioms orcWB
 #print axioms toC_descendEvWKBO
 #print axioms descendEvWKBO_val
 #print axioms descendEvWKBO_mx

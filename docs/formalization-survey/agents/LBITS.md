@@ -110,6 +110,100 @@ exact need if unsure). Files: new `EvictBits*.lean` (your existing files are you
 `EvictBitsCheckAxioms` building — BCOST2 imports these). Journal: this section, in-place edits only.
 
 ## Current state
-(not started)
+**2026-12-24: DONE.** Build: `lake build QuiverMutation.SimpleDesc.EvictBitsCheckAxioms` (55 #print axioms, all
+[propext, Classical.choice, Quot.sound]; no sorry). New files (SimpleDesc/): EvictBitsOrcB 380 (defs),
+EvictBitsOrcBVal 206 (toC), EvictBitsOrcBGen 177, EvictBitsOrcBTot 205, EvictBitsOrcBSolve 136, EvictBitsOrcBMag 249,
+EvictBitsOrcBFold 105, EvictBitsOrcBFold2 207, EvictBitsOrcBMain 145, EvictBitsOrcBFinal 142, EvictBitsOrcBLarge 237
+(total 2189); EvictBitsCheckAxioms extended (imports EvictBitsOrcBLarge). Headlines (namespace EvictSort5):
+toC_sortBlockC2B, toC_largeCB (every input), mx_sortBlockC2B, mx_largeCB (EXACT FORM below, c0 = 10000), plus
+mx_totAtB2/mx_totDtB2/mx_totAB/mx_totDB, gsolveB_mx, mx_sortBlockCXB, mx_largeCXB. Statements sent to main.
+Not done (documentation-level only): per-value lemmas justifying the a-priori X of the A/D totals (`totAX`,
+`totDX`) and of `largeQX` (Σλ² prefix sums) are not stated (the Ã/D̃ ones are: totAt_bits, totDt_bits); the X's are
+upper bounds by the DenB closure argument, stated in the EvictBitsOrcB docstring. The originally planned
+`evBits_oracle_all` was replaced by the instrumented oracle (coordinator, BCOST2 option 3).
+2026-12-24: started; read COMMON, LBITS, LEVB2, PBITS2, BCOST.
+**DELIVERABLE CHANGED (coordinator relay of BCOST2's option 3; replaces evBits_oracle_all):** write the instrumented
+oracle myself in new files `EvictBitsOrcB*.lean`: `sortBlockC2B`, `largeCB : Phase.BC _` (BC monad of
+PhaseBitCostDefs); every `tick k` of sortBlockC2/largeC and all callees (totAtC2, totDtC2, totAC/totDC, tryModelC,
+gsolveC, foldTLC, corrL, reflWL, addP, bucketC/dtBucketC/sortRunsC/stepDC, merges) ↦ `btick k X`, X = opX(ℓ¹ of
+integers read) + Σ hq(rationals read), as in PhaseBitCost*. `toC` lemmas: `toC (sortBlockC2B …) = sortBlockC2 …`,
+`toC (largeCB …) = largeC …` on every input. `mx ≤ 2^(c0·bitE)`, explicit c0 ≤ 16000, under EXACTLY: hU hs hZ,
+`ReachEv F U h₀ τ c.E c.h`, `choosePair c.E c.h = some (x, c.y)`, `CtxOK c`, `GI c A b`, `j ∈ A`,
+`C = Phase.comp c.G A j`, `BlkOK c C W Cl nb pv`, `(∀ V B, StP c V B W)`, `hY = c.ht W`, `F.corr ≤ 96n²+1`,
+`4n² < F.pd`; largeCB also `haff : ∀ l ∈ C, gb c.G b l = 0`. Imports: as BCOST2's EvictBitCost*.lean (lam clash).
+Send main the exact final statements once fixed.
+**EXACT FORM (coordinator relay, BCOST2):** toC as built (toC_sortBlockC2B, toC_largeCB). Sort bound, C =
+Phase.comp c.G A j, `{F τ c x A b j W pv Cl nb hY}` implicit, hyps in order: (hU) (hs) (hZ) (hn : 1 ≤ n)
+(hZ1 : 1 ≤ Z) (hR : ReachEv F U h₀ τ c.E c.h) (hcp : choosePair c.E c.h = some (x, c.y)) (hc : CtxOK c)
+(hgi : GI c A b) (hj : j ∈ A) (hB : EvictSort5.BlkOK c C W Cl nb pv) (hP : ∀ (V : Vec n) (B : Finset (Fin n)),
+StP c V B W) (hhY : hY = c.ht W) (hFc : F.corr ≤ 96*n^2+1) (hFc' : 96*n^2 < F.corr) (hFpd : 4*n^2 < F.pd);
+conclusion `(sortBlockC2B c F C b W Cl nb pv hY).mx ≤ 2^(c0 * bitE s n Z)`, c0 ≤ 16000. Large bound: same minus
+hhY, plus `(haff : ∀ l ∈ C, gb c.G b l = 0)` last; `(largeCB c C b W Cl nb pv).mx ≤ 2^(c0 * bitE s n Z)`.
+Fewer hyps fine. (Optional: OrcB in EvictBitCostDefs.lean; VbE in EvictBitCostBase.lean.)
+DESIGN (2026-12-24): namespace EvictSort5 (open Phase Evict EvictCoord), files EvictBitsOrcB.lean (defs),
+EvictBitsOrcBVal.lean (toC), EvictBitsOrcBBnd*.lean (mx). X conventions: (i) generic sorts/merges take X as a
+parameter (`mergeXB X`, `mergeAllXB X`, `bucketAuxB X`) and the caller passes `lq` (= Σ hq) of the top list being
+sorted/its frac/dkey/negAbs image (every merged element lies in it) ⇒ mx ≤ max of top-level lq's by construction;
+`runsB l`, `msortB l` tick with `lq l`. (ii) model totals use an a-priori X from the input pairings
+(P = nrmO p = Σ|p_j|): Ã `2·(4(n+1)²(P+1))^16` (justified by totAt_bits), D̃ `2·(8(k+3)²(P+1))^12` (totDt_bits),
+A/D similar (justified by new totA_bits/totD_bits). (iii) integer ticks `opX(Σ ℓ¹ magnitudes read)` as BCOST;
+gsolveB reused (PhaseBitCostDefs); fold second tick mirrors foldX. Target c0 = 10000.
+
+## Log
+- EvictBitsOrcB.lean (≈385 l) BUILDS: all B-defs (lq, nrmO, nrmJ, mergeXB, mergeAllXB, runsB, sortRunsB, msortB,
+  bucketAuxB, bucketB, dtBucketB, stepDB, sortSelB, totAX/DX/AtX/DtX, totAB, dSortB, totDB, atSelB, totAtB2,
+  dtSortSmallB, dtSelB, totDtB2, tryModelB (+ex), pdModelsB, affModelsB2, fLW, ccLW, foldLX, foldTLB, corrLB,
+  reflLX, sortBlockCXB, sortBlockC2B, largeQX, largeLX, largeWX, largeCXB, largeCB).
+- EvictBitsOrcBVal.lean (≈205 l) BUILDS: toC lemmas for all, headlines **toC_sortBlockC2B**, **toC_largeCB**
+  (costed_ext for Costed bind-assoc; toC_gsolveBO = copy of Phase.toC_gsolveB).
+- mx plan: Gen (sorts by construction; DenB→hq; key DenB: frac/rres/dkey/negAbs), totals mx ≤ totXX (needs
+  lq of lists ≤ X via totAt_bits/totDt_bits), tryModel (VChk ⇒ π i ∈ C ⇒ |pv(π i)| ≤ K²; nrmJ gramZ ≤ 4r·|J|²),
+  foldTLB (evBits_solve/evBits_fold via delL_eq, levL_eq; generalize F = delL then subst), corrLB (invariant
+  ∃ i, CorrReach ∧ pv = p W' on C; evBits_pdBulk / evBits_fold corr part), largeC fallback (evBits_cnorm S-sums,
+  evBits_solve GLevel.refl for w_a).
+- EvictBitsOrcBGen.lean (≈180 l) BUILDS: mx of merges/sorts (mx_msortB', mx_bucketB, mx_dtBucketB, mx_stepDB,
+  mx_sortSelB), hq_le_of_denB, rb_denB, hq_le_of_rb, lq_le_of_mem, lq_(map_)ofFn_le, DenB.dkey'/negAbs' (namespace
+  EvictSort5: call as `DenB.dkey' h`, not dot notation), lv_le_of_denB, abs_le_nrmO, arith_*.
+- EvictBitsOrcBTot.lean (≈205 l) BUILDS: **mx_totAtB2 / mx_totDtB2 / mx_totAB / mx_totDB** (mx ≤ tot…X p, every p),
+  helpers mx_atSelB_le, mx_dtSelB_le. TIPS: give `have a : (hq (rres x) : ℤ) ≤ _ := …` explicit types (else the
+  unfolded form appears and linarith misses atoms); avoid nlinarith in big contexts (standalone arith lemmas);
+  `exact max_le le_rfl (max_le …)` instead of simp on BC binds. Build logs: write to /tmp/lbits2_build.log.
+- NEXT: EvictBitsOrcBMain.lean: opX_le (opX b ≤ lamE^(4k+10) if b ≤ lamE^k), mx_tryModelB_le (generic, VChk ⇒
+  π i ∈ C), model bounds (Bo = 8(n+3)²(nK²+1), 2Bo^16 ≤ lamE^6033), foldTLB (gsolveB bound copied from
+  PhaseBitCostFold.gsolveB_ok + pivX_le/redX_le/backX_le/hq_le; foldLX via evBits_fold), corrLB (invariant),
+  sortBlockCXB, largeCXB, headlines with V = lamE^10000.
+- EvictBitsOrcBSolve.lean (136 l) BUILDS: copies pivX_le/redX_le/backX_le/hq_le/sum_fin_le, val_gsolveBO,
+  **gsolveB_mx** (levels with pivot + StepB B ⇒ mx ≤ 14(k₀+1)²B). fLW/ccLW/foldLX now take F explicitly (subst).
+  tryModelB X = opX(c.cmag + L.length + nrmJ Gm + ex) (pv dropped; walk lengths ≤ Cl.length+4: walk*_length).
+- EvictBitsOrcBMag.lean (≈265 l) BUILDS: opX_mono, opX_le_pow, nrmL_le/nrmZ_le/nrmM_le/nrmO_le, call_mag_arith,
+  **call_mag** (mI := c.cmag+nrmZ b+nrmL Cl pv+nrmZ W+|hY|+len ≤ Λ^380; |pv| ≤ K² on C; len ≤ n; Λ ≥ 2; CtxK …),
+  abs_single_le, aZ/atZ/dZ/dtZ_le, nrmJ_gramZ_le, **mx_tryModelB_le**, **totX_le** (all tot X ≤ Λ^6100).
+- EvictBitsOrcBFold.lean (≈105 l) BUILDS: mx_corrLB_le (generic invariant), CorrInv, corrInv_step, corr_opX
+  (|W'|,|pv'| ≤ bitV ⇒ opX(cmag+nrmZ W'+nrmL Cl pv') ≤ Λ^8100), **mx_corrLB_pd** (section Call: hU hs hZ hR hc
+  hgi hj hB hP hhY; hB : BlkOK c (Phase.comp c.G A j) W Cl nb pv).
+- EvictBitsOrcBFold2.lean (≈180 l) BUILDS: solve_arith, marks_out, hq_cast, fold_arith, **mx_gsolveF** (≤ Λ^2020),
+  **mx_corrLB_aff** (≤ Λ^8100), **foldLX_le** (≤ Λ^8100). Remaining: reflLX_le, then Main.
+- Fold2 also has **reflLX_le**. EvictBitsOrcBMain.lean (≈150 l) BUILDS: lamE_pow_cast, toV, opX_le_V (TIP: never
+  let Lean unify `Λ^(4*380+10)` with `Λ^1530` — whnf timeout; pass k explicitly), n_le_cmag, model_h0, tot_le,
+  **mx_pdModelsB**, **mx_affModelsB2** (≤ 2^(10000·bitE)).
+- **MILESTONE**: EvictBitsOrcBFinal.lean (142 l) BUILDS: mx_foldTLB, mx_sortBlockCXB (TIP: by_cases + rw
+  [if_pos/if_neg], not split_ifs), **mx_sortBlockC2B** (EXACT FORM, ≤ 2^(10000·bitE)). CheckAxioms: 53 checks clean.
+  Statements sent to main. REMAINING: mx_largeCXB / mx_largeCB (plan: IdAt/IdDt branch: VChk from IdAt.1 ⇒
+  tot_le .2.2.2.2 (largeQX) + largeLX bound (|Lz| ≤ 6·nrmL Cl pv; hq of integer = |z|+1); fallback: tick ≤ mI,
+  mx_gsolveF (hY := c.ht W), largeWX: subst delL→delList, pv→p W, w = c.foldW; evBits_cnorm S = {a} and S =
+  filter for products/prefix sums; w a via a lemma gsolve_out (cases k₀; StepB 7th comp at GLevel.refl);
+  hq(q a) ≤ K²+1).
+- (old) NEXT: EvictBitsOrcBFinal.lean: mx_foldTLB (opX(n+nrmL Cl d), mx_gsolveF with Fl := delL (delL_eq), foldLX_le
+  with w := val (val_gsolveBO)), mx_sortBlockCXB (unfold; mx_bind; rcases Cl; split_ifs; branches via
+  gbtest_eq (EvictSort5Final) / levL_eq / leastPos; t-tick via fold_arith; corrLB via mx_corrLB_aff/pd; reflLX_le),
+  mx_sortBlockC2B (reorderL_blk), mx_largeCXB/mx_largeCB; then CheckAxioms + message main.
+- (old) NEXT (same file): mx_corrLB_aff (start W + foldT, pv' = addP c nb pv t = p(W+t) on C by addP_correct; bounds
+  from evBits_fold's last clause with i ≤ F.corr, fuel min F.corr … ≤ F.corr), mx_gsolveF (subst F =
+  c.delList C (marks C b); pv on F = c.p W (mem_delList); gsolveB_mx with evBits_solve hU hs hZ hR hc (hP W ∅) …),
+  foldLX_le (subst F, w = c.foldW C d W after rewriting pv; fLW = c.fvec via levL_eq; ccLW via sumL_eq; bounds
+  evBits_fold), reflLX_le (reflWL_eq ⇒ c.reflW (PhaseCostDefs) = W + a•β; evBits_fallback with i := leastPos…,
+  g := Σ_C d h (sumL_eq), hY = ht W; marks_range hgi.range C). Then EvictBitsOrcBMain.lean: mx_sortBlockCXB
+  (branches; affine branch: gbL_eq ⇒ haff; models via mx_tryModelB_le + totX_le + mx_tot*; walk*_length),
+  sortBlockC2B (reorderL_blk), largeCXB/largeCB, final `≤ 2^(10000 * bitE s n Z)` in the EXACT FORM above.
 
 ## Log

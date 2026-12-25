@@ -1,4 +1,5 @@
 import QuiverMutation.SimpleDesc.EvictBitsOrcMain
+import QuiverMutation.SimpleDesc.EvictBitsOrcBLarge
 
 /-! Axiom check for the LEVICT bit-size headlines (LBITS). Only `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -46,3 +47,27 @@ open QuiverMutation.SimpleDesc.Evict QuiverMutation.SimpleDesc.Phase
 #print axioms dtShift_le
 #print axioms totDt_bits
 #print axioms evBits_orc
+
+-- LBITS2: the instrumented step-5 oracle (EvictBitsOrcB*.lean)
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms toC_sortBlockC2B
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms toC_largeCB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_totAtB2
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_totDtB2
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_totAB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_totDB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms gsolveB_mx
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_sortBlockCXB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_sortBlockC2B
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_largeCXB
+open QuiverMutation.SimpleDesc.EvictSort5 in
+#print axioms mx_largeCB

@@ -109,7 +109,8 @@ via LBITS, headline `bitCost ≤ C·n⁴·Z·(size s + n²Z²)²` (hU, hs, hZ, 1
   (ReachEv/descendEvWK_reach, CI.stp/evBits_state/esq, RepR/evBits_replay).
 
 ## Current state (BCOST2, 2026-12-24)
-Non-oracle part DONE and building; axioms clean. Build: `lake build QuiverMutation.SimpleDesc.EvictBitCostCheckAxioms`.
+**DONE**: unconditional headline `descendEvWKB_bitCost_le` (EvictBitCostMain.lean) builds; axioms clean.
+Build: `lake build QuiverMutation.SimpleDesc.EvictBitCostCheckAxioms`. (Text below kept as history.)
 Files: EvictBitCost{Base,Defs,Val,Grow,Prune,Rep,Data,Adm,Call,Outer,CheckAxioms}.lean.
 Headline so far: `descendEvWKBO_bitCost_le (OB : OrcB orcW)` (any instrumented oracle; no hU).
 WAITING for LBITS2 (EvictBitsOrcB*.lean): sortBlockC2B/largeCB + toC + mx lemmas (exact form sent to main).
@@ -173,3 +174,8 @@ then add these to EvictBitCostCheckAxioms.
   2^90 n⁴ Z (size s + n²Z²)²).
 - EvictBitCostCheckAxioms.lean (24 l) BUILDS: 20 #print axioms, all [propext, Classical.choice, Quot.sound].
   ALL NON-ORACLE PARTS DONE. Remaining: instantiate `OrcB orcW` with LBITS2's sortBlockC2B/largeCB (see HANDOFF).
+- **BCOST2 DONE (2026-12-24).** EvictBitCostMain.lean (81 l) BUILDS: oracle_le_VbE, `orcWB : OrcB orcW` (LBITS2's
+  toC_sortBlockC2B/toC_largeCB/mx_sortBlockC2B/mx_largeCB, c0 = 10000 ≤ 65536), `descendEvWKB := descendEvWKBO orcWB`,
+  descendEvWKB_toC (= descendEvWKC), descendEvWKB_val (= descendEvWK), descendEvWKB_mx (≤ VbE),
+  **descendEvWKB_bitCost_le** (unconditional; hs, hZ, 1 ≤ n, 1 ≤ Z; no hU). CheckAxioms: 25 checks, all clean.
+  (sortCWB's tick reading g is non-oracle code, bounded by the pruning output; the OrcB fields are unchanged.)
